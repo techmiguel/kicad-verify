@@ -4,7 +4,7 @@
 [![release](https://img.shields.io/github/v/tag/techmiguel/kicad-verify?label=release)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**kicad-verify checks a KiCad board before you send it to the fab, and tells you what is wrong, what it could not check, and why.**
+**kicad-verify checks a KiCad board before you send it to the fab, and tells you what is wrong, what it could not check, and why. It is built to be driven by AI agents as well as by people and CI.**
 
 Run it on your project. It reports which requirements pass, which fail, and which need information from you (a datasheet pin, the fab's limits). Everything runs locally, and the fab gate needs no account or API key. It works from the command line, in CI, or driven by an AI agent such as Claude Code. Boards saved by KiCad 8, 9 and 10 are supported; checking them requires KiCad 10's `kicad-cli`.
 
@@ -15,6 +15,17 @@ Every requirement has a source (datasheet, fab capability, standard, design inte
 | checked over its whole scope, no defect | a defect that is not waived | could not decide: missing input or partial coverage | nothing has checked it for this design |
 
 Gates (`dev`, `fab`, `release`) decide from those states. Nothing is VERIFIED by default, and every report says what each check does not cover.
+
+## Built for AI agents
+
+An agent that edits a board needs a verdict it can act on, not a log to interpret. kicad-verify is designed around that:
+
+- **Machine-readable results.** The exit code says whether the gate passes; `verification/pcb/reports/verify_report.json` lists every requirement with its state, findings and the input it still needs.
+- **No silent passes.** A check that cannot decide reports NOT_VERIFIABLE with the missing input (a datasheet pin, a fab limit), so the agent knows what to look up or ask instead of assuming the board is fine.
+- **Evidence the agent cannot invent.** The independent reviewer must back each finding with quotes from the project files, and every quote is re-checked by code against those files before the finding counts.
+- **A fast inner loop.** `verify --fast` runs in about 4 s, so it can run after every edit.
+
+Any agent that can run commands can use it. **In Claude Code**, `kicadverify install-claude` adds, for the current user, hooks and `/pcb-verify`, `/pcb-review` and `/pcb-release` skills: the fast checks run after every KiCad edit, a blocked `dev` gate goes back to the agent with the failing requirements, and the full gate runs when the agent finishes if the design changed. Existing hooks are kept, and `uninstall-claude` removes only what was added.
 
 ## Quick start
 
@@ -131,10 +142,6 @@ kicadverify profiles [--from FAB.kicad_dru]  # built-in fab profiles, or one mad
 `kicadverify --help` lists every command. `verify` writes `verification/pcb/reports/verification_report.md` and `verify_report.json`; `--junit FILE` and `--markdown FILE` write copies for CI. Exit codes: 0 the gate passes, 1 blocked, 2 the requirement set has errors, 3 no KiCad project.
 
 **In CI.** The workflow written by `init --ci github` runs the fab gate on every push with kicad-cli from the official KiCad image. It publishes the report in the job summary, a JUnit file and the evidence, and pins the kicad-verify version that wrote it.
-
-**With an AI agent.** Any agent that can run commands can use kicad-verify: the exit code says whether the gate passes, and `verification/pcb/reports/verify_report.json` lists every requirement with its state, findings and the input it needs.
-
-**In Claude Code.** `kicadverify install-claude` adds, for the current user, hooks and `/pcb-verify`, `/pcb-review` and `/pcb-release` skills. The fast checks run after every KiCad edit and a blocked `dev` gate goes back to the agent with the failing requirements. When the agent finishes, the full gate runs if the design changed. Existing hooks are kept, and `uninstall-claude` removes only what was added.
 
 Install a tagged release rather than `main`: a new version can change verdicts and invalidate sign-offs ([CHANGELOG.md](CHANGELOG.md)).
 
