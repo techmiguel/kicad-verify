@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.6.0 — 2026-10-08
-Tested on ten public KiCad 8/9/10 boards. Every finding was checked against pcbnew and the design files; findings that were checker bugs are fixed below, each with a regression test. Seeded bank unchanged: 21 of 23.
+Run on public KiCad 8/9/10 boards. Every finding was checked against pcbnew and the design files; findings that were checker bugs are fixed below, each with a regression test. Seeded bank unchanged: 21 of 23.
 
 **Breaking**
 - The policy digest changes: sign-offs made under 0.5.1 or earlier must be renewed.
