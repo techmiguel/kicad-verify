@@ -57,7 +57,7 @@ If `kicad-cli` is not on `PATH` or in the default install folder, set `KICAD_CLI
 
 ## What it catches
 
-Tested on ten public KiCad 8, 9 and 10 boards (2 and 4 layers, hierarchical, multi-board repositories); every false alarm found there is fixed and covered by a regression test ([CHANGELOG.md](CHANGELOG.md)).
+Every false alarm found while running it on public KiCad 8, 9 and 10 boards is fixed and covered by a regression test ([CHANGELOG.md](CHANGELOG.md)).
 
 Defects seeded into a board that was fabricated and assembled ([smartRele](https://github.com/techmiguel/smartRele)), configured with the reference set. **21 of 23 block the fab gate**; the unmodified board passes it. Method and full table: [docs/RESULTS.md](docs/RESULTS.md).
 
