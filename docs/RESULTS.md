@@ -100,4 +100,40 @@ Caught by the KiCad DRC and parity checks that the gate also runs:
 ## Not measured here
 
 - The board has not been manufactured: no defect found later can be compared with what the gate reported.
-- Reviewer columns (MOD-*): `kicadverify review` was not run.
+- Reviewer columns (MOD-*) for rev A: `kicadverify review` was not run. See rev B below.
+
+## Rev B: independent review and fixes
+
+Runs of 18/12/2026, full mode, same profile and requirements. Five reviewer runs (Opus), each in a clean session, 186–241 s each. Total cost $6.50 as reported by the tool: $0.88 (rev A), $1.24 (rev B, superseded by a field edit while it ran, not used), $1.23 (rev B before C13), $1.79 (rev B) and $1.36 (rev B after the footprint approval, which is a review input).
+
+**First review, rev A, no local datasheets.** The six MOD-* requirements came back NOT_VERIFIABLE: without datasheets the reviewer cannot quote evidence, and the code discards claims it cannot match to a file. It still reported five extra findings from the netlist alone:
+
+| Reviewer finding | Real defect? | Action |
+|---|---|---|
+| J4 pin 2 (3V3) ties an external adapter straight to the regulator output | **Yes** | Solder jumper JP37, open by default |
+| No TVS on the USB-C VBUS | **Yes** | SMF5.0A (D5) |
+| No TVS on the RS485 A/B lines | **Yes** | SM712 (D6) |
+| USB-A VBUS has only 22 µF | No | 470 µF (C1) sits upstream on the same rail |
+| The board does not read the USB-C current advertisement | Known limit | Documented: charger of at least 1.5 A |
+
+**Final review, rev B, with 13 datasheets in `datasheets/`.** 4 of 6 MOD-* PASS (straps, power, protection, values); MOD-PINOUT-001 and MOD-FOOT-001 stay NOT_VERIFIABLE only for the parts whose datasheets are image-only PDFs. One more real defect was found on the way, in the review between the two:
+
+| Reviewer finding | Real defect? | Action |
+|---|---|---|
+| MAX3232E in the D package needs at least 1 µF on VCC for its IEC ESD rating (TI datasheet, note to the IEC table); the board had 100 nF | **Yes** | C13 changed to 1 µF |
+| J3 footprint is the "with shrapnel" variant, the ordered part is "without" | No | The drill pattern in the part's own drawing matches the footprint hole for hole |
+| AMS1117 dropout vs. USB VBUS minimum; ceramic output capacitors where AMS specifies tantalum; SMF5.0A stand-off at the top of the USB range | Open, design judgement | Documented as limits; to be checked on the prototype |
+| kicad-happy UC-002 "no TVS on J1 VBUS" is a false positive | Yes, a detector bug | Reported here; the TVS symbol's pins are named A1/A2, not A/K |
+
+Result for rev B before the human checks: **33 VERIFIED, 0 FAILED, 6 NOT_VERIFIABLE, 4 NOT_RUN**, dev gate PASS, design hash `0d66606e3f6d`. ERC 0, DRC 0 errors with 4 silkscreen-at-edge warnings.
+
+After the designer approved the 20 footprints (each compared with the drawing of the ordered part) and signed HUM-POL-001: **35 VERIFIED, 0 FAILED, 5 NOT_VERIFIABLE, 3 NOT_RUN** (1:1 fit check with real parts, fab-house placement preview, prototype test). The last review added one more open point: the PTC fuse F1 can be up to 1 Ω before it trips, about 0.5 V lost at the 500 mA port budget.
+
+Defects found in total on this board: 4 by the reviewer (JP37, D5, D6, C13), 1 by the deterministic gate (CPL origin of THT parts), 3 by KiCad's own checks run by the gate (via drill, lost footprint attributes, `in_bom` parity).
+
+### Coverage gaps observed in rev B
+
+- **Image-only datasheets are invisible to the reviewer.** The SM712 and DS1095 PDFs are scanned drawings; text extraction gives nothing, so their pinout and footprint stay NOT_VERIFIABLE. The SM712 pinout was checked by hand from the drawing. There is no OCR step.
+- **CIR-POL-001 cannot check TVS parts whose pins are not named A/K** (D5 uses A1/A2, D6 is a three-pin array): 5 of 7 polarized parts checked.
+- **kicad-happy UC-002** does not recognise a TVS with pins named A1/A2 and reports a missing VBUS TVS that is on the board.
+- **Datasheet download.** `kicadverify datasheets` and plain HTTP clients get an HTML page instead of a PDF from LCSC's datasheet links; the PDF is behind a second URL (`datasheet.lcsc.com/...?productCode=`) found in that page.
