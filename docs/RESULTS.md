@@ -64,3 +64,40 @@ Requirement-level run: the fixture is configured with the reference verification
 - Real defects from other boards, multi-sheet schematics and four-layer boards.
 - Rotation errors in the CPL (left to the fab house viewer and a human sign-off).
 - False-positive rate across many designs. On this fixture, the unmodified board gives no deterministic FAIL.
+
+# LoadPilot board (LP-H1)
+
+Second fixture: the LoadPilot LP-H1 board, a two-layer KiCad 10 design (90 × 70 mm, ESP32-S3-WROOM-1, MAX3232, SP3485, USB-A host, RJ45 with a 35-jumper solder matrix). Design only: not fabricated, not assembled. Run of 18/12/2026, full mode, profile `jlcpcb-1-2-layer-standard`, design hash `3e11c9d89576`.
+
+The configuration (requirements, pins from the datasheets, design intent) was written before the first run; nothing was relaxed to make it pass.
+
+## Result
+
+43 applicable requirements: **28 VERIFIED, 2 FAILED, 3 NOT_VERIFIABLE, 10 NOT_RUN** (the six MOD-* reviewer requirements and the four human sign-offs). Dev gate BLOCKED by the 2 FAILED.
+
+After three waivers accepted by the designer (the J3 LED pads, and the U1 and J1 CPL offsets until the fab house preview is checked, expiring 2027-06-18): **30 VERIFIED, 0 FAILED**, dev gate PASS. The waived findings stay in the report as deviations.
+
+| Requirement | Verdict | Finding | Real defect? |
+|---|---|---|---|
+| PCB-PINMAP-001 | FAILED | J3 pads 9–12 have no symbol pin | No. The RJ45 chosen (DS1128-09-S8B8X) has two LEDs; the board does not use them and the symbol has only the 8 contacts and shield. Needs a waiver with that reason. |
+| FAB-CPL-001 | FAILED | U1 3.62 mm and J1 1.50 mm between the CPL position and the pad centroid | Open. The CPL uses the KiCad footprint origin; for the module (antenna included in the body) and the USB-C (pads offset from the body) the origin is not the pad centroid. Only the fab house preview settles it (HUM-CPL-001). |
+| FAB-CPL-001 (earlier run) | FAILED | C1, J2, J3, J4 3.75–6.35 mm off | **Yes, fixed.** The CPL exporter wrote the footprint origin, which for THT parts is pin 1. Changed to the centre of the plated pads; the four went to PASS. |
+
+## Defects found during the design, before kicad-verify
+
+Caught by the KiCad DRC and parity checks that the gate also runs:
+
+- 12 vias in the ESP32-S3-WROOM-1 library footprint have a 0.2 mm drill, under the 0.3 mm profile minimum. Fixed with a local copy at 0.3 mm.
+- The footprint attributes (exclude from BOM / position files, solder-mask bridges) were lost when the footprints were placed by the editing tool; 36 solder-mask-bridge errors and 40 jumpers and holes in the BOM. Restored from the libraries.
+- The 40 schematic symbols carried `in_bom yes` while the library says `no`: 40 parity differences. Fixed in the schematic editor.
+
+## Coverage gaps observed
+
+- **PCB-MODEL-001 passed with four models missing on disk.** J1, J2, J3, SW1 and SW2 reference `.step` files that the KiCad 10 installation does not ship. The check counts footprints that declare a model; it does not open the path. The board STEP therefore lacks the connectors, so the enclosure could not be checked against them.
+- PCB-FOOT-001 cannot pass without a human-approved footprint list (18 footprints pending).
+- ISO-SEP-001 skipped: no isolation barriers on this board.
+
+## Not measured here
+
+- The board has not been manufactured: no defect found later can be compared with what the gate reported.
+- Reviewer columns (MOD-*): `kicadverify review` was not run.
