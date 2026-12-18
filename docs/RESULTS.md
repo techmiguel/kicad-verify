@@ -104,7 +104,7 @@ Caught by the KiCad DRC and parity checks that the gate also runs:
 
 ## Rev B: independent review and fixes
 
-Runs of 18/12/2026, full mode, same profile and requirements. Four reviewer runs (Opus), each in a clean session, 186–241 s each. Total cost $5.14 as reported by the tool: $0.88 (rev A), $1.24 (rev B, superseded by a field edit while it ran, not used), $1.23 (rev B before C13) and $1.79 (final rev B).
+Runs of 18/12/2026, full mode, same profile and requirements. Five reviewer runs (Opus), each in a clean session, 186–241 s each. Total cost $6.50 as reported by the tool: $0.88 (rev A), $1.24 (rev B, superseded by a field edit while it ran, not used), $1.23 (rev B before C13), $1.79 (rev B) and $1.36 (rev B after the footprint approval, which is a review input).
 
 **First review, rev A, no local datasheets.** The six MOD-* requirements came back NOT_VERIFIABLE: without datasheets the reviewer cannot quote evidence, and the code discards claims it cannot match to a file. It still reported five extra findings from the netlist alone:
 
@@ -125,7 +125,9 @@ Runs of 18/12/2026, full mode, same profile and requirements. Four reviewer runs
 | AMS1117 dropout vs. USB VBUS minimum; ceramic output capacitors where AMS specifies tantalum; SMF5.0A stand-off at the top of the USB range | Open, design judgement | Documented as limits; to be checked on the prototype |
 | kicad-happy UC-002 "no TVS on J1 VBUS" is a false positive | Yes, a detector bug | Reported here; the TVS symbol's pins are named A1/A2, not A/K |
 
-Result for rev B: **33 VERIFIED, 0 FAILED, 6 NOT_VERIFIABLE, 4 NOT_RUN** (the human sign-offs), dev gate PASS, design hash `0d66606e3f6d`. ERC 0, DRC 0 errors with 4 silkscreen-at-edge warnings.
+Result for rev B before the human checks: **33 VERIFIED, 0 FAILED, 6 NOT_VERIFIABLE, 4 NOT_RUN**, dev gate PASS, design hash `0d66606e3f6d`. ERC 0, DRC 0 errors with 4 silkscreen-at-edge warnings.
+
+After the designer approved the 20 footprints (each compared with the drawing of the ordered part) and signed HUM-POL-001: **35 VERIFIED, 0 FAILED, 5 NOT_VERIFIABLE, 3 NOT_RUN** (1:1 fit check with real parts, fab-house placement preview, prototype test). The last review added one more open point: the PTC fuse F1 can be up to 1 Ω before it trips, about 0.5 V lost at the 500 mA port budget.
 
 Defects found in total on this board: 4 by the reviewer (JP37, D5, D6, C13), 1 by the deterministic gate (CPL origin of THT parts), 3 by KiCad's own checks run by the gate (via drill, lost footprint attributes, `in_bom` parity).
 
