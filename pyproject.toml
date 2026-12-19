@@ -47,6 +47,7 @@ kicadverify = ["data/*", "data/templates/*", "data/ci/*", "data/claude/skills/*/
 [tool.ruff]
 line-length = 120
 target-version = "py310"
+extend-exclude = ["examples"]   # third-party board scripts shipped as data, not repo code
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B", "UP"]
