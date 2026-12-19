@@ -1,0 +1,23 @@
+
+name: examples
+
+on:
+  push:
+    branches: [main]
+    paths: ["kicadverify/**", "examples/**", ".github/workflows/examples.yml"]
+  pull_request:
+    paths: ["kicadverify/**", "examples/**", ".github/workflows/examples.yml"]
+  workflow_dispatch:
+
+jobs:
+  verdicts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install kicad-verify
+        run: pip install .
+      - name: Examples must reproduce their baseline verdicts
+        run: python examples/check_verdicts.py
