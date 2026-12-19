@@ -1,0 +1,4547 @@
+{
+ "schema": "kicad-verify/board-interface@1",
+ "generated": "2026-12-19T16:50:12+00:00",
+ "pcb": "/workspace/kv-examples/ohdsp/DSP-ADAU1452.kicad_pcb",
+ "pcb_sha1": "3de1158660cd7bb1ffec4c4512759ad814885a4f",
+ "step": "/workspace/kv-examples/ohdsp/verification/pcb/interface/DSP-ADAU1452.step",
+ "step_user_origin": "0x0mm",
+ "units": "mm",
+ "board": {
+  "thickness": 1.6,
+  "outline_bbox": [
+   107.0,
+   -136.0,
+   207.0,
+   -36.0
+  ],
+  "z_bottom": 0.0,
+  "z_top": 1.6
+ },
+ "mounting_holes": [],
+ "components": [
+  {
+   "ref": "C301",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    123.0056,
+    -51.418
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C302",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    123.0056,
+    -48.625
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C308",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    118.1796,
+    -45.069
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C314",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    165.9316,
+    -45.958
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D304",
+   "value": "Green LED 1206",
+   "footprint": "MyKiCadLibs-Footprints:SMD-1206",
+   "xy": [
+    136.972,
+    -49.386
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L201",
+   "value": "600R@100MHz",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    157.8,
+    -68.944
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R201",
+   "value": "1k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    128.844,
+    -97.646
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R202",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    155.514,
+    -71.738
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R241",
+   "value": "100",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    150.942,
+    -90.5975
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R243",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    151.112,
+    -78.215
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R245",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    149.629,
+    -75.294
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R304",
+   "value": "24k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    114.62,
+    -46.211
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R305",
+   "value": "15k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    113.477,
+    -49.005
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R306",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    109.921,
+    -49.005
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R309",
+   "value": "470",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    131.638,
+    -49.386
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R403",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    172.1352,
+    -94.725
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U402",
+   "value": "IC-SPDIF-RX-OPTO",
+   "footprint": "MyKiCadLibs-Footprints:IC_SPDIF_OPTO",
+   "xy": [
+    192.297,
+    -43.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U403",
+   "value": "IC-SPDIF-TX-OPTO",
+   "footprint": "MyKiCadLibs-Footprints:IC_SPDIF_OPTO",
+   "xy": [
+    179.597,
+    -43.928
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C317",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    126.7521,
+    -40.835
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U201",
+   "value": "ADAU1452WBCPZ",
+   "footprint": "MyKiCadLibs-Footprints:IC-LFCSP72-HANDFIT",
+   "xy": [
+    157.0,
+    -105.0107
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "X201",
+   "value": "24M576",
+   "footprint": "MyKiCadLibs-Footprints:XTAL_HC49_TH",
+   "xy": [
+    149.799,
+    -84.946
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C306",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    129.332,
+    -55.228
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U301",
+   "value": "ADP2301AUJZ",
+   "footprint": "MyKiCadLibs-Footprints:IC-SOT23-6",
+   "xy": [
+    118.2395,
+    -48.0525
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C334",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    152.9776,
+    -42.021
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C322",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    138.242,
+    -42.104
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R209",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -92.312
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R210",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    141.29,
+    -93.328
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R205",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    139.512,
+    -96.884
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R206",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    136.972,
+    -97.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R207",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    143.068,
+    -96.884
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R208",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    134.432,
+    -97.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "SW201",
+   "value": "SWITCH",
+   "footprint": "MyKiCadLibs-Footprints:SW_TACT_SMD",
+   "xy": [
+    149.418,
+    -62.594
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C415",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.804,
+    -49.64
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R404",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.804,
+    -53.196
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R535",
+   "value": "4k7",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    184.343,
+    -69.325
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R536",
+   "value": "4k7",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    181.549,
+    -69.361
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R537",
+   "value": "4k7",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    178.755,
+    -69.361
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R538",
+   "value": "4k7",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    175.961,
+    -69.361
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R539",
+   "value": "4k7",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    173.167,
+    -69.325
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R540",
+   "value": "4k7",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    170.373,
+    -69.325
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C205",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    150.942,
+    -71.738
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C206",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    156.55,
+    -78.342
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C239",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    138.496,
+    -54.72
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C232",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    162.372,
+    -74.532
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C313",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    129.3556,
+    -40.835
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C303",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    157.8,
+    -40.496
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C318",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    165.928,
+    -50.402
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C254",
+   "value": "33p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    151.112,
+    -80.755
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C261",
+   "value": "33p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    146.243,
+    -80.755
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R531",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    167.452,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R532",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    169.992,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R527",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    188.407,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R528",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    190.947,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R523",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -114.156
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R524",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -111.616
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R519",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -93.074
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R520",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -90.534
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R512",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    164.912,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R511",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    185.867,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R510",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    195.773,
+    -119.744
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R509",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -95.614
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R553",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -102.98
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R554",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -105.52
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R555",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -108.06
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R557",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -110.6
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R558",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -113.14
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R559",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -115.68
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R561",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -118.22
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R562",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    137.48,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R563",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    141.671,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R565",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    143.957,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R566",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    146.497,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R567",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    149.037,
+    -120.76
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R227",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    136.718,
+    -76.818
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R228",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    145.862,
+    -91.296
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R229",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    148.402,
+    -91.296
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U204",
+   "value": "25AA1024",
+   "footprint": "MyKiCadLibs-Footprints:IC_DIP_8",
+   "xy": [
+    137.988,
+    -68.182
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R211",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    134.432,
+    -92.312
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R212",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    131.384,
+    -92.312
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R213",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    128.082,
+    -92.312
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R214",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    125.034,
+    -92.312
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C320",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    140.6586,
+    -42.104
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C324",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    133.6736,
+    -42.255
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C336",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    152.212,
+    -48.898
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U303",
+   "value": "TLV1117LV12DCY",
+   "footprint": "MyKiCadLibs-Footprints:IC-SOT-223",
+   "xy": [
+    145.862,
+    -44.306
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C410",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    200.472,
+    -66.9628
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C413",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    200.472,
+    -68.817
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C417",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    197.17,
+    -62.34
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C416",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    203.647,
+    -67.674
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R413",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    196.1032,
+    -59.3936
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R411",
+   "value": "100",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    197.17,
+    -66.15
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R409",
+   "value": "10k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    194.503,
+    -71.357
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R408",
+   "value": "10k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.344,
+    -71.357
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP517",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    117.795,
+    -90.534
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP514",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    119.446,
+    -103.742
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP518",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    117.795,
+    -111.616
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP515",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    118.684,
+    -121.522
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP519",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    123.002,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP516",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    156.784,
+    -122.538
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP520",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    143.957,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP521",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    117.795,
+    -93.074
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP522",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    117.795,
+    -95.614
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP523",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    117.795,
+    -114.156
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP524",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    117.795,
+    -116.696
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP525",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    125.542,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP526",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    128.082,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP527",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    146.497,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP528",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    149.037,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP504",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    164.912,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP511",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    167.452,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP512",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    169.992,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP503",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    185.867,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP509",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    188.407,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP510",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    190.947,
+    -123.935
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP502",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    195.773,
+    -116.696
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP507",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    195.773,
+    -114.156
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP508",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    195.773,
+    -111.616
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP501",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    195.9,
+    -95.614
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP505",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    195.9,
+    -93.074
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP506",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    195.9,
+    -90.534
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP201",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    145.1,
+    -65.134
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R407",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    193.995,
+    -76.437
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C213",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    143.322,
+    -103.107
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C215",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    145.481,
+    -103.107
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C217",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    147.6436,
+    -103.107
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C219",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    154.0535,
+    -119.9345
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C221",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    155.006,
+    -117.204
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C222",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    155.006,
+    -114.41
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C223",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    172.278,
+    -105.774
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C226",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    169.23,
+    -105.774
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C227",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    166.182,
+    -105.775
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C228",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    154.879,
+    -90.788
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C229",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    154.879,
+    -93.328
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C230",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    154.879,
+    -95.36
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C237",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    145.481,
+    -106.536
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C238",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    147.6436,
+    -106.536
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C240",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    158.816,
+    -117.204
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C241",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    158.816,
+    -114.41
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C242",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    172.278,
+    -102.218
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C244",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    169.23,
+    -102.218
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C246",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    158.8196,
+    -93.583
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C248",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    158.8196,
+    -95.361
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C268",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    165.42,
+    -99.424
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C224",
+   "value": "5n6",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    160.0896,
+    -89.011
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C225",
+   "value": "150p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    162.1216,
+    -89.011
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R219",
+   "value": "4k3",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    161.1056,
+    -91.805
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C338",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    160.086,
+    -64.372
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C339",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    160.086,
+    -61.832
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C327",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    165.674,
+    -57.26
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C329",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    179.3936,
+    -55.99
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C337",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    176.8536,
+    -55.99
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R310",
+   "value": "1",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    169.738,
+    -54.974
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R311",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    169.738,
+    -57.26
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D302",
+   "value": "B240A",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SMA",
+   "xy": [
+    124.399,
+    -45.449
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C333",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    150.6916,
+    -42.021
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R405",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    183.454,
+    -88.756
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R410",
+   "value": "360",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    203.647,
+    -63.356
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R412",
+   "value": "91",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    202.5548,
+    -59.6476
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U404",
+   "value": "74HC04",
+   "footprint": "MyKiCadLibs-Footprints:IC_SOIC_14",
+   "xy": [
+    199.964,
+    -75.167
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R406",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    187.0735,
+    -78.469
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C402",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    183.835,
+    -86.724
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C404",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    185.105,
+    -83.8665
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U401",
+   "value": "NC7WZ16P6X",
+   "footprint": "MyKiCadLibs-Footprints:IC-SC70-6",
+   "xy": [
+    179.136,
+    -88.629
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C251",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    166.6936,
+    -87.994
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C260",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    162.372,
+    -95.614
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C403",
+   "value": "220u",
+   "footprint": "MyKiCadLibs-Footprints:CAP-TH-D6.3mmP2.5mm",
+   "xy": [
+    185.74,
+    -51.164
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D303",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    161.1655,
+    -48.116
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D305",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    162.372,
+    -54.974
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D306",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    143.576,
+    -38.464
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D307",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    148.402,
+    -38.464
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P304",
+   "value": "CONN_2x1",
+   "footprint": "MyKiCadLibs-Footprints:CONN-2WAY-2.54mm-3.81mm-SPACING",
+   "xy": [
+    112.715,
+    -58.196
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "CN401",
+   "value": "COAX",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_2_1MM",
+   "xy": [
+    203.647,
+    -57.006
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "CN402",
+   "value": "COAX",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_2_1MM",
+   "xy": [
+    197.2208,
+    -57.006
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "JP201",
+   "value": "CONN_2x1",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_2_1MM",
+   "xy": [
+    130.876,
+    -99.932
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P202",
+   "value": "CONN_2x1",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_2_1MM",
+   "xy": [
+    140.782,
+    -55.99
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P203",
+   "value": "CONN_3x1",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_3_1MM",
+   "xy": [
+    145.481,
+    -77.834
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P306",
+   "value": "CONN_2x1",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_2_1MM",
+   "xy": [
+    174.31,
+    -54.72
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P307",
+   "value": "CONN_2x1",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_2_1MM",
+   "xy": [
+    181.93,
+    -54.72
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P501",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    201.742,
+    -93.074
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P502",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    201.742,
+    -114.156
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P503",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    188.407,
+    -129.65
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P504",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    167.452,
+    -129.65
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P505",
+   "value": "CONN_02X06",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X6_1MM",
+   "xy": [
+    178.12,
+    -62.34
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P506",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    129.86,
+    -85.708
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P507",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    112.08,
+    -93.074
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P508",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    112.08,
+    -114.156
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P509",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    125.542,
+    -129.65
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P510",
+   "value": "CONN_02X05",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X5_BOX_1MM",
+   "xy": [
+    146.497,
+    -129.65
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "JP401",
+   "value": "CONN_3x1",
+   "footprint": "MyKiCadLibs-Footprints:CONN_SIL_3_1MM",
+   "xy": [
+    191.201,
+    -75.167
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L302",
+   "value": "TYS50404R7N-10",
+   "footprint": "MyKiCadLibs-Footprints:IND-TYS5040-HS",
+   "xy": [
+    120.716,
+    -40.877
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "MNT301",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:MNT_HOLE_3.2mm",
+   "xy": [
+    112.0,
+    -41.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "MNT302",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:MNT_HOLE_3.2mm",
+   "xy": [
+    202.0,
+    -41.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "MNT303",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:MNT_HOLE_3.2mm",
+   "xy": [
+    202.0,
+    -131.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "MNT304",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:MNT_HOLE_3.2mm",
+   "xy": [
+    112.0,
+    -131.001
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "FID1",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:FID-1MM-3MM",
+   "xy": [
+    197.0,
+    -41.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "FID2",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:FID-1MM-3MM",
+   "xy": [
+    134.0,
+    -132.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U302",
+   "value": "TLV1117LV33DCY",
+   "footprint": "MyKiCadLibs-Footprints:IC-SOT-223",
+   "xy": [
+    166.5036,
+    -41.132
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "TP513",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-TH-1mm",
+   "xy": [
+    194.884,
+    -101.456
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P511",
+   "value": "CONN_02X06",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X6_BOX_1MM",
+   "xy": [
+    119.954,
+    -76.056
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "P512",
+   "value": "CONN_02X06",
+   "footprint": "MyKiCadLibs-Footprints:CONN_DIL_2X6_BOX_1MM",
+   "xy": [
+    119.954,
+    -66.658
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C201",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    138.75,
+    -91.126
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C208",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    156.7,
+    -81.644
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C216",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    148.148,
+    -60.562
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C218",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    153.101,
+    -58.276
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C233",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    139.428,
+    -59.8
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C250",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    166.182,
+    -78.088
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C305",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    155.006,
+    -40.496
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C307",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    160.594,
+    -40.496
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C316",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    165.9316,
+    -47.482
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C401",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    171.77,
+    -44.306
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C405",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    179.898,
+    -51.164
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C406",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    176.596,
+    -51.2275
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C412",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    194.3796,
+    -49.641
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L202",
+   "value": "600R@100MHz",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    167.452,
+    -85.708
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R244",
+   "value": "1",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    176.172,
+    -93.836
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L301",
+   "value": "600R@100MHz",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    124.78,
+    -58.954
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L401",
+   "value": "600R@100MHz",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    170.246,
+    -50.0845
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R203",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    132.908,
+    -91.126
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R204",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    135.956,
+    -91.126
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R215",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    153.101,
+    -54.847
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R216",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    167.706,
+    -60.308
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R217",
+   "value": "12k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    166.944,
+    -64.88
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R218",
+   "value": "3k3",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    156.022,
+    -66.658
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R223",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    161.229,
+    -106.742
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R220",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    164.658,
+    -60.308
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R222",
+   "value": "3k6",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    156.022,
+    -69.198
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R224",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    161.948,
+    -71.738
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R237",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    166.182,
+    -82.152
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R301",
+   "value": "16k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    116.906,
+    -49.894
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R303",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    123.256,
+    -55.228
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R401",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    173.04,
+    -49.005
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R541",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    141.247,
+    -86.851
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U202",
+   "value": "ADM13307-5ARZ",
+   "footprint": "MyKiCadLibs-Footprints:IC_SOIC_8",
+   "xy": [
+    157.243,
+    -60.753
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R240",
+   "value": "10k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    139.258,
+    -76.564
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R238",
+   "value": "10k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    133.078,
+    -76.564
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C304",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    118.684,
+    -55.228
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C264",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    131.13,
+    -62.848
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C310",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    129.522,
+    -58.53
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C309",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    129.522,
+    -51.926
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R225",
+   "value": "1k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    143.195,
+    -58.7
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R231",
+   "value": "100",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    147.81,
+    -68.436
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R232",
+   "value": "100k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    151.026,
+    -71.738
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R246",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    172.532,
+    -92.736
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C265",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    171.432,
+    -89.264
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R242",
+   "value": "10k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    135.618,
+    -68.182
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C236",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    151.026,
+    -74.786
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R402",
+   "value": "10k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.804,
+    -47.608
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C414",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    178.374,
+    -46.846
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R226",
+   "value": "100",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    150.307,
+    -78.596
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C501",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    193.36,
+    -104.25
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C502",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.042,
+    -107.044
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C503",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.931,
+    -109.838
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C505",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    138.326,
+    -110.346
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C506",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    138.326,
+    -107.552
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R533",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.042,
+    -104.25
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R542",
+   "value": "1k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    184.47,
+    -107.044
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R543",
+   "value": "1k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    132.146,
+    -108.06
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R544",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    188.915,
+    -113.267
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R545",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    180.533,
+    -118.093
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R546",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    176.85,
+    -113.648
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R547",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    178.628,
+    -106.028
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R548",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    139.004,
+    -117.458
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R549",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    135.956,
+    -117.458
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R550",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    124.272,
+    -110.092
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R551",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    126.558,
+    -110.092
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C207",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    156.7,
+    -75.294
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C214",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    156.403,
+    -55.99
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C231",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    160.848,
+    -68.479
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C243",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    149.334,
+    -93.3915
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C266",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    134.178,
+    -59.8
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R221",
+   "value": "3k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    164.404,
+    -64.88
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U501",
+   "value": "NB3L553",
+   "footprint": "MyKiCadLibs-Footprints:IC_SOIC_8",
+   "xy": [
+    186.114,
+    -109.838
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U502",
+   "value": "NB3L553",
+   "footprint": "MyKiCadLibs-Footprints:IC_SOIC_8",
+   "xy": [
+    134.552,
+    -110.6
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R529",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    162.372,
+    -125.205
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R530",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    164.912,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R525",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    183.327,
+    -125.205
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R526",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    185.867,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R521",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    197.297,
+    -119.236
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R522",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -116.696
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R517",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    197.297,
+    -98.154
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R518",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -95.614
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R504",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    173.3448,
+    -123.935
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R503",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    194.6935,
+    -123.935
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R502",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    195.773,
+    -108.314
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R501",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -90.534
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R508",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    167.452,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R507",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    188.407,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R506",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -114.156
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R505",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.598,
+    -93.074
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R552",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    116.525,
+    -87.994
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R556",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    116.525,
+    -109.076
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R560",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    120.462,
+    -125.205
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R564",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    141.417,
+    -125.205
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R568",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    120.948,
+    -95.614
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R569",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    120.97,
+    -116.696
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R570",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    128.082,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R571",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    149.037,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R572",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    120.948,
+    -93.074
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R573",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    120.97,
+    -114.156
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R574",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    125.542,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R575",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    146.497,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R576",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    120.97,
+    -90.534
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R577",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    120.97,
+    -111.616
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R578",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    123.002,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R579",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    143.957,
+    -120.76
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R239",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    136.718,
+    -76.564
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R230",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    134.178,
+    -79.866
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D501",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    184.279,
+    -74.659
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D502",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    184.279,
+    -68.563
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D503",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    181.549,
+    -74.659
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D504",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    181.549,
+    -68.563
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D505",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    178.755,
+    -74.659
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D506",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    178.755,
+    -68.563
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D507",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    175.961,
+    -74.659
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D508",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    175.961,
+    -68.563
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D509",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    173.167,
+    -74.659
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D510",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    173.167,
+    -68.563
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D511",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    170.373,
+    -74.659
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D512",
+   "value": "SS14L",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SOD-123",
+   "xy": [
+    170.373,
+    -68.563
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP204",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-1mm",
+   "xy": [
+    160.086,
+    -110.854
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP205",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-1mm",
+   "xy": [
+    158.054,
+    -109.33
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C258",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    159.451,
+    -94.852
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C323",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    135.618,
+    -52.942
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C325",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    135.618,
+    -56.244
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C411",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    192.3476,
+    -49.641
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C407",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.55,
+    -65.388
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C408",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.55,
+    -69.198
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C504",
+   "value": "100p",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    131.808,
+    -104.758
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R534",
+   "value": "47",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    136.126,
+    -104.758
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C326",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    141.036,
+    -95.741
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C328",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    141.036,
+    -98.281
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C253",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    172.532,
+    -85.708
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C256",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    172.532,
+    -82.66
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C319",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.042,
+    -101.71
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C321",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    189.042,
+    -99.678
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C315",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    129.3556,
+    -40.835
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R302",
+   "value": "10k",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    116.906,
+    -52.434
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C311",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    138.75,
+    -46.592
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C312",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    134.178,
+    -46.592
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP206",
+   "value": "PIN",
+   "footprint": "MyKiCadLibs-Footprints:TP-2mm",
+   "xy": [
+    144.592,
+    -68.436
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C220",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    148.148,
+    -57.895
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C263",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    131.13,
+    -65.896
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C245",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    147.132,
+    -116.442
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C247",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    145.1,
+    -113.648
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C249",
+   "value": "10n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    149.418,
+    -113.648
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R233",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    151.958,
+    -111.362
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R234",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    142.052,
+    -116.358
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R235",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    152.72,
+    -117.458
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U203",
+   "value": "NC7WZ17P6X",
+   "footprint": "MyKiCadLibs-Footprints:IC-SC70-6",
+   "xy": [
+    147.132,
+    -112.632
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C252",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    163.896,
+    -91.042
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L203",
+   "value": "600R@100MHz",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    165.928,
+    -70.722
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C234",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    161.991,
+    -81.136
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C235",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    161.991,
+    -77.834
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C257",
+   "value": "1u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0603",
+   "xy": [
+    162.626,
+    -94.852
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C209",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    155.768,
+    -86.978
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C210",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    153.99,
+    -92.777
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C211",
+   "value": "10u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    168.214,
+    -106.79
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C212",
+   "value": "100n",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    172.532,
+    -104.758
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C267",
+   "value": "22u",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    166.182,
+    -101.964
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R580",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    112.08,
+    -85.835
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R581",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    112.08,
+    -106.79
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R582",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    118.43,
+    -129.65
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R583",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    139.385,
+    -129.65
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R513",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    201.615,
+    -100.44
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R514",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    201.615,
+    -121.395
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R515",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    181.295,
+    -129.65
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R516",
+   "value": "N/F",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    160.34,
+    -129.65
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R584",
+   "value": "1",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    185.74,
+    -102.134
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R585",
+   "value": "1",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    136.126,
+    -101.964
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R247",
+   "value": "1",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    148.148,
+    -54.847
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D301",
+   "value": "B240A",
+   "footprint": "MyKiCadLibs-Footprints:DIODE-SMA",
+   "xy": [
+    118.684,
+    -60.054
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "FID3",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:FID-1MM-3MM",
+   "xy": [
+    197.0,
+    -41.0
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "FID4",
+   "value": "MNT_HOLE",
+   "footprint": "MyKiCadLibs-Footprints:FID-1MM-3MM",
+   "xy": [
+    134.0,
+    -132.0
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R236",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    145.354,
+    -102.472
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R248",
+   "value": "75",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    145.354,
+    -99.932
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R587",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    117.244,
+    -70.214
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R586",
+   "value": "0",
+   "footprint": "MyKiCadLibs-Footprints:SMD-0805",
+   "xy": [
+    126.304,
+    -71.187
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  }
+ ]
+}

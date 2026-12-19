@@ -1,0 +1,141 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "/workspace/staging/examples/ohmyomi/verification/pcb/reports/kicad_happy/omi/kh_schematic.json",
+      "/workspace/staging/examples/ohmyomi/verification/pcb/reports/kicad_happy/omi/kh_pcb.json"
+    ],
+    "source_hashes": {
+      "/workspace/staging/examples/ohmyomi/verification/pcb/reports/kicad_happy/omi/kh_schematic.json": "25be99b06ed9313ddf2d7c2bc8db2cf333bed4c7a2c9db113e15839ac735069f",
+      "/workspace/staging/examples/ohmyomi/verification/pcb/reports/kicad_happy/omi/kh_pcb.json": "34ab4067f704185cafeb08ae9f78956ca63514440e0ae2ab34e8485bcdf78373"
+    },
+    "run_id": "20261219T211244Z-05e19a",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "/workspace/staging/examples/ohmyomi/verification/pcb/reports/kicad_happy/omi/kh_schematic.json",
+        "sha256": "25be99b06ed9313ddf2d7c2bc8db2cf333bed4c7a2c9db113e15839ac735069f",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211244Z-05e19a"
+      },
+      "pcb": {
+        "path": "/workspace/staging/examples/ohmyomi/verification/pcb/reports/kicad_happy/omi/kh_pcb.json",
+        "sha256": "34ab4067f704185cafeb08ae9f78956ca63514440e0ae2ab34e8485bcdf78373",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211244Z-05e19a"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "elapsed_s": 0.015,
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "findings": [],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 1,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 1,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 50,
+      "findings": 0
+    },
+    {
+      "check": "NR-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "TW-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": false,
+      "reason_skipped": "no connectivity_graph in PCB analysis (--full required)",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": false,
+      "reason_skipped": "no vias in PCB analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261219T211244Z-05e19a"
+  }
+}

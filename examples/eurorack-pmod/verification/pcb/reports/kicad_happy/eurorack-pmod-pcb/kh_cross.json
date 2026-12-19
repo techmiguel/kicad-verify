@@ -1,0 +1,259 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "/workspace/staging/examples/eurorack-pmod/verification/pcb/reports/kicad_happy/eurorack-pmod-pcb/kh_schematic.json",
+      "/workspace/staging/examples/eurorack-pmod/verification/pcb/reports/kicad_happy/eurorack-pmod-pcb/kh_pcb.json"
+    ],
+    "source_hashes": {
+      "/workspace/staging/examples/eurorack-pmod/verification/pcb/reports/kicad_happy/eurorack-pmod-pcb/kh_schematic.json": "7d8ea525c47c431fb40851eb3536caf45969c3ce8ca432d7b5768f1046e043e0",
+      "/workspace/staging/examples/eurorack-pmod/verification/pcb/reports/kicad_happy/eurorack-pmod-pcb/kh_pcb.json": "920eb692885a893f31d049fd1ec13f982f7073dccf9df4307b1276d42b53a6f0"
+    },
+    "run_id": "20261219T211238Z-e22b6d",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "/workspace/staging/examples/eurorack-pmod/verification/pcb/reports/kicad_happy/eurorack-pmod-pcb/kh_schematic.json",
+        "sha256": "7d8ea525c47c431fb40851eb3536caf45969c3ce8ca432d7b5768f1046e043e0",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211238Z-e22b6d"
+      },
+      "pcb": {
+        "path": "/workspace/staging/examples/eurorack-pmod/verification/pcb/reports/kicad_happy/eurorack-pmod-pcb/kh_pcb.json",
+        "sha256": "920eb692885a893f31d049fd1ec13f982f7073dccf9df4307b1276d42b53a6f0",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211238Z-e22b6d"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "elapsed_s": 0.051,
+  "summary": {
+    "total_findings": 2,
+    "by_severity": {
+      "error": 0,
+      "warning": 1,
+      "info": 1
+    }
+  },
+  "findings": [
+    {
+      "detector": "check_cross_validation",
+      "rule_id": "XV-001",
+      "category": "design_sync",
+      "summary": "1 component(s) in PCB but not schematic",
+      "description": "Extra in PCB: REF**.",
+      "components": [
+        "REF**"
+      ],
+      "nets": [],
+      "pins": [],
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "recommendation": "Verify these are intentional (mounting holes, test points, fiducials).",
+      "report_context": {
+        "section": "Design Sync",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "finding_id": "cross_analysis:XV-001:ref",
+      "stages": [
+        "pre_fab"
+      ]
+    },
+    {
+      "detector": "check_cross_validation",
+      "rule_id": "XV-002",
+      "category": "design_sync",
+      "summary": "R43: value mismatch \u2014 \"X.X\" vs \"402K\"",
+      "description": "R43 has \"X.X\" in schematic but \"402K\" in PCB.",
+      "components": [
+        "R43"
+      ],
+      "nets": [],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "recommendation": "Sync PCB with schematic to resolve value differences.",
+      "report_context": {
+        "section": "Design Sync",
+        "impact": "Wrong component may be placed during assembly",
+        "standard_ref": ""
+      },
+      "finding_id": "cross_analysis:XV-002:r43",
+      "stages": [
+        "pre_fab"
+      ]
+    }
+  ],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 11,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 11,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 154,
+      "findings": 2
+    },
+    {
+      "check": "NR-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "TW-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": false,
+      "reason_skipped": "no connectivity_graph in PCB analysis (--full required)",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": false,
+      "reason_skipped": "no vias in PCB analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 2,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 2,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 2,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 2,
+      "by_severity": {
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "by_category": {
+        "design_sync": 2
+      },
+      "top_issues": [
+        {
+          "detector": "check_cross_validation",
+          "rule_id": "XV-002",
+          "category": "design_sync",
+          "summary": "R43: value mismatch \u2014 \"X.X\" vs \"402K\"",
+          "description": "R43 has \"X.X\" in schematic but \"402K\" in PCB.",
+          "components": [
+            "R43"
+          ],
+          "nets": [],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "recommendation": "Sync PCB with schematic to resolve value differences.",
+          "report_context": {
+            "section": "Design Sync",
+            "impact": "Wrong component may be placed during assembly",
+            "standard_ref": ""
+          },
+          "finding_id": "cross_analysis:XV-002:r43",
+          "stages": [
+            "pre_fab"
+          ]
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 1,
+      "by_category": {
+        "design_sync": 1
+      },
+      "top_issues": [
+        {
+          "rule_id": "XV-002",
+          "severity": "warning",
+          "summary": "R43: value mismatch \u2014 \"X.X\" vs \"402K\"",
+          "recommendation": "Sync PCB with schematic to resolve value differences.",
+          "category": "design_sync"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "low",
+      "blocker_count": 0,
+      "warning_count": 1,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "pass",
+        "pre_fab": "needs_review",
+        "bring_up": "pass"
+      },
+      "one_liner": "1 warning across 1 category."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261219T211238Z-e22b6d"
+  }
+}

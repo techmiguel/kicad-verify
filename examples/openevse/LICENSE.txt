@@ -1,0 +1,6 @@
+This repository ships no LICENSE file. Its README states the hardware files
+are released under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0);
+the KiCad conversion of the v6.5.1 6-layer board and its Gerbers were added by
+the maintainer on 2026-10-25 under that same declaration.
+
+The full CC BY-SA 3.0 legal code: https://creativecommons.org/licenses/by-sa/3.0/legalcode

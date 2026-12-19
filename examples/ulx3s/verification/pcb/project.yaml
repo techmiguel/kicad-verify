@@ -1,0 +1,4 @@
+name: "ulx3s"
+status: dev            # dev | release   (set by `kicadverify release`)
+reviewer_model: opus   # model alias or id passed to `claude --model`
+board: ulx3s.kicad_pro            # the board this verification is about

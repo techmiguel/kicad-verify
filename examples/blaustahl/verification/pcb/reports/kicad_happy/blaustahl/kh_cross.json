@@ -1,0 +1,234 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "/workspace/staging/examples/blaustahl/verification/pcb/reports/kicad_happy/blaustahl/kh_schematic.json",
+      "/workspace/staging/examples/blaustahl/verification/pcb/reports/kicad_happy/blaustahl/kh_pcb.json"
+    ],
+    "source_hashes": {
+      "/workspace/staging/examples/blaustahl/verification/pcb/reports/kicad_happy/blaustahl/kh_schematic.json": "0b9470b50ed52daaaa932248a33ddd90cbe5f8e3b509cf4cecb43388c3ce7fc5",
+      "/workspace/staging/examples/blaustahl/verification/pcb/reports/kicad_happy/blaustahl/kh_pcb.json": "0da06e0389fe7829663bc6528b2c079a206128357ffa533560b5185e347c9b72"
+    },
+    "run_id": "20261219T211245Z-082a33",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "/workspace/staging/examples/blaustahl/verification/pcb/reports/kicad_happy/blaustahl/kh_schematic.json",
+        "sha256": "0b9470b50ed52daaaa932248a33ddd90cbe5f8e3b509cf4cecb43388c3ce7fc5",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211245Z-082a33"
+      },
+      "pcb": {
+        "path": "/workspace/staging/examples/blaustahl/verification/pcb/reports/kicad_happy/blaustahl/kh_pcb.json",
+        "sha256": "0da06e0389fe7829663bc6528b2c079a206128357ffa533560b5185e347c9b72",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211245Z-082a33"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "elapsed_s": 0.014,
+  "summary": {
+    "total_findings": 1,
+    "by_severity": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  "findings": [
+    {
+      "detector": "check_cross_validation",
+      "rule_id": "XV-002",
+      "category": "design_sync",
+      "summary": "U3: value mismatch \u2014 \"MB85RS64\" vs \"MB85RS16\"",
+      "description": "U3 has \"MB85RS64\" in schematic but \"MB85RS16\" in PCB.",
+      "components": [
+        "U3"
+      ],
+      "nets": [],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "recommendation": "Sync PCB with schematic to resolve value differences.",
+      "report_context": {
+        "section": "Design Sync",
+        "impact": "Wrong component may be placed during assembly",
+        "standard_ref": ""
+      },
+      "finding_id": "cross_analysis:XV-002:u3",
+      "stages": [
+        "pre_fab"
+      ]
+    }
+  ],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 1,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 1,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 38,
+      "findings": 1
+    },
+    {
+      "check": "NR-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "TW-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": false,
+      "reason_skipped": "no connectivity_graph in PCB analysis (--full required)",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": false,
+      "reason_skipped": "no vias in PCB analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 1,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 1,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 1,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 1,
+      "by_severity": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "by_category": {
+        "design_sync": 1
+      },
+      "top_issues": [
+        {
+          "detector": "check_cross_validation",
+          "rule_id": "XV-002",
+          "category": "design_sync",
+          "summary": "U3: value mismatch \u2014 \"MB85RS64\" vs \"MB85RS16\"",
+          "description": "U3 has \"MB85RS64\" in schematic but \"MB85RS16\" in PCB.",
+          "components": [
+            "U3"
+          ],
+          "nets": [],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "recommendation": "Sync PCB with schematic to resolve value differences.",
+          "report_context": {
+            "section": "Design Sync",
+            "impact": "Wrong component may be placed during assembly",
+            "standard_ref": ""
+          },
+          "finding_id": "cross_analysis:XV-002:u3",
+          "stages": [
+            "pre_fab"
+          ]
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 1,
+      "by_category": {
+        "design_sync": 1
+      },
+      "top_issues": [
+        {
+          "rule_id": "XV-002",
+          "severity": "warning",
+          "summary": "U3: value mismatch \u2014 \"MB85RS64\" vs \"MB85RS16\"",
+          "recommendation": "Sync PCB with schematic to resolve value differences.",
+          "category": "design_sync"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "low",
+      "blocker_count": 0,
+      "warning_count": 1,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "pass",
+        "pre_fab": "needs_review",
+        "bring_up": "pass"
+      },
+      "one_liner": "1 warning across 1 category."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261219T211245Z-082a33"
+  }
+}

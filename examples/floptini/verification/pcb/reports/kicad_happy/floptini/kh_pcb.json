@@ -1,0 +1,6672 @@
+{
+  "analyzer_type": "pcb",
+  "schema_version": "1.4.0",
+  "kicad_version": "10.0",
+  "file_version": "20260206",
+  "statistics": {
+    "footprint_count": 44,
+    "front_side": 44,
+    "back_side": 0,
+    "smd_count": 0,
+    "tht_count": 40,
+    "copper_layers_used": 2,
+    "copper_layer_names": [
+      "B.Cu",
+      "F.Cu"
+    ],
+    "track_segments": 516,
+    "via_count": 11,
+    "zone_count": 0,
+    "total_track_length_mm": 2987.47,
+    "board_width_mm": 100.0,
+    "board_height_mm": 100.0,
+    "board_area_mm2": 10000.0,
+    "net_count": 71,
+    "routing_complete": true,
+    "unrouted_net_count": 0
+  },
+  "layers": [
+    {
+      "number": 0,
+      "name": "F.Cu",
+      "type": "signal",
+      "alias": null
+    },
+    {
+      "number": 2,
+      "name": "B.Cu",
+      "type": "signal",
+      "alias": null
+    },
+    {
+      "number": 9,
+      "name": "F.Adhes",
+      "type": "user",
+      "alias": "F.Adhesive"
+    },
+    {
+      "number": 11,
+      "name": "B.Adhes",
+      "type": "user",
+      "alias": "B.Adhesive"
+    },
+    {
+      "number": 13,
+      "name": "F.Paste",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 15,
+      "name": "B.Paste",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 5,
+      "name": "F.SilkS",
+      "type": "user",
+      "alias": "F.Silkscreen"
+    },
+    {
+      "number": 7,
+      "name": "B.SilkS",
+      "type": "user",
+      "alias": "B.Silkscreen"
+    },
+    {
+      "number": 1,
+      "name": "F.Mask",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 3,
+      "name": "B.Mask",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 17,
+      "name": "Dwgs.User",
+      "type": "user",
+      "alias": "User.Drawings"
+    },
+    {
+      "number": 19,
+      "name": "Cmts.User",
+      "type": "user",
+      "alias": "User.Comments"
+    },
+    {
+      "number": 21,
+      "name": "Eco1.User",
+      "type": "user",
+      "alias": "User.Eco1"
+    },
+    {
+      "number": 23,
+      "name": "Eco2.User",
+      "type": "user",
+      "alias": "User.Eco2"
+    },
+    {
+      "number": 25,
+      "name": "Edge.Cuts",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 27,
+      "name": "Margin",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 31,
+      "name": "F.CrtYd",
+      "type": "user",
+      "alias": "F.Courtyard"
+    },
+    {
+      "number": 29,
+      "name": "B.CrtYd",
+      "type": "user",
+      "alias": "B.Courtyard"
+    },
+    {
+      "number": 35,
+      "name": "F.Fab",
+      "type": "user",
+      "alias": null
+    },
+    {
+      "number": 33,
+      "name": "B.Fab",
+      "type": "user",
+      "alias": null
+    }
+  ],
+  "setup": {
+    "board_thickness_mm": 1.6,
+    "pad_to_mask_clearance": 0.2,
+    "legacy_teardrops": "no",
+    "allow_soldermask_bridges": "no"
+  },
+  "nets": {
+    "1": "/PC0",
+    "2": "/PC1",
+    "3": "/PC2",
+    "4": "/PC3",
+    "5": "/PE0",
+    "6": "/PE1",
+    "7": "/PE10",
+    "8": "/PE11",
+    "9": "/PE12",
+    "10": "/PE13",
+    "11": "/PE14",
+    "12": "/PE15",
+    "13": "/PE2",
+    "14": "/PE3",
+    "15": "/PE4",
+    "16": "/PE5",
+    "17": "/PE6",
+    "18": "/PE7",
+    "19": "/PE8",
+    "20": "/PE9",
+    "21": "/PIN02#",
+    "22": "/PIN04#",
+    "23": "/PIN06#",
+    "24": "/PIN08#",
+    "25": "/PIN10#",
+    "26": "/PIN12#",
+    "27": "/PIN14#",
+    "28": "/PIN16#",
+    "29": "/PIN18#",
+    "30": "/PIN20#",
+    "31": "/PIN22#",
+    "32": "/PIN24#",
+    "33": "/PIN26#",
+    "34": "/PIN28#",
+    "35": "/PIN30#",
+    "36": "/PIN32#",
+    "37": "/PIN34#",
+    "38": "/USB_DM",
+    "39": "/USB_DP",
+    "40": "/VCC_BAR",
+    "41": "/VCC_EXT",
+    "42": "/VCC_IN",
+    "43": "/VCC_USB",
+    "44": "/VDD",
+    "45": "GND",
+    "46": "Net-(D2-A)",
+    "47": "Net-(D4-A)",
+    "48": "Net-(D4-K)",
+    "49": "Net-(R10-Pad2)",
+    "50": "Net-(U4-Y3)",
+    "51": "Net-(U4-Y4)",
+    "52": "Net-(U4-Y5)",
+    "53": "Net-(U4-Y6)",
+    "54": "Net-(U4-Y7)",
+    "55": "VCC",
+    "56": "unconnected-(J3-MH-Pad41)",
+    "57": "unconnected-(J3-MH-Pad42)",
+    "58": "unconnected-(J3-MH-Pad43)",
+    "59": "unconnected-(J3-MH-Pad44)",
+    "60": "unconnected-(J3-Pin_12-Pad12)",
+    "61": "unconnected-(J3-Pin_13-Pad13)",
+    "62": "unconnected-(J3-Pin_15-Pad15)",
+    "63": "unconnected-(J3-Pin_16-Pad16)",
+    "64": "unconnected-(J3-Pin_22-Pad22)",
+    "65": "unconnected-(J3-Pin_37-Pad37)",
+    "66": "unconnected-(U5-Pad10)",
+    "67": "unconnected-(U5-Pad11)",
+    "68": "unconnected-(U5-Pad12)",
+    "69": "unconnected-(U5-Pad13)",
+    "70": "unconnected-(U5-Pad8)",
+    "71": "unconnected-(U5-Pad9)"
+  },
+  "net_name_to_id": {
+    "/PC0": 1,
+    "/PC1": 2,
+    "/PC2": 3,
+    "/PC3": 4,
+    "/PE0": 5,
+    "/PE1": 6,
+    "/PE10": 7,
+    "/PE11": 8,
+    "/PE12": 9,
+    "/PE13": 10,
+    "/PE14": 11,
+    "/PE15": 12,
+    "/PE2": 13,
+    "/PE3": 14,
+    "/PE4": 15,
+    "/PE5": 16,
+    "/PE6": 17,
+    "/PE7": 18,
+    "/PE8": 19,
+    "/PE9": 20,
+    "/PIN02#": 21,
+    "/PIN04#": 22,
+    "/PIN06#": 23,
+    "/PIN08#": 24,
+    "/PIN10#": 25,
+    "/PIN12#": 26,
+    "/PIN14#": 27,
+    "/PIN16#": 28,
+    "/PIN18#": 29,
+    "/PIN20#": 30,
+    "/PIN22#": 31,
+    "/PIN24#": 32,
+    "/PIN26#": 33,
+    "/PIN28#": 34,
+    "/PIN30#": 35,
+    "/PIN32#": 36,
+    "/PIN34#": 37,
+    "/USB_DM": 38,
+    "/USB_DP": 39,
+    "/VCC_BAR": 40,
+    "/VCC_EXT": 41,
+    "/VCC_IN": 42,
+    "/VCC_USB": 43,
+    "/VDD": 44,
+    "GND": 45,
+    "Net-(D2-A)": 46,
+    "Net-(D4-A)": 47,
+    "Net-(D4-K)": 48,
+    "Net-(R10-Pad2)": 49,
+    "Net-(U4-Y3)": 50,
+    "Net-(U4-Y4)": 51,
+    "Net-(U4-Y5)": 52,
+    "Net-(U4-Y6)": 53,
+    "Net-(U4-Y7)": 54,
+    "VCC": 55,
+    "unconnected-(J3-MH-Pad41)": 56,
+    "unconnected-(J3-MH-Pad42)": 57,
+    "unconnected-(J3-MH-Pad43)": 58,
+    "unconnected-(J3-MH-Pad44)": 59,
+    "unconnected-(J3-Pin_12-Pad12)": 60,
+    "unconnected-(J3-Pin_13-Pad13)": 61,
+    "unconnected-(J3-Pin_15-Pad15)": 62,
+    "unconnected-(J3-Pin_16-Pad16)": 63,
+    "unconnected-(J3-Pin_22-Pad22)": 64,
+    "unconnected-(J3-Pin_37-Pad37)": 65,
+    "unconnected-(U5-Pad10)": 66,
+    "unconnected-(U5-Pad11)": 67,
+    "unconnected-(U5-Pad12)": 68,
+    "unconnected-(U5-Pad13)": 69,
+    "unconnected-(U5-Pad8)": 70,
+    "unconnected-(U5-Pad9)": 71
+  },
+  "board_outline": {
+    "edge_count": 4,
+    "edges": [
+      {
+        "type": "line",
+        "start": [
+          45.0,
+          46.0
+        ],
+        "end": [
+          45.0,
+          146.0
+        ]
+      },
+      {
+        "type": "line",
+        "start": [
+          45.0,
+          146.0
+        ],
+        "end": [
+          145.0,
+          146.0
+        ]
+      },
+      {
+        "type": "line",
+        "start": [
+          145.0,
+          46.0
+        ],
+        "end": [
+          45.0,
+          46.0
+        ]
+      },
+      {
+        "type": "line",
+        "start": [
+          145.0,
+          146.0
+        ],
+        "end": [
+          145.0,
+          46.0
+        ]
+      }
+    ],
+    "bounding_box": {
+      "min_x": 45.0,
+      "min_y": 46.0,
+      "max_x": 145.0,
+      "max_y": 146.0,
+      "width": 100.0,
+      "height": 100.0
+    },
+    "width_mm": 100.0,
+    "height_mm": 100.0
+  },
+  "component_groups": {
+    "C": {
+      "count": 9,
+      "references": [
+        "C10",
+        "C11",
+        "C3",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9"
+      ]
+    },
+    "D": {
+      "count": 10,
+      "references": [
+        "D1",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9"
+      ]
+    },
+    "H": {
+      "count": 4,
+      "references": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ]
+    },
+    "J": {
+      "count": 4,
+      "references": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ]
+    },
+    "JP": {
+      "count": 1,
+      "references": [
+        "JP1"
+      ]
+    },
+    "R": {
+      "count": 10,
+      "references": [
+        "R1",
+        "R10",
+        "R11",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8"
+      ]
+    },
+    "RN": {
+      "count": 2,
+      "references": [
+        "RN1",
+        "RN2"
+      ]
+    },
+    "U": {
+      "count": 4,
+      "references": [
+        "U1",
+        "U3",
+        "U4",
+        "U5"
+      ]
+    }
+  },
+  "footprints": [
+    {
+      "library": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+      "reference": "C3",
+      "value": "10u",
+      "mpn": "",
+      "x": 47.0,
+      "y": 130.25,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sheetname": "/",
+      "sheetfile": "/home/lynchaj/Projects/floptini/Hardware/USBFDC3.sch",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D5.0mm_P2.50mm.step"
+      ],
+      "courtyard": {
+        "min_x": 48.25,
+        "min_y": 130.25,
+        "max_x": 51.0,
+        "max_y": 130.25
+      },
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_IN",
+          "pin": "~_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "~_2"
+        }
+      },
+      "connected_nets": [
+        "/VCC_IN",
+        "GND"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "reference": "C4",
+      "value": "0.1u",
+      "mpn": "",
+      "x": 119.0,
+      "y": 117.5,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000061ee9112",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Unpolarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
+      ],
+      "courtyard": {
+        "min_x": 117.95,
+        "min_y": 116.0,
+        "max_x": 125.05,
+        "max_y": 119.0
+      },
+      "courtyard_poly": [
+        [
+          [
+            117.95,
+            116.0
+          ],
+          [
+            125.05,
+            116.0
+          ],
+          [
+            125.05,
+            119.0
+          ],
+          [
+            117.95,
+            119.0
+          ]
+        ]
+      ],
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "reference": "C9",
+      "value": "0.1u",
+      "mpn": "",
+      "x": 80.5,
+      "y": 73.75,
+      "angle": -90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-0000629089d3",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Unpolarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
+      ],
+      "courtyard": {
+        "min_x": 79.0,
+        "min_y": 72.7,
+        "max_x": 82.0,
+        "max_y": 79.8
+      },
+      "courtyard_poly": [
+        [
+          [
+            82.0,
+            72.7
+          ],
+          [
+            82.0,
+            79.8
+          ],
+          [
+            79.0,
+            79.8
+          ],
+          [
+            79.0,
+            72.7
+          ]
+        ]
+      ],
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "reference": "C10",
+      "value": "0.1u",
+      "mpn": "",
+      "x": 114.25,
+      "y": 73.75,
+      "angle": -90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062908126",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Unpolarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
+      ],
+      "courtyard": {
+        "min_x": 112.75,
+        "min_y": 72.7,
+        "max_x": 115.75,
+        "max_y": 79.8
+      },
+      "courtyard_poly": [
+        [
+          [
+            115.75,
+            72.7
+          ],
+          [
+            115.75,
+            79.8
+          ],
+          [
+            112.75,
+            79.8
+          ],
+          [
+            112.75,
+            72.7
+          ]
+        ]
+      ],
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "reference": "C11",
+      "value": "0.1u",
+      "mpn": "",
+      "x": 54.5,
+      "y": 73.75,
+      "angle": -90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-0000629073db",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Unpolarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
+      ],
+      "courtyard": {
+        "min_x": 53.0,
+        "min_y": 72.7,
+        "max_x": 56.0,
+        "max_y": 79.8
+      },
+      "courtyard_poly": [
+        [
+          [
+            56.0,
+            72.7
+          ],
+          [
+            56.0,
+            79.8
+          ],
+          [
+            53.0,
+            79.8
+          ],
+          [
+            53.0,
+            72.7
+          ]
+        ]
+      ],
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D1",
+      "value": "1N5819",
+      "mpn": "",
+      "x": 46.75,
+      "y": 136.0,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sheetname": "/",
+      "sheetfile": "/home/lynchaj/Projects/floptini/Hardware/USBFDC3.sch",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 45.4,
+        "min_y": 134.4,
+        "max_x": 58.26,
+        "max_y": 137.6
+      },
+      "courtyard_poly": [
+        [
+          [
+            45.4,
+            134.4
+          ],
+          [
+            58.26,
+            134.4
+          ],
+          [
+            58.26,
+            137.6
+          ],
+          [
+            45.4,
+            137.6
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_IN",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "/VCC_BAR",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/VCC_BAR",
+        "/VCC_IN"
+      ]
+    },
+    {
+      "library": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "reference": "H1",
+      "value": "M2",
+      "mpn": "",
+      "x": 47.75,
+      "y": 48.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "exclude_from_bom",
+      "pad_count": 1,
+      "exclude_from_bom": true,
+      "sch_path": "/00000000-0000-0000-0000-000061efc31d",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Mounting Hole with connection",
+      "courtyard": {
+        "min_x": 47.75,
+        "min_y": 48.75,
+        "max_x": 50.2,
+        "max_y": 48.75
+      },
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "pad_nets": {
+        "1": {
+          "net": "GND",
+          "pin": "1_1"
+        }
+      },
+      "connected_nets": [
+        "GND"
+      ]
+    },
+    {
+      "library": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "reference": "H2",
+      "value": "M2",
+      "mpn": "",
+      "x": 142.25,
+      "y": 48.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "exclude_from_bom",
+      "pad_count": 1,
+      "exclude_from_bom": true,
+      "sch_path": "/00000000-0000-0000-0000-000061ef1ce6",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Mounting Hole with connection",
+      "courtyard": {
+        "min_x": 142.25,
+        "min_y": 48.75,
+        "max_x": 144.7,
+        "max_y": 48.75
+      },
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "pad_nets": {
+        "1": {
+          "net": "GND",
+          "pin": "1_1"
+        }
+      },
+      "connected_nets": [
+        "GND"
+      ]
+    },
+    {
+      "library": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "reference": "H3",
+      "value": "M2",
+      "mpn": "",
+      "x": 47.75,
+      "y": 143.25,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "exclude_from_bom",
+      "pad_count": 1,
+      "exclude_from_bom": true,
+      "sch_path": "/00000000-0000-0000-0000-000061efb79b",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Mounting Hole with connection",
+      "courtyard": {
+        "min_x": 47.75,
+        "min_y": 143.25,
+        "max_x": 50.2,
+        "max_y": 143.25
+      },
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "pad_nets": {
+        "1": {
+          "net": "GND",
+          "pin": "1_1"
+        }
+      },
+      "connected_nets": [
+        "GND"
+      ]
+    },
+    {
+      "library": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "reference": "H4",
+      "value": "M2",
+      "mpn": "",
+      "x": 142.25,
+      "y": 143.25,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "exclude_from_bom",
+      "pad_count": 1,
+      "exclude_from_bom": true,
+      "sch_path": "/00000000-0000-0000-0000-000061efbd04",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Mounting Hole with connection",
+      "courtyard": {
+        "min_x": 142.25,
+        "min_y": 143.25,
+        "max_x": 144.7,
+        "max_y": 143.25
+      },
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+      "pad_nets": {
+        "1": {
+          "net": "GND",
+          "pin": "1_1"
+        }
+      },
+      "connected_nets": [
+        "GND"
+      ]
+    },
+    {
+      "library": "Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002",
+      "reference": "J1",
+      "value": "Barrel_Jack",
+      "mpn": "",
+      "x": 66.5,
+      "y": 131.45,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 3,
+      "sch_path": "/00000000-0000-0000-0000-000061f0bebd",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Connector_BarrelJack.3dshapes/BarrelJack_Wuerth_6941xx301002.step"
+      ],
+      "courtyard": {
+        "min_x": 61.5,
+        "min_y": 130.05,
+        "max_x": 72.7,
+        "max_y": 145.55
+      },
+      "courtyard_poly": [
+        [
+          [
+            72.7,
+            136.95
+          ],
+          [
+            71.5,
+            136.95
+          ],
+          [
+            71.5,
+            145.55
+          ],
+          [
+            61.5,
+            145.55
+          ],
+          [
+            61.5,
+            130.05
+          ],
+          [
+            71.5,
+            130.05
+          ],
+          [
+            71.5,
+            131.95
+          ],
+          [
+            72.7,
+            131.95
+          ]
+        ]
+      ],
+      "footprint": "Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_BAR"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "/VCC_BAR",
+        "GND"
+      ]
+    },
+    {
+      "library": "Connector_USB:USB_B_Lumberg_2411_02_Horizontal",
+      "reference": "J2",
+      "value": "USB_B",
+      "mpn": "",
+      "x": 120.75,
+      "y": 130.25,
+      "angle": -90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 6,
+      "sch_path": "/00000000-0000-0000-0000-000061ef956d",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "USB Type B connector",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_B_Lumberg_2411_02_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 111.0,
+        "min_y": 128.51,
+        "max_x": 128.0,
+        "max_y": 145.91
+      },
+      "courtyard_poly": [
+        [
+          [
+            128.0,
+            145.91
+          ],
+          [
+            128.0,
+            128.51
+          ],
+          [
+            111.0,
+            128.51
+          ],
+          [
+            111.0,
+            145.91
+          ]
+        ]
+      ],
+      "footprint": "Connector_USB:USB_B_Lumberg_2411_02_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_USB",
+          "pin": "VBUS_1"
+        },
+        "2": {
+          "net": "/USB_DM",
+          "pin": "D-_2"
+        },
+        "3": {
+          "net": "/USB_DP",
+          "pin": "D+_3"
+        },
+        "4": {
+          "net": "GND",
+          "pin": "GND_4"
+        },
+        "SH": {
+          "net": "GND",
+          "pin": "Shield_SH"
+        }
+      },
+      "connected_nets": [
+        "/USB_DM",
+        "/USB_DP",
+        "/VCC_USB",
+        "GND"
+      ]
+    },
+    {
+      "library": "Connector_PinHeader_2.54mm:PinHeader_2x17_P2.54mm_Horizontal",
+      "reference": "J4",
+      "value": "FLOPPY",
+      "mpn": "",
+      "x": 82.25,
+      "y": 59.25,
+      "angle": 90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 34,
+      "sch_path": "/00000000-0000-0000-0000-000061f65ba3",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Generic connector, double row, 02x17, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x17_P2.54mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 80.48,
+        "min_y": 46.16,
+        "max_x": 124.66,
+        "max_y": 61.02
+      },
+      "courtyard_poly": [
+        [
+          [
+            80.48,
+            61.02
+          ],
+          [
+            80.48,
+            46.16
+          ],
+          [
+            124.66,
+            46.16
+          ],
+          [
+            124.66,
+            61.02
+          ]
+        ]
+      ],
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x17_P2.54mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "GND",
+          "pin": "Pin_1_1"
+        },
+        "2": {
+          "net": "/PIN02#",
+          "pin": "Pin_2_2"
+        },
+        "3": {
+          "net": "GND",
+          "pin": "Pin_3_3"
+        },
+        "4": {
+          "net": "/PIN04#",
+          "pin": "Pin_4_4"
+        },
+        "5": {
+          "net": "GND",
+          "pin": "Pin_5_5"
+        },
+        "6": {
+          "net": "/PIN06#",
+          "pin": "Pin_6_6"
+        },
+        "7": {
+          "net": "GND",
+          "pin": "Pin_7_7"
+        },
+        "8": {
+          "net": "/PIN08#",
+          "pin": "Pin_8_8"
+        },
+        "9": {
+          "net": "GND",
+          "pin": "Pin_9_9"
+        },
+        "10": {
+          "net": "/PIN10#",
+          "pin": "Pin_10_10"
+        },
+        "11": {
+          "net": "GND",
+          "pin": "Pin_11_11"
+        },
+        "12": {
+          "net": "/PIN12#",
+          "pin": "Pin_12_12"
+        },
+        "13": {
+          "net": "GND",
+          "pin": "Pin_13_13"
+        },
+        "14": {
+          "net": "/PIN14#",
+          "pin": "Pin_14_14"
+        },
+        "15": {
+          "net": "GND",
+          "pin": "Pin_15_15"
+        },
+        "16": {
+          "net": "/PIN16#",
+          "pin": "Pin_16_16"
+        },
+        "17": {
+          "net": "GND",
+          "pin": "Pin_17_17"
+        },
+        "18": {
+          "net": "/PIN18#",
+          "pin": "Pin_18_18"
+        },
+        "19": {
+          "net": "GND",
+          "pin": "Pin_19_19"
+        },
+        "20": {
+          "net": "/PIN20#",
+          "pin": "Pin_20_20"
+        },
+        "21": {
+          "net": "GND",
+          "pin": "Pin_21_21"
+        },
+        "22": {
+          "net": "/PIN22#",
+          "pin": "Pin_22_22"
+        },
+        "23": {
+          "net": "GND",
+          "pin": "Pin_23_23"
+        },
+        "24": {
+          "net": "/PIN24#",
+          "pin": "Pin_24_24"
+        },
+        "25": {
+          "net": "GND",
+          "pin": "Pin_25_25"
+        },
+        "26": {
+          "net": "/PIN26#",
+          "pin": "Pin_26_26"
+        },
+        "27": {
+          "net": "GND",
+          "pin": "Pin_27_27"
+        },
+        "28": {
+          "net": "/PIN28#",
+          "pin": "Pin_28_28"
+        },
+        "29": {
+          "net": "GND",
+          "pin": "Pin_29_29"
+        },
+        "30": {
+          "net": "/PIN30#",
+          "pin": "Pin_30_30"
+        },
+        "31": {
+          "net": "GND",
+          "pin": "Pin_31_31"
+        },
+        "32": {
+          "net": "/PIN32#",
+          "pin": "Pin_32_32"
+        },
+        "33": {
+          "net": "GND",
+          "pin": "Pin_33_33"
+        },
+        "34": {
+          "net": "/PIN34#",
+          "pin": "Pin_34_34"
+        }
+      },
+      "connected_nets": [
+        "/PIN02#",
+        "/PIN04#",
+        "/PIN06#",
+        "/PIN08#",
+        "/PIN10#",
+        "/PIN12#",
+        "/PIN14#",
+        "/PIN16#",
+        "/PIN18#",
+        "/PIN20#",
+        "/PIN22#",
+        "/PIN24#",
+        "/PIN26#",
+        "/PIN28#",
+        "/PIN30#",
+        "/PIN32#",
+        "/PIN34#",
+        "GND"
+      ]
+    },
+    {
+      "library": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal",
+      "reference": "JP1",
+      "value": "PWR SRC",
+      "mpn": "",
+      "x": 83.75,
+      "y": 135.25,
+      "angle": -90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 3,
+      "sch_path": "/00000000-0000-0000-0000-000061f05fb3",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 76.9,
+        "min_y": 133.48,
+        "max_x": 85.52,
+        "max_y": 145.79
+      },
+      "courtyard_poly": [
+        [
+          [
+            85.52,
+            133.48
+          ],
+          [
+            85.52,
+            145.79
+          ],
+          [
+            76.9,
+            145.79
+          ],
+          [
+            76.9,
+            133.48
+          ]
+        ]
+      ],
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_USB",
+          "pin": "A_1"
+        },
+        "2": {
+          "net": "VCC",
+          "pin": "C_2"
+        },
+        "3": {
+          "net": "/VCC_EXT",
+          "pin": "B_3"
+        }
+      },
+      "connected_nets": [
+        "/VCC_EXT",
+        "/VCC_USB",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R1",
+      "value": "1K",
+      "mpn": "",
+      "x": 132.75,
+      "y": 85.25,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-00006268797f",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.7,
+        "min_y": 83.75,
+        "max_x": 141.42,
+        "max_y": 86.75
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.7,
+            83.75
+          ],
+          [
+            141.42,
+            83.75
+          ],
+          [
+            141.42,
+            86.75
+          ],
+          [
+            131.7,
+            86.75
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE8"
+        },
+        "2": {
+          "net": "Net-(U4-Y3)"
+        }
+      },
+      "connected_nets": [
+        "/PE8",
+        "Net-(U4-Y3)"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Array_SIP9",
+      "reference": "RN1",
+      "value": "1K",
+      "mpn": "",
+      "x": 87.0,
+      "y": 67.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 9,
+      "sch_path": "/00000000-0000-0000-0000-000062026167",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "8 resistor network, star topology, bussed resistors, small US symbol",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Array_SIP9.step"
+      ],
+      "courtyard": {
+        "min_x": 85.4,
+        "min_y": 66.19,
+        "max_x": 108.92,
+        "max_y": 69.31
+      },
+      "courtyard_poly": [
+        [
+          [
+            85.4,
+            66.19
+          ],
+          [
+            108.92,
+            66.19
+          ],
+          [
+            108.92,
+            69.31
+          ],
+          [
+            85.4,
+            69.31
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Array_SIP9",
+      "pad_nets": {
+        "1": {
+          "net": "VCC",
+          "pin": "common_1"
+        },
+        "2": {
+          "net": "/PIN02#",
+          "pin": "R1_2"
+        },
+        "3": {
+          "net": "/PIN06#",
+          "pin": "R2_3"
+        },
+        "4": {
+          "net": "/PIN08#",
+          "pin": "R3_4"
+        },
+        "5": {
+          "net": "/PIN10#",
+          "pin": "R4_5"
+        },
+        "6": {
+          "net": "/PIN12#",
+          "pin": "R5_6"
+        },
+        "7": {
+          "net": "/PIN14#",
+          "pin": "R6_7"
+        },
+        "8": {
+          "net": "/PIN16#",
+          "pin": "R7_8"
+        },
+        "9": {
+          "net": "/PIN18#",
+          "pin": "R8_9"
+        }
+      },
+      "connected_nets": [
+        "/PIN02#",
+        "/PIN06#",
+        "/PIN08#",
+        "/PIN10#",
+        "/PIN12#",
+        "/PIN14#",
+        "/PIN16#",
+        "/PIN18#",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Array_SIP9",
+      "reference": "RN2",
+      "value": "1K",
+      "mpn": "",
+      "x": 117.0,
+      "y": 67.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 9,
+      "sch_path": "/00000000-0000-0000-0000-0000622b586d",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "8 resistor network, star topology, bussed resistors, small US symbol",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Array_SIP9.step"
+      ],
+      "courtyard": {
+        "min_x": 115.4,
+        "min_y": 66.19,
+        "max_x": 138.92,
+        "max_y": 69.31
+      },
+      "courtyard_poly": [
+        [
+          [
+            115.4,
+            66.19
+          ],
+          [
+            138.92,
+            66.19
+          ],
+          [
+            138.92,
+            69.31
+          ],
+          [
+            115.4,
+            69.31
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Array_SIP9",
+      "pad_nets": {
+        "1": {
+          "net": "VCC",
+          "pin": "common_1"
+        },
+        "2": {
+          "net": "/PIN20#",
+          "pin": "R1_2"
+        },
+        "3": {
+          "net": "/PIN22#",
+          "pin": "R2_3"
+        },
+        "4": {
+          "net": "/PIN24#",
+          "pin": "R3_4"
+        },
+        "5": {
+          "net": "/PIN26#",
+          "pin": "R4_5"
+        },
+        "6": {
+          "net": "/PIN28#",
+          "pin": "R5_6"
+        },
+        "7": {
+          "net": "/PIN30#",
+          "pin": "R6_7"
+        },
+        "8": {
+          "net": "/PIN32#",
+          "pin": "R7_8"
+        },
+        "9": {
+          "net": "/PIN34#",
+          "pin": "R8_9"
+        }
+      },
+      "connected_nets": [
+        "/PIN20#",
+        "/PIN22#",
+        "/PIN24#",
+        "/PIN26#",
+        "/PIN28#",
+        "/PIN30#",
+        "/PIN32#",
+        "/PIN34#",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "reference": "U1",
+      "value": "LM7805CT",
+      "mpn": "",
+      "x": 49.75,
+      "y": 124.15,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 3,
+      "sch_path": "/00000000-0000-0000-0000-000061f08a16",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Positive 1A 35V Linear Regulator, Fixed Output 5V, TO-220",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+      ],
+      "courtyard": {
+        "min_x": 47.04,
+        "min_y": 120.75,
+        "max_x": 57.54,
+        "max_y": 125.65
+      },
+      "courtyard_poly": [
+        [
+          [
+            47.04,
+            120.75
+          ],
+          [
+            57.54,
+            120.75
+          ],
+          [
+            57.54,
+            125.65
+          ],
+          [
+            47.04,
+            125.65
+          ]
+        ]
+      ],
+      "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_IN",
+          "pin": "VI_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "GND_2"
+        },
+        "3": {
+          "net": "/VCC_EXT",
+          "pin": "VO_3"
+        }
+      },
+      "connected_nets": [
+        "/VCC_EXT",
+        "/VCC_IN",
+        "GND"
+      ]
+    },
+    {
+      "library": "Package_DIP:DIP-20_W7.62mm",
+      "reference": "U3",
+      "value": "74LS541",
+      "mpn": "",
+      "x": 85.0,
+      "y": 81.25,
+      "angle": 90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 20,
+      "sch_path": "/00000000-0000-0000-0000-0000620a63b5",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-20_W7.62mm.step"
+      ],
+      "courtyard": {
+        "min_x": 83.48,
+        "min_y": 72.58,
+        "max_x": 109.38,
+        "max_y": 82.31
+      },
+      "courtyard_poly": [
+        [
+          [
+            83.48,
+            82.31
+          ],
+          [
+            83.48,
+            72.58
+          ],
+          [
+            109.38,
+            72.58
+          ],
+          [
+            109.38,
+            82.31
+          ]
+        ]
+      ],
+      "footprint": "Package_DIP:DIP-20_W7.62mm",
+      "pad_nets": {
+        "1": {
+          "net": "/PC0",
+          "pin": "G1_1"
+        },
+        "2": {
+          "net": "/PE0",
+          "pin": "A0_2"
+        },
+        "3": {
+          "net": "/PE1",
+          "pin": "A1_3"
+        },
+        "4": {
+          "net": "/PE2",
+          "pin": "A2_4"
+        },
+        "5": {
+          "net": "/PE3",
+          "pin": "A3_5"
+        },
+        "6": {
+          "net": "/PE4",
+          "pin": "A4_6"
+        },
+        "7": {
+          "net": "/PE5",
+          "pin": "A5_7"
+        },
+        "8": {
+          "net": "/PE6",
+          "pin": "A6_8"
+        },
+        "9": {
+          "net": "/PE7",
+          "pin": "A7_9"
+        },
+        "10": {
+          "net": "GND",
+          "pin": "GND_10"
+        },
+        "11": {
+          "net": "/PIN20#",
+          "pin": "Y7_11"
+        },
+        "12": {
+          "net": "/PIN18#",
+          "pin": "Y6_12"
+        },
+        "13": {
+          "net": "/PIN16#",
+          "pin": "Y5_13"
+        },
+        "14": {
+          "net": "/PIN14#",
+          "pin": "Y4_14"
+        },
+        "15": {
+          "net": "/PIN12#",
+          "pin": "Y3_15"
+        },
+        "16": {
+          "net": "/PIN10#",
+          "pin": "Y2_16"
+        },
+        "17": {
+          "net": "/PIN04#",
+          "pin": "Y1_17"
+        },
+        "18": {
+          "net": "/PIN02#",
+          "pin": "Y0_18"
+        },
+        "19": {
+          "net": "/PC0",
+          "pin": "G2_19"
+        },
+        "20": {
+          "net": "VCC",
+          "pin": "VCC_20"
+        }
+      },
+      "connected_nets": [
+        "/PC0",
+        "/PE0",
+        "/PE1",
+        "/PE2",
+        "/PE3",
+        "/PE4",
+        "/PE5",
+        "/PE6",
+        "/PE7",
+        "/PIN02#",
+        "/PIN04#",
+        "/PIN10#",
+        "/PIN12#",
+        "/PIN14#",
+        "/PIN16#",
+        "/PIN18#",
+        "/PIN20#",
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R7",
+      "value": "1K",
+      "mpn": "",
+      "x": 132.75,
+      "y": 131.5,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-00006269e304",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.7,
+        "min_y": 130.0,
+        "max_x": 141.42,
+        "max_y": 133.0
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.7,
+            130.0
+          ],
+          [
+            141.42,
+            130.0
+          ],
+          [
+            141.42,
+            133.0
+          ],
+          [
+            131.7,
+            133.0
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE12"
+        },
+        "2": {
+          "net": "Net-(U4-Y7)"
+        }
+      },
+      "connected_nets": [
+        "/PE12",
+        "Net-(U4-Y7)"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D7",
+      "value": "1N4728A",
+      "mpn": "",
+      "x": 132.75,
+      "y": 108.25,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062c5746a",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "1300mW Silicon planar power Zener diodes, DO-41",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.4,
+        "min_y": 106.65,
+        "max_x": 144.26,
+        "max_y": 109.85
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.4,
+            106.65
+          ],
+          [
+            144.26,
+            106.65
+          ],
+          [
+            144.26,
+            109.85
+          ],
+          [
+            131.4,
+            109.85
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE11",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/PE11",
+        "GND"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D8",
+      "value": "1N4728A",
+      "mpn": "",
+      "x": 132.75,
+      "y": 136.0,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062c57fe7",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "1300mW Silicon planar power Zener diodes, DO-41",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.4,
+        "min_y": 134.4,
+        "max_x": 144.26,
+        "max_y": 137.6
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.4,
+            134.4
+          ],
+          [
+            144.26,
+            134.4
+          ],
+          [
+            144.26,
+            137.6
+          ],
+          [
+            131.4,
+            137.6
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE12",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/PE12",
+        "GND"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R8",
+      "value": "1K",
+      "mpn": "",
+      "x": 73.75,
+      "y": 67.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-0000627812ef",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 72.7,
+        "min_y": 66.25,
+        "max_x": 82.42,
+        "max_y": 69.25
+      },
+      "courtyard_poly": [
+        [
+          [
+            72.7,
+            66.25
+          ],
+          [
+            82.42,
+            66.25
+          ],
+          [
+            82.42,
+            69.25
+          ],
+          [
+            72.7,
+            69.25
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "/PC0"
+        }
+      },
+      "connected_nets": [
+        "/PC0",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D3",
+      "value": "1N4728A",
+      "mpn": "",
+      "x": 132.75,
+      "y": 89.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062c48762",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "1300mW Silicon planar power Zener diodes, DO-41",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.4,
+        "min_y": 88.15,
+        "max_x": 144.26,
+        "max_y": 91.35
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.4,
+            88.15
+          ],
+          [
+            144.26,
+            88.15
+          ],
+          [
+            144.26,
+            91.35
+          ],
+          [
+            131.4,
+            91.35
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE8",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/PE8",
+        "GND"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+      "reference": "C7",
+      "value": "10u",
+      "mpn": "",
+      "x": 133.5,
+      "y": 61.0,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000061f14ef3",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Polarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D5.0mm_P2.50mm.step"
+      ],
+      "courtyard": {
+        "min_x": 134.75,
+        "min_y": 61.0,
+        "max_x": 137.5,
+        "max_y": 61.0
+      },
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R4",
+      "value": "470",
+      "mpn": "",
+      "x": 53.25,
+      "y": 49.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-00006293e72d",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 52.2,
+        "min_y": 48.25,
+        "max_x": 61.92,
+        "max_y": 51.25
+      },
+      "courtyard_poly": [
+        [
+          [
+            52.2,
+            48.25
+          ],
+          [
+            61.92,
+            48.25
+          ],
+          [
+            61.92,
+            51.25
+          ],
+          [
+            52.2,
+            51.25
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "Net-(D2-A)"
+        }
+      },
+      "connected_nets": [
+        "Net-(D2-A)",
+        "VCC"
+      ]
+    },
+    {
+      "library": "LED_THT:LED_D3.0mm",
+      "reference": "D2",
+      "value": "LED",
+      "mpn": "",
+      "x": 64.5,
+      "y": 49.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-00006293f3d4",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Light emitting diode",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D3.0mm.step"
+      ],
+      "courtyard": {
+        "min_x": 63.35,
+        "min_y": 47.54,
+        "max_x": 68.19,
+        "max_y": 51.96
+      },
+      "courtyard_poly": [
+        [
+          [
+            63.35,
+            47.54
+          ],
+          [
+            68.19,
+            47.54
+          ],
+          [
+            68.19,
+            51.96
+          ],
+          [
+            63.35,
+            51.96
+          ]
+        ]
+      ],
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pad_nets": {
+        "1": {
+          "net": "GND",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "Net-(D2-A)",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "GND",
+        "Net-(D2-A)"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "reference": "C5",
+      "value": "0.1u",
+      "mpn": "",
+      "x": 116.5,
+      "y": 117.5,
+      "angle": 180.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000061ee39ef",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Unpolarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
+      ],
+      "courtyard": {
+        "min_x": 110.45,
+        "min_y": 116.0,
+        "max_x": 117.55,
+        "max_y": 119.0
+      },
+      "courtyard_poly": [
+        [
+          [
+            117.55,
+            119.0
+          ],
+          [
+            110.45,
+            119.0
+          ],
+          [
+            110.45,
+            116.0
+          ],
+          [
+            117.55,
+            116.0
+          ]
+        ]
+      ],
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "GND",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Package_DIP:DIP-20_W7.62mm",
+      "reference": "U4",
+      "value": "74LS541",
+      "mpn": "",
+      "x": 118.75,
+      "y": 81.25,
+      "angle": 90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 20,
+      "sch_path": "/00000000-0000-0000-0000-0000620aa4fd",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-20_W7.62mm.step"
+      ],
+      "courtyard": {
+        "min_x": 117.23,
+        "min_y": 72.58,
+        "max_x": 143.13,
+        "max_y": 82.31
+      },
+      "courtyard_poly": [
+        [
+          [
+            117.23,
+            82.31
+          ],
+          [
+            117.23,
+            72.58
+          ],
+          [
+            143.13,
+            72.58
+          ],
+          [
+            143.13,
+            82.31
+          ]
+        ]
+      ],
+      "footprint": "Package_DIP:DIP-20_W7.62mm",
+      "pad_nets": {
+        "1": {
+          "net": "/PC0",
+          "pin": "G1_1"
+        },
+        "2": {
+          "net": "/PE13",
+          "pin": "A0_2"
+        },
+        "3": {
+          "net": "/PE14",
+          "pin": "A1_3"
+        },
+        "4": {
+          "net": "/PE15",
+          "pin": "A2_4"
+        },
+        "5": {
+          "net": "/PIN34#",
+          "pin": "A3_5"
+        },
+        "6": {
+          "net": "/PIN30#",
+          "pin": "A4_6"
+        },
+        "7": {
+          "net": "/PIN28#",
+          "pin": "A5_7"
+        },
+        "8": {
+          "net": "/PIN26#",
+          "pin": "A6_8"
+        },
+        "9": {
+          "net": "/PIN08#",
+          "pin": "A7_9"
+        },
+        "10": {
+          "net": "GND",
+          "pin": "GND_10"
+        },
+        "11": {
+          "net": "Net-(U4-Y7)",
+          "pin": "Y7_11"
+        },
+        "12": {
+          "net": "Net-(U4-Y6)",
+          "pin": "Y6_12"
+        },
+        "13": {
+          "net": "Net-(U4-Y5)",
+          "pin": "Y5_13"
+        },
+        "14": {
+          "net": "Net-(U4-Y4)",
+          "pin": "Y4_14"
+        },
+        "15": {
+          "net": "Net-(U4-Y3)",
+          "pin": "Y3_15"
+        },
+        "16": {
+          "net": "/PIN32#",
+          "pin": "Y2_16"
+        },
+        "17": {
+          "net": "/PIN24#",
+          "pin": "Y1_17"
+        },
+        "18": {
+          "net": "/PIN22#",
+          "pin": "Y0_18"
+        },
+        "19": {
+          "net": "/PC0",
+          "pin": "G2_19"
+        },
+        "20": {
+          "net": "VCC",
+          "pin": "VCC_20"
+        }
+      },
+      "connected_nets": [
+        "/PC0",
+        "/PE13",
+        "/PE14",
+        "/PE15",
+        "/PIN08#",
+        "/PIN22#",
+        "/PIN24#",
+        "/PIN26#",
+        "/PIN28#",
+        "/PIN30#",
+        "/PIN32#",
+        "/PIN34#",
+        "GND",
+        "Net-(U4-Y3)",
+        "Net-(U4-Y4)",
+        "Net-(U4-Y5)",
+        "Net-(U4-Y6)",
+        "Net-(U4-Y7)",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R3",
+      "value": "1K",
+      "mpn": "",
+      "x": 132.75,
+      "y": 122.25,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-00006268d2b5",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.7,
+        "min_y": 120.75,
+        "max_x": 141.42,
+        "max_y": 123.75
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.7,
+            120.75
+          ],
+          [
+            141.42,
+            120.75
+          ],
+          [
+            141.42,
+            123.75
+          ],
+          [
+            131.7,
+            123.75
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE10"
+        },
+        "2": {
+          "net": "Net-(U4-Y5)"
+        }
+      },
+      "connected_nets": [
+        "/PE10",
+        "Net-(U4-Y5)"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D5",
+      "value": "1N4728A",
+      "mpn": "",
+      "x": 132.75,
+      "y": 117.5,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062c55fa4",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "1300mW Silicon planar power Zener diodes, DO-41",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.4,
+        "min_y": 115.9,
+        "max_x": 144.26,
+        "max_y": 119.1
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.4,
+            115.9
+          ],
+          [
+            144.26,
+            115.9
+          ],
+          [
+            144.26,
+            119.1
+          ],
+          [
+            131.4,
+            119.1
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE9",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/PE9",
+        "GND"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D6",
+      "value": "1N4728A",
+      "mpn": "",
+      "x": 132.75,
+      "y": 126.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062c56a1d",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "1300mW Silicon planar power Zener diodes, DO-41",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.4,
+        "min_y": 125.15,
+        "max_x": 144.26,
+        "max_y": 128.35
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.4,
+            125.15
+          ],
+          [
+            144.26,
+            125.15
+          ],
+          [
+            144.26,
+            128.35
+          ],
+          [
+            131.4,
+            128.35
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE10",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/PE10",
+        "GND"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R2",
+      "value": "1K",
+      "mpn": "",
+      "x": 132.75,
+      "y": 113.0,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-00006268c026",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.7,
+        "min_y": 111.5,
+        "max_x": 141.42,
+        "max_y": 114.5
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.7,
+            111.5
+          ],
+          [
+            141.42,
+            111.5
+          ],
+          [
+            141.42,
+            114.5
+          ],
+          [
+            131.7,
+            114.5
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE9"
+        },
+        "2": {
+          "net": "Net-(U4-Y4)"
+        }
+      },
+      "connected_nets": [
+        "/PE9",
+        "Net-(U4-Y4)"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D9",
+      "value": "1N4728A",
+      "mpn": "",
+      "x": 132.75,
+      "y": 99.0,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-0000620da99b",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "1300mW Silicon planar power Zener diodes, DO-41",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.4,
+        "min_y": 97.4,
+        "max_x": 144.26,
+        "max_y": 100.6
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.4,
+            97.4
+          ],
+          [
+            144.26,
+            97.4
+          ],
+          [
+            144.26,
+            100.6
+          ],
+          [
+            131.4,
+            100.6
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PC2",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "GND",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/PC2",
+        "GND"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R10",
+      "value": "1K",
+      "mpn": "",
+      "x": 132.75,
+      "y": 94.5,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-0000620da990",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.7,
+        "min_y": 93.0,
+        "max_x": 141.42,
+        "max_y": 96.0
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.7,
+            93.0
+          ],
+          [
+            141.42,
+            93.0
+          ],
+          [
+            141.42,
+            96.0
+          ],
+          [
+            131.7,
+            96.0
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PC2"
+        },
+        "2": {
+          "net": "Net-(R10-Pad2)"
+        }
+      },
+      "connected_nets": [
+        "/PC2",
+        "Net-(R10-Pad2)"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R5",
+      "value": "1K",
+      "mpn": "",
+      "x": 132.75,
+      "y": 103.75,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-00006268d2bf",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 131.7,
+        "min_y": 102.25,
+        "max_x": 141.42,
+        "max_y": 105.25
+      },
+      "courtyard_poly": [
+        [
+          [
+            131.7,
+            102.25
+          ],
+          [
+            141.42,
+            102.25
+          ],
+          [
+            141.42,
+            105.25
+          ],
+          [
+            131.7,
+            105.25
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/PE11"
+        },
+        "2": {
+          "net": "Net-(U4-Y6)"
+        }
+      },
+      "connected_nets": [
+        "/PE11",
+        "Net-(U4-Y6)"
+      ]
+    },
+    {
+      "library": "LED_THT:LED_D3.0mm",
+      "reference": "D4",
+      "value": "LED",
+      "mpn": "",
+      "x": 64.5,
+      "y": 57.0,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062998242",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Light emitting diode",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D3.0mm.step"
+      ],
+      "courtyard": {
+        "min_x": 63.35,
+        "min_y": 54.79,
+        "max_x": 68.19,
+        "max_y": 59.21
+      },
+      "courtyard_poly": [
+        [
+          [
+            63.35,
+            54.79
+          ],
+          [
+            68.19,
+            54.79
+          ],
+          [
+            68.19,
+            59.21
+          ],
+          [
+            63.35,
+            59.21
+          ]
+        ]
+      ],
+      "footprint": "LED_THT:LED_D3.0mm",
+      "pad_nets": {
+        "1": {
+          "net": "Net-(D4-K)",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "Net-(D4-A)",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "Net-(D4-A)",
+        "Net-(D4-K)"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R6",
+      "value": "470",
+      "mpn": "",
+      "x": 53.25,
+      "y": 57.0,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000062998238",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 52.2,
+        "min_y": 55.5,
+        "max_x": 61.92,
+        "max_y": 58.5
+      },
+      "courtyard_poly": [
+        [
+          [
+            52.2,
+            55.5
+          ],
+          [
+            61.92,
+            55.5
+          ],
+          [
+            61.92,
+            58.5
+          ],
+          [
+            52.2,
+            58.5
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "VCC"
+        },
+        "2": {
+          "net": "Net-(D4-A)"
+        }
+      },
+      "connected_nets": [
+        "Net-(D4-A)",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "reference": "C6",
+      "value": "0.1u",
+      "mpn": "",
+      "x": 52.25,
+      "y": 130.25,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-000061f11a54",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Unpolarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"
+      ],
+      "courtyard": {
+        "min_x": 51.2,
+        "min_y": 128.75,
+        "max_x": 58.3,
+        "max_y": 131.75
+      },
+      "courtyard_poly": [
+        [
+          [
+            51.2,
+            128.75
+          ],
+          [
+            58.3,
+            128.75
+          ],
+          [
+            58.3,
+            131.75
+          ],
+          [
+            51.2,
+            131.75
+          ]
+        ]
+      ],
+      "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_EXT"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "/VCC_EXT",
+        "GND"
+      ]
+    },
+    {
+      "library": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "reference": "R11",
+      "value": "1K",
+      "mpn": "",
+      "x": 71.0,
+      "y": 67.75,
+      "angle": 180.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/00000000-0000-0000-0000-0000621d8930",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Resistor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 62.33,
+        "min_y": 66.25,
+        "max_x": 72.05,
+        "max_y": 69.25
+      },
+      "courtyard_poly": [
+        [
+          [
+            72.05,
+            69.25
+          ],
+          [
+            62.33,
+            69.25
+          ],
+          [
+            62.33,
+            66.25
+          ],
+          [
+            72.05,
+            66.25
+          ]
+        ]
+      ],
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "Net-(R10-Pad2)"
+        },
+        "2": {
+          "net": "VCC"
+        }
+      },
+      "connected_nets": [
+        "Net-(R10-Pad2)",
+        "VCC"
+      ]
+    },
+    {
+      "library": "Package_DIP:DIP-14_W7.62mm",
+      "reference": "U5",
+      "value": "74LS07",
+      "mpn": "",
+      "x": 59.0,
+      "y": 81.25,
+      "angle": 90.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 14,
+      "sch_path": "/00000000-0000-0000-0000-000063271e79",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-14_W7.62mm.step"
+      ],
+      "courtyard": {
+        "min_x": 57.47,
+        "min_y": 72.58,
+        "max_x": 75.77,
+        "max_y": 82.31
+      },
+      "courtyard_poly": [
+        [
+          [
+            57.47,
+            82.31
+          ],
+          [
+            57.47,
+            72.58
+          ],
+          [
+            75.77,
+            72.58
+          ],
+          [
+            75.77,
+            82.31
+          ]
+        ]
+      ],
+      "footprint": "Package_DIP:DIP-14_W7.62mm",
+      "pad_nets": {
+        "1": {
+          "net": "/PC3"
+        },
+        "2": {
+          "net": "Net-(D4-K)"
+        },
+        "3": {
+          "net": "/PC1"
+        },
+        "4": {
+          "net": "/PIN06#"
+        },
+        "5": {
+          "net": "/PIN06#"
+        },
+        "6": {
+          "net": "Net-(R10-Pad2)"
+        },
+        "7": {
+          "net": "GND",
+          "pin": "GND_7"
+        },
+        "8": {
+          "net": "unconnected-(U5-Pad8)"
+        },
+        "9": {
+          "net": "unconnected-(U5-Pad9)"
+        },
+        "10": {
+          "net": "unconnected-(U5-Pad10)"
+        },
+        "11": {
+          "net": "unconnected-(U5-Pad11)"
+        },
+        "12": {
+          "net": "unconnected-(U5-Pad12)"
+        },
+        "13": {
+          "net": "unconnected-(U5-Pad13)"
+        },
+        "14": {
+          "net": "VCC",
+          "pin": "VCC_14"
+        }
+      },
+      "connected_nets": [
+        "/PC1",
+        "/PC3",
+        "/PIN06#",
+        "GND",
+        "Net-(D4-K)",
+        "Net-(R10-Pad2)",
+        "VCC",
+        "unconnected-(U5-Pad10)",
+        "unconnected-(U5-Pad11)",
+        "unconnected-(U5-Pad12)",
+        "unconnected-(U5-Pad13)",
+        "unconnected-(U5-Pad8)",
+        "unconnected-(U5-Pad9)"
+      ]
+    },
+    {
+      "library": "Pi-Port:Pi-Port",
+      "reference": "J3",
+      "value": "Pi-Port",
+      "mpn": "",
+      "x": 95.0,
+      "y": 112.26,
+      "angle": 180.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 44,
+      "sch_path": "/84db4bfc-baa8-4732-8238-9a568ab96331",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)",
+      "courtyard": {
+        "min_x": 69.1,
+        "min_y": 109.16,
+        "max_x": 120.95,
+        "max_y": 115.31
+      },
+      "courtyard_poly": [
+        [
+          [
+            120.95,
+            115.31
+          ],
+          [
+            120.95,
+            109.16
+          ],
+          [
+            69.1,
+            109.16
+          ],
+          [
+            69.1,
+            115.31
+          ]
+        ]
+      ],
+      "footprint": "Pi-Port:Pi-Port",
+      "pad_nets": {
+        "1": {
+          "net": "/VDD",
+          "pin": "Pin_1_1"
+        },
+        "2": {
+          "net": "VCC",
+          "pin": "Pin_2_2"
+        },
+        "3": {
+          "net": "/PE2",
+          "pin": "Pin_3_3"
+        },
+        "4": {
+          "net": "VCC",
+          "pin": "Pin_4_4"
+        },
+        "5": {
+          "net": "/PE3",
+          "pin": "Pin_5_5"
+        },
+        "6": {
+          "net": "GND",
+          "pin": "Pin_6_6"
+        },
+        "7": {
+          "net": "/PE4",
+          "pin": "Pin_7_7"
+        },
+        "8": {
+          "net": "/PE14",
+          "pin": "Pin_8_8"
+        },
+        "9": {
+          "net": "GND",
+          "pin": "Pin_9_9"
+        },
+        "10": {
+          "net": "/PE15",
+          "pin": "Pin_10_10"
+        },
+        "11": {
+          "net": "/PC1",
+          "pin": "Pin_11_11"
+        },
+        "12": {
+          "net": "unconnected-(J3-Pin_12-Pad12)",
+          "pin": "Pin_12_12"
+        },
+        "13": {
+          "net": "unconnected-(J3-Pin_13-Pad13)",
+          "pin": "Pin_13_13"
+        },
+        "14": {
+          "net": "GND",
+          "pin": "Pin_14_14"
+        },
+        "15": {
+          "net": "unconnected-(J3-Pin_15-Pad15)",
+          "pin": "Pin_15_15"
+        },
+        "16": {
+          "net": "unconnected-(J3-Pin_16-Pad16)",
+          "pin": "Pin_16_16"
+        },
+        "17": {
+          "net": "/VDD",
+          "pin": "Pin_17_17"
+        },
+        "18": {
+          "net": "/PC2",
+          "pin": "Pin_18_18"
+        },
+        "19": {
+          "net": "/PE10",
+          "pin": "Pin_19_19"
+        },
+        "20": {
+          "net": "GND",
+          "pin": "Pin_20_20"
+        },
+        "21": {
+          "net": "/PE9",
+          "pin": "Pin_21_21"
+        },
+        "22": {
+          "net": "unconnected-(J3-Pin_22-Pad22)",
+          "pin": "Pin_22_22"
+        },
+        "23": {
+          "net": "/PE11",
+          "pin": "Pin_23_23"
+        },
+        "24": {
+          "net": "/PE8",
+          "pin": "Pin_24_24"
+        },
+        "25": {
+          "net": "GND",
+          "pin": "Pin_25_25"
+        },
+        "26": {
+          "net": "/PE7",
+          "pin": "Pin_26_26"
+        },
+        "27": {
+          "net": "/PE0",
+          "pin": "Pin_27_27"
+        },
+        "28": {
+          "net": "/PE1",
+          "pin": "Pin_28_28"
+        },
+        "29": {
+          "net": "/PE5",
+          "pin": "Pin_29_29"
+        },
+        "30": {
+          "net": "GND",
+          "pin": "Pin_30_30"
+        },
+        "31": {
+          "net": "/PE6",
+          "pin": "Pin_31_31"
+        },
+        "32": {
+          "net": "/PE12",
+          "pin": "Pin_32_32"
+        },
+        "33": {
+          "net": "/PE13",
+          "pin": "Pin_33_33"
+        },
+        "34": {
+          "net": "GND",
+          "pin": "Pin_34_34"
+        },
+        "35": {
+          "net": "/PC3",
+          "pin": "Pin_35_35"
+        },
+        "36": {
+          "net": "/PC0",
+          "pin": "Pin_36_36"
+        },
+        "37": {
+          "net": "unconnected-(J3-Pin_37-Pad37)",
+          "pin": "Pin_37_37"
+        },
+        "38": {
+          "net": "/USB_DP",
+          "pin": "Pin_38_38"
+        },
+        "39": {
+          "net": "GND",
+          "pin": "Pin_39_39"
+        },
+        "40": {
+          "net": "/USB_DM",
+          "pin": "Pin_40_40"
+        },
+        "41": {
+          "net": "unconnected-(J3-MH-Pad41)",
+          "pin": "MH_41"
+        },
+        "42": {
+          "net": "unconnected-(J3-MH-Pad42)",
+          "pin": "MH_42"
+        },
+        "43": {
+          "net": "unconnected-(J3-MH-Pad43)",
+          "pin": "MH_43"
+        },
+        "44": {
+          "net": "unconnected-(J3-MH-Pad44)",
+          "pin": "MH_44"
+        }
+      },
+      "connected_nets": [
+        "/PC0",
+        "/PC1",
+        "/PC2",
+        "/PC3",
+        "/PE0",
+        "/PE1",
+        "/PE10",
+        "/PE11",
+        "/PE12",
+        "/PE13",
+        "/PE14",
+        "/PE15",
+        "/PE2",
+        "/PE3",
+        "/PE4",
+        "/PE5",
+        "/PE6",
+        "/PE7",
+        "/PE8",
+        "/PE9",
+        "/USB_DM",
+        "/USB_DP",
+        "/VDD",
+        "GND",
+        "VCC",
+        "unconnected-(J3-MH-Pad41)",
+        "unconnected-(J3-MH-Pad42)",
+        "unconnected-(J3-MH-Pad43)",
+        "unconnected-(J3-MH-Pad44)",
+        "unconnected-(J3-Pin_12-Pad12)",
+        "unconnected-(J3-Pin_13-Pad13)",
+        "unconnected-(J3-Pin_15-Pad15)",
+        "unconnected-(J3-Pin_16-Pad16)",
+        "unconnected-(J3-Pin_22-Pad22)",
+        "unconnected-(J3-Pin_37-Pad37)"
+      ]
+    },
+    {
+      "library": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "reference": "D1",
+      "value": "1N5819",
+      "mpn": "",
+      "x": 60.92,
+      "y": 125.5,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/3f4e17e3-6ff7-4e7e-a447-699efab55293",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "40V 1A Schottky Barrier Rectifier Diode, DO-41",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.step"
+      ],
+      "courtyard": {
+        "min_x": 59.57,
+        "min_y": 123.9,
+        "max_x": 72.43,
+        "max_y": 127.1
+      },
+      "courtyard_poly": [
+        [
+          [
+            59.57,
+            123.9
+          ],
+          [
+            72.43,
+            123.9
+          ],
+          [
+            72.43,
+            127.1
+          ],
+          [
+            59.57,
+            127.1
+          ]
+        ]
+      ],
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_IN",
+          "pin": "K_1"
+        },
+        "2": {
+          "net": "/VCC_BAR",
+          "pin": "A_2"
+        }
+      },
+      "connected_nets": [
+        "/VCC_BAR",
+        "/VCC_IN"
+      ]
+    },
+    {
+      "library": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+      "reference": "C3",
+      "value": "10u",
+      "mpn": "",
+      "x": 55.294888,
+      "y": 142.5,
+      "angle": 0.0,
+      "layer": "F.Cu",
+      "type": "through_hole",
+      "pad_count": 2,
+      "sch_path": "/ef70104c-4c9e-4e6d-b6c4-edbbe1bc1a8b",
+      "sheetname": "/",
+      "sheetfile": "USBFDC3.kicad_sch",
+      "description": "Polarized capacitor",
+      "models_3d": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D5.0mm_P2.50mm.step"
+      ],
+      "courtyard": {
+        "min_x": 56.545,
+        "min_y": 142.5,
+        "max_x": 59.295,
+        "max_y": 142.5
+      },
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+      "pad_nets": {
+        "1": {
+          "net": "/VCC_IN"
+        },
+        "2": {
+          "net": "GND"
+        }
+      },
+      "connected_nets": [
+        "/VCC_IN",
+        "GND"
+      ]
+    }
+  ],
+  "tracks": {
+    "segment_count": 516,
+    "arc_count": 0,
+    "width_distribution": {
+      "1.0": 185,
+      "0.25": 331
+    },
+    "layer_distribution": {
+      "F.Cu": 165,
+      "B.Cu": 351
+    }
+  },
+  "vias": {
+    "count": 11,
+    "size_distribution": {
+      "0.6/0.4": 11
+    },
+    "via_analysis": {
+      "type_breakdown": {
+        "through": {
+          "count": 11,
+          "size_distribution": {
+            "0.6/0.4": 11
+          }
+        }
+      },
+      "annular_ring": {
+        "min_mm": 0.1,
+        "max_mm": 0.1,
+        "distribution": {
+          "0.1": 11
+        },
+        "below_0.125mm": 11
+      },
+      "current_capacity": {
+        "drill_size_distribution": {
+          "0.4": 11
+        },
+        "min_drill_mm": 0.4,
+        "max_drill_mm": 0.4,
+        "total_vias": 11,
+        "ratings": [
+          {
+            "drill_mm": 0.4,
+            "count": 11,
+            "plating_area_mm2": 0.0314,
+            "approx_current_A": 10.5
+          }
+        ],
+        "min_pad_drill_mm": 0.8
+      }
+    }
+  },
+  "zones": [],
+  "keepout_zones": [],
+  "connectivity": {
+    "total_nets_with_pads": 71,
+    "routed_nets": 55,
+    "unrouted_count": 0,
+    "routing_complete": true
+  },
+  "net_lengths": [
+    {
+      "net": "GND",
+      "net_number": 45,
+      "total_length_mm": 583.776,
+      "segment_count": 105,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 416.75,
+          "segments": 69
+        },
+        "F.Cu": {
+          "length_mm": 167.026,
+          "segments": 36
+        }
+      }
+    },
+    {
+      "net": "VCC",
+      "net_number": 55,
+      "total_length_mm": 250.912,
+      "segment_count": 53,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 161.01,
+          "segments": 31
+        },
+        "F.Cu": {
+          "length_mm": 89.902,
+          "segments": 22
+        }
+      }
+    },
+    {
+      "net": "/PC0",
+      "net_number": 1,
+      "total_length_mm": 96.891,
+      "segment_count": 14,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 53.549,
+          "segments": 9
+        },
+        "F.Cu": {
+          "length_mm": 43.342,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "Net-(R10-Pad2)",
+      "net_number": 49,
+      "total_length_mm": 88.302,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 14.144,
+          "segments": 3
+        },
+        "F.Cu": {
+          "length_mm": 74.158,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "/PE12",
+      "net_number": 9,
+      "total_length_mm": 64.961,
+      "segment_count": 7,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 4.5,
+          "segments": 1
+        },
+        "F.Cu": {
+          "length_mm": 60.461,
+          "segments": 6
+        }
+      }
+    },
+    {
+      "net": "/PIN08#",
+      "net_number": 24,
+      "total_length_mm": 64.244,
+      "segment_count": 9,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 16.796,
+          "segments": 5
+        },
+        "F.Cu": {
+          "length_mm": 47.448,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "net": "Net-(U4-Y7)",
+      "net_number": 54,
+      "total_length_mm": 60.685,
+      "segment_count": 3,
+      "via_count": 0,
+      "layers": {
+        "F.Cu": {
+          "length_mm": 60.685,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "/USB_DP",
+      "net_number": 39,
+      "total_length_mm": 60.302,
+      "segment_count": 7,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 15.577,
+          "segments": 3
+        },
+        "F.Cu": {
+          "length_mm": 44.725,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "net": "/PE8",
+      "net_number": 19,
+      "total_length_mm": 59.545,
+      "segment_count": 8,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 4.5,
+          "segments": 1
+        },
+        "F.Cu": {
+          "length_mm": 55.045,
+          "segments": 7
+        }
+      }
+    },
+    {
+      "net": "/USB_DM",
+      "net_number": 38,
+      "total_length_mm": 59.232,
+      "segment_count": 6,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 11.949,
+          "segments": 2
+        },
+        "F.Cu": {
+          "length_mm": 47.283,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "net": "/PC1",
+      "net_number": 2,
+      "total_length_mm": 58.46,
+      "segment_count": 4,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 19.301,
+          "segments": 2
+        },
+        "F.Cu": {
+          "length_mm": 39.158,
+          "segments": 2
+        }
+      }
+    },
+    {
+      "net": "/PE13",
+      "net_number": 10,
+      "total_length_mm": 58.235,
+      "segment_count": 7,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 6.222,
+          "segments": 2
+        },
+        "F.Cu": {
+          "length_mm": 52.013,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "Net-(U4-Y5)",
+      "net_number": 52,
+      "total_length_mm": 54.098,
+      "segment_count": 8,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 54.098,
+          "segments": 8
+        }
+      }
+    },
+    {
+      "net": "/PIN06#",
+      "net_number": 23,
+      "total_length_mm": 53.377,
+      "segment_count": 17,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 50.837,
+          "segments": 16
+        },
+        "F.Cu": {
+          "length_mm": 2.54,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "net": "/PE2",
+      "net_number": 13,
+      "total_length_mm": 52.711,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 52.711,
+          "segments": 6
+        }
+      }
+    },
+    {
+      "net": "/PC2",
+      "net_number": 3,
+      "total_length_mm": 49.739,
+      "segment_count": 8,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 15.441,
+          "segments": 6
+        },
+        "F.Cu": {
+          "length_mm": 34.298,
+          "segments": 2
+        }
+      }
+    },
+    {
+      "net": "/PE3",
+      "net_number": 14,
+      "total_length_mm": 48.356,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 48.356,
+          "segments": 6
+        }
+      }
+    },
+    {
+      "net": "/PIN28#",
+      "net_number": 34,
+      "total_length_mm": 48.156,
+      "segment_count": 14,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 27.749,
+          "segments": 9
+        },
+        "F.Cu": {
+          "length_mm": 20.407,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PE11",
+      "net_number": 8,
+      "total_length_mm": 47.504,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 4.5,
+          "segments": 1
+        },
+        "F.Cu": {
+          "length_mm": 43.004,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PE15",
+      "net_number": 12,
+      "total_length_mm": 47.133,
+      "segment_count": 8,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 29.89,
+          "segments": 5
+        },
+        "F.Cu": {
+          "length_mm": 17.244,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "/PIN34#",
+      "net_number": 37,
+      "total_length_mm": 46.87,
+      "segment_count": 11,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 46.87,
+          "segments": 11
+        }
+      }
+    },
+    {
+      "net": "/PE9",
+      "net_number": 20,
+      "total_length_mm": 46.541,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 4.5,
+          "segments": 1
+        },
+        "F.Cu": {
+          "length_mm": 42.041,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PE10",
+      "net_number": 7,
+      "total_length_mm": 46.28,
+      "segment_count": 11,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 4.5,
+          "segments": 1
+        },
+        "F.Cu": {
+          "length_mm": 41.78,
+          "segments": 10
+        }
+      }
+    },
+    {
+      "net": "Net-(U4-Y4)",
+      "net_number": 51,
+      "total_length_mm": 44.312,
+      "segment_count": 7,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 44.312,
+          "segments": 7
+        }
+      }
+    },
+    {
+      "net": "/PIN26#",
+      "net_number": 33,
+      "total_length_mm": 43.753,
+      "segment_count": 10,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 14.742,
+          "segments": 3
+        },
+        "F.Cu": {
+          "length_mm": 29.011,
+          "segments": 7
+        }
+      }
+    },
+    {
+      "net": "/PE4",
+      "net_number": 15,
+      "total_length_mm": 43.708,
+      "segment_count": 4,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 43.708,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "net": "/PE5",
+      "net_number": 16,
+      "total_length_mm": 43.123,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 43.123,
+          "segments": 6
+        }
+      }
+    },
+    {
+      "net": "/PE14",
+      "net_number": 11,
+      "total_length_mm": 42.625,
+      "segment_count": 7,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 30.208,
+          "segments": 5
+        },
+        "F.Cu": {
+          "length_mm": 12.416,
+          "segments": 2
+        }
+      }
+    },
+    {
+      "net": "/PE1",
+      "net_number": 6,
+      "total_length_mm": 41.772,
+      "segment_count": 7,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 41.772,
+          "segments": 7
+        }
+      }
+    },
+    {
+      "net": "/PE7",
+      "net_number": 18,
+      "total_length_mm": 40.356,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 40.356,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/VCC_USB",
+      "net_number": 43,
+      "total_length_mm": 40.356,
+      "segment_count": 4,
+      "via_count": 0,
+      "layers": {
+        "F.Cu": {
+          "length_mm": 40.356,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "net": "/PE6",
+      "net_number": 17,
+      "total_length_mm": 38.975,
+      "segment_count": 3,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 38.975,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "/PE0",
+      "net_number": 5,
+      "total_length_mm": 38.502,
+      "segment_count": 6,
+      "via_count": 1,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 30.139,
+          "segments": 2
+        },
+        "F.Cu": {
+          "length_mm": 8.363,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "net": "/VCC_IN",
+      "net_number": 42,
+      "total_length_mm": 37.322,
+      "segment_count": 10,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 14.062,
+          "segments": 5
+        },
+        "F.Cu": {
+          "length_mm": 23.26,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PC3",
+      "net_number": 4,
+      "total_length_mm": 36.739,
+      "segment_count": 3,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 36.739,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "/PIN30#",
+      "net_number": 35,
+      "total_length_mm": 35.708,
+      "segment_count": 9,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 35.708,
+          "segments": 9
+        }
+      }
+    },
+    {
+      "net": "/VCC_EXT",
+      "net_number": 41,
+      "total_length_mm": 34.148,
+      "segment_count": 4,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 34.148,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "net": "Net-(U4-Y6)",
+      "net_number": 53,
+      "total_length_mm": 33.013,
+      "segment_count": 8,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 33.013,
+          "segments": 8
+        }
+      }
+    },
+    {
+      "net": "/PIN20#",
+      "net_number": 30,
+      "total_length_mm": 29.576,
+      "segment_count": 7,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 29.576,
+          "segments": 7
+        }
+      }
+    },
+    {
+      "net": "/PIN32#",
+      "net_number": 36,
+      "total_length_mm": 26.933,
+      "segment_count": 8,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 26.933,
+          "segments": 8
+        }
+      }
+    },
+    {
+      "net": "/PIN22#",
+      "net_number": 31,
+      "total_length_mm": 26.583,
+      "segment_count": 7,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 26.583,
+          "segments": 7
+        }
+      }
+    },
+    {
+      "net": "/PIN24#",
+      "net_number": 32,
+      "total_length_mm": 26.177,
+      "segment_count": 10,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 26.177,
+          "segments": 10
+        }
+      }
+    },
+    {
+      "net": "Net-(D4-K)",
+      "net_number": 48,
+      "total_length_mm": 25.819,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 25.819,
+          "segments": 6
+        }
+      }
+    },
+    {
+      "net": "/VDD",
+      "net_number": 44,
+      "total_length_mm": 21.609,
+      "segment_count": 3,
+      "via_count": 0,
+      "layers": {
+        "F.Cu": {
+          "length_mm": 21.609,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "/VCC_BAR",
+      "net_number": 40,
+      "total_length_mm": 20.396,
+      "segment_count": 6,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 12.413,
+          "segments": 3
+        },
+        "F.Cu": {
+          "length_mm": 7.983,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "/PIN04#",
+      "net_number": 22,
+      "total_length_mm": 20.163,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 20.163,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PIN02#",
+      "net_number": 21,
+      "total_length_mm": 20.163,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 20.163,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PIN10#",
+      "net_number": 25,
+      "total_length_mm": 19.716,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 19.716,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PIN12#",
+      "net_number": 26,
+      "total_length_mm": 19.716,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 19.716,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PIN14#",
+      "net_number": 27,
+      "total_length_mm": 19.716,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 19.716,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PIN16#",
+      "net_number": 28,
+      "total_length_mm": 19.716,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 19.716,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "/PIN18#",
+      "net_number": 29,
+      "total_length_mm": 19.716,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 19.716,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "Net-(U4-Y3)",
+      "net_number": 50,
+      "total_length_mm": 16.276,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": {
+        "F.Cu": {
+          "length_mm": 16.276,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "net": "Net-(D4-A)",
+      "net_number": 47,
+      "total_length_mm": 7.237,
+      "segment_count": 3,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 7.237,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "net": "Net-(D2-A)",
+      "net_number": 46,
+      "total_length_mm": 7.237,
+      "segment_count": 3,
+      "via_count": 0,
+      "layers": {
+        "B.Cu": {
+          "length_mm": 7.237,
+          "segments": 3
+        }
+      }
+    }
+  ],
+  "power_net_routing": [
+    {
+      "net": "/VCC_BAR",
+      "track_count": 6,
+      "total_length_mm": 20.4,
+      "min_width_mm": 1.0,
+      "max_width_mm": 1.0,
+      "widths_used": [
+        1.0
+      ]
+    },
+    {
+      "net": "/VCC_EXT",
+      "track_count": 4,
+      "total_length_mm": 34.15,
+      "min_width_mm": 1.0,
+      "max_width_mm": 1.0,
+      "widths_used": [
+        1.0
+      ]
+    },
+    {
+      "net": "/VCC_IN",
+      "track_count": 10,
+      "total_length_mm": 37.32,
+      "min_width_mm": 1.0,
+      "max_width_mm": 1.0,
+      "widths_used": [
+        1.0
+      ]
+    },
+    {
+      "net": "/VCC_USB",
+      "track_count": 4,
+      "total_length_mm": 40.36,
+      "min_width_mm": 1.0,
+      "max_width_mm": 1.0,
+      "widths_used": [
+        1.0
+      ]
+    },
+    {
+      "net": "/VDD",
+      "track_count": 3,
+      "total_length_mm": 21.61,
+      "min_width_mm": 1.0,
+      "max_width_mm": 1.0,
+      "widths_used": [
+        1.0
+      ]
+    },
+    {
+      "net": "GND",
+      "track_count": 105,
+      "total_length_mm": 583.78,
+      "min_width_mm": 1.0,
+      "max_width_mm": 1.0,
+      "widths_used": [
+        1.0
+      ]
+    },
+    {
+      "net": "VCC",
+      "track_count": 53,
+      "total_length_mm": 250.91,
+      "min_width_mm": 1.0,
+      "max_width_mm": 1.0,
+      "widths_used": [
+        1.0
+      ]
+    }
+  ],
+  "power_net_resolution": {
+    "power": [
+      "/VCC_BAR",
+      "/VCC_EXT",
+      "/VCC_IN",
+      "/VCC_USB",
+      "/VDD",
+      "GND",
+      "VCC"
+    ],
+    "ground": [
+      "GND"
+    ],
+    "source": "schematic"
+  },
+  "decoupling_placement": [
+    {
+      "ic": "U1",
+      "value": "LM7805CT",
+      "layer": "F.Cu",
+      "nearby_caps": [
+        {
+          "cap": "C6",
+          "value": "0.1u",
+          "distance_mm": 6.1,
+          "shared_nets": [
+            "/VCC_EXT"
+          ],
+          "same_side": true
+        },
+        {
+          "cap": "C3",
+          "value": "10u",
+          "distance_mm": 6.71,
+          "shared_nets": [
+            "/VCC_IN"
+          ],
+          "same_side": true
+        }
+      ],
+      "closest_cap_mm": 6.1
+    },
+    {
+      "ic": "U3",
+      "value": "74LS541",
+      "layer": "F.Cu",
+      "nearby_caps": [
+        {
+          "cap": "C9",
+          "value": "0.1u",
+          "distance_mm": 4.5,
+          "shared_nets": [
+            "VCC"
+          ],
+          "same_side": true
+        },
+        {
+          "cap": "C10",
+          "value": "0.1u",
+          "distance_mm": 6.86,
+          "shared_nets": [
+            "VCC"
+          ],
+          "same_side": true
+        }
+      ],
+      "closest_cap_mm": 4.5
+    },
+    {
+      "ic": "U4",
+      "value": "74LS541",
+      "layer": "F.Cu",
+      "nearby_caps": [
+        {
+          "cap": "C10",
+          "value": "0.1u",
+          "distance_mm": 4.5,
+          "shared_nets": [
+            "VCC"
+          ],
+          "same_side": true
+        }
+      ],
+      "closest_cap_mm": 4.5
+    },
+    {
+      "ic": "U5",
+      "value": "74LS07",
+      "layer": "F.Cu",
+      "nearby_caps": [
+        {
+          "cap": "C11",
+          "value": "0.1u",
+          "distance_mm": 4.5,
+          "shared_nets": [
+            "VCC"
+          ],
+          "same_side": true
+        },
+        {
+          "cap": "C9",
+          "value": "0.1u",
+          "distance_mm": 6.74,
+          "shared_nets": [
+            "VCC"
+          ],
+          "same_side": true
+        }
+      ],
+      "closest_cap_mm": 4.5
+    }
+  ],
+  "decoupling_proximity": [
+    {
+      "ic_ref": "U1",
+      "cap_ref": "C6",
+      "distance_mm": 6.1,
+      "cap_value": "0.1u",
+      "same_side": true,
+      "shared_nets": [
+        "/VCC_EXT"
+      ]
+    },
+    {
+      "ic_ref": "U1",
+      "cap_ref": "C3",
+      "distance_mm": 6.71,
+      "cap_value": "10u",
+      "same_side": true,
+      "shared_nets": [
+        "/VCC_IN"
+      ]
+    },
+    {
+      "ic_ref": "U3",
+      "cap_ref": "C9",
+      "distance_mm": 4.5,
+      "cap_value": "0.1u",
+      "same_side": true,
+      "shared_nets": [
+        "VCC"
+      ]
+    },
+    {
+      "ic_ref": "U3",
+      "cap_ref": "C10",
+      "distance_mm": 6.86,
+      "cap_value": "0.1u",
+      "same_side": true,
+      "shared_nets": [
+        "VCC"
+      ]
+    },
+    {
+      "ic_ref": "U4",
+      "cap_ref": "C10",
+      "distance_mm": 4.5,
+      "cap_value": "0.1u",
+      "same_side": true,
+      "shared_nets": [
+        "VCC"
+      ]
+    },
+    {
+      "ic_ref": "U5",
+      "cap_ref": "C11",
+      "distance_mm": 4.5,
+      "cap_value": "0.1u",
+      "same_side": true,
+      "shared_nets": [
+        "VCC"
+      ]
+    },
+    {
+      "ic_ref": "U5",
+      "cap_ref": "C9",
+      "distance_mm": 6.74,
+      "cap_value": "0.1u",
+      "same_side": true,
+      "shared_nets": [
+        "VCC"
+      ]
+    }
+  ],
+  "ground_domains": {
+    "domain_count": 1,
+    "domains": [
+      {
+        "net": "GND",
+        "net_number": 45,
+        "component_count": 27,
+        "components": [
+          "C10",
+          "C11",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C9",
+          "D2",
+          "D3",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "U1",
+          "U3",
+          "U4",
+          "U5"
+        ],
+        "has_zone": false,
+        "zone_layers": []
+      }
+    ],
+    "multi_domain_components": []
+  },
+  "layer_transitions": [
+    {
+      "net": "/PC1",
+      "net_number": 2,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 97.37,
+          "y": 95.42,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PC2",
+      "net_number": 3,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 100.26,
+          "y": 103.37,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PE0",
+      "net_number": 5,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 79.23,
+          "y": 107.95,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PE13",
+      "net_number": 10,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 118.39,
+          "y": 86.27,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PE14",
+      "net_number": 11,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 112.59,
+          "y": 84.08,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PE15",
+      "net_number": 12,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 110.64,
+          "y": 84.51,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PIN08#",
+      "net_number": 24,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 95.86,
+          "y": 71.03,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PIN26#",
+      "net_number": 33,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 132.71,
+          "y": 70.12,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PIN28#",
+      "net_number": 34,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 119.16,
+          "y": 63.0,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/USB_DM",
+      "net_number": 38,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 115.5,
+          "y": 119.44,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/USB_DP",
+      "net_number": 39,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 1,
+      "via_positions": [
+        {
+          "x": 115.81,
+          "y": 118.65,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "/PC0",
+      "net_number": 1,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    },
+    {
+      "net": "/PE10",
+      "net_number": 7,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    },
+    {
+      "net": "/PE11",
+      "net_number": 8,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    },
+    {
+      "net": "/PE12",
+      "net_number": 9,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    },
+    {
+      "net": "/PE8",
+      "net_number": 19,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    },
+    {
+      "net": "/PE9",
+      "net_number": 20,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    },
+    {
+      "net": "/PIN06#",
+      "net_number": 23,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    },
+    {
+      "net": "Net-(R10-Pad2)",
+      "net_number": 49,
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "layer_count": 2,
+      "via_count": 0
+    }
+  ],
+  "silkscreen": {
+    "board_text_count": 4,
+    "refs_visible_on_silk": 44,
+    "refs_hidden_on_silk": 0,
+    "board_texts": [
+      {
+        "text": "POWER",
+        "layer": "F.SilkS",
+        "x": 72.5,
+        "y": 49.75
+      },
+      {
+        "text": "FDC \nACTIVITY",
+        "layer": "F.SilkS",
+        "x": 73.0,
+        "y": 57.0
+      },
+      {
+        "text": "USB 1-2\nEXT 2-3",
+        "layer": "F.SilkS",
+        "x": 80.75,
+        "y": 130.75
+      },
+      {
+        "text": "floptini V1\n18 Dec 2026",
+        "layer": "F.SilkS",
+        "x": 98.0,
+        "y": 135.75
+      }
+    ],
+    "values_visible_on_silk": [
+      "C10",
+      "C11",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C9",
+      "D1",
+      "D2",
+      "D4",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "J1",
+      "J4",
+      "JP1",
+      "R1",
+      "R10",
+      "R11",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "RN1",
+      "RN2",
+      "U1",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "user_silk_texts": [
+      {
+        "footprint": "D1",
+        "text": "K"
+      },
+      {
+        "footprint": "D7",
+        "text": "K"
+      },
+      {
+        "footprint": "D8",
+        "text": "K"
+      },
+      {
+        "footprint": "D3",
+        "text": "K"
+      },
+      {
+        "footprint": "D5",
+        "text": "K"
+      },
+      {
+        "footprint": "D6",
+        "text": "K"
+      },
+      {
+        "footprint": "D9",
+        "text": "K"
+      },
+      {
+        "footprint": "D1",
+        "text": "K"
+      }
+    ],
+    "documentation_warnings": [
+      {
+        "type": "missing_connector_labels",
+        "severity": "suggestion",
+        "components": [
+          "J1",
+          "J2",
+          "J4",
+          "J3"
+        ],
+        "message": "Connectors (3+ pins) without silkscreen labels: ['J1', 'J2', 'J4', 'J3']. Consider adding pin names, signal names, or connector function labels."
+      },
+      {
+        "type": "polarity_reminder",
+        "severity": "info",
+        "components": [
+          "C3",
+          "D1",
+          "D7",
+          "D8",
+          "D3",
+          "C7",
+          "D2",
+          "D5",
+          "D6",
+          "D9",
+          "D4",
+          "D1",
+          "C3"
+        ],
+        "message": "13 polarized components (LEDs, diodes, batteries, electrolytic caps). Verify polarity markers are visible on silkscreen."
+      }
+    ],
+    "fab_notes_completeness": {
+      "checks": {
+        "ipc_class": false,
+        "surface_finish": false,
+        "board_thickness": false,
+        "copper_weight": false,
+        "solder_mask": false,
+        "material": false
+      },
+      "missing": [
+        "ipc class",
+        "surface finish",
+        "board thickness",
+        "copper weight",
+        "solder mask",
+        "material"
+      ],
+      "completeness_pct": 0,
+      "status": "warning"
+    },
+    "silkscreen_completeness": {
+      "checks": {
+        "revision_marking": true,
+        "board_name": true,
+        "ref_designators_visible": true,
+        "connector_labels": false,
+        "polarity_markers": false
+      },
+      "missing": [
+        "connector labels",
+        "polarity markers"
+      ],
+      "completeness_pct": 60,
+      "status": "warning"
+    }
+  },
+  "board_metadata": {
+    "paper": "A4"
+  },
+  "dimensions": [
+    {
+      "layer": "Dwgs.User",
+      "type": "aligned",
+      "text": "3.9370 in"
+    },
+    {
+      "layer": "Dwgs.User",
+      "type": "aligned",
+      "text": "3.9370 in"
+    }
+  ],
+  "net_classes": [
+    {
+      "name": "Default",
+      "clearance": 0.2,
+      "track_width": 0.25,
+      "via_diameter": 0.6,
+      "via_drill": 0.4,
+      "diff_pair_width": 0.2,
+      "diff_pair_gap": 0.25,
+      "nets": [
+        "/PC0",
+        "/PC1",
+        "/PC2",
+        "/PC3",
+        "/PE0",
+        "/PE1",
+        "/PE10",
+        "/PE11",
+        "/PE12",
+        "/PE13",
+        "/PE14",
+        "/PE15",
+        "/PE2",
+        "/PE3",
+        "/PE4",
+        "/PE5",
+        "/PE6",
+        "/PE7",
+        "/PE8",
+        "/PE9",
+        "/PIN02#",
+        "/PIN04#",
+        "/PIN06#",
+        "/PIN08#",
+        "/PIN10#",
+        "/PIN12#",
+        "/PIN14#",
+        "/PIN16#",
+        "/PIN18#",
+        "/PIN20#",
+        "/PIN22#",
+        "/PIN24#",
+        "/PIN26#",
+        "/PIN28#",
+        "/PIN30#",
+        "/PIN32#",
+        "/PIN34#",
+        "/USB_DM",
+        "/USB_DP",
+        "Net-(D2-Pad2)",
+        "Net-(D4-Pad1)",
+        "Net-(D4-Pad2)",
+        "Net-(R1-Pad2)",
+        "Net-(R10-Pad2)",
+        "Net-(R2-Pad2)",
+        "Net-(R3-Pad2)",
+        "Net-(R5-Pad2)",
+        "Net-(R7-Pad2)"
+      ]
+    },
+    {
+      "name": "Power",
+      "clearance": 0.2,
+      "track_width": 1.0,
+      "via_diameter": 0.6,
+      "via_drill": 0.4,
+      "diff_pair_width": 0.2,
+      "diff_pair_gap": 0.25,
+      "nets": [
+        "/VCC_BAR",
+        "/VCC_EXT",
+        "/VCC_IN",
+        "/VCC_USB",
+        "/VDD",
+        "GND",
+        "VCC"
+      ]
+    }
+  ],
+  "project_settings": {
+    "source": "floptini.kicad_pro",
+    "net_classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.4,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "nets": [
+          "/PC0",
+          "/PC1",
+          "/PC2",
+          "/PC3",
+          "/PE0",
+          "/PE1",
+          "/PE10",
+          "/PE11",
+          "/PE12",
+          "/PE13",
+          "/PE14",
+          "/PE15",
+          "/PE2",
+          "/PE3",
+          "/PE4",
+          "/PE5",
+          "/PE6",
+          "/PE7",
+          "/PE8",
+          "/PE9",
+          "/PIN02#",
+          "/PIN04#",
+          "/PIN06#",
+          "/PIN08#",
+          "/PIN10#",
+          "/PIN12#",
+          "/PIN14#",
+          "/PIN16#",
+          "/PIN18#",
+          "/PIN20#",
+          "/PIN22#",
+          "/PIN24#",
+          "/PIN26#",
+          "/PIN28#",
+          "/PIN30#",
+          "/PIN32#",
+          "/PIN34#",
+          "/USB_DM",
+          "/USB_DP",
+          "Net-(D2-Pad2)",
+          "Net-(D4-Pad1)",
+          "Net-(D4-Pad2)",
+          "Net-(R1-Pad2)",
+          "Net-(R10-Pad2)",
+          "Net-(R2-Pad2)",
+          "Net-(R3-Pad2)",
+          "Net-(R5-Pad2)",
+          "Net-(R7-Pad2)"
+        ]
+      },
+      {
+        "name": "Power",
+        "clearance": 0.2,
+        "track_width": 1.0,
+        "via_diameter": 0.6,
+        "via_drill": 0.4,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "nets": [
+          "/VCC_BAR",
+          "/VCC_EXT",
+          "/VCC_IN",
+          "/VCC_USB",
+          "/VDD",
+          "GND",
+          "VCC"
+        ]
+      }
+    ],
+    "design_rules": {
+      "min_clearance": 0.0,
+      "min_connection": 0.0,
+      "min_copper_edge_clearance": 0.075,
+      "min_groove_width": 0.0,
+      "min_hole_clearance": 0.25,
+      "min_hole_to_hole": 0.25,
+      "min_microvia_diameter": 0.2,
+      "min_microvia_drill": 0.1,
+      "min_resolved_spokes": 2,
+      "min_silk_clearance": 0.0,
+      "min_text_height": 0.8,
+      "min_text_thickness": 0.08,
+      "min_through_hole_diameter": 0.3,
+      "min_track_width": 0.2,
+      "min_via_annular_width": 0.1,
+      "min_via_diameter": 0.4
+    },
+    "footprint_libs": [
+      {
+        "name": "MCUdev",
+        "type": "KiCad",
+        "uri": "${KIPRJMOD}/MCUdev.pretty"
+      }
+    ]
+  },
+  "design_rule_compliance": {
+    "compliant": true,
+    "rules_checked": 3,
+    "rules_source": "floptini.kicad_pro",
+    "net_class_summary": [
+      {
+        "name": "Power",
+        "track_width_mm": 1.0,
+        "clearance_mm": 0.2,
+        "diff_pair_width_mm": 0.2,
+        "diff_pair_gap_mm": 0.25,
+        "nets_matched": 7
+      }
+    ]
+  },
+  "dfm_summary": {
+    "dfm_tier": "advanced",
+    "metrics": {
+      "min_track_width_mm": 0.25,
+      "approx_min_spacing_mm": 0.249,
+      "min_drill_mm": 0.4,
+      "min_annular_ring_mm": 0.1,
+      "board_width_mm": 100.0,
+      "board_height_mm": 100.0
+    },
+    "violation_count": 1,
+    "ipc_class_compliance": {
+      "detected_class": 2,
+      "detection_source": "default"
+    }
+  },
+  "placement_density": {
+    "board_area_cm2": 100.0,
+    "front_density_per_cm2": 0.4
+  },
+  "board_thickness_mm": 1.6,
+  "findings": [
+    {
+      "net": "/VCC_BAR",
+      "net_number": 40,
+      "min_track_width_mm": 1.0,
+      "max_track_width_mm": 1.0,
+      "track_widths_used": [
+        1.0
+      ],
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "segment_count": 6,
+      "via_count": 0,
+      "detector": "analyze_current_capacity",
+      "rule_id": "CC-DET",
+      "category": "current_capacity",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Power net /VCC_BAR: 1.0mm min trace",
+      "description": "Power/ground net /VCC_BAR: min trace 1.0mm, max 1.0mm, 6 segments.",
+      "components": [],
+      "nets": [
+        "/VCC_BAR"
+      ],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Current Capacity",
+        "impact": "Power delivery",
+        "standard_ref": "IPC-2221"
+      },
+      "stages": [
+        "layout",
+        "pre_fab"
+      ],
+      "finding_id": "pcb:CC-DET-/vcc_bar"
+    },
+    {
+      "net": "/VCC_EXT",
+      "net_number": 41,
+      "min_track_width_mm": 1.0,
+      "max_track_width_mm": 1.0,
+      "track_widths_used": [
+        1.0
+      ],
+      "copper_layers": [
+        "B.Cu"
+      ],
+      "segment_count": 4,
+      "via_count": 0,
+      "detector": "analyze_current_capacity",
+      "rule_id": "CC-DET",
+      "category": "current_capacity",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Power net /VCC_EXT: 1.0mm min trace",
+      "description": "Power/ground net /VCC_EXT: min trace 1.0mm, max 1.0mm, 4 segments.",
+      "components": [],
+      "nets": [
+        "/VCC_EXT"
+      ],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Current Capacity",
+        "impact": "Power delivery",
+        "standard_ref": "IPC-2221"
+      },
+      "stages": [
+        "layout",
+        "pre_fab"
+      ],
+      "finding_id": "pcb:CC-DET-/vcc_ext"
+    },
+    {
+      "net": "/VCC_IN",
+      "net_number": 42,
+      "min_track_width_mm": 1.0,
+      "max_track_width_mm": 1.0,
+      "track_widths_used": [
+        1.0
+      ],
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "segment_count": 10,
+      "via_count": 0,
+      "detector": "analyze_current_capacity",
+      "rule_id": "CC-DET",
+      "category": "current_capacity",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Power net /VCC_IN: 1.0mm min trace",
+      "description": "Power/ground net /VCC_IN: min trace 1.0mm, max 1.0mm, 10 segments.",
+      "components": [],
+      "nets": [
+        "/VCC_IN"
+      ],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Current Capacity",
+        "impact": "Power delivery",
+        "standard_ref": "IPC-2221"
+      },
+      "stages": [
+        "layout",
+        "pre_fab"
+      ],
+      "finding_id": "pcb:CC-DET-/vcc_in"
+    },
+    {
+      "net": "/VCC_USB",
+      "net_number": 43,
+      "min_track_width_mm": 1.0,
+      "max_track_width_mm": 1.0,
+      "track_widths_used": [
+        1.0
+      ],
+      "copper_layers": [
+        "F.Cu"
+      ],
+      "segment_count": 4,
+      "via_count": 0,
+      "detector": "analyze_current_capacity",
+      "rule_id": "CC-DET",
+      "category": "current_capacity",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Power net /VCC_USB: 1.0mm min trace",
+      "description": "Power/ground net /VCC_USB: min trace 1.0mm, max 1.0mm, 4 segments.",
+      "components": [],
+      "nets": [
+        "/VCC_USB"
+      ],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Current Capacity",
+        "impact": "Power delivery",
+        "standard_ref": "IPC-2221"
+      },
+      "stages": [
+        "layout",
+        "pre_fab"
+      ],
+      "finding_id": "pcb:CC-DET-/vcc_usb"
+    },
+    {
+      "net": "/VDD",
+      "net_number": 44,
+      "min_track_width_mm": 1.0,
+      "max_track_width_mm": 1.0,
+      "track_widths_used": [
+        1.0
+      ],
+      "copper_layers": [
+        "F.Cu"
+      ],
+      "segment_count": 3,
+      "via_count": 0,
+      "detector": "analyze_current_capacity",
+      "rule_id": "CC-DET",
+      "category": "current_capacity",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Power net /VDD: 1.0mm min trace",
+      "description": "Power/ground net /VDD: min trace 1.0mm, max 1.0mm, 3 segments.",
+      "components": [],
+      "nets": [
+        "/VDD"
+      ],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Current Capacity",
+        "impact": "Power delivery",
+        "standard_ref": "IPC-2221"
+      },
+      "stages": [
+        "layout",
+        "pre_fab"
+      ],
+      "finding_id": "pcb:CC-DET-/vdd"
+    },
+    {
+      "net": "GND",
+      "net_number": 45,
+      "min_track_width_mm": 1.0,
+      "max_track_width_mm": 1.0,
+      "track_widths_used": [
+        1.0
+      ],
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "segment_count": 105,
+      "via_count": 0,
+      "detector": "analyze_current_capacity",
+      "rule_id": "CC-DET",
+      "category": "current_capacity",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Power net GND: 1.0mm min trace",
+      "description": "Power/ground net GND: min trace 1.0mm, max 1.0mm, 105 segments.",
+      "components": [],
+      "nets": [
+        "GND"
+      ],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Current Capacity",
+        "impact": "Power delivery",
+        "standard_ref": "IPC-2221"
+      },
+      "stages": [
+        "layout",
+        "pre_fab"
+      ],
+      "finding_id": "pcb:CC-DET-gnd"
+    },
+    {
+      "net": "VCC",
+      "net_number": 55,
+      "min_track_width_mm": 1.0,
+      "max_track_width_mm": 1.0,
+      "track_widths_used": [
+        1.0
+      ],
+      "copper_layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "segment_count": 53,
+      "via_count": 0,
+      "detector": "analyze_current_capacity",
+      "rule_id": "CC-DET",
+      "category": "current_capacity",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Power net VCC: 1.0mm min trace",
+      "description": "Power/ground net VCC: min trace 1.0mm, max 1.0mm, 53 segments.",
+      "components": [],
+      "nets": [
+        "VCC"
+      ],
+      "pins": [],
+      "recommendation": "",
+      "report_context": {
+        "section": "Current Capacity",
+        "impact": "Power delivery",
+        "standard_ref": "IPC-2221"
+      },
+      "stages": [
+        "layout",
+        "pre_fab"
+      ],
+      "finding_id": "pcb:CC-DET-vcc"
+    },
+    {
+      "parameter": "annular_ring",
+      "actual_mm": 0.1,
+      "standard_limit_mm": 0.125,
+      "advanced_limit_mm": 0.1,
+      "tier_required": "advanced",
+      "message": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+      "detector": "analyze_dfm",
+      "rule_id": "DFM-001",
+      "category": "dfm",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+      "description": "Annular ring 0.1mm is below the standard process minimum of 0.125mm, requiring an advanced fab tier.",
+      "components": [],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+      "report_context": {
+        "section": "DFM",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:DFM-001:3c97886a2922"
+    },
+    {
+      "parameter": "annular_ring_via",
+      "actual_mm": 0.1,
+      "class_minimum_mm": 0.125,
+      "ipc_class": 2,
+      "message": "Via annular ring 0.1mm below IPC Class 2 minimum 0.125mm",
+      "detector": "analyze_dfm",
+      "rule_id": "DFM-002",
+      "category": "dfm",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Via annular ring 0.1mm below IPC Class 2 minimum 0.125mm",
+      "description": "Via annular ring 0.1mm does not meet IPC Class 2 minimum of 0.125mm.",
+      "components": [],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Increase via annular ring to at least 0.125mm to meet IPC Class 2 requirements",
+      "report_context": {
+        "section": "DFM",
+        "impact": "compliance",
+        "standard_ref": "IPC-6012 Class 2"
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:DFM-002:9be760a600a7"
+    },
+    {
+      "side": "F.Cu",
+      "total_passives": 19,
+      "majority_angle": 0,
+      "majority_count": 16,
+      "deviator_count": 3,
+      "deviator_refs": [
+        "C9",
+        "C10",
+        "C11"
+      ],
+      "detector": "analyze_orientation_consistency",
+      "rule_id": "OR-001",
+      "category": "assembly",
+      "severity": "info",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "summary": "Orientation: 3 passives on F.Cu deviate from 0 deg majority",
+      "description": "3 of 19 passives on F.Cu are not at the majority 0 deg orientation.",
+      "components": [
+        "C10",
+        "C11",
+        "C9"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Align passive component orientations for consistent pick-and-place.",
+      "report_context": {
+        "section": "Assembly",
+        "impact": "Pick-and-place efficiency",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:OR-001:c10"
+    },
+    {
+      "component": "D1",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.4,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "error",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "D1 is 0.4mm from board edge",
+      "description": "Component D1 on F.Cu is only 0.4mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "D1"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move D1 further from board edge (currently 0.4mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:d1"
+    },
+    {
+      "component": "D3",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.74,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "D3 is 0.74mm from board edge",
+      "description": "Component D3 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "D3"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move D3 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:d3"
+    },
+    {
+      "component": "D5",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.74,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "D5 is 0.74mm from board edge",
+      "description": "Component D5 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "D5"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move D5 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:d5"
+    },
+    {
+      "component": "D6",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.74,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "D6 is 0.74mm from board edge",
+      "description": "Component D6 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "D6"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move D6 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:d6"
+    },
+    {
+      "component": "D7",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.74,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "D7 is 0.74mm from board edge",
+      "description": "Component D7 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "D7"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move D7 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:d7"
+    },
+    {
+      "component": "D8",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.74,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "D8 is 0.74mm from board edge",
+      "description": "Component D8 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "D8"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move D8 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:d8"
+    },
+    {
+      "component": "D9",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.74,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "D9 is 0.74mm from board edge",
+      "description": "Component D9 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "D9"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move D9 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:d9"
+    },
+    {
+      "component": "H2",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.3,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "H2 is 0.3mm from board edge (edge-mount footprint \u2014 by-design at board edge)",
+      "description": "Component H2 on F.Cu is only 0.3mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "H2"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move H2 further from board edge (currently 0.3mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:h2"
+    },
+    {
+      "component": "H4",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.3,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "H4 is 0.3mm from board edge (edge-mount footprint \u2014 by-design at board edge)",
+      "description": "Component H4 on F.Cu is only 0.3mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "H4"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move H4 further from board edge (currently 0.3mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:h4"
+    },
+    {
+      "component": "J1",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.45,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "J1 is 0.45mm from board edge (edge-mount footprint \u2014 by-design at board edge)",
+      "description": "Component J1 on F.Cu is only 0.45mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "J1"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move J1 further from board edge (currently 0.45mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:j1"
+    },
+    {
+      "component": "J2",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.09,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "error",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "J2 is 0.09mm from board edge",
+      "description": "Component J2 on F.Cu is only 0.09mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "J2"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move J2 further from board edge (currently 0.09mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:j2"
+    },
+    {
+      "component": "J4",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.16,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "error",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "J4 is 0.16mm from board edge",
+      "description": "Component J4 on F.Cu is only 0.16mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "J4"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move J4 further from board edge (currently 0.16mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:j4"
+    },
+    {
+      "component": "JP1",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.21,
+      "detector": "analyze_placement",
+      "rule_id": "PM-002",
+      "category": "placement",
+      "severity": "error",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "JP1 is 0.21mm from board edge",
+      "description": "Component JP1 on F.Cu is only 0.21mm from the board edge, risking damage during depaneling or handling.",
+      "components": [
+        "JP1"
+      ],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Move JP1 further from board edge (currently 0.21mm, recommend >= 1.0mm)",
+      "report_context": {
+        "section": "Placement",
+        "impact": "manufacturability",
+        "standard_ref": ""
+      },
+      "stages": [
+        "layout"
+      ],
+      "finding_id": "pcb:PM-002:jp1"
+    },
+    {
+      "total_signal_nets": 69,
+      "nets_with_test_points": 0,
+      "coverage_pct": 0.0,
+      "test_point_count": 0,
+      "detector": "analyze_test_point_coverage",
+      "rule_id": "TE-001",
+      "category": "testability",
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "summary": "Test point coverage: 0/69 nets (0%)",
+      "description": "0 of 69 signal nets have test points (0% coverage).",
+      "components": [],
+      "nets": [],
+      "pins": [],
+      "recommendation": "Add test points to improve ICT/flying probe coverage.",
+      "report_context": {
+        "section": "Testability",
+        "impact": "ICT accessibility",
+        "standard_ref": ""
+      },
+      "stages": [
+        "pre_fab"
+      ],
+      "finding_id": "pcb:TE-001:5a525f60a783"
+    }
+  ],
+  "assessments": [],
+  "trust_summary": {
+    "total_findings": 24,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 23,
+      "heuristic": 1,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 24,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "summary": {
+    "total_findings": 24,
+    "by_severity": {
+      "error": 4,
+      "warning": 9,
+      "info": 11
+    }
+  },
+  "inputs": {
+    "source_files": [
+      "/workspace/staging/examples/floptini/floptini.kicad_pcb"
+    ],
+    "source_hashes": {
+      "/workspace/staging/examples/floptini/floptini.kicad_pcb": "d4b9690577e27a216f18c97450137ad1238ea5882859b22c000e06f8228f630a"
+    },
+    "run_id": "20261219T211257Z-a15520",
+    "config_hash": null,
+    "upstream_artifacts": {}
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "design_intent": {
+    "product_class": "prototype",
+    "ipc_class": 2,
+    "target_market": "hobby",
+    "expected_lifetime_years": 5,
+    "operating_temp_range": [
+      -10,
+      70
+    ],
+    "preferred_passive_size": "0603",
+    "test_coverage_target": 0.85,
+    "approved_manufacturers": [],
+    "confidence": 0.4,
+    "detection_signals": [
+      "controlled impedance net classes present"
+    ],
+    "source": {
+      "ipc_class": "auto",
+      "product_class": "auto",
+      "target_market": "auto",
+      "expected_lifetime_years": "auto",
+      "operating_temp_range": "auto",
+      "preferred_passive_size": "auto",
+      "test_coverage_target": "auto",
+      "approved_manufacturers": "auto"
+    }
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 24,
+      "by_severity": {
+        "error": 4,
+        "warning": 9,
+        "info": 11
+      },
+      "by_category": {
+        "current_capacity": 7,
+        "dfm": 2,
+        "assembly": 1,
+        "placement": 13,
+        "testability": 1
+      },
+      "top_issues": [
+        {
+          "component": "D1",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.4,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "error",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "D1 is 0.4mm from board edge",
+          "description": "Component D1 on F.Cu is only 0.4mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "D1"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move D1 further from board edge (currently 0.4mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:d1"
+        },
+        {
+          "component": "J2",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.09,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "error",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "J2 is 0.09mm from board edge",
+          "description": "Component J2 on F.Cu is only 0.09mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "J2"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move J2 further from board edge (currently 0.09mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:j2"
+        },
+        {
+          "component": "J4",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.16,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "error",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "J4 is 0.16mm from board edge",
+          "description": "Component J4 on F.Cu is only 0.16mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "J4"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move J4 further from board edge (currently 0.16mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:j4"
+        },
+        {
+          "component": "JP1",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.21,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "error",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "JP1 is 0.21mm from board edge",
+          "description": "Component JP1 on F.Cu is only 0.21mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "JP1"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move JP1 further from board edge (currently 0.21mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:jp1"
+        },
+        {
+          "parameter": "annular_ring",
+          "actual_mm": 0.1,
+          "standard_limit_mm": 0.125,
+          "advanced_limit_mm": 0.1,
+          "tier_required": "advanced",
+          "message": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+          "detector": "analyze_dfm",
+          "rule_id": "DFM-001",
+          "category": "dfm",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+          "description": "Annular ring 0.1mm is below the standard process minimum of 0.125mm, requiring an advanced fab tier.",
+          "components": [],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+          "report_context": {
+            "section": "DFM",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:DFM-001:3c97886a2922"
+        },
+        {
+          "parameter": "annular_ring_via",
+          "actual_mm": 0.1,
+          "class_minimum_mm": 0.125,
+          "ipc_class": 2,
+          "message": "Via annular ring 0.1mm below IPC Class 2 minimum 0.125mm",
+          "detector": "analyze_dfm",
+          "rule_id": "DFM-002",
+          "category": "dfm",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "Via annular ring 0.1mm below IPC Class 2 minimum 0.125mm",
+          "description": "Via annular ring 0.1mm does not meet IPC Class 2 minimum of 0.125mm.",
+          "components": [],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Increase via annular ring to at least 0.125mm to meet IPC Class 2 requirements",
+          "report_context": {
+            "section": "DFM",
+            "impact": "compliance",
+            "standard_ref": "IPC-6012 Class 2"
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:DFM-002:9be760a600a7"
+        },
+        {
+          "component": "D3",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.74,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "D3 is 0.74mm from board edge",
+          "description": "Component D3 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "D3"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move D3 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:d3"
+        },
+        {
+          "component": "D5",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.74,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "D5 is 0.74mm from board edge",
+          "description": "Component D5 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "D5"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move D5 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:d5"
+        },
+        {
+          "component": "D6",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.74,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "D6 is 0.74mm from board edge",
+          "description": "Component D6 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "D6"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move D6 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:d6"
+        },
+        {
+          "component": "D7",
+          "layer": "F.Cu",
+          "edge_clearance_mm": 0.74,
+          "detector": "analyze_placement",
+          "rule_id": "PM-002",
+          "category": "placement",
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "summary": "D7 is 0.74mm from board edge",
+          "description": "Component D7 on F.Cu is only 0.74mm from the board edge, risking damage during depaneling or handling.",
+          "components": [
+            "D7"
+          ],
+          "nets": [],
+          "pins": [],
+          "recommendation": "Move D7 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "report_context": {
+            "section": "Placement",
+            "impact": "manufacturability",
+            "standard_ref": ""
+          },
+          "stages": [
+            "layout"
+          ],
+          "finding_id": "pcb:PM-002:d7"
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 13,
+      "by_category": {
+        "dfm": 2,
+        "placement": 10,
+        "testability": 1
+      },
+      "top_issues": [
+        {
+          "rule_id": "PM-002",
+          "severity": "error",
+          "summary": "D1 is 0.4mm from board edge",
+          "recommendation": "Move D1 further from board edge (currently 0.4mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "error",
+          "summary": "J2 is 0.09mm from board edge",
+          "recommendation": "Move J2 further from board edge (currently 0.09mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "error",
+          "summary": "J4 is 0.16mm from board edge",
+          "recommendation": "Move J4 further from board edge (currently 0.16mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "error",
+          "summary": "JP1 is 0.21mm from board edge",
+          "recommendation": "Move JP1 further from board edge (currently 0.21mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "DFM-001",
+          "severity": "warning",
+          "summary": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+          "recommendation": "Annular ring 0.1mm requires advanced process (standard: 0.125mm)",
+          "category": "dfm"
+        },
+        {
+          "rule_id": "DFM-002",
+          "severity": "warning",
+          "summary": "Via annular ring 0.1mm below IPC Class 2 minimum 0.125mm",
+          "recommendation": "Increase via annular ring to at least 0.125mm to meet IPC Class 2 requirements",
+          "category": "dfm"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "warning",
+          "summary": "D3 is 0.74mm from board edge",
+          "recommendation": "Move D3 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "warning",
+          "summary": "D5 is 0.74mm from board edge",
+          "recommendation": "Move D5 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "warning",
+          "summary": "D6 is 0.74mm from board edge",
+          "recommendation": "Move D6 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "warning",
+          "summary": "D7 is 0.74mm from board edge",
+          "recommendation": "Move D7 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "warning",
+          "summary": "D8 is 0.74mm from board edge",
+          "recommendation": "Move D8 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "PM-002",
+          "severity": "warning",
+          "summary": "D9 is 0.74mm from board edge",
+          "recommendation": "Move D9 further from board edge (currently 0.74mm, recommend >= 1.0mm)",
+          "category": "placement"
+        },
+        {
+          "rule_id": "TE-001",
+          "severity": "warning",
+          "summary": "Test point coverage: 0/69 nets (0%)",
+          "recommendation": "Add test points to improve ICT/flying probe coverage.",
+          "category": "testability"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "moderate",
+      "blocker_count": 4,
+      "warning_count": 9,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "needs_work",
+        "pre_fab": "needs_review",
+        "bring_up": "pass"
+      },
+      "one_liner": "4 errors, 9 warnings across 3 categories. Layout stage has blockers."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261219T211257Z-a15520"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "/workspace/staging/examples/openevse/verification/pcb/reports/kicad_happy/v6_6layer/kh_schematic.json",
+      "/workspace/staging/examples/openevse/verification/pcb/reports/kicad_happy/v6_6layer/kh_pcb.json"
+    ],
+    "source_hashes": {
+      "/workspace/staging/examples/openevse/verification/pcb/reports/kicad_happy/v6_6layer/kh_schematic.json": "0c00452dae463a05dae0952f1e6c3293b4d511cbf291d7f0c62a6a3ccdd124ce",
+      "/workspace/staging/examples/openevse/verification/pcb/reports/kicad_happy/v6_6layer/kh_pcb.json": "3987352f6e0963ba7273b9ed204fb40ca8683cc72c525dced563a3a2e7f4c1d4"
+    },
+    "run_id": "20261219T211312Z-7ff824",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "/workspace/staging/examples/openevse/verification/pcb/reports/kicad_happy/v6_6layer/kh_schematic.json",
+        "sha256": "0c00452dae463a05dae0952f1e6c3293b4d511cbf291d7f0c62a6a3ccdd124ce",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211312Z-7ff824"
+      },
+      "pcb": {
+        "path": "/workspace/staging/examples/openevse/verification/pcb/reports/kicad_happy/v6_6layer/kh_pcb.json",
+        "sha256": "3987352f6e0963ba7273b9ed204fb40ca8683cc72c525dced563a3a2e7f4c1d4",
+        "schema_version": "1.4.0",
+        "run_id": "20261219T211312Z-7ff824"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "elapsed_s": 0.017,
+  "summary": {
+    "total_findings": 2,
+    "by_severity": {
+      "error": 0,
+      "warning": 1,
+      "info": 1
+    }
+  },
+  "findings": [
+    {
+      "detector": "check_cross_validation",
+      "rule_id": "XV-001",
+      "category": "design_sync",
+      "summary": "7 component(s) in schematic but not PCB",
+      "description": "Missing from PCB: C9, DC_RELAY0, FTDI0, GFCI_CT0, I2C0, PILOT0, TVS0.",
+      "components": [
+        "C9",
+        "DC_RELAY0",
+        "FTDI0",
+        "GFCI_CT0",
+        "I2C0",
+        "PILOT0",
+        "TVS0"
+      ],
+      "nets": [],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "recommendation": "Update PCB from schematic (Tools > Update PCB from Schematic).",
+      "report_context": {
+        "section": "Design Sync",
+        "impact": "Missing components on manufactured board",
+        "standard_ref": ""
+      },
+      "finding_id": "cross_analysis:XV-001:c9",
+      "stages": [
+        "pre_fab"
+      ]
+    },
+    {
+      "detector": "check_cross_validation",
+      "rule_id": "XV-001",
+      "category": "design_sync",
+      "summary": "7 component(s) in PCB but not schematic",
+      "description": "Extra in PCB: @HOLE0, @HOLE1, DC_RELAY, FTDI, I2C, PILOT, TVS.",
+      "components": [
+        "@HOLE0",
+        "@HOLE1",
+        "DC_RELAY",
+        "FTDI",
+        "I2C",
+        "PILOT",
+        "TVS"
+      ],
+      "nets": [],
+      "pins": [],
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "recommendation": "Verify these are intentional (mounting holes, test points, fiducials).",
+      "report_context": {
+        "section": "Design Sync",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "finding_id": "cross_analysis:XV-001:hole0",
+      "stages": [
+        "pre_fab"
+      ]
+    }
+  ],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 2,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 2,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 118,
+      "findings": 2
+    },
+    {
+      "check": "NR-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "TW-001",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": false,
+      "reason_skipped": "no connectivity_graph in PCB analysis (--full required)",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": false,
+      "reason_skipped": "no vias in PCB analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no PCB track segments present",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 2,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 2,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 2,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 2,
+      "by_severity": {
+        "error": 0,
+        "warning": 1,
+        "info": 1
+      },
+      "by_category": {
+        "design_sync": 2
+      },
+      "top_issues": [
+        {
+          "detector": "check_cross_validation",
+          "rule_id": "XV-001",
+          "category": "design_sync",
+          "summary": "7 component(s) in schematic but not PCB",
+          "description": "Missing from PCB: C9, DC_RELAY0, FTDI0, GFCI_CT0, I2C0, PILOT0, TVS0.",
+          "components": [
+            "C9",
+            "DC_RELAY0",
+            "FTDI0",
+            "GFCI_CT0",
+            "I2C0",
+            "PILOT0",
+            "TVS0"
+          ],
+          "nets": [],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "recommendation": "Update PCB from schematic (Tools > Update PCB from Schematic).",
+          "report_context": {
+            "section": "Design Sync",
+            "impact": "Missing components on manufactured board",
+            "standard_ref": ""
+          },
+          "finding_id": "cross_analysis:XV-001:c9",
+          "stages": [
+            "pre_fab"
+          ]
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 1,
+      "by_category": {
+        "design_sync": 1
+      },
+      "top_issues": [
+        {
+          "rule_id": "XV-001",
+          "severity": "warning",
+          "summary": "7 component(s) in schematic but not PCB",
+          "recommendation": "Update PCB from schematic (Tools > Update PCB from Schematic).",
+          "category": "design_sync"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "low",
+      "blocker_count": 0,
+      "warning_count": 1,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "pass",
+        "pre_fab": "needs_review",
+        "bring_up": "pass"
+      },
+      "one_liner": "1 warning across 1 category."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261219T211312Z-7ff824"
+  }
+}

@@ -1,0 +1,3621 @@
+{
+  "schema": "kicad-verify/verification-report@2",
+  "tool": "kicad-verify",
+  "project": "apfaudio",
+  "mode": "fast",
+  "time": "2026-12-19T21:13:43+00:00",
+  "overall": "WARN",
+  "tools": {
+    "python": "3.11.14",
+    "kicad-cli": "unavailable",
+    "kicad-verify": "0.6.0"
+  },
+  "results": [
+    {
+      "check": "KH-DFM-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy DFM-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "pcb:DFM-001:3c97886a2922",
+          "text": "Annular ring 0.1mm requires advanced process (standard: 0.125mm) (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-DFM-002",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy DFM-002: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "pcb:DFM-002:9be760a600a7",
+          "text": "Via annular ring 0.1mm below IPC Class 2 minimum 0.125mm (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-DS-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy DS-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "schematic:DS-001:9820bbea68d9",
+          "text": "No datasheets directory found and no BOM parts have MPNs. Review is a consistency check only — manufacturer specs cannot be verified. (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-FD-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy FD-001: 2 findings",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "pcb:FD-001:1c9522e67a39",
+          "text": "No fiducials on B.Cu (25 SMD components) (finest pad dim 0.20mm — BGA/fine-pitch QFN present) (deterministic)"
+        },
+        {
+          "key": "pcb:FD-001:f32dd5d7ffe1",
+          "text": "No fiducials on F.Cu (116 SMD components) (finest pad dim 0.25mm — BGA/fine-pitch QFN present) (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-NT-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy NT-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "schematic:NT-001:pwr05",
+          "text": "Single-pin net: +5V only connects to #PWR05.1 (+5V) (power_in) (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-PM-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy PM-001: 44 findings",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "pcb:PM-001:c28",
+          "text": "Courtyard overlap between C28 and U10 (0.359mm²) [C28, U10] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:c4",
+          "text": "Courtyard overlap between C4 and C5 (0.02mm²) [C4, C5] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d10",
+          "text": "Courtyard overlap between D9 and D10 (0.048mm²) [D10, D9] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d10#1",
+          "text": "Courtyard overlap between J8 and D10 (0.061mm²) [D10, J8] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d11",
+          "text": "Courtyard overlap between D11 and D12 (0.048mm²) [D11, D12] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d11#1",
+          "text": "Courtyard overlap between D11 and J8 (0.006mm²) [D11, J8] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d12",
+          "text": "Courtyard overlap between J9 and D12 (0.115mm²) [D12, J9] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d13",
+          "text": "Courtyard overlap between D14 and D13 (0.046mm²) [D13, D14] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d13#1",
+          "text": "Courtyard overlap between J9 and D13 (0.048mm²) [D13, J9] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d14",
+          "text": "Courtyard overlap between J10 and D14 (0.074mm²) [D14, J10] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d15",
+          "text": "Courtyard overlap between D15 and D16 (0.047mm²) [D15, D16] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d15#1",
+          "text": "Courtyard overlap between J10 and D15 (0.089mm²) [D15, J10] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d16",
+          "text": "Courtyard overlap between D16 and J11 (0.035mm²) [D16, J11] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d17",
+          "text": "Courtyard overlap between D17 and J11 (0.318mm²) [D17, J11] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d17#1",
+          "text": "Courtyard overlap between D18 and D17 (0.046mm²) [D17, D18] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d2",
+          "text": "Courtyard overlap between D2 and L2 (0.016mm²) [D2, L2] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d3",
+          "text": "Courtyard overlap between D3 and J4 (0.033mm²) [D3, J4] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d3#1",
+          "text": "Courtyard overlap between D4 and D3 (0.048mm²) [D3, D4] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d4",
+          "text": "Courtyard overlap between J5 and D4 (0.087mm²) [D4, J5] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d5",
+          "text": "Courtyard overlap between D5 and D6 (0.048mm²) [D5, D6] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d5#1",
+          "text": "Courtyard overlap between D5 and J5 (0.074mm²) [D5, J5] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d6",
+          "text": "Courtyard overlap between D6 and J6 (0.048mm²) [D6, J6] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d7",
+          "text": "Courtyard overlap between D7 and D8 (0.046mm²) [D7, D8] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d7#1",
+          "text": "Courtyard overlap between D7 and J6 (0.02mm²) [D7, J6] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d8",
+          "text": "Courtyard overlap between D8 and J7 (0.102mm²) [D8, J7] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:d9",
+          "text": "Courtyard overlap between D9 and J7 (0.061mm²) [D9, J7] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:f2",
+          "text": "Courtyard overlap between F2 and J11 (0.017mm²) [F2, J11] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:f2#1",
+          "text": "Courtyard overlap between J1 and F2 (0.186mm²) [F2, J1] [DNP: J1] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:f3",
+          "text": "Courtyard overlap between J1 and F3 (0.232mm²) [F3, J1] [DNP: J1] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j1",
+          "text": "Courtyard overlap between J1 and L1 (0.196mm²) [J1, L1] [DNP: J1] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j1#1",
+          "text": "Courtyard overlap between J1 and L2 (0.196mm²) [J1, L2] [DNP: J1] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j10",
+          "text": "Courtyard overlap between RN11 and J10 (0.302mm²) [J10, RN11] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j11",
+          "text": "Courtyard overlap between L1 and J11 (0.149mm²) [J11, L1] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j11#1",
+          "text": "Courtyard overlap between L2 and J11 (0.149mm²) [J11, L2] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j11#2",
+          "text": "Courtyard overlap between RN11 and J11 (0.227mm²) [J11, RN11] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j2",
+          "text": "Courtyard overlap between R2 and J2 (0.365mm²) [J2, R2] [DNP: J2] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j2#1",
+          "text": "Courtyard overlap between U5 and J2 (1.774mm²) [J2, U5] [DNP: J2] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j4",
+          "text": "Courtyard overlap between RN8 and J4 (0.228mm²) [J4, RN8] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j5",
+          "text": "Courtyard overlap between J5 and RN8 (0.3mm²) [J5, RN8] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j6",
+          "text": "Courtyard overlap between RN9 and J6 (0.335mm²) [J6, RN9] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j7",
+          "text": "Courtyard overlap between RN9 and J7 (0.193mm²) [J7, RN9] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j8",
+          "text": "Courtyard overlap between RN10 and J8 (0.19mm²) [J8, RN10] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:j9",
+          "text": "Courtyard overlap between RN10 and J9 (0.338mm²) [J9, RN10] (deterministic)"
+        },
+        {
+          "key": "pcb:PM-001:r34",
+          "text": "Courtyard overlap between U1 and R34 (0.009mm²) [R34, U1] (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-PM-002",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy PM-002: 20 findings",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "pcb:PM-002:c7",
+          "text": "C7 is 0.12mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d11",
+          "text": "D11 is 0.08mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d12",
+          "text": "D12 is 0.08mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d15",
+          "text": "D15 is 0.13mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d18",
+          "text": "D18 is 0.0mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d3",
+          "text": "D3 is 0.12mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d4",
+          "text": "D4 is 0.12mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d5",
+          "text": "D5 is 0.13mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d7",
+          "text": "D7 is 0.13mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:d9",
+          "text": "D9 is 0.12mm from board edge (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j1",
+          "text": "J1 courtyard overhangs board edge by 0.07mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j10",
+          "text": "J10 courtyard overhangs board edge by 4.03mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j11",
+          "text": "J11 courtyard overhangs board edge by 4.03mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j2",
+          "text": "J2 courtyard overhangs board edge by 0.06mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j4",
+          "text": "J4 courtyard overhangs board edge by 4.03mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j5",
+          "text": "J5 courtyard overhangs board edge by 4.03mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j6",
+          "text": "J6 courtyard overhangs board edge by 4.03mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j7",
+          "text": "J7 courtyard overhangs board edge by 4.03mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j8",
+          "text": "J8 courtyard overhangs board edge by 4.03mm (deterministic)"
+        },
+        {
+          "key": "pcb:PM-002:j9",
+          "text": "J9 courtyard overhangs board edge by 4.03mm (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-PU-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy PU-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "schematic:validation_findings-58335a2d1c9e",
+          "text": "U7 pin CMOD (__unnamed_27) missing pull-up resistor (heuristic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-RS-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy RS-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "matic:RS-001:/04b0c562-7287-43d3-9594-fcf167d8f492/+3v0_aref",
+          "text": "/04b0c562-7287-43d3-9594-fcf167d8f492/+3V0_AREF has no declared source (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-SS-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy SS-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "schematic:SS-001:c1",
+          "text": "Sourcing blocker: BOM has <50% MPN coverage (0/40 unique parts). Board is not pre-fab ready. [C1, C10, C11, C12, C13, C14] (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-TE-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy TE-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "pcb:TE-001:01861ccf4723",
+          "text": "Test point coverage: 0/143 nets (0%) (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-TV-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy TV-001: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "pcb:TV-001:u7",
+          "text": "Thermal vias: U7 insufficient (1/5 min) (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "KH-XV-002",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: kicad-happy XV-002: 1 finding",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "cross_analysis:XV-002:r43",
+          "text": "R43: value mismatch — \"X.X\" vs \"402K\" (deterministic)"
+        }
+      ]
+    },
+    {
+      "check": "PCB-FOOT-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: no approved-footprint list; 29 footprints awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "33179aad6f",
+          "text": "AudioJacksFixed:pj324m"
+        },
+        {
+          "key": "91ab2cdc51",
+          "text": "Capacitor_SMD:C_0402_1005Metric"
+        },
+        {
+          "key": "cc20d25198",
+          "text": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "key": "c061a66c5a",
+          "text": "Capacitor_SMD:C_0805_2012Metric"
+        },
+        {
+          "key": "6fab6ef178",
+          "text": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "key": "debcc63b01",
+          "text": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Horizontal"
+        },
+        {
+          "key": "90049d7e2d",
+          "text": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal"
+        },
+        {
+          "key": "8f07935cf8",
+          "text": "Diode_SMD:D_SOD-123F"
+        },
+        {
+          "key": "502f483e8e",
+          "text": "Fuse:Fuse_0805_2012Metric"
+        },
+        {
+          "key": "f1e7b84048",
+          "text": "Inductor_SMD:L_0603_1608Metric"
+        },
+        {
+          "key": "85b7e023db",
+          "text": "LED_SMD:LED_0402_1005Metric"
+        },
+        {
+          "key": "41f6666a67",
+          "text": "LLP1006-2M:VISHAY-LLP1006-2M"
+        },
+        {
+          "key": "b110767706",
+          "text": "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+        },
+        {
+          "key": "e9ee57f903",
+          "text": "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm"
+        },
+        {
+          "key": "ab1cc4faa3",
+          "text": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias"
+        },
+        {
+          "key": "cf305448d9",
+          "text": "Package_SO:SO-4_4.4x3.6mm_P2.54mm"
+        },
+        {
+          "key": "a73dab0032",
+          "text": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+        },
+        {
+          "key": "d46d7f8c6b",
+          "text": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+        },
+        {
+          "key": "25c1a5437e",
+          "text": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
+        },
+        {
+          "key": "a9e216f7f3",
+          "text": "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm"
+        },
+        {
+          "key": "76bc680f2a",
+          "text": "Package_TO_SOT_SMD:SOT-23"
+        },
+        {
+          "key": "c8d7759d07",
+          "text": "Package_TO_SOT_SMD:SOT-23-6"
+        },
+        {
+          "key": "ff252d832a",
+          "text": "Package_TO_SOT_SMD:SOT-89-3"
+        },
+        {
+          "key": "c2602c6cad",
+          "text": "Resistor_SMD:R_0402_1005Metric"
+        },
+        {
+          "key": "f202954afd",
+          "text": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "key": "1eff84e2ee",
+          "text": "Resistor_SMD:R_Array_Convex_4x0402"
+        },
+        {
+          "key": "49febf3f8a",
+          "text": "Symbol:OSHW-Symbol_6.7x6mm_SilkScreen"
+        },
+        {
+          "key": "b65dec3624",
+          "text": "Symbol:WEEE-Logo_5.6x8mm_SilkScreen"
+        },
+        {
+          "key": "130f40a065",
+          "text": "ffc-ctxj:FFC_0.5-14P_CTXJ-H2.0_1"
+        }
+      ],
+      "coverage": {
+        "scope": "footprints",
+        "total": 29,
+        "checked": 0,
+        "unchecked": [
+          {
+            "key": "33179aad6f",
+            "text": "AudioJacksFixed:pj324m: not approved yet"
+          },
+          {
+            "key": "91ab2cdc51",
+            "text": "Capacitor_SMD:C_0402_1005Metric: not approved yet"
+          },
+          {
+            "key": "cc20d25198",
+            "text": "Capacitor_SMD:C_0603_1608Metric: not approved yet"
+          },
+          {
+            "key": "c061a66c5a",
+            "text": "Capacitor_SMD:C_0805_2012Metric: not approved yet"
+          },
+          {
+            "key": "6fab6ef178",
+            "text": "Capacitor_SMD:C_1206_3216Metric: not approved yet"
+          },
+          {
+            "key": "debcc63b01",
+            "text": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Horizontal: not approved yet"
+          },
+          {
+            "key": "90049d7e2d",
+            "text": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal: not approved yet"
+          },
+          {
+            "key": "8f07935cf8",
+            "text": "Diode_SMD:D_SOD-123F: not approved yet"
+          },
+          {
+            "key": "502f483e8e",
+            "text": "Fuse:Fuse_0805_2012Metric: not approved yet"
+          },
+          {
+            "key": "f1e7b84048",
+            "text": "Inductor_SMD:L_0603_1608Metric: not approved yet"
+          },
+          {
+            "key": "85b7e023db",
+            "text": "LED_SMD:LED_0402_1005Metric: not approved yet"
+          },
+          {
+            "key": "41f6666a67",
+            "text": "LLP1006-2M:VISHAY-LLP1006-2M: not approved yet"
+          },
+          {
+            "key": "b110767706",
+            "text": "MountingHole:MountingHole_2.2mm_M2_Pad_Via: not approved yet"
+          },
+          {
+            "key": "e9ee57f903",
+            "text": "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm: not approved yet"
+          },
+          {
+            "key": "ab1cc4faa3",
+            "text": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias: not approved yet"
+          },
+          {
+            "key": "cf305448d9",
+            "text": "Package_SO:SO-4_4.4x3.6mm_P2.54mm: not approved yet"
+          },
+          {
+            "key": "a73dab0032",
+            "text": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm: not approved yet"
+          },
+          {
+            "key": "d46d7f8c6b",
+            "text": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm: not approved yet"
+          },
+          {
+            "key": "25c1a5437e",
+            "text": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm: not approved yet"
+          },
+          {
+            "key": "a9e216f7f3",
+            "text": "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm: not approved yet"
+          },
+          {
+            "key": "76bc680f2a",
+            "text": "Package_TO_SOT_SMD:SOT-23: not approved yet"
+          },
+          {
+            "key": "c8d7759d07",
+            "text": "Package_TO_SOT_SMD:SOT-23-6: not approved yet"
+          },
+          {
+            "key": "ff252d832a",
+            "text": "Package_TO_SOT_SMD:SOT-89-3: not approved yet"
+          },
+          {
+            "key": "c2602c6cad",
+            "text": "Resistor_SMD:R_0402_1005Metric: not approved yet"
+          },
+          {
+            "key": "f202954afd",
+            "text": "Resistor_SMD:R_0603_1608Metric: not approved yet"
+          },
+          {
+            "key": "1eff84e2ee",
+            "text": "Resistor_SMD:R_Array_Convex_4x0402: not approved yet"
+          },
+          {
+            "key": "49febf3f8a",
+            "text": "Symbol:OSHW-Symbol_6.7x6mm_SilkScreen: not approved yet"
+          },
+          {
+            "key": "b65dec3624",
+            "text": "Symbol:WEEE-Logo_5.6x8mm_SilkScreen: not approved yet"
+          },
+          {
+            "key": "130f40a065",
+            "text": "ffc-ctxj:FFC_0.5-14P_CTXJ-H2.0_1: not approved yet"
+          }
+        ]
+      },
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-MODEL-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: 9 footprints without a 3D model (missing from the board STEP, so enclosure fit cannot be checked for them)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "01b497c860",
+          "text": "D33 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        },
+        {
+          "key": "344ba63043",
+          "text": "D27 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        },
+        {
+          "key": "8757208d16",
+          "text": "D34 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        },
+        {
+          "key": "4d3b2e840c",
+          "text": "D30 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        },
+        {
+          "key": "72ab9019e3",
+          "text": "D29 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        },
+        {
+          "key": "521bb81c7e",
+          "text": "D28 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        },
+        {
+          "key": "63a2b77712",
+          "text": "J3 (ffc-ctxj:FFC_0.5-14P_CTXJ-H2.0_1)"
+        },
+        {
+          "key": "8270591765",
+          "text": "D31 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        },
+        {
+          "key": "ef1294f97a",
+          "text": "D32 (LLP1006-2M:VISHAY-LLP1006-2M)"
+        }
+      ],
+      "coverage": {
+        "scope": "footprints",
+        "total": 155,
+        "checked": 155,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-PINMAP-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: 1 symbol-pin/footprint-pad mismatch",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "59e905c4c9",
+          "text": "U5: footprint pads 6 have no symbol pin (wrong footprint or pin numbering?)"
+        }
+      ],
+      "coverage": {
+        "scope": "symbol pins",
+        "total": 568,
+        "checked": 568,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "CIR-BJT-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 transistor base-drive problems",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_sch"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "NPN transistors",
+        "total": 0,
+        "checked": 0,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "CIR-FLOAT-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 enable/reset pins floating",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_sch"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "enable/reset/boot pins",
+        "total": 1,
+        "checked": 1,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "CIR-LED-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 LED current problems (0 LEDs computed)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_sch"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "LEDs",
+        "total": 24,
+        "checked": 0,
+        "unchecked": [
+          {
+            "key": "14f3290164",
+            "text": "D27: pins not named A/K"
+          },
+          {
+            "key": "0ccfb8117c",
+            "text": "D29: pins not named A/K"
+          },
+          {
+            "key": "e08a3f65bc",
+            "text": "D28: pins not named A/K"
+          },
+          {
+            "key": "5e40006bc6",
+            "text": "D30: pins not named A/K"
+          },
+          {
+            "key": "bdfc44296b",
+            "text": "D31: pins not named A/K"
+          },
+          {
+            "key": "553a5d47f4",
+            "text": "D33: pins not named A/K"
+          },
+          {
+            "key": "c2a6659fbf",
+            "text": "D32: pins not named A/K"
+          },
+          {
+            "key": "3128c9cd48",
+            "text": "D34: pins not named A/K"
+          },
+          {
+            "key": "c38fd7973a",
+            "text": "D3: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "91f0062a22",
+            "text": "D4: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "3c3f6926cf",
+            "text": "D5: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "5324586d5f",
+            "text": "D6: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "061f67db77",
+            "text": "D7: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "70f0406821",
+            "text": "D8: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "7c0537489b",
+            "text": "D9: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "c1fbe99d83",
+            "text": "D10: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "a769ee4949",
+            "text": "D11: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "6d98f588fc",
+            "text": "D12: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "1a155fd537",
+            "text": "D13: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "503617302a",
+            "text": "D14: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "592e2f1bd9",
+            "text": "D15: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "cd7bef7eab",
+            "text": "D16: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "0a81d8a1d5",
+            "text": "D17: current not computable (drive level or resistor value unknown)"
+          },
+          {
+            "key": "fc3f52d2fb",
+            "text": "D18: current not computable (drive level or resistor value unknown)"
+          }
+        ]
+      }
+    },
+    {
+      "check": "CIR-POL-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 polarity errors",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_sch"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "polarized parts",
+        "total": 27,
+        "checked": 0,
+        "unchecked": [
+          {
+            "key": "5dd480f0ef",
+            "text": "D27 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "ac1c540670",
+            "text": "D29 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "feb57cb764",
+            "text": "D28 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "8b6dce32a8",
+            "text": "D30 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "b78992c2de",
+            "text": "D31 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "2df59668da",
+            "text": "D33 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "939382959a",
+            "text": "D32 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "43a8e6e4d6",
+            "text": "D34 (VBUS05L1): pins not named A/K"
+          },
+          {
+            "key": "84809dd1f8",
+            "text": "C28 (22.0uF): voltage of VDD / GND unknown"
+          },
+          {
+            "key": "c3e8f9c1a5",
+            "text": "D3 (LED 0402 GREEN): voltage of Net-(D3-A) / Net-(D3-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "bb8ed12347",
+            "text": "D4 (LED 0402 RED): voltage of Net-(D4-A) / Net-(D4-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "158f49f54f",
+            "text": "D5 (LED 0402 GREEN): voltage of Net-(D5-A) / Net-(D5-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "2deb52b047",
+            "text": "D6 (LED 0402 RED): voltage of Net-(D6-A) / Net-(D6-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "6c49e9ef8c",
+            "text": "D7 (LED 0402 GREEN): voltage of Net-(D7-A) / Net-(D7-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "7a62d5e3f9",
+            "text": "D8 (LED 0402 RED): voltage of Net-(D8-A) / Net-(D8-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "d9215a7b27",
+            "text": "D9 (LED 0402 GREEN): voltage of Net-(D9-A) / Net-(D9-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "684d3cd522",
+            "text": "D10 (LED 0402 RED): voltage of Net-(D10-A) / Net-(D10-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "a19792239d",
+            "text": "D11 (LED 0402 GREEN): voltage of Net-(D11-A) / Net-(D11-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "46298a40b3",
+            "text": "D12 (LED 0402 RED): voltage of Net-(D12-A) / Net-(D12-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "a68f80bd1c",
+            "text": "D13 (LED 0402 GREEN): voltage of Net-(D13-A) / Net-(D13-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "e2a4e2c75c",
+            "text": "D14 (LED 0402 RED): voltage of Net-(D14-A) / Net-(D14-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "899902c840",
+            "text": "D15 (LED 0402 GREEN): voltage of Net-(D15-A) / Net-(D15-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "9387161e37",
+            "text": "D16 (LED 0402 RED): voltage of Net-(D16-A) / Net-(D16-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "fd02fda84a",
+            "text": "D17 (LED 0402 GREEN): voltage of Net-(D17-A) / Net-(D17-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "78002fae79",
+            "text": "D18 (LED 0402 RED): voltage of Net-(D18-A) / Net-(D18-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "23877b23b9",
+            "text": "D1 (Nexperia PMEG6010CEH,115): voltage of Net-(D1-A) / Net-(D1-K) unknown (name the rail or set net_voltages)"
+          },
+          {
+            "key": "9e87d07298",
+            "text": "D2 (Nexperia PMEG6010CEH,115): voltage of Net-(D2-A) / Net-(D2-K) unknown (name the rail or set net_voltages)"
+          }
+        ]
+      }
+    },
+    {
+      "check": "CIR-REG-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 fixed-regulator output/input mismatches (0 regulators recognised)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_sch"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "fixed regulators recognised",
+        "total": 0,
+        "checked": 0,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "GEN-INTENT-001",
+      "status": "PASS",
+      "detail": "0/7 intent fields declared (intent b797c430afcc)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/verification/pcb/design_intent.md"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "design intent fields",
+        "total": 7,
+        "checked": 0,
+        "unchecked": [
+          {
+            "key": "ef859aaf09",
+            "text": "Purpose of the board: not declared"
+          },
+          {
+            "key": "60184613e8",
+            "text": "Supply input (voltage range, source, max current): not declared"
+          },
+          {
+            "key": "29596af372",
+            "text": "Loads and their currents (motors, relays, LEDs, radios): not declared"
+          },
+          {
+            "key": "ea3f023e3f",
+            "text": "External connectors and what plugs into them: not declared"
+          },
+          {
+            "key": "12846764d4",
+            "text": "Environment (temperature, humidity, mains, battery, enclosure): not declared"
+          },
+          {
+            "key": "d4370daa2f",
+            "text": "Target fab/assembly house and process: not declared"
+          },
+          {
+            "key": "5b3c34c2df",
+            "text": "Decisions that look wrong but are intentional: not declared"
+          }
+        ]
+      }
+    },
+    {
+      "check": "KH-ENGINE",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: kicad-happy v2.3.1 ran (schematic, pcb, cross), 212 findings (76 gated)",
+      "evidence": [],
+      "violations": []
+    },
+    {
+      "check": "PCB-KEEPOUT-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 items inside the mounting-hole keep-out (washer/screw head)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "mounting holes",
+        "total": 2,
+        "checked": 2,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-PADNET-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 pads without a net (fine only if the pin is NC)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "electrical pads",
+        "total": 596,
+        "checked": 596,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-PARITY-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 schematic/PCB differences",
+      "evidence": [],
+      "violations": [],
+      "coverage": {
+        "scope": "schematic components",
+        "total": 151,
+        "checked": 151,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-WIDTH-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 power tracks too narrow for its current or limit; 3 nets with thin tracks and no declared current",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "routed power nets",
+        "total": 4,
+        "checked": 1,
+        "unchecked": [
+          {
+            "key": "8b2d6b205f",
+            "text": "+3.3VA: tracks down to 0.1524 mm (thin tracks reach R43.2, RN7.8); declare the net's current in params.net_currents to check them against IPC-2221"
+          },
+          {
+            "key": "21f43d94bf",
+            "text": "GND: tracks down to 0.152 mm (thin tracks reach C10.2, C12.2, C14.2, D27.1, D28.1, D29.1, D30.1, D31.1 and 25 more); declare the net's current in params.net_currents to check them against IPC-2221"
+          },
+          {
+            "key": "bc292e1065",
+            "text": "VDD: tracks down to 0.152 mm (thin tracks reach C29.1, C3.1, R11.2, R29.2, R3.2, R5.2, R8.2, RN9.1 and 7 more); declare the net's current in params.net_currents to check them against IPC-2221"
+          }
+        ]
+      }
+    },
+    {
+      "check": "FAB-BOM-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no BOM",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "export the BOM (or set params.fab.bom)"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "FAB-CPL-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no CPL",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "export the placement file (or set params.fab.cpl)"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "FAB-DFM-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "choose the target fab: params.fab.profile"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "FAB-DRILL-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no drill files",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "export the drill files"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "FAB-RULES-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "choose the target fab: params.fab.profile"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "ISO-SEP-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no isolation barriers declared (params.isolation.barriers)",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "declare each barrier with its required distance and source, or exclude the requirement with a reason (e.g. no hazardous voltage on the board)"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-HOLE-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no expected mounting holes (params.mounting_holes)",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "set params.mounting_holes from the enclosure drawing"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-PINS-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no critical pins listed in verification/pcb/pins.yaml",
+      "evidence": [
+        "/workspace/staging/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "copy the critical pins of each IC/connector from its datasheet into pins.yaml"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    }
+  ],
+  "status": "dev",
+  "design_hash": "7c0c8ac2c68537d1030df73a8949f084dcb22edcedf2ce8468ce200e4967619b",
+  "requirements_hash": "df90ff76571b7ea8fbed55f129cf2fa89643aaf61a4a884e8acec10ec0ccec11",
+  "human_pending": [
+    "HUM-FIT-001",
+    "HUM-POL-001",
+    "HUM-CPL-001",
+    "HUM-PROTO-001"
+  ],
+  "verification": {
+    "requirements": [
+      {
+        "id": "PCB-ERC-001",
+        "text": "ERC has no errors; warnings fixed or waived one by one",
+        "method": "auto",
+        "source": {
+          "kind": "tool",
+          "ref": "KiCad electrical rules check (kicad-cli sch erc --severity-all)"
+        },
+        "verified_by": [
+          "PCB-ERC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Wrong symbol pinout vs the datasheet; component values; function",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "verifier runs only in full mode",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DRC-001",
+        "text": "DRC has no errors against the board design rules",
+        "method": "auto",
+        "source": {
+          "kind": "tool",
+          "ref": "KiCad design rules check (kicad-cli pcb drc --severity-all --refill-zones)"
+        },
+        "verified_by": [
+          "PCB-DRC-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Whether those rules are the right ones for the fab or the application (FAB-RULES-001 checks the fab side; mains isolation is a project requirement); signal integrity; thermal",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "verifier runs only in full mode",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-HYGIENE-001",
+        "text": "Symbols and footprints match their installed libraries and wires end on the grid (advisory)",
+        "method": "auto",
+        "source": {
+          "kind": "tool",
+          "ref": "KiCad ERC/DRC library and grid checks; they depend on the library tables of the machine that runs them, not on the design that is built"
+        },
+        "verified_by": [
+          "PCB-HYGIENE-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "none",
+        "limits": "Depends on the libraries installed where the check runs (a CI without the project's libraries reports every part); the design is checked on its embedded copies by PCB-ERC-001 and PCB-DRC-001",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "verifier runs only in full mode",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-CONN-001",
+        "text": "Every schematic connection is routed",
+        "method": "auto",
+        "source": {
+          "kind": "tool",
+          "ref": "KiCad DRC unconnected items"
+        },
+        "verified_by": [
+          "PCB-CONN-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Whether the netlist is the intended one",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "verifier runs only in full mode",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-PARITY-001",
+        "text": "Schematic and PCB have the same parts, values, footprints and net per pin",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Board built from the reviewed schematic (KiCad 'Update PCB from Schematic' parity)"
+        },
+        "verified_by": [
+          "PCB-PARITY-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "dev",
+        "limits": "Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 schematic/PCB differences",
+        "coverage": {
+          "scope": "schematic components",
+          "total": 151,
+          "checked": 151,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-PARITY-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 schematic/PCB differences",
+            "artifacts": []
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-PINMAP-001",
+        "text": "Every symbol pin has a pad in its footprint and no electrical pad is left without a pin",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Footprint pad renumbered: symbol pin silently without a pad (seeded bank, pinmap_pad_renumbered)"
+        },
+        "verified_by": [
+          "PCB-PINMAP-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "dev",
+        "limits": "A pin number that exists in both but means something else (MOD-PINOUT-001)",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "eurorack-pmod-pcb: 1 symbol-pin/footprint-pad mismatch",
+        "coverage": {
+          "scope": "symbol pins",
+          "total": 568,
+          "checked": 568,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-PINMAP-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "eurorack-pmod-pcb: 1 symbol-pin/footprint-pad mismatch",
+            "artifacts": []
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-PINMAP-001",
+            "key": "59e905c4c9",
+            "text": "U5: footprint pads 6 have no symbol pin (wrong footprint or pin numbering?)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-FOOT-001",
+        "text": "Only approved footprints (each checked against its datasheet)",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Footprint approval list, verification/pcb/approved_footprints.txt"
+        },
+        "verified_by": [
+          "PCB-FOOT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Whether the approved list itself is right; approve each entry against the datasheet",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no approved-footprint list; 29 footprints awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
+        "coverage": {
+          "scope": "footprints",
+          "total": 29,
+          "checked": 0,
+          "unchecked": [
+            {
+              "key": "33179aad6f",
+              "text": "AudioJacksFixed:pj324m: not approved yet"
+            },
+            {
+              "key": "91ab2cdc51",
+              "text": "Capacitor_SMD:C_0402_1005Metric: not approved yet"
+            },
+            {
+              "key": "cc20d25198",
+              "text": "Capacitor_SMD:C_0603_1608Metric: not approved yet"
+            },
+            {
+              "key": "c061a66c5a",
+              "text": "Capacitor_SMD:C_0805_2012Metric: not approved yet"
+            },
+            {
+              "key": "6fab6ef178",
+              "text": "Capacitor_SMD:C_1206_3216Metric: not approved yet"
+            },
+            {
+              "key": "debcc63b01",
+              "text": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Horizontal: not approved yet"
+            },
+            {
+              "key": "90049d7e2d",
+              "text": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal: not approved yet"
+            },
+            {
+              "key": "8f07935cf8",
+              "text": "Diode_SMD:D_SOD-123F: not approved yet"
+            },
+            {
+              "key": "502f483e8e",
+              "text": "Fuse:Fuse_0805_2012Metric: not approved yet"
+            },
+            {
+              "key": "f1e7b84048",
+              "text": "Inductor_SMD:L_0603_1608Metric: not approved yet"
+            },
+            {
+              "key": "85b7e023db",
+              "text": "LED_SMD:LED_0402_1005Metric: not approved yet"
+            },
+            {
+              "key": "41f6666a67",
+              "text": "LLP1006-2M:VISHAY-LLP1006-2M: not approved yet"
+            },
+            {
+              "key": "b110767706",
+              "text": "MountingHole:MountingHole_2.2mm_M2_Pad_Via: not approved yet"
+            },
+            {
+              "key": "e9ee57f903",
+              "text": "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm: not approved yet"
+            },
+            {
+              "key": "ab1cc4faa3",
+              "text": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias: not approved yet"
+            },
+            {
+              "key": "cf305448d9",
+              "text": "Package_SO:SO-4_4.4x3.6mm_P2.54mm: not approved yet"
+            },
+            {
+              "key": "a73dab0032",
+              "text": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm: not approved yet"
+            },
+            {
+              "key": "d46d7f8c6b",
+              "text": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm: not approved yet"
+            },
+            {
+              "key": "25c1a5437e",
+              "text": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm: not approved yet"
+            },
+            {
+              "key": "a9e216f7f3",
+              "text": "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm: not approved yet"
+            },
+            {
+              "key": "76bc680f2a",
+              "text": "Package_TO_SOT_SMD:SOT-23: not approved yet"
+            },
+            {
+              "key": "c8d7759d07",
+              "text": "Package_TO_SOT_SMD:SOT-23-6: not approved yet"
+            },
+            {
+              "key": "ff252d832a",
+              "text": "Package_TO_SOT_SMD:SOT-89-3: not approved yet"
+            },
+            {
+              "key": "c2602c6cad",
+              "text": "Resistor_SMD:R_0402_1005Metric: not approved yet"
+            },
+            {
+              "key": "f202954afd",
+              "text": "Resistor_SMD:R_0603_1608Metric: not approved yet"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "check": "PCB-FOOT-001",
+            "status": "WARN",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no approved-footprint list; 29 footprints awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-FOOT-001",
+            "key": "33179aad6f",
+            "text": "AudioJacksFixed:pj324m"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "91ab2cdc51",
+            "text": "Capacitor_SMD:C_0402_1005Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "cc20d25198",
+            "text": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "c061a66c5a",
+            "text": "Capacitor_SMD:C_0805_2012Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "6fab6ef178",
+            "text": "Capacitor_SMD:C_1206_3216Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "debcc63b01",
+            "text": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Horizontal"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "90049d7e2d",
+            "text": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "8f07935cf8",
+            "text": "Diode_SMD:D_SOD-123F"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "502f483e8e",
+            "text": "Fuse:Fuse_0805_2012Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "f1e7b84048",
+            "text": "Inductor_SMD:L_0603_1608Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "85b7e023db",
+            "text": "LED_SMD:LED_0402_1005Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "41f6666a67",
+            "text": "LLP1006-2M:VISHAY-LLP1006-2M"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "b110767706",
+            "text": "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "e9ee57f903",
+            "text": "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "ab1cc4faa3",
+            "text": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "cf305448d9",
+            "text": "Package_SO:SO-4_4.4x3.6mm_P2.54mm"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "a73dab0032",
+            "text": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "d46d7f8c6b",
+            "text": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "25c1a5437e",
+            "text": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "a9e216f7f3",
+            "text": "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "76bc680f2a",
+            "text": "Package_TO_SOT_SMD:SOT-23"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "c8d7759d07",
+            "text": "Package_TO_SOT_SMD:SOT-23-6"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "ff252d832a",
+            "text": "Package_TO_SOT_SMD:SOT-89-3"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "c2602c6cad",
+            "text": "Resistor_SMD:R_0402_1005Metric"
+          },
+          {
+            "check": "PCB-FOOT-001",
+            "key": "f202954afd",
+            "text": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-MODEL-001",
+        "text": "Every footprint has a 3D model (needed for the enclosure fit check)",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Mechanical fit is checked on the board STEP; parts without a model are invisible to it"
+        },
+        "verified_by": [
+          "PCB-MODEL-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "release",
+        "limits": "A model of the wrong part or wrongly oriented",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "eurorack-pmod-pcb: 9 footprints without a 3D model (missing from the board STEP, so enclosure fit cannot be checked for them)",
+        "coverage": {
+          "scope": "footprints",
+          "total": 155,
+          "checked": 155,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-MODEL-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "eurorack-pmod-pcb: 9 footprints without a 3D model (missing from the board STEP, so enclosure fit cannot be checked for them)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-MODEL-001",
+            "key": "01b497c860",
+            "text": "D33 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "344ba63043",
+            "text": "D27 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "8757208d16",
+            "text": "D34 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "4d3b2e840c",
+            "text": "D30 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "72ab9019e3",
+            "text": "D29 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "521bb81c7e",
+            "text": "D28 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "63a2b77712",
+            "text": "J3 (ffc-ctxj:FFC_0.5-14P_CTXJ-H2.0_1)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "8270591765",
+            "text": "D31 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          },
+          {
+            "check": "PCB-MODEL-001",
+            "key": "ef1294f97a",
+            "text": "D32 (LLP1006-2M:VISHAY-LLP1006-2M)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-PADNET-001",
+        "text": "No electrical pad without a net unless the pin is NC (each NC pad waived with its reason)",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Unintended open pads are a common assembly-review finding"
+        },
+        "verified_by": [
+          "PCB-PADNET-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Whether the pin was meant to be NC (each one must be waived with the reason)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 pads without a net (fine only if the pin is NC)",
+        "coverage": {
+          "scope": "electrical pads",
+          "total": 596,
+          "checked": 596,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-PADNET-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 pads without a net (fine only if the pin is NC)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-WIDTH-001",
+        "text": "Power tracks are wide enough for their current (IPC-2221) or the project's min_power_width_mm",
+        "method": "auto",
+        "source": {
+          "kind": "standard",
+          "ref": "IPC-2221 conductor sizing (I = k dT^0.44 A^0.725), currents from params.net_currents"
+        },
+        "verified_by": [
+          "PCB-WIDTH-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Which branch of a net carries the declared current (every non-stub thin chain is judged against the whole net current); planes and zones; via current; power nets with unusual names (power_net_patterns); IPC-2221 is conservative for short tracks",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "partial coverage: 1/4 routed power nets verified, 3 not checkable",
+        "coverage": {
+          "scope": "routed power nets",
+          "total": 4,
+          "checked": 1,
+          "unchecked": [
+            {
+              "key": "8b2d6b205f",
+              "text": "+3.3VA: tracks down to 0.1524 mm (thin tracks reach R43.2, RN7.8); declare the net's current in params.net_currents to check them against IPC-2221"
+            },
+            {
+              "key": "21f43d94bf",
+              "text": "GND: tracks down to 0.152 mm (thin tracks reach C10.2, C12.2, C14.2, D27.1, D28.1, D29.1, D30.1, D31.1 and 25 more); declare the net's current in params.net_currents to check them against IPC-2221"
+            },
+            {
+              "key": "bc292e1065",
+              "text": "VDD: tracks down to 0.152 mm (thin tracks reach C29.1, C3.1, R11.2, R29.2, R3.2, R5.2, R8.2, RN9.1 and 7 more); declare the net's current in params.net_currents to check them against IPC-2221"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "check": "PCB-WIDTH-001",
+            "status": "PASS",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: 0 power tracks too narrow for its current or limit; 3 nets with thin tracks and no declared current",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-PINS-001",
+        "text": "Critical pins match verification/pcb/pins.yaml (copied from the datasheets)",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Pin tables transcribed into verification/pcb/pins.yaml"
+        },
+        "verified_by": [
+          "PCB-PINS-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Pins not listed; transcription errors in pins.yaml",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no critical pins listed in verification/pcb/pins.yaml",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-PINS-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no critical pins listed in verification/pcb/pins.yaml",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-PINS-001",
+            "key": "missing-input",
+            "text": "copy the critical pins of each IC/connector from its datasheet into pins.yaml"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-HOLE-001",
+        "text": "Mounting holes at the expected position and diameter",
+        "method": "auto",
+        "source": {
+          "kind": "customer",
+          "ref": "Enclosure / mechanical drawing (params.mounting_holes)"
+        },
+        "verified_by": [
+          "PCB-HOLE-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Whether the expected values match the enclosure (the board interface lets a mechanical tool check that)",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no expected mounting holes (params.mounting_holes)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-HOLE-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no expected mounting holes (params.mounting_holes)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-HOLE-001",
+            "key": "missing-input",
+            "text": "set params.mounting_holes from the enclosure drawing"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-KEEPOUT-001",
+        "text": "No track, via or pad of another net inside the mounting-hole keep-out",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Screw washer shorting copper near a mounting hole (seeded bank, track_in_MH1_keepout)"
+        },
+        "verified_by": [
+          "PCB-KEEPOUT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Copper zones; screw heads larger than the configured radius",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 items inside the mounting-hole keep-out (washer/screw head)",
+        "coverage": {
+          "scope": "mounting holes",
+          "total": 2,
+          "checked": 2,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-KEEPOUT-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 items inside the mounting-hole keep-out (washer/screw head)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "CIR-POL-001",
+        "text": "LEDs, diodes, clamps and polarized capacitors are not reversed",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Reversed LED and flyback diode pass ERC and DRC (seeded bank)"
+        },
+        "verified_by": [
+          "CIR-POL-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "dev",
+        "limits": "Parts on nets of unknown voltage (listed as unchecked in the coverage); footprint pin 1 vs symbol (MOD-FOOT-001, HUM-POL-001)",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "partial coverage: 0/27 polarized parts verified, 27 not checkable",
+        "coverage": {
+          "scope": "polarized parts",
+          "total": 27,
+          "checked": 0,
+          "unchecked": [
+            {
+              "key": "5dd480f0ef",
+              "text": "D27 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "ac1c540670",
+              "text": "D29 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "feb57cb764",
+              "text": "D28 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "8b6dce32a8",
+              "text": "D30 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "b78992c2de",
+              "text": "D31 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "2df59668da",
+              "text": "D33 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "939382959a",
+              "text": "D32 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "43a8e6e4d6",
+              "text": "D34 (VBUS05L1): pins not named A/K"
+            },
+            {
+              "key": "84809dd1f8",
+              "text": "C28 (22.0uF): voltage of VDD / GND unknown"
+            },
+            {
+              "key": "c3e8f9c1a5",
+              "text": "D3 (LED 0402 GREEN): voltage of Net-(D3-A) / Net-(D3-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "bb8ed12347",
+              "text": "D4 (LED 0402 RED): voltage of Net-(D4-A) / Net-(D4-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "158f49f54f",
+              "text": "D5 (LED 0402 GREEN): voltage of Net-(D5-A) / Net-(D5-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "2deb52b047",
+              "text": "D6 (LED 0402 RED): voltage of Net-(D6-A) / Net-(D6-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "6c49e9ef8c",
+              "text": "D7 (LED 0402 GREEN): voltage of Net-(D7-A) / Net-(D7-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "7a62d5e3f9",
+              "text": "D8 (LED 0402 RED): voltage of Net-(D8-A) / Net-(D8-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "d9215a7b27",
+              "text": "D9 (LED 0402 GREEN): voltage of Net-(D9-A) / Net-(D9-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "684d3cd522",
+              "text": "D10 (LED 0402 RED): voltage of Net-(D10-A) / Net-(D10-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "a19792239d",
+              "text": "D11 (LED 0402 GREEN): voltage of Net-(D11-A) / Net-(D11-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "46298a40b3",
+              "text": "D12 (LED 0402 RED): voltage of Net-(D12-A) / Net-(D12-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "a68f80bd1c",
+              "text": "D13 (LED 0402 GREEN): voltage of Net-(D13-A) / Net-(D13-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "e2a4e2c75c",
+              "text": "D14 (LED 0402 RED): voltage of Net-(D14-A) / Net-(D14-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "899902c840",
+              "text": "D15 (LED 0402 GREEN): voltage of Net-(D15-A) / Net-(D15-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "9387161e37",
+              "text": "D16 (LED 0402 RED): voltage of Net-(D16-A) / Net-(D16-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "fd02fda84a",
+              "text": "D17 (LED 0402 GREEN): voltage of Net-(D17-A) / Net-(D17-K) unknown (name the rail or set net_voltages)"
+            },
+            {
+              "key": "78002fae79",
+              "text": "D18 (LED 0402 RED): voltage of Net-(D18-A) / Net-(D18-K) unknown (name the rail or set net_voltages)"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "check": "CIR-POL-001",
+            "status": "PASS",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: 0 polarity errors",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_sch",
+                "sha256": "bab85484cdab531ae4aaea11cece5a17cf814f295f3fba4879fad7fc6d8dbaf3"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "CIR-REG-001",
+        "text": "Fixed regulators output the voltage of the rail they drive, with enough input headroom",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Regulator output voltage and dropout (from the part value and min_dropout_v)"
+        },
+        "verified_by": [
+          "CIR-REG-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "dev",
+        "limits": "Adjustable regulators and part values the patterns do not recognise; thermal dissipation",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 fixed-regulator output/input mismatches (0 regulators recognised)",
+        "coverage": {
+          "scope": "fixed regulators recognised",
+          "total": 0,
+          "checked": 0,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "CIR-REG-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 fixed-regulator output/input mismatches (0 regulators recognised)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_sch",
+                "sha256": "bab85484cdab531ae4aaea11cece5a17cf814f295f3fba4879fad7fc6d8dbaf3"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "CIR-LED-001",
+        "text": "LED current within led_min_ma..led_max_ma",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "LED absolute maximum forward current (project limits led_min_ma/led_max_ma)"
+        },
+        "verified_by": [
+          "CIR-LED-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "LEDs driven by constant-current drivers or through more than one resistor (listed as unchecked)",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "partial coverage: 0/24 LEDs verified, 24 not checkable",
+        "coverage": {
+          "scope": "LEDs",
+          "total": 24,
+          "checked": 0,
+          "unchecked": [
+            {
+              "key": "14f3290164",
+              "text": "D27: pins not named A/K"
+            },
+            {
+              "key": "0ccfb8117c",
+              "text": "D29: pins not named A/K"
+            },
+            {
+              "key": "e08a3f65bc",
+              "text": "D28: pins not named A/K"
+            },
+            {
+              "key": "5e40006bc6",
+              "text": "D30: pins not named A/K"
+            },
+            {
+              "key": "bdfc44296b",
+              "text": "D31: pins not named A/K"
+            },
+            {
+              "key": "553a5d47f4",
+              "text": "D33: pins not named A/K"
+            },
+            {
+              "key": "c2a6659fbf",
+              "text": "D32: pins not named A/K"
+            },
+            {
+              "key": "3128c9cd48",
+              "text": "D34: pins not named A/K"
+            },
+            {
+              "key": "c38fd7973a",
+              "text": "D3: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "91f0062a22",
+              "text": "D4: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "3c3f6926cf",
+              "text": "D5: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "5324586d5f",
+              "text": "D6: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "061f67db77",
+              "text": "D7: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "70f0406821",
+              "text": "D8: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "7c0537489b",
+              "text": "D9: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "c1fbe99d83",
+              "text": "D10: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "a769ee4949",
+              "text": "D11: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "6d98f588fc",
+              "text": "D12: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "1a155fd537",
+              "text": "D13: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "503617302a",
+              "text": "D14: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "592e2f1bd9",
+              "text": "D15: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "cd7bef7eab",
+              "text": "D16: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "0a81d8a1d5",
+              "text": "D17: current not computable (drive level or resistor value unknown)"
+            },
+            {
+              "key": "fc3f52d2fb",
+              "text": "D18: current not computable (drive level or resistor value unknown)"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "check": "CIR-LED-001",
+            "status": "PASS",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: 0 LED current problems (0 LEDs computed)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_sch",
+                "sha256": "bab85484cdab531ae4aaea11cece5a17cf814f295f3fba4879fad7fc6d8dbaf3"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "CIR-BJT-001",
+        "text": "Bipolar transistors have a base resistor and base current within gpio_max_ma",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "MCU GPIO source current limit (project limit gpio_max_ma)"
+        },
+        "verified_by": [
+          "CIR-BJT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "PNP and MOSFET drive; saturation margin vs collector load",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 transistor base-drive problems",
+        "coverage": {
+          "scope": "NPN transistors",
+          "total": 0,
+          "checked": 0,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "CIR-BJT-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 transistor base-drive problems",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_sch",
+                "sha256": "bab85484cdab531ae4aaea11cece5a17cf814f295f3fba4879fad7fc6d8dbaf3"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "CIR-FLOAT-001",
+        "text": "Enable/reset/boot pins are not floating",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Floating control inputs cause random resets and start-up failures"
+        },
+        "verified_by": [
+          "CIR-FLOAT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Pins tied to the wrong level (MOD-STRAP-001)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 enable/reset pins floating",
+        "coverage": {
+          "scope": "enable/reset/boot pins",
+          "total": 1,
+          "checked": 1,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "CIR-FLOAT-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 enable/reset pins floating",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_sch",
+                "sha256": "bab85484cdab531ae4aaea11cece5a17cf814f295f3fba4879fad7fc6d8dbaf3"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "KH-*",
+        "text": "kicad-happy detectors: no error-level finding",
+        "method": "auto",
+        "source": {
+          "kind": "tool",
+          "ref": "kicad-happy v2.3.1 detectors (MIT), pinned"
+        },
+        "verified_by": [
+          "KH-*"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "See kicad-happy's own documentation. error gates as FAIL, warning as WARN, info goes to the reviewer only",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: kicad-happy DFM-001: 1 finding (warnings accepted by the requirement's criterion); eurorack-pmod-pcb: kicad-happy DFM-002: 1 finding (warnings accepted by the requirement's criterion); eurorack-pmod-pcb: kicad-happy DS-001: 1 finding (warnings accepted by the requirement's criterion); eurorack-pmod-pcb: kicad-happy FD-001: 2 findings (warnings accepted by the requirement's criterion); eurorack-pmod-pcb: kicad-happy NT-001: 1 finding (warnings accepted by the requirement's criterion); eurorack-pmod-pcb: kicad-happy PM-001: 44 findings (warnings accepted by the requirement's c",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "KH-DFM-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy DFM-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-DFM-002",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy DFM-002: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-DS-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy DS-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-FD-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy FD-001: 2 findings",
+            "artifacts": []
+          },
+          {
+            "check": "KH-NT-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy NT-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-PM-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy PM-001: 44 findings",
+            "artifacts": []
+          },
+          {
+            "check": "KH-PM-002",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy PM-002: 20 findings",
+            "artifacts": []
+          },
+          {
+            "check": "KH-PU-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy PU-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-RS-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy RS-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-SS-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy SS-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-TE-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy TE-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-TV-001",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy TV-001: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-XV-002",
+            "status": "WARN",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy XV-002: 1 finding",
+            "artifacts": []
+          },
+          {
+            "check": "KH-ENGINE",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: kicad-happy v2.3.1 ran (schematic, pcb, cross), 212 findings (76 gated)",
+            "artifacts": []
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "FAB-RULES-001",
+        "text": "Board design rules are at least as strict as the target fab's capabilities, so a clean DRC means manufacturable spacing",
+        "method": "auto",
+        "source": {
+          "kind": "fab_capability",
+          "ref": "Target fab capability profile (params.fab.profile)"
+        },
+        "verified_by": [
+          "FAB-RULES-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Rule conditions are not evaluated (a custom rule is compared by its value only); the fab profile values themselves (check its source)",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "FAB-RULES-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+            "artifacts": []
+          }
+        ],
+        "findings": [
+          {
+            "check": "FAB-RULES-001",
+            "key": "missing-input",
+            "text": "choose the target fab: params.fab.profile"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "FAB-DFM-001",
+        "text": "Measured board geometry (tracks, vias, holes, annular rings, edge distance, size, layers, thickness) within the target fab's capabilities",
+        "method": "auto",
+        "source": {
+          "kind": "fab_capability",
+          "ref": "Target fab capability profile (params.fab.profile)"
+        },
+        "verified_by": [
+          "FAB-DFM-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Copper-to-copper spacing (FAB-RULES-001 + DRC); arcs approximated by 16 segments; non-rectangular custom pads approximated by their bounding box; silkscreen and solder mask",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "FAB-DFM-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+            "artifacts": []
+          }
+        ],
+        "findings": [
+          {
+            "check": "FAB-DFM-001",
+            "key": "missing-input",
+            "text": "choose the target fab: params.fab.profile"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "ISO-SEP-001",
+        "text": "Copper on each side of every declared isolation barrier (mains to low voltage, between mains conductors...) is at least the required distance apart on every layer",
+        "method": "auto",
+        "source": {
+          "kind": "regulatory",
+          "ref": "Each barrier in params.isolation.barriers cites the standard and table its distance comes from"
+        },
+        "verified_by": [
+          "ISO-SEP-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Component bodies and leads above the board, relay/transformer internals, distance through the insulation between layers, creepage around slots (a shortfall on a board with cutouts is an unchecked item, not a FAIL), pollution degree and material group (they are in the required value the project declares). kicad-verify ships no normative distances",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no isolation barriers declared (params.isolation.barriers)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "ISO-SEP-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no isolation barriers declared (params.isolation.barriers)",
+            "artifacts": []
+          }
+        ],
+        "findings": [
+          {
+            "check": "ISO-SEP-001",
+            "key": "missing-input",
+            "text": "declare each barrier with its required distance and source, or exclude the requirement with a reason (e.g. no hazardous voltage on the board)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "FAB-GERBER-001",
+        "text": "Gerber set has every mandatory layer",
+        "method": "auto",
+        "source": {
+          "kind": "fab_capability",
+          "ref": "Fab order requirements: copper, mask and outline layers (Gerber X2)"
+        },
+        "verified_by": [
+          "FAB-GERBER-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Paste and silkscreen (optional); Gerbers without X2 attributes",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "verifier runs only in full mode",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "FAB-STALE-001",
+        "text": "Gerbers match the current PCB",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Gerbers exported before a track moved (seeded bank, gerbers_stale)"
+        },
+        "verified_by": [
+          "FAB-STALE-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Legend (silkscreen) layers; aperture sizes (a pad resized in place, a mask expansion change); mask openings over non-plated holes (KiCad versions plot them differently); drill marks and other function-less apertures",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "verifier runs only in full mode",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "FAB-DRILL-001",
+        "text": "Drill diameters, counts and positions in the .drl files match the PCB",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Drill diameter changed after export on a real board revision"
+        },
+        "verified_by": [
+          "FAB-DRILL-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Slots; plated/non-plated mix-ups; Excellon without a decimal point (diameters only, positions listed as unchecked)",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no drill files",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "FAB-DRILL-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no drill files",
+            "artifacts": []
+          }
+        ],
+        "findings": [
+          {
+            "check": "FAB-DRILL-001",
+            "key": "missing-input",
+            "text": "export the drill files"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "FAB-BOM-001",
+        "text": "BOM lists exactly the assembled parts, with matching footprints and supplier codes",
+        "method": "auto",
+        "source": {
+          "kind": "fab_capability",
+          "ref": "Assembly order: BOM per reference with supplier part numbers"
+        },
+        "verified_by": [
+          "FAB-BOM-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Whether the supplier code is the right part (value, voltage, tolerance); stock",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no BOM",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "FAB-BOM-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no BOM",
+            "artifacts": []
+          }
+        ],
+        "findings": [
+          {
+            "check": "FAB-BOM-001",
+            "key": "missing-input",
+            "text": "export the BOM (or set params.fab.bom)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "FAB-CPL-001",
+        "text": "CPL lists every assembled part at its pad centre, on the right side",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "CPL at the body centre instead of the pad centre (parts offset 3.8 mm and 1.4 mm on a real board)"
+        },
+        "verified_by": [
+          "FAB-CPL-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "fab",
+        "limits": "Rotations - every fab house applies its own offsets (HUM-CPL-001)",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no CPL",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "FAB-CPL-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no CPL",
+            "artifacts": []
+          }
+        ],
+        "findings": [
+          {
+            "check": "FAB-CPL-001",
+            "key": "missing-input",
+            "text": "export the placement file (or set params.fab.cpl)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "GEN-INTENT-001",
+        "text": "The design intent the board is judged against is declared (every field of design_intent.md filled or waived)",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "A board can only be judged against what it is for: supply, loads, environment, fab"
+        },
+        "verified_by": [
+          "GEN-INTENT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "Whether what is declared is true or complete beyond the listed fields",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "partial coverage: 0/7 design intent fields verified, 7 not checkable",
+        "coverage": {
+          "scope": "design intent fields",
+          "total": 7,
+          "checked": 0,
+          "unchecked": [
+            {
+              "key": "ef859aaf09",
+              "text": "Purpose of the board: not declared"
+            },
+            {
+              "key": "60184613e8",
+              "text": "Supply input (voltage range, source, max current): not declared"
+            },
+            {
+              "key": "29596af372",
+              "text": "Loads and their currents (motors, relays, LEDs, radios): not declared"
+            },
+            {
+              "key": "ea3f023e3f",
+              "text": "External connectors and what plugs into them: not declared"
+            },
+            {
+              "key": "12846764d4",
+              "text": "Environment (temperature, humidity, mains, battery, enclosure): not declared"
+            },
+            {
+              "key": "d4370daa2f",
+              "text": "Target fab/assembly house and process: not declared"
+            },
+            {
+              "key": "5b3c34c2df",
+              "text": "Decisions that look wrong but are intentional: not declared"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "check": "GEN-INTENT-001",
+            "status": "PASS",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "0/7 intent fields declared (intent b797c430afcc)",
+            "artifacts": [
+              {
+                "path": "verification/pcb/design_intent.md",
+                "sha256": "0f3f03a07841b5e4be0e00f5369cbb8a4d2a6ea2b446677ef6ce6ec6246d3f2f"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "MOD-PINOUT-001",
+        "text": "Every IC, module and connector pin assignment matches its datasheet pinout (supply, ground, enable, boot strapping, signal direction)",
+        "method": "model",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Component datasheets (datasheets/, Datasheet fields)"
+        },
+        "verified_by": [
+          "MOD-PINOUT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "Only what is in the bundle and project files (no web); non-deterministic; can share blind spots with the tools that generated the design",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "independent review not run for this design and requirement set (`kicadverify review`) (no review report)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "MOD-STRAP-001",
+        "text": "Boot/strapping, enable and reset pins sit at the levels the datasheet requires for normal start-up",
+        "method": "model",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Start-up / strapping tables of the MCU and module datasheets"
+        },
+        "verified_by": [
+          "MOD-STRAP-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "Only what is in the bundle and project files (no web); non-deterministic; can share blind spots with the tools that generated the design",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "independent review not run for this design and requirement set (`kicadverify review`) (no review report)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "MOD-POWER-001",
+        "text": "Every rail source can supply its load and no part sees a voltage above its absolute maximum rating",
+        "method": "model",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Absolute maximum ratings and regulator current limits"
+        },
+        "verified_by": [
+          "MOD-POWER-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "Only what is in the bundle and project files (no web); non-deterministic; can share blind spots with the tools that generated the design",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "independent review not run for this design and requirement set (`kicadverify review`) (no review report)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "MOD-PROT-001",
+        "text": "External inputs have protection sized for the application (fuse rating vs load current, surge/ESD, reverse polarity where relevant)",
+        "method": "model",
+        "source": {
+          "kind": "design_intent",
+          "ref": "verification/pcb/design_intent.md (supply, loads, environment)"
+        },
+        "verified_by": [
+          "MOD-PROT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "Only what is in the bundle and project files (no web); non-deterministic; can share blind spots with the tools that generated the design",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "independent review not run for this design and requirement set (`kicadverify review`) (no review report)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "MOD-VALUE-001",
+        "text": "Component values fit their function and ratings (pull-ups, LED/base resistors, timing RCs, voltage/power ratings)",
+        "method": "model",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Component datasheets and design intent"
+        },
+        "verified_by": [
+          "MOD-VALUE-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "Only what is in the bundle and project files (no web); non-deterministic; can share blind spots with the tools that generated the design",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "independent review not run for this design and requirement set (`kicadverify review`) (no review report)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "MOD-FOOT-001",
+        "text": "Each footprint matches the package of the ordered part (MPN or supplier code), including pin-1 orientation",
+        "method": "model",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Package drawings of the ordered parts"
+        },
+        "verified_by": [
+          "MOD-FOOT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "Only what is in the bundle and project files (no web); non-deterministic; can share blind spots with the tools that generated the design",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "independent review not run for this design and requirement set (`kicadverify review`) (no review report)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "HUM-FIT-001",
+        "text": "1:1 print of the board checked with the real parts",
+        "method": "human",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Paper fit check before ordering"
+        },
+        "verified_by": [
+          "HUM-FIT-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "The care of the person signing",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "no sign-off for the current design (`kicadverify signoff HUM-FIT-001 --by <name>`)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "HUM-POL-001",
+        "text": "Polarity and pin 1 of ICs, diodes, LEDs and connectors checked against datasheets",
+        "method": "human",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Assembly polarity review"
+        },
+        "verified_by": [
+          "HUM-POL-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "The care of the person signing",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "no sign-off for the current design (`kicadverify signoff HUM-POL-001 --by <name>`)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "HUM-CPL-001",
+        "text": "CPL rotations checked in the fab house viewer",
+        "method": "human",
+        "source": {
+          "kind": "fab_capability",
+          "ref": "Each fab house applies its own rotation offsets"
+        },
+        "verified_by": [
+          "HUM-CPL-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "release",
+        "limits": "The care of the person signing",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "no sign-off for the current design (`kicadverify signoff HUM-CPL-001 --by <name>`)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "HUM-PROTO-001",
+        "text": "Prototype assembled and working to specification",
+        "method": "human",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Validation on hardware; advisory for the first order of a new design"
+        },
+        "verified_by": [
+          "HUM-PROTO-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "none",
+        "limits": "The care of the person signing",
+        "status": "NOT_RUN",
+        "severity": null,
+        "reason": "no sign-off for the current design (`kicadverify signoff HUM-PROTO-001 --by <name>`)",
+        "coverage": null,
+        "evidence": [],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "GEN-TRACE-001",
+        "text": "No verifier reports a defect outside the requirement set (untraced failures)",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "Every finding is traced to a requirement or resolved"
+        },
+        "verified_by": [
+          "@orphans"
+        ],
+        "acceptance": "no_fail",
+        "gate": "dev",
+        "limits": "Only findings reported by the verifiers that ran",
+        "coverage": null,
+        "deviations": [],
+        "status": "VERIFIED",
+        "severity": null,
+        "evidence": [],
+        "findings": [],
+        "reason": "0 untraced verifier results, none failing"
+      }
+    ],
+    "summary": {
+      "total": 39,
+      "by_status": {
+        "VERIFIED": 8,
+        "FAILED": 2,
+        "NOT_VERIFIABLE": 13,
+        "NOT_RUN": 16
+      },
+      "by_method": {
+        "auto": {
+          "VERIFIED": 8,
+          "FAILED": 2,
+          "NOT_VERIFIABLE": 13,
+          "NOT_RUN": 6
+        },
+        "model": {
+          "VERIFIED": 0,
+          "FAILED": 0,
+          "NOT_VERIFIABLE": 0,
+          "NOT_RUN": 6
+        },
+        "human": {
+          "VERIFIED": 0,
+          "FAILED": 0,
+          "NOT_VERIFIABLE": 0,
+          "NOT_RUN": 4
+        }
+      },
+      "verified_pct": 20.5,
+      "with_source": 39,
+      "unconfirmed_sources": [],
+      "scope_items": {
+        "total": 1564,
+        "checked": 1474
+      },
+      "deviations": 0,
+      "excluded": 1
+    },
+    "gates": {
+      "dev": {
+        "pass": false,
+        "blockers": [
+          {
+            "id": "PCB-PINMAP-001",
+            "status": "FAILED",
+            "reason": "eurorack-pmod-pcb: 1 symbol-pin/footprint-pad mismatch",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          }
+        ],
+        "blocks_on": [
+          "FAILED"
+        ]
+      },
+      "fab": {
+        "pass": false,
+        "blockers": [
+          {
+            "id": "PCB-ERC-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "PCB-DRC-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "PCB-CONN-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "PCB-PINMAP-001",
+            "status": "FAILED",
+            "reason": "eurorack-pmod-pcb: 1 symbol-pin/footprint-pad mismatch",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-FOOT-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no approved-footprint list; 29 footprints awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "PCB-WIDTH-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 1/4 routed power nets verified, 3 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "PCB-PINS-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no critical pins listed in verification/pcb/pins.yaml",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "PCB-HOLE-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no expected mounting holes (params.mounting_holes)",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "CIR-POL-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 0/27 polarized parts verified, 27 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "CIR-LED-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 0/24 LEDs verified, 24 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "FAB-RULES-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-DFM-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "ISO-SEP-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no isolation barriers declared (params.isolation.barriers)",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-GERBER-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "FAB-STALE-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "FAB-DRILL-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no drill files",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-BOM-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no BOM",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-CPL-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no CPL",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          }
+        ],
+        "blocks_on": [
+          "FAILED",
+          "NOT_RUN",
+          "NOT_VERIFIABLE"
+        ]
+      },
+      "release": {
+        "pass": false,
+        "blockers": [
+          {
+            "id": "PCB-ERC-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "PCB-DRC-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "PCB-CONN-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "PCB-PINMAP-001",
+            "status": "FAILED",
+            "reason": "eurorack-pmod-pcb: 1 symbol-pin/footprint-pad mismatch",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-FOOT-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no approved-footprint list; 29 footprints awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "PCB-MODEL-001",
+            "status": "FAILED",
+            "reason": "eurorack-pmod-pcb: 9 footprints without a 3D model (missing from the board STEP, so enclosure fit cannot be checked for them)",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-WIDTH-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 1/4 routed power nets verified, 3 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "PCB-PINS-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no critical pins listed in verification/pcb/pins.yaml",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "PCB-HOLE-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no expected mounting holes (params.mounting_holes)",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "CIR-POL-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 0/27 polarized parts verified, 27 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "CIR-LED-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 0/24 LEDs verified, 24 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "FAB-RULES-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-DFM-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "ISO-SEP-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no isolation barriers declared (params.isolation.barriers)",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-GERBER-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "FAB-STALE-001",
+            "status": "NOT_RUN",
+            "reason": "verifier runs only in full mode",
+            "action": "run the full gate (`kicadverify verify`)"
+          },
+          {
+            "id": "FAB-DRILL-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no drill files",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-BOM-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no BOM",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "FAB-CPL-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "eurorack-pmod-pcb: no CPL",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "GEN-INTENT-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 0/7 design intent fields verified, 7 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
+          },
+          {
+            "id": "MOD-PINOUT-001",
+            "status": "NOT_RUN",
+            "reason": "independent review not run for this design and requirement set (`kicadverify review`)",
+            "action": "run `kicadverify review`"
+          },
+          {
+            "id": "MOD-STRAP-001",
+            "status": "NOT_RUN",
+            "reason": "independent review not run for this design and requirement set (`kicadverify review`)",
+            "action": "run `kicadverify review`"
+          },
+          {
+            "id": "MOD-POWER-001",
+            "status": "NOT_RUN",
+            "reason": "independent review not run for this design and requirement set (`kicadverify review`)",
+            "action": "run `kicadverify review`"
+          },
+          {
+            "id": "MOD-PROT-001",
+            "status": "NOT_RUN",
+            "reason": "independent review not run for this design and requirement set (`kicadverify review`)",
+            "action": "run `kicadverify review`"
+          },
+          {
+            "id": "MOD-VALUE-001",
+            "status": "NOT_RUN",
+            "reason": "independent review not run for this design and requirement set (`kicadverify review`)",
+            "action": "run `kicadverify review`"
+          },
+          {
+            "id": "MOD-FOOT-001",
+            "status": "NOT_RUN",
+            "reason": "independent review not run for this design and requirement set (`kicadverify review`)",
+            "action": "run `kicadverify review`"
+          },
+          {
+            "id": "HUM-FIT-001",
+            "status": "NOT_RUN",
+            "reason": "no sign-off for the current design (`kicadverify signoff HUM-FIT-001 --by <name>`)",
+            "action": "a person checks it and runs `kicadverify signoff HUM-FIT-001 --by <name>`"
+          },
+          {
+            "id": "HUM-POL-001",
+            "status": "NOT_RUN",
+            "reason": "no sign-off for the current design (`kicadverify signoff HUM-POL-001 --by <name>`)",
+            "action": "a person checks it and runs `kicadverify signoff HUM-POL-001 --by <name>`"
+          },
+          {
+            "id": "HUM-CPL-001",
+            "status": "NOT_RUN",
+            "reason": "no sign-off for the current design (`kicadverify signoff HUM-CPL-001 --by <name>`)",
+            "action": "a person checks it and runs `kicadverify signoff HUM-CPL-001 --by <name>`"
+          }
+        ],
+        "blocks_on": [
+          "FAILED",
+          "NOT_RUN",
+          "NOT_VERIFIABLE"
+        ]
+      }
+    },
+    "excluded": [
+      {
+        "id": "BRD-LINK-001",
+        "reason": "no board-to-board connection declared (params.interconnects)",
+        "text": "Every declared board-to-board connection joins compatible pins: same voltage, no two outputs, no signal into an unconnected pin, matching pin counts"
+      }
+    ],
+    "orphan_checks": [],
+    "lint": []
+  },
+  "provenance": {
+    "policy": {
+      "digest": "sha256:e2d8012126b6e81b0a2b5b4a06338327de3bb82d4dc80ab16f764eaf213498c4",
+      "components": {
+        "requirements": "sha256:77eec4bb9f0d16e67a9be41d9f7a192b43a9983c896d8a01c447c1114a87d47b",
+        "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
+        "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
+        "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
+        "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "verifier_registry": "sha256:bf9c7218597635cf72bd4339b0ed75cdd16384cf95ff773e65ea0c849569653c",
+        "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
+        "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "files": [
+        {
+          "path": "../../../kicad-verify/kicadverify/data/checks.yaml",
+          "sha256": "9d31a8455fed068a6e4f48345853a5986d9cf1870f689136fda09a10af489473"
+        },
+        {
+          "path": "../../../kicad-verify/kicadverify/data/fab_profiles.yaml",
+          "sha256": "96ac37e1daf5a16fb249165519099f87cc6e556adec866d528f6037fe61b1628"
+        },
+        {
+          "path": "../../../kicad-verify/kicadverify/data/requirements_base.yaml",
+          "sha256": "3e6c9778439103a5f0e2880095066590d07ba49b0c82403eb7de0b488e9f0a61"
+        },
+        {
+          "path": "../../../kicad-verify/kicadverify/data/reviewer_prompt.md",
+          "sha256": "6e8d36306983b2ba5b0035146802451ac4adda349c26e74751d9c5cc3a40272c"
+        },
+        {
+          "path": "verification/pcb/pins.yaml",
+          "sha256": "444d1a45abbdef6d02cf479c5e39624dfabfea9acd04b7799219bc4d17ad432d"
+        },
+        {
+          "path": "verification/pcb/requirements.yaml",
+          "sha256": "7dd84fe1364e0c7c45be6a73a573cf2517fdd2743be226174552caaf1ae94b61"
+        },
+        {
+          "path": "verification/pcb/waivers.yaml",
+          "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
+        }
+      ],
+      "requirements": 39,
+      "waivers": 0,
+      "excluded": 1,
+      "fab_profile": null
+    },
+    "tools": {
+      "kicad-verify": {
+        "version": "0.6.0",
+        "code_digest": "sha256:fa4d2d3d6f885e72790bc9b5531ec6ca6a02fffc6e5cc89220cd1d1f2cb7bfcf",
+        "git": {
+          "commit": "275ba834c6bee856b945c9928e945de8d8aed48c",
+          "dirty": false
+        }
+      },
+      "kicad-cli": {
+        "version": null,
+        "path": "/nonexistent/kicad-cli"
+      },
+      "kicad-happy": {
+        "pinned": "v2.3.1",
+        "installed": "/workspace/.cache/kicad-verify/kicad-happy-v2.3.1",
+        "commit": "06840467ad0f5d76af45f64449b1f5ecb10f052f",
+        "ran": [
+          "eurorack-pmod-pcb"
+        ]
+      },
+      "python": "3.11.14",
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "environment": {
+        "KICAD_CLI": "/nonexistent/kicad-cli"
+      }
+    },
+    "intent": {
+      "file": {
+        "path": "verification/pcb/design_intent.md",
+        "sha256": "0f3f03a07841b5e4be0e00f5369cbb8a4d2a6ea2b446677ef6ce6ec6246d3f2f"
+      },
+      "declared": {},
+      "missing": [
+        "Purpose of the board",
+        "Supply input (voltage range, source, max current)",
+        "Loads and their currents (motors, relays, LEDs, radios)",
+        "External connectors and what plugs into them",
+        "Environment (temperature, humidity, mains, battery, enclosure)",
+        "Target fab/assembly house and process",
+        "Decisions that look wrong but are intentional"
+      ],
+      "context_files": [
+        {
+          "path": "verification/pcb/design_intent.md",
+          "sha256": "0f3f03a07841b5e4be0e00f5369cbb8a4d2a6ea2b446677ef6ce6ec6246d3f2f"
+        }
+      ],
+      "digest": "sha256:b797c430afcc9908e51352223861a872e3ded4583667d84f07db6b216acd608f",
+      "present": true,
+      "complete": false
+    },
+    "artifacts": {
+      "groups": {
+        "design": [
+          {
+            "path": "dual_mono_inputs.kicad_sch",
+            "sha256": "3ec71a848c103a9914aa5b1ff716072cb6fefa43560ebd7d6428f6837d9b235b"
+          },
+          {
+            "path": "dual_mono_outputs.kicad_sch",
+            "sha256": "aee63209e3676efaa3ed35c684be3f382f376473819f16db89dabb21cd407d1c"
+          },
+          {
+            "path": "eurorack-pmod-pcb.kicad_pcb",
+            "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+          },
+          {
+            "path": "eurorack-pmod-pcb.kicad_pro",
+            "sha256": "e05095e73b5800d493dfac7d5b9143a614f3cb1ef374b8e7a9163007d14adf22"
+          },
+          {
+            "path": "eurorack-pmod-pcb.kicad_sch",
+            "sha256": "bab85484cdab531ae4aaea11cece5a17cf814f295f3fba4879fad7fc6d8dbaf3"
+          },
+          {
+            "path": "led_driver.kicad_sch",
+            "sha256": "cd7bf82ed7f7116d87ba36d49002226bbe7b339c70ece40a737e39f51b8382a9"
+          },
+          {
+            "path": "power_conn.kicad_sch",
+            "sha256": "65d73d00e2ad4bb4edb33bdab406fb973fa1fb8b0dc2b6fc251b5242e92df03e"
+          },
+          {
+            "path": "vref.kicad_sch",
+            "sha256": "e97d420cd92981eb7b730574ba5729ec799ecaa1855b4d5eed36cd1780801618"
+          }
+        ],
+        "fabrication": [],
+        "datasheets": [],
+        "config": [
+          {
+            "path": "verification/pcb/design_intent.md",
+            "sha256": "0f3f03a07841b5e4be0e00f5369cbb8a4d2a6ea2b446677ef6ce6ec6246d3f2f"
+          },
+          {
+            "path": "verification/pcb/pins.yaml",
+            "sha256": "444d1a45abbdef6d02cf479c5e39624dfabfea9acd04b7799219bc4d17ad432d"
+          },
+          {
+            "path": "verification/pcb/requirements.yaml",
+            "sha256": "7dd84fe1364e0c7c45be6a73a573cf2517fdd2743be226174552caaf1ae94b61"
+          },
+          {
+            "path": "verification/pcb/signoff.yaml",
+            "sha256": "ea8ea451e0cef24d63519b172f6e41d6a9bed88679d8b0026b77707c0db8c041"
+          },
+          {
+            "path": "verification/pcb/waivers.yaml",
+            "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
+          }
+        ]
+      },
+      "digest": "sha256:d041bceac241de36902055724d2f8cc9d5d61b7c7520d92b5548b93dfaf7d6e3"
+    },
+    "design_hash": "7c0c8ac2c68537d1030df73a8949f084dcb22edcedf2ce8468ce200e4967619b"
+  },
+  "review_provenance": null
+}
