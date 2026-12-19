@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+**New**
+- Token usage accounting for AI-driven verification: the installed hooks record an up-front
+  estimate of the context kicad-verify hands the agent (skill instructions, project config,
+  hook and report text) and a running total of the session's actual consumption, read
+  incrementally from the Claude Code transcript into `verification/pcb/usage.json`.
+  `kicadverify tokens` prints the estimate against the running total; hook messages carry a
+  one-line summary.
+
 ## 0.6.0 — 2026-10-08
 Run on public KiCad 8/9/10 boards. Every finding was checked against pcbnew and the design files; findings that were checker bugs are fixed below, each with a regression test. Seeded bank unchanged: 21 of 23.
 

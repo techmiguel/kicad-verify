@@ -26,6 +26,7 @@ PROJECT_COMMANDS = (
     ("requirements", "list the requirement set (traceability table) or lint it"),
     ("interface", "export the board STEP and interface JSON for mechanical checks"),
     ("datasheets", "download the datasheets linked from the schematic"),
+    ("tokens", "token usage of the AI sessions driving this project: initial estimate vs running consumption"),
 )
 
 
@@ -371,6 +372,15 @@ def main(argv=None):
 
     if a.cmd == "check-attestation":
         return _check_attestation(a)
+
+    if a.cmd == "tokens":
+        from . import usage
+        troot, _ = config.find_root(Path(a.path))
+        if troot is None:
+            print("No KiCad project (.kicad_pro) found from", a.path, file=sys.stderr)
+            return EXIT_NO_PROJECT
+        print(usage.summary(troot))
+        return 0
 
     chosen = None
     start = Path(a.path)

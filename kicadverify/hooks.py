@@ -14,6 +14,7 @@ import sys
 
 from . import config, report, signoff
 from .review import GUARD_ENV
+from . import usage as _usage
 
 MAX_RETRIES = 3
 KICAD_EXT = (".kicad_pcb", ".kicad_sch", ".kicad_pro", ".kicad_dru")
@@ -51,6 +52,12 @@ def session_start(p):
     else:
         msg = ("kicad-verify active: fast checks after each KiCad change, full gate when you finish. "
                "On demand: `/pcb-verify`, `/pcb-review`.")
+    est = _usage.estimate_context(root)
+    _usage.record_estimate(root, est)
+    _usage.update(root, p)
+    msg += (f"\nToken usage: ~{est['tokens']:,} tokens estimated for the context this tool hands the agent "
+            "(skill instructions, project config, hook and report text; approximate). "
+            "Running total: `kicadverify tokens`.")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": msg}}))
     return 0
 
@@ -68,6 +75,7 @@ def post_tool(p):
     root, init = config.find_root(p.get("cwd") or os.getcwd())
     if root is None or not init:
         return 0
+    _usage.update(root, p)
     h = config.artifact_hash(root)
     st = _state(root)
     if st.get("fast_hash") == h:
@@ -86,13 +94,13 @@ def stop(p):
     root, init = config.find_root(p.get("cwd") or os.getcwd())
     if root is None or not init:
         return 0
+    st = _usage.update(root, p)
     h = config.artifact_hash(root)
-    st = _state(root)
     if st.get("verified_hash") == h or st.get("blocked_hash") == h:
         return 0
     from .cli import analyse, do_review
     rep, ctx = analyse(root, "full")
-    text = report.text(rep, gate="dev")
+    text = report.text(rep, gate="dev") + "\n" + _usage.usage_line(root)
     failed = not rep["verification"]["gates"]["dev"]["pass"]
     proj = ctx["proj"]
     review_note = ""
@@ -111,7 +119,7 @@ def stop(p):
         st.update(verified_hash=h, retries=0, blocked_hash=None)
         _save(root, st)
         if rep["overall"] == report.WARN or review_note:
-            text = report.text(rep, gate="dev")
+            text = report.text(rep, gate="dev") + "\n" + _usage.usage_line(root)
             print(json.dumps({"systemMessage": text + review_note}))
         return 0
     retries = int(st.get("retries", 0)) + 1

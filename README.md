@@ -136,6 +136,7 @@ kicadverify audit PATH                       # do the files still match the rele
 kicadverify explain CIR-POL-001 --path PATH  # source, evidence and coverage behind one verdict
 kicadverify requirements PATH [--lint]       # traceability table, or validate the requirement set
 kicadverify checks                           # what each verifier covers and does not
+kicadverify tokens PATH                      # token usage of the AI sessions driving this project
 kicadverify profiles [--from FAB.kicad_dru]  # built-in fab profiles, or one made from a fab's KiCad rules
 ```
 
