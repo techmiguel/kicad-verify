@@ -51,6 +51,10 @@ Requirements: 41 applicable  VERIFIED 26  FAILED 5  NOT_VERIFIABLE 0  NOT_RUN 10
 Gate fab: BLOCKED by 4
 ```
 
+<p align="center">
+  <img src="docs/media/verify.gif" alt="kicadverify verify catching a reversed LED on a real board" width="856">
+</p>
+
 The first run on a new project is expected to block on NOT_VERIFIABLE requirements: they name the input they need, such as the target fab profile, the critical pins from the datasheets, the mounting holes or the approved footprints. Provide it, or exclude the requirement with a reason. [`tests/reference/rele`](tests/reference/rele) is a complete configuration for a real board.
 
 If `kicad-cli` is not on `PATH` or in the default install folder, set `KICAD_CLI`. It can point to a wrapper around the official `kicad/kicad:10.0` image, which is what the CI workflow does.
