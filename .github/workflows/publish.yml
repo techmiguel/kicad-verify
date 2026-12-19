@@ -1,0 +1,37 @@
+
+# Publish to PyPI on a version tag via Trusted Publishing (no stored token).
+# One-time setup on PyPI (roadmap KV-A1): under Publishing, add a Pending
+# Publisher for this repo: owner techmiguel, repository kicad-verify,
+# workflow publish.yml, environment pypi. Create the "pypi" environment here
+# on GitHub so the job can claim it.
+name: pypi
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag matches the package version
+        run: |
+          version=$(python -c "import re; print(re.search(r'__version__ = \"([^\"]+)\"', open('kicadverify/__init__.py').read()).group(1))")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$tag" != "$version" ]; then
+            echo "tag v$tag does not match package version $version"; exit 1
+          fi
+      - name: Build sdist and wheel
+        run: pipx run build
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
