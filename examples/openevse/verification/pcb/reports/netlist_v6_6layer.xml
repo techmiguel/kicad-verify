@@ -1,0 +1,2753 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/kv-examples/openevse/v6_6layer.kicad_sch</source>
+    <date>2026-12-19T16:51:04+0000</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>v6_6layer.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="AC0">
+      <value>JST-VH-6</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:JST-VH-6</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:JST-VH-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="JST-VH-6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f72cd3a9-42bd-4338-98e9-9f33f5e179ab</tstamps>
+    </comp>
+    <comp ref="AMP_CT0">
+      <value>AMP_CT</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MOLEX_2</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOLEX_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOLEX_2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca94d85b-5da2-430e-a6dc-15b2ca2ac176</tstamps>
+    </comp>
+    <comp ref="C1">
+      <value>22pf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bba769b8-dfbc-4cb0-ab17-0deb15537c3e</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>22pf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef000237-4285-4216-952b-e258f0728099</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c5334380-797f-4ea9-96da-d5ddb7c522ea</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3e32bdb-fe2c-4c2c-9a86-2a7854d371da</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>10uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15eca588-9120-4609-a4fa-63bd9877b553</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>10uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4db9ae9f-d0f1-4be8-8c0e-54814986cb70</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7327c4ca-9640-471c-9f9b-fc92e99aebf3</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0ac29fb-c266-494d-8c5b-e20d17dc196e</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64127448-4061-4178-9610-4964a9f4660f</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b883d735-9ebd-4382-9fb7-347322827b80</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ee0128ed-cbb4-4434-ae30-acf810603c20</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86ee6e40-57fe-495a-a291-a2b9c7569771</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>10uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc0dfa38-d169-4262-bef1-823955ecd10d</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>10uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:EIA3216</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:EIA3216</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP_POL1206" description="Capacitor Polarized These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in electrolytic and tantalum varieties. Always verify the external diameter of the through hole cap, it varies with capacity, voltage, and manufacturer. The EIA devices should be standard."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ca9c2e0-c880-440c-8b22-f340c0e4ac18</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e4c7d27-3a3a-4f72-b867-49fe2f6e5650</tstamps>
+    </comp>
+    <comp ref="C16">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4776b36f-6440-4442-9983-bcec079cae9b</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>10uF</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0603-POLAR</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0603-POLAR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="10UF-POLAR-0603-6.3V-20%(TANT)" description="10.0µF polarized capacitors&#xA;&#xA;A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd613ddd-7390-4695-964e-9f791d7098f6</tstamps>
+    </comp>
+    <comp ref="C18">
+      <value>1uF</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c17c702-9ba2-464e-9b0e-fd2093a45ec7</tstamps>
+    </comp>
+    <comp ref="C19">
+      <value>0.1uF</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2bea6e01-7fe7-43e7-ba4f-1552b4955c6d</tstamps>
+    </comp>
+    <comp ref="C20">
+      <value>1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0c29dca2-b5f6-4723-b8e0-76545c2eda86</tstamps>
+    </comp>
+    <comp ref="C21">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67a54852-df97-4964-be24-af0680a2876b</tstamps>
+    </comp>
+    <comp ref="C22">
+      <value>10uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:EIA3216</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:EIA3216</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP_POL1206" description="Capacitor Polarized These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in electrolytic and tantalum varieties. Always verify the external diameter of the through hole cap, it varies with capacity, voltage, and manufacturer. The EIA devices should be standard."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>68ad54ee-4f67-404f-a637-25178fedef01</tstamps>
+    </comp>
+    <comp ref="C23">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e66b2fc0-6f81-4b04-9146-ce4dfe6c551b</tstamps>
+    </comp>
+    <comp ref="C26">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c9f0aa0-ee69-4657-a758-89f4762e9b3e</tstamps>
+    </comp>
+    <comp ref="C27">
+      <value>.1uf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805" description="Capacitor Standard 0603 ceramic capacitor, and 0.1&quot; leaded capacitor."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd26434e-fdb1-46ac-a92f-cada768b36ee</tstamps>
+    </comp>
+    <comp ref="C29">
+      <value>22</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="1.0UF-0805-25V-(+80/-20%)" description="1µF ceramic capacitors&#xA;&#xA;A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7c94b6c9-3b08-495e-a659-763d7f182e6c</tstamps>
+    </comp>
+    <comp ref="C32">
+      <value>100nf</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="1.0UF-0805-25V-(+80/-20%)" description="1µF ceramic capacitors&#xA;&#xA;A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2fe6888-ee72-41ac-a9a1-ef57b79e92de</tstamps>
+    </comp>
+    <comp ref="C33">
+      <value>22</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="1.0UF-0805-25V-(+80/-20%)" description="1µF ceramic capacitors&#xA;&#xA;A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0c0192d-2bda-4244-b042-279a4fa1dc6d</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>AZ23C5V6-7-F</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOT23</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BAS40-06" description="Silicon Schottky Diodes&#xA;&#xA;General-purpose diode for high-speed switching"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7360b5dc-0122-4f33-9e3f-b49b70624ed1</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>1N4148</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOD123</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SOD123" description="DIODE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db005425-8b2d-4fc9-9834-123e095f51f1</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>1N4148</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOD123</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SOD123" description="DIODE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>682597bd-fcd8-4209-87d3-be21da35a19b</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>1N4148</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOD123</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SOD123" description="DIODE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72908d61-6606-4154-b124-d87eabbf2c45</tstamps>
+    </comp>
+    <comp ref="D5">
+      <value>1N4148</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOD123</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SOD123" description="DIODE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b3b3f65d-339a-4b5c-a7f9-a516575d04dc</tstamps>
+    </comp>
+    <comp ref="D6">
+      <value>1N4148</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOD123</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SOD123" description="DIODE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d3deb83-5b39-408f-b3ca-1ce586cc8732</tstamps>
+    </comp>
+    <comp ref="D7">
+      <value>1N4004</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SMA</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MBRA340T3" description="Surface Mount Schottky Power Rectifier&#xA;&#xA;Source: http://www.onsemi.com/pub_link/Collateral/MBRA340T3-D.PDF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae440187-4ebb-44c6-938e-def6aadb6c59</tstamps>
+    </comp>
+    <comp ref="D8">
+      <value>1N4004</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SMA</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MBRA340T3" description="Surface Mount Schottky Power Rectifier&#xA;&#xA;Source: http://www.onsemi.com/pub_link/Collateral/MBRA340T3-D.PDF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b3a3b753-31ef-4588-82e4-67e972b0b251</tstamps>
+    </comp>
+    <comp ref="D9">
+      <value>1N4004</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SMA</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MBRA340T3" description="Surface Mount Schottky Power Rectifier&#xA;&#xA;Source: http://www.onsemi.com/pub_link/Collateral/MBRA340T3-D.PDF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c4bf7f0e-6c72-4032-b718-333076a5c68d</tstamps>
+    </comp>
+    <comp ref="D10">
+      <value>1N4004</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SMA</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MBRA340T3" description="Surface Mount Schottky Power Rectifier&#xA;&#xA;Source: http://www.onsemi.com/pub_link/Collateral/MBRA340T3-D.PDF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ce5c730-ef7e-4978-b00d-7c6ea0692e93</tstamps>
+    </comp>
+    <comp ref="D11">
+      <value>AZ23C2V7-7-F</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOT23</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BAS40-06" description="Silicon Schottky Diodes&#xA;&#xA;General-purpose diode for high-speed switching"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>54cbcbbf-9aee-4065-bd62-ed411b93fc74</tstamps>
+    </comp>
+    <comp ref="D12">
+      <value>1N4148</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOD123</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SOD123" description="DIODE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfbc7e98-1a5d-4873-912c-9b5cf75b1ce8</tstamps>
+    </comp>
+    <comp ref="DC_RELAY0">
+      <value>DC_RELAY</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MOLEX_3</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOLEX_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOLEX_3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5eeb8974-07a5-4b9e-96de-3a75264997e0</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>BEL1.6AFUSE</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:BELFUSE1A</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:BELFUSE1A</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BEL1AFUSE" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44f79323-f055-45ef-9b54-a647e30f4a20</tstamps>
+    </comp>
+    <comp ref="FTDI0">
+      <value>JST6</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:JST6</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:JST6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="JST6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c4f234ed-ec2c-4188-bffb-8b0fa0e2fbdc</tstamps>
+    </comp>
+    <comp ref="G1">
+      <value>M01PTH</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1X01</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1X01</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M01PTH" description="Header 1 Standard 1-pin 0.1&quot; header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115)."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6991bd04-6e5c-45a1-a42c-983127f83ac7</tstamps>
+    </comp>
+    <comp ref="G2">
+      <value>M01PTH</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1X01</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1X01</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M01PTH" description="Header 1 Standard 1-pin 0.1&quot; header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115)."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8daf718-42f2-48ca-835a-3d72f10e3ab0</tstamps>
+    </comp>
+    <comp ref="GFCI_CT0">
+      <value>GFCI_CT</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:GFCI_4</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:GFCI_4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="GFCI_4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>068b4720-3907-4af4-baf8-518caf95b38f</tstamps>
+    </comp>
+    <comp ref="I2C0">
+      <value>M04JST-PTH-VERT</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:JST-4-PTH-VERT</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:JST-4-PTH-VERT</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M04JST-PTH-VERT" description="Header 4 Standard 4-pin 0.1&quot; header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115). Molex polarized connector foot print use with SKU : PRT-08231 with associated crimp pins and housings. 1MM SMD Version SKU: PRT-10208"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0e4647f-e1d6-483c-adea-89cb4a91561c</tstamps>
+    </comp>
+    <comp ref="IC1">
+      <value>LMV358</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SO08</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SO08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="LMV358SOIC" description="IC LMV358 DUAL OP AMP&#xA;&#xA;Jellybean rail-to-rail output op-amp&#xA;&#xA;SparkFun Products&#xA;&#xA;• https://www.sparkfun.com/products/11888 SparkFun PicoBoard (WIG-11888)&#xA;• https://www.sparkfun.com/products/12858 SparkFun Vernier Interface Shield (DEV-12858)&#xA;• https://www.sparkfun.com/products/13794 SparkFun Blynk Board - ESP8266 (WRL-13794)&#xA;• https://www.sparkfun.com/products/12651 SparkFun Digital Sandbox (DEV-12651 RoHS)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ba7928c-972a-4310-bfa0-4eabf3448757 2b6f0aaf-895c-42da-a131-266c5d1c48c1 153cbc19-5177-441a-a533-c433363a44f4</tstamps>
+    </comp>
+    <comp ref="IC2">
+      <value>ATMEGA328P-AU</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:TQFP32-08</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:TQFP32-08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MEGA8-AI" description="MICROCONTROLLER&#xA;&#xA;8 Kbytes FLASH, 1 kbytes SRAM, 512 bytes EEPROM, USART, 6-channel 10 bit ADC, 2-channel 8 bit ADC&#xA;Pin compatible with Atmega48, ATMega88, ATMega168&#xA;Source: avr.lbr"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>23953153-c1d8-42e2-9c58-40ce0e79353f</tstamps>
+    </comp>
+    <comp ref="IC3">
+      <value>LM358</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SO08</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SO08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="LMV358" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8764d4be-5ee4-4a26-bbfa-1d1ca104b2b7 2583d974-d8bf-4c36-8ecf-539c23486309</tstamps>
+    </comp>
+    <comp ref="IC4">
+      <value>TC1044S</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SO-8</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SO-8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="TC1044S" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba1e5634-aba2-41ad-9145-be91cbe4c640</tstamps>
+    </comp>
+    <comp ref="IC7">
+      <value>AQH2223</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SIL8</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SIL8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="AQH2223" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69c524a4-e655-44f9-b39f-506725c923a6</tstamps>
+    </comp>
+    <comp ref="IC8">
+      <value>HCPL-2731S</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SIL8-2</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SIL8-2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="HCPL-2731S" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1157cdea-2f97-4311-8791-5afa9cce4b3e</tstamps>
+    </comp>
+    <comp ref="ISP1">
+      <value>ISP1</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:AVRISP</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:AVRISP</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="AVRISP-6" description="AVR ISP HEADER&#xA;Standard 6 pin header for AVR programming"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c085733-4fee-4eae-8a19-a17a69debf87</tstamps>
+    </comp>
+    <comp ref="JP2">
+      <value>M06POLAR_LOCK</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MOLEX-1X6_LOCK</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOLEX-1X6_LOCK</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M06POLAR_LOCK" description="Header 6&#xA;Standard 6-pin 0.1&quot; header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115). Molex polarized connector foot print use with SKU : PRT-08094 with associated crimp pins and housings.&#xA;&#xA;NOTES ON THE VARIANTS LOCK and LOCK_LONGPADS... This footprint was designed to help hold the alignment of a through-hole component (i.e.  6-pin header) while soldering it into place. You may notice that each hole has been shifted either up or down by 0.005 of an inch from it's more standard position (which is a perfectly straight line).  This slight alteration caused the pins (the squares in the middle) to touch the edges of the holes.  Because they are alternating, it causes a &quot;brace&quot; to hold the component in place.  0.005 has proven to be the perfect amount of &quot;off-center&quot; position when using our standard breakaway headers. Although looks a little odd when you look at the bare footprint, once you have a header in there, the alteration is very hard to notice.  Also,if you push a header all the way into place, it is covered up entirely on the bottom side.  This idea of altering the position of holes to aid alignment  will be further integrated into the Sparkfun Library for other footprints.  It can help hold any component with 3 or more connection pins."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e7f5095b-2511-4dcb-b5b3-3c1bc7f06993</tstamps>
+    </comp>
+    <comp ref="L2">
+      <value>3.3uh</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MICROBUILDER_INDUCTOR_5X5MM_NR5040_NOTHERMALS</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MICROBUILDER_INDUCTOR_5X5MM_NR5040_NOTHERMALS</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MICROBUILDER_INDUCTORNR5040" description="Inductors&#xA;&#xA;0603:&#xA;&#xA;• 10nH Ceramic Inductor - microwire antenna/RF (Digikey: 712-1434-2-ND)&#xA;&#xA;0805:&#xA;&#xA;• 560nH Ceramic Inductor - RF (Digikey: 553-1047-1-ND)&#xA;• 270nH Ceramic Inductor - Q = 40@250MHz, +-5%, 1 Ohm DC Resistance (Digikey: 535-10506-2-ND)&#xA;&#xA;1007 (2518 Metric) SMT:&#xA;&#xA;• 10µH 10% 250mOhm 820mA 1007 Inductor (Digikey: 587-2189-1-ND)&#xA;• 22µH 10% 500mOhm 580mA 1007 Inductor (Digikey: 587-2190-1-ND)&#xA;• 47µH 10% 950mOhm 420mA 1007 Inductor (Digikey: 587-2191-1-ND)&#xA;• 47µH 5% 100mOhm 1A 1008 Inductor (Digikey: 732-1816-1-ND)&#xA;&#xA;5.0x5.0mm (Taiyo Yuden NR5040 Series)&#xA;&#xA;• 6.8µH 20% 2.3A 64mOhm Inductor (Digikey: 587-2374-2-ND)&#xA;&#xA;5.0x5.0mm (TDK VLC5045 Series)&#xA;&#xA;• 4.7µH 20% 3.3A 34mOhm Inductor (Digikey: 445-6526-1-ND)&#xA;• 6.8µH 20% 2.7A 46mOhm Inductor (Digikey: 445-6527-1-ND)&#xA;&#xA;6.0x6.0mm (TDK VLC6045 Series)&#xA;&#xA;• 4.7µH 20% 3.8A 27mOhm Inductor (Digikey: 445-6538-2-ND)&#xA;• 6.8µH 20% 3A 41mOhm Inductor (Digikey: 445-6540-1-ND)&#xA;• 6.2µH 30% 2.2A 45mOhm Inductor (Digikey: SRR5028-6R2YCT-ND) - Not TDK VLC6045 but footprint should match&#xA;&#xA;6.0x6.0mm (TDK SLF6045 Series)&#xA;&#xA;• 6.8uH 30% 2A 33mOhm Inductor (Digikey: 445-4572-1-ND, Mouser: 810-SLF645T6R8N2R0PF)&#xA;&#xA;6.0x6.0mm (Sumida CDRH5D28 Series)&#xA;&#xA;• 6.2uH 30% 1.8A 45mOhm Inductor (Digikey: 308-1542-1-ND)&#xA;&#xA;Taiyo Yuden NR3015T2R2M - 2.2uH 20% 1.5A (Digikey: 587-1648-2-ND, Mouser: 963-NR3015T2R2M) - Used with TI TPS62172&#xA;&#xA;CoilCraft RFID Transponder Coil - MA5532-AE (For use with AS3935 Lightning Sensor)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc25c769-3eca-4e22-972c-7f228658cba7</tstamps>
+    </comp>
+    <comp ref="L3">
+      <value>BLM21PG331SN1D</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:INDC2012X87</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:INDC2012X87</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BLM21PG331SN1D" description="Ferrite Beads Multi-Layer 330Ohm 25% 100MHz 1.5A 70mOhm DCR 0805 Paper T/R"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>676b7691-48c7-4aaf-9ab5-c4bf9a1dec7c</tstamps>
+    </comp>
+    <comp ref="M1">
+      <value>MOV</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MOV</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOV</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOV" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0521b66-eff3-4a37-84e8-2c139f3d5d66</tstamps>
+    </comp>
+    <comp ref="M2">
+      <value>MOV</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MOV</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOV</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOV" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a16bbddd-f349-4193-91e1-bf1a43284b15</tstamps>
+    </comp>
+    <comp ref="M3">
+      <value>MOV</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MOV</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOV</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOV" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>47faceb4-e2bd-4da6-873f-82b1ea609f21</tstamps>
+    </comp>
+    <comp ref="M4">
+      <value>MOV</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:MOV</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOV</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOV" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>96994fec-c5d8-4c56-b1af-8d130a7d6047</tstamps>
+    </comp>
+    <comp ref="PILOT0">
+      <value>M025MM</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SCREWTERMINAL-5MM-2</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SCREWTERMINAL-5MM-2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M025MM" description="Standard 2-pin 0.1&quot; header. Use with&#xA;- straight break away headers ( PRT-00116)&#xA;- right angle break away headers (PRT-00553)&#xA;- swiss pins (PRT-00743)&#xA;- machine pins (PRT-00117)&#xA;- female headers (PRT-00115)&#xA;&#xA;Molex polarized connector foot print use with: PRT-08233 with associated crimp pins and housings.&#xA;&#xA;2.54_SCREWTERM for use with  PRT-10571.&#xA;&#xA;3.5mm Screw Terminal footprints for  PRT-08084&#xA;&#xA;5mm Screw Terminal footprints for use with PRT-08432"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>47a18819-7f93-4728-9ead-00705aeefad9</tstamps>
+    </comp>
+    <comp ref="PS1">
+      <value>IRM-10-5</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:IRM-10-5</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:IRM-10-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="IRM-10-5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a2ef831-314e-42b7-aed1-84301051f030</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>16000</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:NX3225</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:NX3225</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="XTAL-4-3225" description="Classic 4-pin 3.2 x 2.5mm crystal"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1cc8035c-c2be-4e31-9f3c-74863c201e18</tstamps>
+    </comp>
+    <comp ref="Q2">
+      <value>2222A</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOT23</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BCX70SMD" description="NPN Transistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f19d4dc8-fe56-4ca3-8aa4-877b02a6ebd6</tstamps>
+    </comp>
+    <comp ref="Q3">
+      <value>2222A</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOT23</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BCX70SMD" description="NPN Transistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4cfce2e-b9df-45f8-b5ee-83ca1b6ded51</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>820</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a637562d-1c86-4f17-9667-0eec21c2a036</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e4c0a1a-38f6-40a0-a9a3-3ff5ce1ade29</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>1k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9154fad-82cf-40ab-a539-13e521a662c5</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d8ff125-6b92-41bb-8317-b3e41b5155a4</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>56k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b2f000aa-21af-4358-92db-c27005e8673e</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>100k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d9aae7d-ee05-47b0-9f42-7327b83d3ffc</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>200k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb993076-d787-41d1-9832-dc2d3eb9d98f</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>100k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4bf1d835-2895-4bd4-87d2-6c1f2c4f7fe5</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>100k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7c7c0fcc-4085-4b95-a218-e6939f11224f</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c327c820-b71a-4b8c-b4fa-b4df820de1b7</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>330</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04eb68bd-5e59-4eb2-ac87-8eae273a60f3</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>1k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1abecf8-d9e3-4d32-bb8b-b3e07ba3e35c</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>100k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>962eab73-d0b6-4927-8b9a-70a532bd8630</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>20k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2df6a76e-851c-4c01-93f1-f00c6c072f61</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>100k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7931f15e-c4f9-4f05-a1f9-e9e0ee1adfd0</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>422</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79756c55-e291-43c9-b76b-e20eb0239ebd</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>100</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e572ae5-7cfa-4fa9-b39b-1c2200f96e78</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>10k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c318772-894c-40f9-92f4-2f4e3292a8f4</tstamps>
+    </comp>
+    <comp ref="R20">
+      <value>1k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46ca6c98-efd4-4e32-a84c-efe4c5e48bc5</tstamps>
+    </comp>
+    <comp ref="R21">
+      <value>100k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0b463f82-004e-405b-a0f6-d10e3127d325</tstamps>
+    </comp>
+    <comp ref="R22">
+      <value>10k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0cf532fa-1f8b-4daf-9a20-896702cb1ca5</tstamps>
+    </comp>
+    <comp ref="R23">
+      <value>330</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>536631fc-608e-431b-bf25-b389c5bf64b3</tstamps>
+    </comp>
+    <comp ref="R24">
+      <value>330</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72f6f67f-c3a6-4cb2-92c0-0650dbc3b7bb</tstamps>
+    </comp>
+    <comp ref="R25">
+      <value>100k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>77e9d4c6-d8a1-4bc5-b6ad-90bba5cc7eb5</tstamps>
+    </comp>
+    <comp ref="R26">
+      <value>22</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:R1206</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:R1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="R-US_R1206" description="RESISTOR, American symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4adcded4-eff7-4623-bdb9-ffcf625ba252</tstamps>
+    </comp>
+    <comp ref="R27">
+      <value>2.0</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b94abee7-1c51-4660-8754-073edbd2311b</tstamps>
+    </comp>
+    <comp ref="R29">
+      <value>330</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>45afb2f8-e2e2-424d-b354-1294ddc383e4</tstamps>
+    </comp>
+    <comp ref="R31">
+      <value>10k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:0805</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES" description="Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors."/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc461def-20c4-4e3b-87de-3a319b7cb2a5</tstamps>
+    </comp>
+    <comp ref="R32">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9e840ba-c81c-40a8-b454-69d0a2842317</tstamps>
+    </comp>
+    <comp ref="R33">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>866e969e-a027-45c0-8b5c-9103505a067d</tstamps>
+    </comp>
+    <comp ref="R34">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5c7c55b-f104-45c1-8b35-50088245e909</tstamps>
+    </comp>
+    <comp ref="R35">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2406d14-4a4c-4fde-964c-1566a6d889f0</tstamps>
+    </comp>
+    <comp ref="R36">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>053c34c8-32fe-43d3-b125-0a55e5a39468</tstamps>
+    </comp>
+    <comp ref="R37">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f9de3640-688a-4a05-9735-461e95e0bbf6</tstamps>
+    </comp>
+    <comp ref="R38">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d3b6652c-0b91-4dc8-9dc3-cb989eabf22f</tstamps>
+    </comp>
+    <comp ref="R39">
+      <value>180k</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:1210</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7476b54f-19d0-491e-8244-8c2c7622cab2</tstamps>
+    </comp>
+    <comp ref="TVS0">
+      <value>P6SMB16CA</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SMB</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SMB" description="DIODE"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5743cdd6-8d0b-4522-80b4-e88933aebebb</tstamps>
+    </comp>
+    <comp ref="U$3">
+      <value>HOLE</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:HOLE</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:HOLE</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="HOLE" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c05c9c9b-9e63-4aa7-bd3d-17317e936977</tstamps>
+    </comp>
+    <comp ref="U$9">
+      <value>HOLE</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:HOLE</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:HOLE</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="HOLE" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f11c160-047d-4bd2-ba49-0ca37508858a</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>AP63203</value>
+      <footprint>OpenEVSE_PLUS_v6.5RC2:SOT23-6</footprint>
+      <fields>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="AP63203" description="Diodes Inc. AP63203 3.8V-32V input 3.3V Buck&#xA;&#xA;The AP63200/AP63201/AP63203/AP63205 is a 2A, synchronous buck converter with a wide input voltage range of 3.8V to 32V and fully integrates a 125mΩ high-side power MOSFET and a 68mΩ lowside power MOSFET to provide high-efficiency step-down DC/DC conversion"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="v6_6layer.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae9d1f17-0b88-4fd4-8f7d-5f0fddcc629c</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="0.1OHM-1/2W-1%(1210)">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1210</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="1.0UF-0805-25V-(+80/-20%)">
+      <description>1µF ceramic capacitors
+
+A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field.</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description">1µF ceramic capacitors
+
+A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field.</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="10UF-POLAR-0603-6.3V-20%(TANT)">
+      <description>10.0µF polarized capacitors
+
+A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field.</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0603-POLAR</field>
+        <field name="Datasheet"/>
+        <field name="Description">10.0µF polarized capacitors
+
+A capacitor is a passive two-terminal electrical component used to store electrical energy temporarily in an electric field.</field>
+      </fields>
+      <pins>
+        <pin num="+" name="+" type="passive"/>
+        <pin num="-" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="AP63203">
+      <description>Diodes Inc. AP63203 3.8V-32V input 3.3V Buck
+
+The AP63200/AP63201/AP63203/AP63205 is a 2A, synchronous buck converter with a wide input voltage range of 3.8V to 32V and fully integrates a 125mΩ high-side power MOSFET and a 68mΩ lowside power MOSFET to provide high-efficiency step-down DC/DC conversion</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description">Diodes Inc. AP63203 3.8V-32V input 3.3V Buck
+
+The AP63200/AP63201/AP63203/AP63205 is a 2A, synchronous buck converter with a wide input voltage range of 3.8V to 32V and fully integrates a 125mΩ high-side power MOSFET and a 68mΩ lowside power MOSFET to provide high-efficiency step-down DC/DC conversion</field>
+      </fields>
+      <pins>
+        <pin num="1" name="FB" type="bidirectional"/>
+        <pin num="2" name="EN" type="bidirectional"/>
+        <pin num="3" name="VIN" type="bidirectional"/>
+        <pin num="4" name="GND" type="bidirectional"/>
+        <pin num="5" name="SW" type="bidirectional"/>
+        <pin num="6" name="BST" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="AQH2223">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SIL8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="P$1" name="1" type="bidirectional"/>
+        <pin num="P$2" name="2" type="bidirectional"/>
+        <pin num="P$3" name="3" type="bidirectional"/>
+        <pin num="P$4" name="4" type="bidirectional"/>
+        <pin num="P$5" name="5" type="bidirectional"/>
+        <pin num="P$6" name="6" type="bidirectional"/>
+        <pin num="P$8" name="8" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="AVRISP-6">
+      <description>AVR ISP HEADER
+Standard 6 pin header for AVR programming</description>
+      <fields>
+        <field name="Reference">ISP</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:AVRISP</field>
+        <field name="Datasheet"/>
+        <field name="Description">AVR ISP HEADER
+Standard 6 pin header for AVR programming</field>
+      </fields>
+      <pins>
+        <pin num="1" name="MISO" type="input"/>
+        <pin num="2" name="VCC" type="power_in"/>
+        <pin num="3" name="SCK" type="output"/>
+        <pin num="4" name="MOSI" type="output"/>
+        <pin num="5" name="RST" type="output"/>
+        <pin num="6" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BAS40-06">
+      <description>Silicon Schottky Diodes
+
+General-purpose diode for high-speed switching</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23</field>
+        <field name="Datasheet"/>
+        <field name="Description">Silicon Schottky Diodes
+
+General-purpose diode for high-speed switching</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K1" type="passive"/>
+        <pin num="2" name="K2" type="passive"/>
+        <pin num="3" name="AA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BCX70SMD">
+      <description>NPN Transistor</description>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOT23</field>
+        <field name="Datasheet"/>
+        <field name="Description">NPN Transistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="passive"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BEL1AFUSE">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:BELFUSE1A</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="IN" name="P$2" type="bidirectional"/>
+        <pin num="OUT" name="P$1" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="BLM21PG331SN1D">
+      <description>Ferrite Beads Multi-Layer 330Ohm 25% 100MHz 1.5A 70mOhm DCR 0805 Paper T/R</description>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:INDC2012X87</field>
+        <field name="Datasheet"/>
+        <field name="Description">Ferrite Beads Multi-Layer 330Ohm 25% 100MHz 1.5A 70mOhm DCR 0805 Paper T/R</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP0805">
+      <description>Capacitor Standard 0603 ceramic capacitor, and 0.1" leaded capacitor.</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description">Capacitor Standard 0603 ceramic capacitor, and 0.1" leaded capacitor.</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="CAP_POL1206">
+      <description>Capacitor Polarized These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in electrolytic and tantalum varieties. Always verify the external diameter of the through hole cap, it varies with capacity, voltage, and manufacturer. The EIA devices should be standard.</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:EIA3216</field>
+        <field name="Datasheet"/>
+        <field name="Description">Capacitor Polarized These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in electrolytic and tantalum varieties. Always verify the external diameter of the through hole cap, it varies with capacity, voltage, and manufacturer. The EIA devices should be standard.</field>
+      </fields>
+      <pins>
+        <pin num="A" name="+" type="passive"/>
+        <pin num="C" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SMB">
+      <description>DIODE</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description">DIODE</field>
+      </fields>
+      <pins>
+        <pin num="A" name="A" type="passive"/>
+        <pin num="C" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="DIODE-SOD123">
+      <description>DIODE</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description">DIODE</field>
+      </fields>
+      <pins>
+        <pin num="A" name="A" type="passive"/>
+        <pin num="C" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="GFCI_4">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:GFCI_4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="HCPL-2731S">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SIL8-2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="P$1" name="I1+" type="bidirectional"/>
+        <pin num="P$2" name="I1-" type="bidirectional"/>
+        <pin num="P$3" name="I2-" type="bidirectional"/>
+        <pin num="P$4" name="I2+" type="bidirectional"/>
+        <pin num="P$5" name="GND" type="bidirectional"/>
+        <pin num="P$6" name="O2" type="bidirectional"/>
+        <pin num="P$7" name="O1" type="bidirectional"/>
+        <pin num="P$8" name="VCC" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="HOLE">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:HOLE</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="P$1" name="GND" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="IRM-10-5">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:IRM-10-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="AC/L" name="AC/L" type="bidirectional"/>
+        <pin num="AC/N" name="AC/N" type="bidirectional"/>
+        <pin num="V+" name="V+" type="bidirectional"/>
+        <pin num="V-" name="V-" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="JST-VH-6">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:JST-VH-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="P$1" name="1" type="bidirectional"/>
+        <pin num="P$2" name="2" type="bidirectional"/>
+        <pin num="P$3" name="3" type="bidirectional"/>
+        <pin num="P$4" name="4" type="bidirectional"/>
+        <pin num="P$5" name="5" type="bidirectional"/>
+        <pin num="P$6" name="6" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="JST6">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:JST6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="LMV358">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SO08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT1" type="output"/>
+        <pin num="2" name="-IN1" type="input"/>
+        <pin num="3" name="+IN1" type="input"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="+IN2" type="input"/>
+        <pin num="6" name="-IN2" type="input"/>
+        <pin num="7" name="OUT2" type="output"/>
+        <pin num="8" name="+V" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="LMV358SOIC">
+      <description>IC LMV358 DUAL OP AMP
+
+Jellybean rail-to-rail output op-amp
+
+SparkFun Products
+
+• https://www.sparkfun.com/products/11888 SparkFun PicoBoard (WIG-11888)
+• https://www.sparkfun.com/products/12858 SparkFun Vernier Interface Shield (DEV-12858)
+• https://www.sparkfun.com/products/13794 SparkFun Blynk Board - ESP8266 (WRL-13794)
+• https://www.sparkfun.com/products/12651 SparkFun Digital Sandbox (DEV-12651 RoHS)</description>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SO08</field>
+        <field name="Datasheet"/>
+        <field name="Description">IC LMV358 DUAL OP AMP
+
+Jellybean rail-to-rail output op-amp
+
+SparkFun Products
+
+• https://www.sparkfun.com/products/11888 SparkFun PicoBoard (WIG-11888)
+• https://www.sparkfun.com/products/12858 SparkFun Vernier Interface Shield (DEV-12858)
+• https://www.sparkfun.com/products/13794 SparkFun Blynk Board - ESP8266 (WRL-13794)
+• https://www.sparkfun.com/products/12651 SparkFun Digital Sandbox (DEV-12651 RoHS)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="output"/>
+        <pin num="2" name="-IN" type="input"/>
+        <pin num="3" name="+IN" type="input"/>
+        <pin num="4" name="P$V-" type="bidirectional"/>
+        <pin num="5" name="+IN" type="input"/>
+        <pin num="6" name="-IN" type="input"/>
+        <pin num="7" name="OUT" type="output"/>
+        <pin num="8" name="P$V+" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M01PTH">
+      <description>Header 1 Standard 1-pin 0.1" header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115).</description>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:1X01</field>
+        <field name="Datasheet"/>
+        <field name="Description">Header 1 Standard 1-pin 0.1" header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115).</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M025MM">
+      <description>Standard 2-pin 0.1" header. Use with
+- straight break away headers ( PRT-00116)
+- right angle break away headers (PRT-00553)
+- swiss pins (PRT-00743)
+- machine pins (PRT-00117)
+- female headers (PRT-00115)
+
+Molex polarized connector foot print use with: PRT-08233 with associated crimp pins and housings.
+
+2.54_SCREWTERM for use with  PRT-10571.
+
+3.5mm Screw Terminal footprints for  PRT-08084
+
+5mm Screw Terminal footprints for use with PRT-08432</description>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SCREWTERMINAL-5MM-2</field>
+        <field name="Datasheet"/>
+        <field name="Description">Standard 2-pin 0.1" header. Use with
+- straight break away headers ( PRT-00116)
+- right angle break away headers (PRT-00553)
+- swiss pins (PRT-00743)
+- machine pins (PRT-00117)
+- female headers (PRT-00115)
+
+Molex polarized connector foot print use with: PRT-08233 with associated crimp pins and housings.
+
+2.54_SCREWTERM for use with  PRT-10571.
+
+3.5mm Screw Terminal footprints for  PRT-08084
+
+5mm Screw Terminal footprints for use with PRT-08432</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M04JST-PTH-VERT">
+      <description>Header 4 Standard 4-pin 0.1" header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115). Molex polarized connector foot print use with SKU : PRT-08231 with associated crimp pins and housings. 1MM SMD Version SKU: PRT-10208</description>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:JST-4-PTH-VERT</field>
+        <field name="Datasheet"/>
+        <field name="Description">Header 4 Standard 4-pin 0.1" header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115). Molex polarized connector foot print use with SKU : PRT-08231 with associated crimp pins and housings. 1MM SMD Version SKU: PRT-10208</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="M06POLAR_LOCK">
+      <description>Header 6
+Standard 6-pin 0.1" header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115). Molex polarized connector foot print use with SKU : PRT-08094 with associated crimp pins and housings.
+
+NOTES ON THE VARIANTS LOCK and LOCK_LONGPADS... This footprint was designed to help hold the alignment of a through-hole component (i.e.  6-pin header) while soldering it into place. You may notice that each hole has been shifted either up or down by 0.005 of an inch from it's more standard position (which is a perfectly straight line).  This slight alteration caused the pins (the squares in the middle) to touch the edges of the holes.  Because they are alternating, it causes a "brace" to hold the component in place.  0.005 has proven to be the perfect amount of "off-center" position when using our standard breakaway headers. Although looks a little odd when you look at the bare footprint, once you have a header in there, the alteration is very hard to notice.  Also,if you push a header all the way into place, it is covered up entirely on the bottom side.  This idea of altering the position of holes to aid alignment  will be further integrated into the Sparkfun Library for other footprints.  It can help hold any component with 3 or more connection pins.</description>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOLEX-1X6_LOCK</field>
+        <field name="Datasheet"/>
+        <field name="Description">Header 6
+Standard 6-pin 0.1" header. Use with straight break away headers (SKU : PRT-00116), right angle break away headers (PRT-00553), swiss pins (PRT-00743), machine pins (PRT-00117), and female headers (PRT-00115). Molex polarized connector foot print use with SKU : PRT-08094 with associated crimp pins and housings.
+
+NOTES ON THE VARIANTS LOCK and LOCK_LONGPADS... This footprint was designed to help hold the alignment of a through-hole component (i.e.  6-pin header) while soldering it into place. You may notice that each hole has been shifted either up or down by 0.005 of an inch from it's more standard position (which is a perfectly straight line).  This slight alteration caused the pins (the squares in the middle) to touch the edges of the holes.  Because they are alternating, it causes a "brace" to hold the component in place.  0.005 has proven to be the perfect amount of "off-center" position when using our standard breakaway headers. Although looks a little odd when you look at the bare footprint, once you have a header in there, the alteration is very hard to notice.  Also,if you push a header all the way into place, it is covered up entirely on the bottom side.  This idea of altering the position of holes to aid alignment  will be further integrated into the Sparkfun Library for other footprints.  It can help hold any component with 3 or more connection pins.</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MBRA340T3">
+      <description>Surface Mount Schottky Power Rectifier
+
+Source: http://www.onsemi.com/pub_link/Collateral/MBRA340T3-D.PDF</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description">Surface Mount Schottky Power Rectifier
+
+Source: http://www.onsemi.com/pub_link/Collateral/MBRA340T3-D.PDF</field>
+      </fields>
+      <pins>
+        <pin num="A" name="A" type="passive"/>
+        <pin num="C" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MEGA8-AI">
+      <description>MICROCONTROLLER
+
+8 Kbytes FLASH, 1 kbytes SRAM, 512 bytes EEPROM, USART, 6-channel 10 bit ADC, 2-channel 8 bit ADC
+Pin compatible with Atmega48, ATMega88, ATMega168
+Source: avr.lbr</description>
+      <fields>
+        <field name="Reference">IC</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:TQFP32-08</field>
+        <field name="Datasheet"/>
+        <field name="Description">MICROCONTROLLER
+
+8 Kbytes FLASH, 1 kbytes SRAM, 512 bytes EEPROM, USART, 6-channel 10 bit ADC, 2-channel 8 bit ADC
+Pin compatible with Atmega48, ATMega88, ATMega168
+Source: avr.lbr</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PD3(INT1)" type="bidirectional"/>
+        <pin num="2" name="PD4(XCK/T0)" type="bidirectional"/>
+        <pin num="3" name="GND@1" type="power_in"/>
+        <pin num="4" name="VCC@1" type="power_in"/>
+        <pin num="5" name="GND@2" type="power_in"/>
+        <pin num="6" name="VCC@2" type="power_in"/>
+        <pin num="7" name="PB6(XTAL1/TOSC1)" type="bidirectional"/>
+        <pin num="8" name="PB7(XTAL2/TOSC2)" type="bidirectional"/>
+        <pin num="9" name="PD5(T1)" type="bidirectional"/>
+        <pin num="10" name="PD6(AIN0)" type="bidirectional"/>
+        <pin num="11" name="PD7(AIN1)" type="bidirectional"/>
+        <pin num="12" name="PB0(ICP)" type="bidirectional"/>
+        <pin num="13" name="PB1(OC1A)" type="bidirectional"/>
+        <pin num="14" name="PB2(SS/OC1B)" type="bidirectional"/>
+        <pin num="15" name="PB3(MOSI/OC2)" type="bidirectional"/>
+        <pin num="16" name="PB4(MISO)" type="bidirectional"/>
+        <pin num="17" name="PB5(SCK)" type="bidirectional"/>
+        <pin num="18" name="AVCC" type="power_in"/>
+        <pin num="19" name="ADC6" type="bidirectional"/>
+        <pin num="20" name="AREF" type="passive"/>
+        <pin num="21" name="GND" type="power_in"/>
+        <pin num="22" name="ADC7" type="bidirectional"/>
+        <pin num="23" name="PC0(ADC0)" type="bidirectional"/>
+        <pin num="24" name="PC1(ADC1)" type="bidirectional"/>
+        <pin num="25" name="PC2(ADC2)" type="bidirectional"/>
+        <pin num="26" name="PC3(ADC3)" type="bidirectional"/>
+        <pin num="27" name="PC4(ADC4/SDA)" type="bidirectional"/>
+        <pin num="28" name="PC5(ADC5/SCL)" type="bidirectional"/>
+        <pin num="29" name="PC6(/RESET)" type="bidirectional"/>
+        <pin num="30" name="PD0(RXD)" type="bidirectional"/>
+        <pin num="31" name="PD1(TXD)" type="bidirectional"/>
+        <pin num="32" name="PD2(INT0)" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MICROBUILDER_INDUCTORNR5040">
+      <description>Inductors
+
+0603:
+
+• 10nH Ceramic Inductor - microwire antenna/RF (Digikey: 712-1434-2-ND)
+
+0805:
+
+• 560nH Ceramic Inductor - RF (Digikey: 553-1047-1-ND)
+• 270nH Ceramic Inductor - Q = 40@250MHz, +-5%, 1 Ohm DC Resistance (Digikey: 535-10506-2-ND)
+
+1007 (2518 Metric) SMT:
+
+• 10µH 10% 250mOhm 820mA 1007 Inductor (Digikey: 587-2189-1-ND)
+• 22µH 10% 500mOhm 580mA 1007 Inductor (Digikey: 587-2190-1-ND)
+• 47µH 10% 950mOhm 420mA 1007 Inductor (Digikey: 587-2191-1-ND)
+• 47µH 5% 100mOhm 1A 1008 Inductor (Digikey: 732-1816-1-ND)
+
+5.0x5.0mm (Taiyo Yuden NR5040 Series)
+
+• 6.8µH 20% 2.3A 64mOhm Inductor (Digikey: 587-2374-2-ND)
+
+5.0x5.0mm (TDK VLC5045 Series)
+
+• 4.7µH 20% 3.3A 34mOhm Inductor (Digikey: 445-6526-1-ND)
+• 6.8µH 20% 2.7A 46mOhm Inductor (Digikey: 445-6527-1-ND)
+
+6.0x6.0mm (TDK VLC6045 Series)
+
+• 4.7µH 20% 3.8A 27mOhm Inductor (Digikey: 445-6538-2-ND)
+• 6.8µH 20% 3A 41mOhm Inductor (Digikey: 445-6540-1-ND)
+• 6.2µH 30% 2.2A 45mOhm Inductor (Digikey: SRR5028-6R2YCT-ND) - Not TDK VLC6045 but footprint should match
+
+6.0x6.0mm (TDK SLF6045 Series)
+
+• 6.8uH 30% 2A 33mOhm Inductor (Digikey: 445-4572-1-ND, Mouser: 810-SLF645T6R8N2R0PF)
+
+6.0x6.0mm (Sumida CDRH5D28 Series)
+
+• 6.2uH 30% 1.8A 45mOhm Inductor (Digikey: 308-1542-1-ND)
+
+Taiyo Yuden NR3015T2R2M - 2.2uH 20% 1.5A (Digikey: 587-1648-2-ND, Mouser: 963-NR3015T2R2M) - Used with TI TPS62172
+
+CoilCraft RFID Transponder Coil - MA5532-AE (For use with AS3935 Lightning Sensor)</description>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MICROBUILDER_INDUCTOR_5X5MM_NR5040_NOTHERMALS</field>
+        <field name="Datasheet"/>
+        <field name="Description">Inductors
+
+0603:
+
+• 10nH Ceramic Inductor - microwire antenna/RF (Digikey: 712-1434-2-ND)
+
+0805:
+
+• 560nH Ceramic Inductor - RF (Digikey: 553-1047-1-ND)
+• 270nH Ceramic Inductor - Q = 40@250MHz, +-5%, 1 Ohm DC Resistance (Digikey: 535-10506-2-ND)
+
+1007 (2518 Metric) SMT:
+
+• 10µH 10% 250mOhm 820mA 1007 Inductor (Digikey: 587-2189-1-ND)
+• 22µH 10% 500mOhm 580mA 1007 Inductor (Digikey: 587-2190-1-ND)
+• 47µH 10% 950mOhm 420mA 1007 Inductor (Digikey: 587-2191-1-ND)
+• 47µH 5% 100mOhm 1A 1008 Inductor (Digikey: 732-1816-1-ND)
+
+5.0x5.0mm (Taiyo Yuden NR5040 Series)
+
+• 6.8µH 20% 2.3A 64mOhm Inductor (Digikey: 587-2374-2-ND)
+
+5.0x5.0mm (TDK VLC5045 Series)
+
+• 4.7µH 20% 3.3A 34mOhm Inductor (Digikey: 445-6526-1-ND)
+• 6.8µH 20% 2.7A 46mOhm Inductor (Digikey: 445-6527-1-ND)
+
+6.0x6.0mm (TDK VLC6045 Series)
+
+• 4.7µH 20% 3.8A 27mOhm Inductor (Digikey: 445-6538-2-ND)
+• 6.8µH 20% 3A 41mOhm Inductor (Digikey: 445-6540-1-ND)
+• 6.2µH 30% 2.2A 45mOhm Inductor (Digikey: SRR5028-6R2YCT-ND) - Not TDK VLC6045 but footprint should match
+
+6.0x6.0mm (TDK SLF6045 Series)
+
+• 6.8uH 30% 2A 33mOhm Inductor (Digikey: 445-4572-1-ND, Mouser: 810-SLF645T6R8N2R0PF)
+
+6.0x6.0mm (Sumida CDRH5D28 Series)
+
+• 6.2uH 30% 1.8A 45mOhm Inductor (Digikey: 308-1542-1-ND)
+
+Taiyo Yuden NR3015T2R2M - 2.2uH 20% 1.5A (Digikey: 587-1648-2-ND, Mouser: 963-NR3015T2R2M) - Used with TI TPS62172
+
+CoilCraft RFID Transponder Coil - MA5532-AE (For use with AS3935 Lightning Sensor)</field>
+      </fields>
+      <pins>
+        <pin num="P$1" name="1" type="passive"/>
+        <pin num="P$2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOLEX_2">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOLEX_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOLEX_3">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOLEX_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="MOV">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:MOV</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="P$1" name="1" type="passive"/>
+        <pin num="P$2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="R-US_R1206">
+      <description>RESISTOR, American symbol</description>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:R1206</field>
+        <field name="Datasheet"/>
+        <field name="Description">RESISTOR, American symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="RESISTOR0805-RES">
+      <description>Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</description>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:0805</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="TC1044S">
+      <fields>
+        <field name="Reference"/>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:SO-8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BOOST" type="bidirectional"/>
+        <pin num="2" name="CAP+" type="bidirectional"/>
+        <pin num="3" name="GND" type="bidirectional"/>
+        <pin num="4" name="CAP-" type="bidirectional"/>
+        <pin num="5" name="VOUT" type="bidirectional"/>
+        <pin num="6" name="LV" type="bidirectional"/>
+        <pin num="7" name="OSC" type="bidirectional"/>
+        <pin num="8" name="V+" type="bidirectional"/>
+      </pins>
+    </libpart>
+    <libpart lib="OpenEVSE_PLUS_v6.5RC2-eagle-import" part="XTAL-4-3225">
+      <description>Classic 4-pin 3.2 x 2.5mm crystal</description>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value"/>
+        <field name="Footprint">OpenEVSE_PLUS_v6.5RC2:NX3225</field>
+        <field name="Datasheet"/>
+        <field name="Description">Classic 4-pin 3.2 x 2.5mm crystal</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G1" type="power_in"/>
+        <pin num="2" name="X1" type="bidirectional"/>
+        <pin num="3" name="G2" type="power_in"/>
+        <pin num="4" name="X2" type="bidirectional"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="+5V" class="Default">
+      <node ref="C21" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C29" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C33" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C9" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="FTDI0" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="FTDI0" pin="3" pinfunction="3" pintype="passive"/>
+      <node ref="I2C0" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="IC2" pin="18" pinfunction="AVCC" pintype="power_in"/>
+      <node ref="IC3" pin="8" pinfunction="+V" pintype="power_in"/>
+      <node ref="IC8" pin="P$8" pinfunction="VCC" pintype="bidirectional"/>
+      <node ref="ISP1" pin="2" pinfunction="VCC" pintype="power_in"/>
+      <node ref="JP2" pin="6" pinfunction="6" pintype="passive"/>
+      <node ref="L2" pin="P$2" pinfunction="2" pintype="passive"/>
+      <node ref="L3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R10" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R12" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R14" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R22" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R25" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R31" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R9" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="2" name="+12V" class="Default">
+      <node ref="C10" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C22" pin="A" pinfunction="+" pintype="passive"/>
+      <node ref="C23" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C8" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="D2" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="D5" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="DC_RELAY0" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="IC1" pin="8" pinfunction="P$V+" pintype="bidirectional"/>
+      <node ref="IC4" pin="1" pinfunction="BOOST" pintype="bidirectional"/>
+      <node ref="IC4" pin="8" pinfunction="V+" pintype="bidirectional"/>
+      <node ref="PS1" pin="V+" pinfunction="V+" pintype="bidirectional"/>
+      <node ref="U1" pin="2" pinfunction="EN" pintype="bidirectional"/>
+      <node ref="U1" pin="3" pinfunction="VIN" pintype="bidirectional"/>
+    </net>
+    <net code="3" name="/ACLIN" class="Default">
+      <node ref="AC0" pin="P$1" pinfunction="1" pintype="bidirectional"/>
+      <node ref="F1" pin="OUT" pinfunction="P$1" pintype="bidirectional"/>
+      <node ref="IC7" pin="P$8" pinfunction="8" pintype="bidirectional"/>
+      <node ref="M2" pin="P$2" pinfunction="2" pintype="passive"/>
+      <node ref="M3" pin="P$2" pinfunction="2" pintype="passive"/>
+      <node ref="R33" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="4" name="/ACNIN" class="Default">
+      <node ref="AC0" pin="P$2" pinfunction="2" pintype="bidirectional"/>
+      <node ref="AC0" pin="P$3" pinfunction="3" pintype="bidirectional"/>
+      <node ref="M1" pin="P$1" pinfunction="1" pintype="passive"/>
+      <node ref="M2" pin="P$1" pinfunction="1" pintype="passive"/>
+      <node ref="M4" pin="P$2" pinfunction="2" pintype="passive"/>
+      <node ref="PS1" pin="AC/L" pinfunction="AC/L" pintype="bidirectional"/>
+      <node ref="R35" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="5" name="/ACRELAY" class="Default">
+      <node ref="AC0" pin="P$4" pinfunction="4" pintype="bidirectional"/>
+      <node ref="IC7" pin="P$6" pinfunction="6" pintype="bidirectional"/>
+      <node ref="M1" pin="P$2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="6" name="/ACTEST1" class="Default">
+      <node ref="AC0" pin="P$6" pinfunction="6" pintype="bidirectional"/>
+      <node ref="R37" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="7" name="/ACTEST2" class="Default">
+      <node ref="AC0" pin="P$5" pinfunction="5" pintype="bidirectional"/>
+      <node ref="R39" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="8" name="/AC_RELAY_1" class="Default">
+      <node ref="IC2" pin="13" pinfunction="PB1(OC1A)" pintype="bidirectional"/>
+      <node ref="R29" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="9" name="/ADC3" class="Default">
+      <node ref="D12" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="IC2" pin="26" pinfunction="PC3(ADC3)" pintype="bidirectional"/>
+      <node ref="R4" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="10" name="/ADC6" class="Default">
+      <node ref="IC2" pin="19" pinfunction="ADC6" pintype="bidirectional"/>
+      <node ref="R22" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="11" name="/ADC7" class="Default">
+      <node ref="IC2" pin="22" pinfunction="ADC7" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="/AMP_READ" class="Default">
+      <node ref="AMP_CT0" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="D11" pin="2" pinfunction="K2" pintype="passive"/>
+      <node ref="IC2" pin="23" pinfunction="PC0(ADC0)" pintype="bidirectional"/>
+      <node ref="R26" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="13" name="/AREF" class="Default">
+      <node ref="C12" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C20" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="IC2" pin="20" pinfunction="AREF" pintype="passive"/>
+    </net>
+    <net code="14" name="/DC_RELAY_1" class="Default">
+      <node ref="IC2" pin="9" pinfunction="PD5(T1)" pintype="bidirectional"/>
+      <node ref="R24" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="15" name="/DC_RELAY_2" class="Default">
+      <node ref="IC2" pin="10" pinfunction="PD6(AIN0)" pintype="bidirectional"/>
+      <node ref="R11" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="16" name="/GFCI_INT" class="Default">
+      <node ref="D4" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="IC2" pin="32" pinfunction="PD2(INT0)" pintype="bidirectional"/>
+      <node ref="R19" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="17" name="/GFCI_TEST" class="Default">
+      <node ref="IC2" pin="12" pinfunction="PB0(ICP)" pintype="bidirectional"/>
+      <node ref="R23" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="18" name="/GMI_LINE" class="Default">
+      <node ref="IC2" pin="2" pinfunction="PD4(XCK/T0)" pintype="bidirectional"/>
+      <node ref="IC8" pin="P$7" pinfunction="O1" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/MISO" class="Default">
+      <node ref="IC2" pin="16" pinfunction="PB4(MISO)" pintype="bidirectional"/>
+      <node ref="ISP1" pin="1" pinfunction="MISO" pintype="input"/>
+    </net>
+    <net code="20" name="/MOSI" class="Default">
+      <node ref="IC2" pin="15" pinfunction="PB3(MOSI/OC2)" pintype="bidirectional"/>
+      <node ref="ISP1" pin="4" pinfunction="MOSI" pintype="output"/>
+    </net>
+    <net code="21" name="/PILOT" class="Default">
+      <node ref="JP2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="PILOT0" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R7" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TVS0" pin="C" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="22" name="/PILOTREAD" class="Default">
+      <node ref="IC2" pin="24" pinfunction="PC1(ADC1)" pintype="bidirectional"/>
+      <node ref="R5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R6" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="23" name="/PP" class="Default">
+      <node ref="JP2" pin="3" pinfunction="3" pintype="passive"/>
+      <node ref="PILOT0" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="24" name="/PP2" class="Default">
+      <node ref="JP2" pin="5" pinfunction="5" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="25" name="/PP_READ" class="Default">
+      <node ref="D6" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="IC2" pin="25" pinfunction="PC2(ADC2)" pintype="bidirectional"/>
+      <node ref="R2" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="26" name="/PWM" class="Default">
+      <node ref="IC1" pin="3" pinfunction="+IN" pintype="input"/>
+      <node ref="IC2" pin="14" pinfunction="PB2(SS/OC1B)" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="/Prox" class="Default">
+      <node ref="JP2" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="28" name="/RESET" class="Default">
+      <node ref="C27" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="FTDI0" pin="6" pinfunction="6" pintype="passive"/>
+      <node ref="IC2" pin="29" pinfunction="PC6(/RESET)" pintype="bidirectional"/>
+      <node ref="ISP1" pin="5" pinfunction="RST" pintype="output"/>
+      <node ref="R10" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="29" name="/RX-I" class="Default">
+      <node ref="FTDI0" pin="4" pinfunction="4" pintype="passive"/>
+      <node ref="IC2" pin="30" pinfunction="PD0(RXD)" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="/SCK" class="Default">
+      <node ref="IC2" pin="17" pinfunction="PB5(SCK)" pintype="bidirectional"/>
+      <node ref="ISP1" pin="3" pinfunction="SCK" pintype="output"/>
+    </net>
+    <net code="31" name="/SCL" class="Default">
+      <node ref="I2C0" pin="3" pinfunction="3" pintype="passive"/>
+      <node ref="IC2" pin="28" pinfunction="PC5(ADC5/SCL)" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="/SDA" class="Default">
+      <node ref="I2C0" pin="4" pinfunction="4" pintype="passive"/>
+      <node ref="IC2" pin="27" pinfunction="PC4(ADC4/SDA)" pintype="bidirectional"/>
+    </net>
+    <net code="33" name="/TX" class="Default">
+      <node ref="FTDI0" pin="5" pinfunction="5" pintype="passive"/>
+      <node ref="IC2" pin="31" pinfunction="PD1(TXD)" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="/VCC" class="Default">
+      <node ref="C17" pin="+" pinfunction="+" pintype="passive"/>
+      <node ref="C18" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C19" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="IC2" pin="4" pinfunction="VCC@1" pintype="power_in"/>
+      <node ref="IC2" pin="6" pinfunction="VCC@2" pintype="power_in"/>
+      <node ref="R27" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="35" name="/WELD_DETECT" class="Default">
+      <node ref="IC2" pin="1" pinfunction="PD3(INT1)" pintype="bidirectional"/>
+      <node ref="IC8" pin="P$6" pinfunction="O2" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="GND" class="Default">
+      <node ref="C1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C10" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C11" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C12" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C14" pin="C" pinfunction="-" pintype="passive"/>
+      <node ref="C15" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C16" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C17" pin="-" pinfunction="-" pintype="passive"/>
+      <node ref="C18" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C19" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C20" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C21" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C22" pin="C" pinfunction="-" pintype="passive"/>
+      <node ref="C23" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C26" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C27" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C29" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C33" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C6" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C8" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C9" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K1" pintype="passive"/>
+      <node ref="D12" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="D6" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="FTDI0" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="G2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="GFCI_CT0" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="GFCI_CT0" pin="4" pinfunction="4" pintype="passive"/>
+      <node ref="I2C0" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="IC1" pin="5" pinfunction="+IN" pintype="input"/>
+      <node ref="IC2" pin="21" pinfunction="GND" pintype="power_in"/>
+      <node ref="IC2" pin="3" pinfunction="GND@1" pintype="power_in"/>
+      <node ref="IC2" pin="5" pinfunction="GND@2" pintype="power_in"/>
+      <node ref="IC3" pin="3" pinfunction="+IN1" pintype="input"/>
+      <node ref="IC3" pin="4" pinfunction="GND" pintype="power_in"/>
+      <node ref="IC4" pin="3" pinfunction="GND" pintype="bidirectional"/>
+      <node ref="IC7" pin="P$1" pinfunction="1" pintype="bidirectional"/>
+      <node ref="IC7" pin="P$3" pinfunction="3" pintype="bidirectional"/>
+      <node ref="IC7" pin="P$4" pinfunction="4" pintype="bidirectional"/>
+      <node ref="IC8" pin="P$5" pinfunction="GND" pintype="bidirectional"/>
+      <node ref="ISP1" pin="6" pinfunction="GND" pintype="power_in"/>
+      <node ref="JP2" pin="4" pinfunction="4" pintype="passive"/>
+      <node ref="PS1" pin="V-" pinfunction="V-" pintype="bidirectional"/>
+      <node ref="Q1" pin="1" pinfunction="G1" pintype="power_in"/>
+      <node ref="Q1" pin="3" pinfunction="G2" pintype="power_in"/>
+      <node ref="Q2" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="R15" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R17" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R19" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R21" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R8" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TVS0" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="U$9" pin="P$1" pinfunction="GND" pintype="bidirectional"/>
+      <node ref="U1" pin="4" pinfunction="GND" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="Net-(C14-+)" class="Default">
+      <node ref="C14" pin="A" pinfunction="+" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="D3" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="R16" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R18" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="38" name="Net-(D1-K2)" class="Default">
+      <node ref="D1" pin="2" pinfunction="K2" pintype="passive"/>
+      <node ref="GFCI_CT0" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R17" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R20" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="39" name="Net-(D7-PadA)" class="Default">
+      <node ref="D7" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="R32" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="40" name="Net-(D8-PadA)" class="Default">
+      <node ref="D8" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="R34" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="41" name="Net-(D9-PadA)" class="Default">
+      <node ref="D9" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="R36" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="42" name="Net-(D10-PadA)" class="Default">
+      <node ref="D10" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="R38" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="43" name="Net-(D11-K1)" class="Default">
+      <node ref="AMP_CT0" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C11" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="D11" pin="1" pinfunction="K1" pintype="passive"/>
+      <node ref="R21" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R25" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R26" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="44" name="Net-(F1-P$2)" class="Default">
+      <node ref="F1" pin="IN" pinfunction="P$2" pintype="bidirectional"/>
+      <node ref="PS1" pin="AC/N" pinfunction="AC/N" pintype="bidirectional"/>
+    </net>
+    <net code="45" name="Net-(GFCI_CT0-Pad3)" class="Default">
+      <node ref="GFCI_CT0" pin="3" pinfunction="3" pintype="passive"/>
+      <node ref="R23" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="46" name="Net-(IC1A--IN)" class="Default">
+      <node ref="C15" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="IC1" pin="2" pinfunction="-IN" pintype="input"/>
+      <node ref="R8" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="47" name="Net-(IC1A-OUT)" class="Default">
+      <node ref="IC1" pin="1" pinfunction="OUT" pintype="output"/>
+      <node ref="R1" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="48" name="Net-(IC1B--IN)" class="Default">
+      <node ref="IC1" pin="6" pinfunction="-IN" pintype="input"/>
+      <node ref="IC1" pin="7" pinfunction="OUT" pintype="output"/>
+    </net>
+    <net code="49" name="Net-(IC1C-P$V-)" class="Default">
+      <node ref="C26" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="IC1" pin="4" pinfunction="P$V-" pintype="bidirectional"/>
+      <node ref="IC4" pin="5" pinfunction="VOUT" pintype="bidirectional"/>
+    </net>
+    <net code="50" name="Net-(IC2-PB6(XTAL1/TOSC1))" class="Default">
+      <node ref="C1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="IC2" pin="7" pinfunction="PB6(XTAL1/TOSC1)" pintype="bidirectional"/>
+      <node ref="Q1" pin="2" pinfunction="X1" pintype="bidirectional"/>
+    </net>
+    <net code="51" name="Net-(IC2-PB7(XTAL2/TOSC2))" class="Default">
+      <node ref="C2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="IC2" pin="8" pinfunction="PB7(XTAL2/TOSC2)" pintype="bidirectional"/>
+      <node ref="Q1" pin="4" pinfunction="X2" pintype="bidirectional"/>
+    </net>
+    <net code="52" name="Net-(IC2-PD7(AIN1))" class="Default">
+      <node ref="IC2" pin="11" pinfunction="PD7(AIN1)" pintype="bidirectional"/>
+      <node ref="R31" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="53" name="Net-(IC3A--IN1)" class="Default">
+      <node ref="C7" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="IC3" pin="2" pinfunction="-IN1" pintype="input"/>
+      <node ref="R16" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R20" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="54" name="Net-(IC3A-OUT1)" class="Default">
+      <node ref="D3" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="IC3" pin="1" pinfunction="OUT1" pintype="output"/>
+    </net>
+    <net code="55" name="Net-(IC3B-+IN2)" class="Default">
+      <node ref="IC3" pin="5" pinfunction="+IN2" pintype="input"/>
+      <node ref="R18" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="56" name="Net-(IC3B--IN2)" class="Default">
+      <node ref="C16" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="IC3" pin="6" pinfunction="-IN2" pintype="input"/>
+      <node ref="R14" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R15" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="57" name="Net-(IC3B-OUT2)" class="Default">
+      <node ref="D4" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="IC3" pin="7" pinfunction="OUT2" pintype="output"/>
+    </net>
+    <net code="58" name="Net-(IC4-CAP+)" class="Default">
+      <node ref="C13" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="IC4" pin="2" pinfunction="CAP+" pintype="bidirectional"/>
+    </net>
+    <net code="59" name="Net-(IC4-CAP-)" class="Default">
+      <node ref="C13" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="IC4" pin="4" pinfunction="CAP-" pintype="bidirectional"/>
+    </net>
+    <net code="60" name="Net-(IC7-2)" class="Default">
+      <node ref="IC7" pin="P$2" pinfunction="2" pintype="bidirectional"/>
+      <node ref="R29" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="61" name="Net-(IC8-I1+)" class="Default">
+      <node ref="D7" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="D8" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="IC8" pin="P$1" pinfunction="I1+" pintype="bidirectional"/>
+    </net>
+    <net code="62" name="Net-(IC8-I2+)" class="Default">
+      <node ref="D10" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="D9" pin="C" pinfunction="C" pintype="passive"/>
+      <node ref="IC8" pin="P$4" pinfunction="I2+" pintype="bidirectional"/>
+    </net>
+    <net code="63" name="Net-(L2-1)" class="Default">
+      <node ref="C32" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="L2" pin="P$1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="SW" pintype="bidirectional"/>
+    </net>
+    <net code="64" name="Net-(L3-Pad2)" class="Default">
+      <node ref="L3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R27" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="65" name="Net-(Q2-B)" class="Default">
+      <node ref="Q2" pin="1" pinfunction="B" pintype="passive"/>
+      <node ref="R24" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="66" name="Net-(Q2-C)" class="Default">
+      <node ref="D5" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="DC_RELAY0" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="67" name="Net-(Q3-B)" class="Default">
+      <node ref="Q3" pin="1" pinfunction="B" pintype="passive"/>
+      <node ref="R11" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="68" name="Net-(Q3-C)" class="Default">
+      <node ref="D2" pin="A" pinfunction="A" pintype="passive"/>
+      <node ref="DC_RELAY0" pin="3" pinfunction="3" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="69" name="Net-(R32-Pad2)" class="Default">
+      <node ref="R32" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R33" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="70" name="Net-(R34-Pad2)" class="Default">
+      <node ref="R34" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R35" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="71" name="Net-(R36-Pad2)" class="Default">
+      <node ref="R36" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R37" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="72" name="Net-(R38-Pad2)" class="Default">
+      <node ref="R38" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R39" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="73" name="Net-(U1-BST)" class="Default">
+      <node ref="C32" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="BST" pintype="bidirectional"/>
+    </net>
+    <net code="74" name="PE" class="Default">
+      <node ref="G1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="IC8" pin="P$2" pinfunction="I1-" pintype="bidirectional"/>
+      <node ref="IC8" pin="P$3" pinfunction="I2-" pintype="bidirectional"/>
+      <node ref="M3" pin="P$1" pinfunction="1" pintype="passive"/>
+      <node ref="M4" pin="P$1" pinfunction="1" pintype="passive"/>
+      <node ref="U$3" pin="P$1" pinfunction="GND" pintype="bidirectional"/>
+    </net>
+    <net code="75" name="unconnected-(D1-AA-Pad3)" class="Default">
+      <node ref="D1" pin="3" pinfunction="AA" pintype="passive"/>
+    </net>
+    <net code="76" name="unconnected-(D11-AA-Pad3)" class="Default">
+      <node ref="D11" pin="3" pinfunction="AA" pintype="passive"/>
+    </net>
+    <net code="77" name="unconnected-(IC4-LV-Pad6)" class="Default">
+      <node ref="IC4" pin="6" pinfunction="LV" pintype="bidirectional"/>
+    </net>
+    <net code="78" name="unconnected-(IC4-OSC-Pad7)" class="Default">
+      <node ref="IC4" pin="7" pinfunction="OSC" pintype="bidirectional"/>
+    </net>
+    <net code="79" name="unconnected-(IC7-5-PadP$5)" class="Default">
+      <node ref="IC7" pin="P$5" pinfunction="5" pintype="bidirectional"/>
+    </net>
+    <net code="80" name="unconnected-(U1-FB-Pad1)" class="Default">
+      <node ref="U1" pin="1" pinfunction="FB" pintype="bidirectional"/>
+    </net>
+  </nets>
+</export>

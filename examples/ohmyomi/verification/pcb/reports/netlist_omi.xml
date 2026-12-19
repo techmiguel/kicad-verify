@@ -1,0 +1,1613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/kv-examples/ohmyomi/omi.kicad_sch</source>
+    <date>2026-12-19T16:50:35+0000</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>DIY Omi wearable</title>
+        <company/>
+        <rev>1</rev>
+        <date/>
+        <source>omi.kicad_sch</source>
+        <comment number="1" value="ISP1807 nRF52840 + 2x PDM mic + SD NAND + IMU"/>
+        <comment number="2" value="acidvegas"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="BT1">
+      <value>B+</value>
+      <footprint>TestPoint:TestPoint_Pad_1.0x1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_1.0x1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2bb495ef-1b14-51cb-ab1c-1dca2eb62ea4</tstamps>
+    </comp>
+    <comp ref="BT2">
+      <value>B-</value>
+      <footprint>TestPoint:TestPoint_Pad_1.0x1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_1.0x1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca084f5c-e470-54fb-bd28-9f6502f7349f</tstamps>
+    </comp>
+    <comp ref="C1">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="LCSC">C19702</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C19702"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>637a5d4e-cee9-5cd4-9e3c-e2ac2852a77c</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C15525</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C15525"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8008e56d-c28b-5bed-bf49-666c627d4181</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>afae4f94-67da-51f1-a5ef-5dac795d154f</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>705d40b9-5145-5a16-9e06-cad113926c06</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>4.7uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C23733</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C23733"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74389f9b-2044-5a05-95d8-9e5e73a90a3e</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>2.2uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C12530</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C12530"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd212ba5-9104-597b-8a0d-6d462acc84c4</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>91185c4b-a949-577c-a275-588cbe8212ae</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2bd407ea-72e1-5918-881f-41961c4db5aa</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd3df9fe-ea8f-5269-a3ae-f3e41c84aa25</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C1525</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9fc8f7f7-a9e8-5116-8537-33e551660372</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C52923</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="LCSC" value="C52923"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cfce6cf0-fa93-55e6-aea7-d0f67ac6b12a</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>RB521S30T1G</value>
+      <footprint>Diode_SMD:D_SOD-523</footprint>
+      <fields>
+        <field name="LCSC">C145179</field>
+        <field name="Footprint">Diode_SMD:D_SOD-523</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_Schottky" description="Schottky diode"/>
+      <property name="LCSC" value="C145179"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="diode Schottky"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c80addbd-076f-54f2-b3df-3e73743156ff</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>TYPE-C-31-M-12</value>
+      <footprint>Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</footprint>
+      <fields>
+        <field name="LCSC">C165948</field>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="USB_C_16P" description=""/>
+      <property name="LCSC" value="C165948"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85730242-1fe5-5f85-8525-64fab70032f7</tstamps>
+    </comp>
+    <comp ref="LED1">
+      <value>MHT151RGBCT</value>
+      <footprint>omi:LED_RGB_REV_1206</footprint>
+      <fields>
+        <field name="LCSC">C409782</field>
+        <field name="Footprint">omi:LED_RGB_REV_1206</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="LED_RGB_CA" description=""/>
+      <property name="LCSC" value="C409782"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>edf2e4fa-50b1-5cfb-a3df-458f1e57bb56</tstamps>
+    </comp>
+    <comp ref="M1">
+      <value>M+</value>
+      <footprint>TestPoint:TestPoint_Pad_1.0x1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_1.0x1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85376e26-2269-5f96-9ab9-dc8756fa3182</tstamps>
+    </comp>
+    <comp ref="M2">
+      <value>M-</value>
+      <footprint>TestPoint:TestPoint_Pad_1.0x1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_1.0x1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>42c0fede-b8b6-571a-a302-ef7ecb56e582</tstamps>
+    </comp>
+    <comp ref="MK1">
+      <value>IM73D122V01</value>
+      <footprint>omi:IM73D122_LGA5_4x3</footprint>
+      <fields>
+        <field name="LCSC">C5563886</field>
+        <field name="Footprint">omi:IM73D122_LGA5_4x3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="IM73D122" description=""/>
+      <property name="LCSC" value="C5563886"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4d2c4af-e38a-5830-ac56-c1aebdf9712a</tstamps>
+    </comp>
+    <comp ref="MK2">
+      <value>IM73D122V01</value>
+      <footprint>omi:IM73D122_LGA5_4x3</footprint>
+      <fields>
+        <field name="LCSC">C5563886</field>
+        <field name="Footprint">omi:IM73D122_LGA5_4x3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="IM73D122" description=""/>
+      <property name="LCSC" value="C5563886"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fde8b400-1df3-5da8-a0c9-31a81bc5e11c</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>DMG1012T-7</value>
+      <footprint>Package_TO_SOT_SMD:SOT-523</footprint>
+      <fields>
+        <field name="LCSC">C20512</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-523</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="NMOS_GSD" description=""/>
+      <property name="LCSC" value="C20512"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf3edf42-c5c6-5727-9c23-a6a146463edc</tstamps>
+    </comp>
+    <comp ref="Q2">
+      <value>DMG1013T-7</value>
+      <footprint>Package_TO_SOT_SMD:SOT-523</footprint>
+      <fields>
+        <field name="LCSC">C96676</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-523</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PMOS_GSD" description=""/>
+      <property name="LCSC" value="C96676"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f52430ae-66f1-5978-ae87-3dd9c881c9bd</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25905</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25905"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c567058a-908e-5f68-948b-e986bbee173a</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25905</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25905"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fdf81d10-5b43-5177-8d6c-1c9a0cfe4320</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>15k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25756</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25756"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a1c34fbe-2475-5cc9-9f92-e94d173f3e0f</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>1M</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C26083</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C26083"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>455a8053-bfd6-5c4b-b218-eb4090380eaf</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>1M</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C26083</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C26083"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53d87205-1565-53fe-b673-60810b101512</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25792</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25792"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72965253-c416-5701-8fe9-2bac4f638bbb</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25792</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25792"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>001b667e-5931-5b54-9eff-c3eb1d065345</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25792</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25792"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>19401edb-73be-5d37-b0e4-f52aa5a65383</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25792</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25792"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d9680cfd-add2-57c3-a81f-3d9f41458978</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25792</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25792"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5771b50a-ca32-5d57-8218-751b681574d0</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a0e7bf2-c5c4-5341-a5f9-180757877a5f</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25744</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25744"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba16f8dc-f13e-5a00-b9e6-63d120ce061d</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25741"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb65008e-a59c-5177-ad75-b6f3678e4601</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C11702</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C11702"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d0c02dc-7877-595d-aaea-3e0bdc86b21b</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>330</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25104</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25104"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7b768467-be24-55b8-96f9-a4d699e89649</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>330</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25104</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25104"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bf980cc-a8de-5e86-ae82-a34848a3af33</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25741"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2493c083-fd6c-5142-a444-9900dfe26ae8</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="LCSC">C25741</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="LCSC" value="C25741"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>af395d22-8c15-51bf-bf1b-12fe6ec2d5a4</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>IO</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9660e28-e900-5413-b128-fa839dc46fa9</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>CK</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>91ba2be7-aa34-52ef-aee8-3139470f7491</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>3V</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f7e3228f-b6b5-5d4e-bba3-7f79822b793a</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>G</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="PAD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>255eee92-6e36-58d0-902f-6f299bc28a99</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>ISP1807-LR-RS</value>
+      <footprint>omi:ISP1807</footprint>
+      <fields>
+        <field name="LCSC">C5264268</field>
+        <field name="Footprint">omi:ISP1807</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="ISP1807" description=""/>
+      <property name="LCSC" value="C5264268"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05d74099-9b31-59bd-9930-ade7c789d6f1</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>MKDV4GCL-ABB</value>
+      <footprint>omi:SDNAND_LGA8_8x6</footprint>
+      <fields>
+        <field name="LCSC">C7500178</field>
+        <field name="Footprint">omi:SDNAND_LGA8_8x6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="SDNAND" description=""/>
+      <property name="LCSC" value="C7500178"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8fce80b-6bc6-5e5f-b334-7dbcac84d02c</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>LIS2DW12TR</value>
+      <footprint>Package_LGA:LGA-12_2x2mm_P0.5mm</footprint>
+      <fields>
+        <field name="LCSC">C189624</field>
+        <field name="Footprint">Package_LGA:LGA-12_2x2mm_P0.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="LIS2DW12" description=""/>
+      <property name="LCSC" value="C189624"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4df39225-1742-5def-b1d3-4b1672d2d388</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>MCP73832T-2ACI/OT</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="LCSC">C38066</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="MCP73832" description=""/>
+      <property name="LCSC" value="C38066"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ce43a24c-dfac-5c78-b0a7-19aa23f0f4d1</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>TPS7A0233PDQNR</value>
+      <footprint>Package_SON:Texas_X2SON-4_1x1mm_P0.65mm</footprint>
+      <fields>
+        <field name="LCSC">C2860046</field>
+        <field name="Footprint">Package_SON:Texas_X2SON-4_1x1mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="TPS7A02" description=""/>
+      <property name="LCSC" value="C2860046"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2afdb280-d2b2-5286-867d-35cff2f5b385</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>USBLC6-2P6</value>
+      <footprint>Package_TO_SOT_SMD:SOT-666</footprint>
+      <fields>
+        <field name="LCSC">C15999</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-666</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="omi" part="USBLC6" description=""/>
+      <property name="LCSC" value="C15999"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="omi.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31887506-e863-5fa1-97d3-2162044fd51c</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D_Schottky">
+      <description>Schottky diode</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Schottky diode</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="IM73D122">
+      <fields>
+        <field name="Reference">MK</field>
+        <field name="Value">IM73D122</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DATA" type="passive"/>
+        <pin num="2" name="VDD" type="passive"/>
+        <pin num="3" name="CLOCK" type="passive"/>
+        <pin num="4" name="LR" type="passive"/>
+        <pin num="5" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="ISP1807">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISP1807</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VSS" type="passive"/>
+        <pin num="2" name="P0.09" type="passive"/>
+        <pin num="3" name="P0.12" type="passive"/>
+        <pin num="4" name="P0.10" type="passive"/>
+        <pin num="5" name="P0.14" type="passive"/>
+        <pin num="6" name="P0.26" type="passive"/>
+        <pin num="7" name="VSS" type="passive"/>
+        <pin num="8" name="D+" type="passive"/>
+        <pin num="9" name="P0.16" type="passive"/>
+        <pin num="10" name="D-" type="passive"/>
+        <pin num="11" name="P0.21" type="passive"/>
+        <pin num="12" name="VBUS" type="passive"/>
+        <pin num="13" name="P0.18_RST" type="passive"/>
+        <pin num="14" name="VSS" type="passive"/>
+        <pin num="15" name="P0.20" type="passive"/>
+        <pin num="16" name="VSS" type="passive"/>
+        <pin num="17" name="P0.22" type="passive"/>
+        <pin num="18" name="VSS" type="passive"/>
+        <pin num="19" name="P0.24" type="passive"/>
+        <pin num="20" name="OUT_ANT" type="passive"/>
+        <pin num="21" name="VSS" type="passive"/>
+        <pin num="22" name="OUT_MOD" type="passive"/>
+        <pin num="23" name="VSS" type="passive"/>
+        <pin num="24" name="VSS" type="passive"/>
+        <pin num="25" name="VSS" type="passive"/>
+        <pin num="26" name="VCC" type="passive"/>
+        <pin num="27" name="P0.17" type="passive"/>
+        <pin num="28" name="SWDIO" type="passive"/>
+        <pin num="29" name="P0.13" type="passive"/>
+        <pin num="30" name="SWDCLK" type="passive"/>
+        <pin num="31" name="VSS" type="passive"/>
+        <pin num="32" name="P0.08" type="passive"/>
+        <pin num="33" name="P0.07" type="passive"/>
+        <pin num="34" name="P0.06" type="passive"/>
+        <pin num="35" name="P0.04" type="passive"/>
+        <pin num="36" name="P0.05" type="passive"/>
+        <pin num="37" name="P0.15" type="passive"/>
+        <pin num="38" name="P0.03" type="passive"/>
+        <pin num="39" name="P0.27" type="passive"/>
+        <pin num="40" name="P0.02" type="passive"/>
+        <pin num="41" name="P0.25" type="passive"/>
+        <pin num="42" name="P0.31" type="passive"/>
+        <pin num="43" name="P0.11" type="passive"/>
+        <pin num="44" name="P0.30" type="passive"/>
+        <pin num="45" name="P0.19" type="passive"/>
+        <pin num="46" name="P0.29" type="passive"/>
+        <pin num="47" name="P0.23" type="passive"/>
+        <pin num="48" name="P0.28" type="passive"/>
+        <pin num="49" name="P1.02" type="passive"/>
+        <pin num="50" name="P1.06" type="passive"/>
+        <pin num="51" name="P1.15" type="passive"/>
+        <pin num="52" name="P1.14" type="passive"/>
+        <pin num="53" name="P1.13" type="passive"/>
+        <pin num="54" name="P1.05" type="passive"/>
+        <pin num="55" name="P1.08" type="passive"/>
+        <pin num="56" name="P1.09" type="passive"/>
+        <pin num="57" name="P1.00" type="passive"/>
+        <pin num="58" name="P1.03" type="passive"/>
+        <pin num="59" name="P1.12" type="passive"/>
+        <pin num="60" name="P1.10" type="passive"/>
+        <pin num="61" name="P1.11" type="passive"/>
+        <pin num="62" name="P1.07" type="passive"/>
+        <pin num="63" name="P1.04" type="passive"/>
+        <pin num="64" name="P1.01" type="passive"/>
+        <pin num="65" name="NC" type="passive"/>
+        <pin num="66" name="NC" type="passive"/>
+        <pin num="67" name="NC" type="passive"/>
+        <pin num="68" name="NC" type="passive"/>
+        <pin num="69" name="NC" type="passive"/>
+        <pin num="70" name="NC" type="passive"/>
+        <pin num="71" name="NC" type="passive"/>
+        <pin num="72" name="NC" type="passive"/>
+        <pin num="73" name="NC" type="passive"/>
+        <pin num="74" name="NC" type="passive"/>
+        <pin num="75" name="NC" type="passive"/>
+        <pin num="76" name="NC" type="passive"/>
+        <pin num="77" name="NC" type="passive"/>
+        <pin num="78" name="NC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="LED_RGB_CA">
+      <fields>
+        <field name="Reference">LED</field>
+        <field name="Value">LED_RGB_CA</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="BK" type="passive"/>
+        <pin num="3" name="GK" type="passive"/>
+        <pin num="4" name="RK" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="LIS2DW12">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LIS2DW12</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SCL" type="passive"/>
+        <pin num="2" name="CS" type="passive"/>
+        <pin num="3" name="SDO/SA0" type="passive"/>
+        <pin num="4" name="SDA" type="passive"/>
+        <pin num="5" name="NC" type="passive"/>
+        <pin num="6" name="GND" type="passive"/>
+        <pin num="7" name="RES" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+        <pin num="9" name="VDD" type="passive"/>
+        <pin num="10" name="VDD_IO" type="passive"/>
+        <pin num="11" name="INT2" type="passive"/>
+        <pin num="12" name="INT1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="MCP73832">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MCP73832</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="STAT" type="passive"/>
+        <pin num="2" name="VSS" type="passive"/>
+        <pin num="3" name="VBAT" type="passive"/>
+        <pin num="4" name="VDD" type="passive"/>
+        <pin num="5" name="PROG" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="NMOS_GSD">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">NMOS_GSD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="PAD">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">PAD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PAD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="PMOS_GSD">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">PMOS_GSD</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="SDNAND">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SDNAND</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DAT2" type="passive"/>
+        <pin num="2" name="CS/DAT3" type="passive"/>
+        <pin num="3" name="SCLK" type="passive"/>
+        <pin num="4" name="VSS" type="passive"/>
+        <pin num="5" name="DI/CMD" type="passive"/>
+        <pin num="6" name="DO/DAT0" type="passive"/>
+        <pin num="7" name="DAT1" type="passive"/>
+        <pin num="8" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="TPS7A02">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS7A02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="EN" type="passive"/>
+        <pin num="4" name="IN" type="passive"/>
+        <pin num="5" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="USBLC6">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USBLC6</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="I/O1" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="I/O2" type="passive"/>
+        <pin num="4" name="I/O2" type="passive"/>
+        <pin num="5" name="VBUS" type="passive"/>
+        <pin num="6" name="I/O1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="omi" part="USB_C_16P">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB_C_16P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="D+" type="passive"/>
+        <pin num="A7" name="D-" type="passive"/>
+        <pin num="A8" name="SBU1" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="D+" type="passive"/>
+        <pin num="B7" name="D-" type="passive"/>
+        <pin num="B8" name="SBU2" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="S1" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>/usr/share/kicad/symbols/Device.kicad_sym</uri>
+    </library>
+    <library logical="omi">
+      <uri>/workspace/kv-examples/ohmyomi/omi.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Power">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="MK1" pin="2" pinfunction="VDD" pintype="passive"/>
+      <node ref="MK2" pin="2" pinfunction="VDD" pintype="passive"/>
+      <node ref="MK2" pin="4" pinfunction="LR" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="S" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="U1" pin="26" pinfunction="VCC" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="VDD_IO" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="CS" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="SDO/SA0" pintype="passive"/>
+      <node ref="U3" pin="9" pinfunction="VDD" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="OUT" pintype="passive"/>
+    </net>
+    <net code="2" name="CC1" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="CC2" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="CHG_PROG" class="Default">
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="PROG" pintype="passive"/>
+    </net>
+    <net code="5" name="CHG_STAT" class="Default">
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="U1" pin="42" pinfunction="P0.31" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="STAT" pintype="passive"/>
+    </net>
+    <net code="6" name="GND" class="Power">
+      <node ref="BT2" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="A1" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="A12" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="GND" pintype="passive"/>
+      <node ref="J1" pin="S1" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="MK1" pin="4" pinfunction="LR" pintype="passive"/>
+      <node ref="MK1" pin="5" pinfunction="GND" pintype="passive"/>
+      <node ref="MK2" pin="5" pinfunction="GND" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="S" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="18" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="23" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="24" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="25" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="31" pinfunction="VSS" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="VSS" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="VSS" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="GND" pintype="passive"/>
+      <node ref="U3" pin="7" pinfunction="RES" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="GND" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="VSS" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="EP" pintype="passive"/>
+      <node ref="U6" pin="2" pinfunction="GND" pintype="passive"/>
+    </net>
+    <net code="7" name="I2C_SCL" class="Default">
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U1" pin="39" pinfunction="P0.27" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="SCL" pintype="passive"/>
+    </net>
+    <net code="8" name="I2C_SDA" class="Default">
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="U1" pin="37" pinfunction="P0.15" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="SDA" pintype="passive"/>
+    </net>
+    <net code="9" name="IMU_INT1" class="Default">
+      <node ref="U1" pin="40" pinfunction="P0.02" pintype="passive"/>
+      <node ref="U3" pin="12" pinfunction="INT1" pintype="passive"/>
+    </net>
+    <net code="10" name="LED_B" class="Default">
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="P0.14" pintype="passive"/>
+    </net>
+    <net code="11" name="LED_BK" class="Default">
+      <node ref="LED1" pin="2" pinfunction="BK" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="LED_G" class="Default">
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="U1" pin="27" pinfunction="P0.17" pintype="passive"/>
+    </net>
+    <net code="13" name="LED_GK" class="Default">
+      <node ref="LED1" pin="3" pinfunction="GK" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="LED_R" class="Default">
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="U1" pin="29" pinfunction="P0.13" pintype="passive"/>
+    </net>
+    <net code="15" name="LED_RK" class="Default">
+      <node ref="LED1" pin="4" pinfunction="RK" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+    </net>
+    <net code="16" name="MOTOR_GATE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U1" pin="38" pinfunction="P0.03" pintype="passive"/>
+    </net>
+    <net code="17" name="MOTOR_N" class="Power">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="M2" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="D" pintype="passive"/>
+    </net>
+    <net code="18" name="PDM_CLK" class="Default">
+      <node ref="MK1" pin="3" pinfunction="CLOCK" pintype="passive"/>
+      <node ref="MK2" pin="3" pinfunction="CLOCK" pintype="passive"/>
+      <node ref="U1" pin="36" pinfunction="P0.05" pintype="passive"/>
+    </net>
+    <net code="19" name="PDM_DAT" class="Default">
+      <node ref="MK1" pin="1" pinfunction="DATA" pintype="passive"/>
+      <node ref="MK2" pin="1" pinfunction="DATA" pintype="passive"/>
+      <node ref="U1" pin="34" pinfunction="P0.06" pintype="passive"/>
+    </net>
+    <net code="20" name="RF" class="Default">
+      <node ref="U1" pin="20" pinfunction="OUT_ANT" pintype="passive"/>
+      <node ref="U1" pin="22" pinfunction="OUT_MOD" pintype="passive"/>
+    </net>
+    <net code="21" name="SD_3V3" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="D" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="VCC" pintype="passive"/>
+    </net>
+    <net code="22" name="SD_CS" class="Default">
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="U1" pin="33" pinfunction="P0.07" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="CS/DAT3" pintype="passive"/>
+    </net>
+    <net code="23" name="SD_DAT1" class="Default">
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="DAT1" pintype="passive"/>
+    </net>
+    <net code="24" name="SD_DAT2" class="Default">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="DAT2" pintype="passive"/>
+    </net>
+    <net code="25" name="SD_EN_N" class="Default">
+      <node ref="Q2" pin="1" pinfunction="G" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="U1" pin="44" pinfunction="P0.30" pintype="passive"/>
+    </net>
+    <net code="26" name="SD_MISO" class="Default">
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="35" pinfunction="P0.04" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="DO/DAT0" pintype="passive"/>
+    </net>
+    <net code="27" name="SD_MOSI" class="Default">
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="P0.26" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="DI/CMD" pintype="passive"/>
+    </net>
+    <net code="28" name="SD_SCK" class="Default">
+      <node ref="U1" pin="32" pinfunction="P0.08" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="SCLK" pintype="passive"/>
+    </net>
+    <net code="29" name="SWDCLK" class="Default">
+      <node ref="TP2" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="U1" pin="30" pinfunction="SWDCLK" pintype="passive"/>
+    </net>
+    <net code="30" name="SWDIO" class="Default">
+      <node ref="TP1" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="U1" pin="28" pinfunction="SWDIO" pintype="passive"/>
+    </net>
+    <net code="31" name="USB_DN" class="Default">
+      <node ref="J1" pin="A7" pinfunction="D-" pintype="passive"/>
+      <node ref="J1" pin="B7" pinfunction="D-" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="D-" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="I/O2" pintype="passive"/>
+      <node ref="U6" pin="4" pinfunction="I/O2" pintype="passive"/>
+    </net>
+    <net code="32" name="USB_DP" class="Default">
+      <node ref="J1" pin="A6" pinfunction="D+" pintype="passive"/>
+      <node ref="J1" pin="B6" pinfunction="D+" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="D+" pintype="passive"/>
+      <node ref="U6" pin="1" pinfunction="I/O1" pintype="passive"/>
+      <node ref="U6" pin="6" pinfunction="I/O1" pintype="passive"/>
+    </net>
+    <net code="33" name="VBAT" class="Power">
+      <node ref="BT1" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="LED1" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="M1" pin="1" pinfunction="PAD" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="VBAT" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="EN" pintype="passive"/>
+      <node ref="U5" pin="4" pinfunction="IN" pintype="passive"/>
+    </net>
+    <net code="34" name="VBAT_SENSE" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U1" pin="48" pinfunction="P0.28" pintype="passive"/>
+    </net>
+    <net code="35" name="VBUS" class="Power">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="A4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="VBUS" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="VDD" pintype="passive"/>
+      <node ref="U6" pin="5" pinfunction="VBUS" pintype="passive"/>
+    </net>
+    <net code="36" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U1-NC-Pad65)" class="Default">
+      <node ref="U1" pin="65" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1-NC-Pad66)" class="Default">
+      <node ref="U1" pin="66" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1-NC-Pad67)" class="Default">
+      <node ref="U1" pin="67" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U1-NC-Pad68)" class="Default">
+      <node ref="U1" pin="68" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U1-NC-Pad69)" class="Default">
+      <node ref="U1" pin="69" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U1-NC-Pad70)" class="Default">
+      <node ref="U1" pin="70" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U1-NC-Pad71)" class="Default">
+      <node ref="U1" pin="71" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U1-NC-Pad72)" class="Default">
+      <node ref="U1" pin="72" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U1-NC-Pad73)" class="Default">
+      <node ref="U1" pin="73" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U1-NC-Pad74)" class="Default">
+      <node ref="U1" pin="74" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U1-NC-Pad75)" class="Default">
+      <node ref="U1" pin="75" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U1-NC-Pad76)" class="Default">
+      <node ref="U1" pin="76" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(U1-NC-Pad77)" class="Default">
+      <node ref="U1" pin="77" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(U1-NC-Pad78)" class="Default">
+      <node ref="U1" pin="78" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(U1-P0.09-Pad2)" class="Default">
+      <node ref="U1" pin="2" pinfunction="P0.09" pintype="passive+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(U1-P0.10-Pad4)" class="Default">
+      <node ref="U1" pin="4" pinfunction="P0.10" pintype="passive+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U1-P0.11-Pad43)" class="Default">
+      <node ref="U1" pin="43" pinfunction="P0.11" pintype="passive+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U1-P0.12-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="P0.12" pintype="passive+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U1-P0.16-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="P0.16" pintype="passive+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U1-P0.18_RST-Pad13)" class="Default">
+      <node ref="U1" pin="13" pinfunction="P0.18_RST" pintype="passive+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U1-P0.19-Pad45)" class="Default">
+      <node ref="U1" pin="45" pinfunction="P0.19" pintype="passive+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U1-P0.20-Pad15)" class="Default">
+      <node ref="U1" pin="15" pinfunction="P0.20" pintype="passive+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U1-P0.21-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="P0.21" pintype="passive+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U1-P0.22-Pad17)" class="Default">
+      <node ref="U1" pin="17" pinfunction="P0.22" pintype="passive+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U1-P0.23-Pad47)" class="Default">
+      <node ref="U1" pin="47" pinfunction="P0.23" pintype="passive+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U1-P0.24-Pad19)" class="Default">
+      <node ref="U1" pin="19" pinfunction="P0.24" pintype="passive+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U1-P0.25-Pad41)" class="Default">
+      <node ref="U1" pin="41" pinfunction="P0.25" pintype="passive+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U1-P0.29-Pad46)" class="Default">
+      <node ref="U1" pin="46" pinfunction="P0.29" pintype="passive+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U1-P1.00-Pad57)" class="Default">
+      <node ref="U1" pin="57" pinfunction="P1.00" pintype="passive+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U1-P1.01-Pad64)" class="Default">
+      <node ref="U1" pin="64" pinfunction="P1.01" pintype="passive+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U1-P1.02-Pad49)" class="Default">
+      <node ref="U1" pin="49" pinfunction="P1.02" pintype="passive+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U1-P1.03-Pad58)" class="Default">
+      <node ref="U1" pin="58" pinfunction="P1.03" pintype="passive+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U1-P1.04-Pad63)" class="Default">
+      <node ref="U1" pin="63" pinfunction="P1.04" pintype="passive+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U1-P1.05-Pad54)" class="Default">
+      <node ref="U1" pin="54" pinfunction="P1.05" pintype="passive+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U1-P1.06-Pad50)" class="Default">
+      <node ref="U1" pin="50" pinfunction="P1.06" pintype="passive+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U1-P1.07-Pad62)" class="Default">
+      <node ref="U1" pin="62" pinfunction="P1.07" pintype="passive+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U1-P1.08-Pad55)" class="Default">
+      <node ref="U1" pin="55" pinfunction="P1.08" pintype="passive+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U1-P1.09-Pad56)" class="Default">
+      <node ref="U1" pin="56" pinfunction="P1.09" pintype="passive+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U1-P1.10-Pad60)" class="Default">
+      <node ref="U1" pin="60" pinfunction="P1.10" pintype="passive+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U1-P1.11-Pad61)" class="Default">
+      <node ref="U1" pin="61" pinfunction="P1.11" pintype="passive+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U1-P1.12-Pad59)" class="Default">
+      <node ref="U1" pin="59" pinfunction="P1.12" pintype="passive+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U1-P1.13-Pad53)" class="Default">
+      <node ref="U1" pin="53" pinfunction="P1.13" pintype="passive+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U1-P1.14-Pad52)" class="Default">
+      <node ref="U1" pin="52" pinfunction="P1.14" pintype="passive+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U1-P1.15-Pad51)" class="Default">
+      <node ref="U1" pin="51" pinfunction="P1.15" pintype="passive+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U3-INT2-Pad11)" class="Default">
+      <node ref="U3" pin="11" pinfunction="INT2" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U3-NC-Pad5)" class="Default">
+      <node ref="U3" pin="5" pinfunction="NC" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

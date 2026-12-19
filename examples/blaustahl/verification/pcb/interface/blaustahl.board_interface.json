@@ -1,0 +1,479 @@
+{
+ "schema": "kicad-verify/board-interface@1",
+ "generated": "2026-12-19T16:50:45+00:00",
+ "pcb": "/workspace/kv-examples/blaustahl/blaustahl.kicad_pcb",
+ "pcb_sha1": "0805b8bf672b72e5240e001d33fce95345b13f99",
+ "step": "/workspace/kv-examples/blaustahl/verification/pcb/interface/blaustahl.step",
+ "step_user_origin": "0x0mm",
+ "units": "mm",
+ "board": {
+  "thickness": 1.6,
+  "outline_bbox": [
+   100.0,
+   -116.0,
+   130.0,
+   -100.0
+  ],
+  "z_bottom": 0.0,
+  "z_top": 1.6
+ },
+ "mounting_holes": [],
+ "components": [
+  {
+   "ref": "J1",
+   "value": "USB_A",
+   "footprint": "Connector_USB:USB_A_CNCTech_1001-011-01101_Horizontal",
+   "xy": [
+    95.8,
+    -108.001
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R4",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    119.15,
+    -109.7
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R8",
+   "value": "536R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    107.2,
+    -114.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C11",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    108.5375,
+    -102.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C9",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    108.4875,
+    -106.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U4",
+   "value": "NCP115",
+   "footprint": "Package_SO:TSOP-5_1.65x3.05mm_P0.95mm",
+   "xy": [
+    110.75,
+    -113.93
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R7",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    126.2625,
+    -110.755
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R5",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    108.79,
+    -110.6
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "Y1",
+   "value": "ECS-80-12-33-JGN-TR-12MHZ",
+   "footprint": "LD-CRYSTALS:XTAL_ECS-240-8-33-AGN-TR",
+   "xy": [
+    118.3975,
+    -113.45
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C1",
+   "value": "15pF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    117.15,
+    -110.13
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "FB1",
+   "value": "Ferrite_Bead_Small",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    107.75,
+    -112.2
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C13",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    119.1175,
+    -104.4
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C3",
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    127.25,
+    -103.4
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "LEDB",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "xy": [
+    105.9,
+    -114.18
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C16",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    126.25,
+    -114.585
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C2",
+   "value": "15pF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    119.15,
+    -110.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C14",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    126.25,
+    -105.3
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R2",
+   "value": "27R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    108.5575,
+    -103.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C12",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    119.1175,
+    -102.4
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C6",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    108.5375,
+    -100.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U1",
+   "value": "RP2040",
+   "footprint": "LD-MCUS:RP2040-QFN-56-OFFICIAL",
+   "xy": [
+    113.8875,
+    -104.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U2",
+   "value": "W25Q32JVSS",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "xy": [
+    122.9875,
+    -104.2
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C4",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    108.5375,
+    -101.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R3",
+   "value": "27R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    108.5575,
+    -104.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C8",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    112.9875,
+    -109.6
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C17",
+   "value": "4.7uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    108.45,
+    -114.78
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R6",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    110.715,
+    -110.6
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C5",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    110.68,
+    -109.6
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C7",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    119.1175,
+    -103.4
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U3",
+   "value": "MB85RS16",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "xy": [
+    122.9875,
+    -111.8
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C15",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    126.25,
+    -103.4
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "SW1",
+   "value": "BOOT",
+   "footprint": "LD-SWITCH:Button_2P_3x4mm",
+   "xy": [
+    114.9375,
+    -112.4
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R1",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    127.25,
+    -112.7
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C10",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    108.5075,
+    -105.85
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C20",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    127.25,
+    -114.6
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C19",
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    111.65,
+    -111.63
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C18",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    109.75,
+    -111.63
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "JP1",
+   "value": "WP_ON",
+   "footprint": "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+   "xy": [
+    128.0,
+    -113.0
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  }
+ ]
+}

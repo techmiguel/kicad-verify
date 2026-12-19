@@ -1,0 +1,1902 @@
+{
+ "schema": "kicad-verify/board-interface@1",
+ "generated": "2026-12-19T16:50:34+00:00",
+ "pcb": "/workspace/kv-examples/apfaudio/eurorack-pmod-pcb.kicad_pcb",
+ "pcb_sha1": "eb6c6343dd039b2d8608dc11440fb6e427a56536",
+ "step": "/workspace/kv-examples/apfaudio/verification/pcb/interface/eurorack-pmod-pcb.step",
+ "step_user_origin": "0x0mm",
+ "units": "mm",
+ "board": {
+  "thickness": 1.6,
+  "outline_bbox": [
+   -19.8,
+   -110.0,
+   11.9258,
+   0.0
+  ],
+  "z_bottom": 0.0,
+  "z_top": 1.6
+ },
+ "mounting_holes": [
+  {
+   "ref": "H2",
+   "xy": [
+    9.0,
+    -88.8333
+   ],
+   "drill": 2.2,
+   "net": "GND"
+  },
+  {
+   "ref": "H1",
+   "xy": [
+    9.0,
+    -23.75
+   ],
+   "drill": 2.2,
+   "net": "GND"
+  }
+ ],
+ "components": [
+  {
+   "ref": "D7",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -39.8272
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R9",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    4.509,
+    -35.0012
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U9",
+   "value": "TL072 OP AMP",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "xy": [
+    8.9784,
+    -40.767
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C18",
+   "value": "220pF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    -1.27,
+    -33.02
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R36",
+   "value": "10K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    10.496,
+    -73.503
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U2",
+   "value": "TL074 OP AMP",
+   "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+   "xy": [
+    0.4064,
+    -84.1502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D18",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -109.5248
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN11",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    -16.3068,
+    -95.4024
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R18",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    4.4958,
+    -78.74
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R13",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    8.75,
+    -27.178
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C17",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    7.5008,
+    -59.0402
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C4",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    6.496,
+    -83.484
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D11",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.7898,
+    -67.4116
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D5",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -26.0096
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R2",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -3.184,
+    -5.89
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J10",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -88.7726
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D2",
+   "value": "Nexperia PMEG6010CEH,115",
+   "footprint": "Diode_SMD:D_SOD-123F",
+   "xy": [
+    -4.254,
+    -105.1408
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R8",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -4.2418,
+    -35.6876
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R10",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    8.75,
+    -32.512
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J5",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -19.8298
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C12",
+   "value": "2.2uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    5.6934,
+    -46.99
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R33",
+   "value": "470R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    10.476,
+    -68.398
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R4",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    10.246,
+    -65.478
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C25",
+   "value": "56p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    3.2258,
+    -89.154
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C19",
+   "value": "220pF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    5.906,
+    -32.9438
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN6",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    0.4318,
+    -89.7382
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN7",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    9.156,
+    -34.806
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "H2",
+   "value": "MountingHole_Pad",
+   "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad_Via",
+   "xy": [
+    9.0,
+    -88.8333
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R26",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -3.6322,
+    -89.789
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U1",
+   "value": "AK4619VN AUDIO CODEC",
+   "footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias",
+   "xy": [
+    5.1112,
+    -53.9366
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C9",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    -3.81,
+    -22.686
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R24",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -1.3462,
+    -79.248
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D15",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -94.9452
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN8",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    -16.3576,
+    -12.7
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D9",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.7549,
+    -53.594
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C5",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    8.782,
+    -80.342
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C30",
+   "value": "2.2nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    -3.8051,
+    -64.8376
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C1",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    9.996,
+    -46.218
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "H1",
+   "value": "MountingHole_Pad",
+   "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad_Via",
+   "xy": [
+    9.0,
+    -23.75
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "RN10",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    -16.3068,
+    -67.8688
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R34",
+   "value": "33R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    4.1455,
+    -58.0154
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J1",
+   "value": "CONN 2x5 P=2.54mm",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Horizontal",
+   "xy": [
+    1.2405,
+    -105.975
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": true
+  },
+  {
+   "ref": "RN3",
+   "value": "14.3K",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    3.9248,
+    -22.479
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R15",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -0.7742,
+    -19.8374
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R6",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -0.7742,
+    -35.052
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C33",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    2.246,
+    -37.518
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R30",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    4.5212,
+    -89.7128
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R23",
+   "value": "56K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -1.8542,
+    -77.724
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN1",
+   "value": "14.3K",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    1.0038,
+    -33.02
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R25",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -0.508,
+    -46.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U4",
+   "value": "PCA9557PW IO EXPANDER",
+   "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+   "xy": [
+    -2.0574,
+    -40.666
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C3",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    3.1546,
+    -65.34
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "Nexperia PMEG6010CEH,115",
+   "footprint": "Diode_SMD:D_SOD-123F",
+   "xy": [
+    -4.2698,
+    -96.718
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D6",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -26.924
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R11",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -4.572,
+    -46.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C8",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -6.2992,
+    -26.416
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C28",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    2.9,
+    -75.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C16",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    4.9314,
+    -60.96
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C14",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    2.6796,
+    -49.0307
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J9",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -74.9841
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U8",
+   "value": "AZ1117-3.3",
+   "footprint": "Package_TO_SOT_SMD:SOT-89-3",
+   "xy": [
+    3.496,
+    -42.468
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C10",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    0.6876,
+    -49.7604
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R27",
+   "value": "56K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -1.3462,
+    -89.154
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C23",
+   "value": "56p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    -2.3622,
+    -79.248
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C13",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    8.528,
+    -84.313
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN2",
+   "value": "14.3K",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    3.9248,
+    -33.02
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "L2",
+   "value": "FERRITE",
+   "footprint": "Inductor_SMD:L_0603_1608Metric",
+   "xy": [
+    -4.254,
+    -102.218
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C22",
+   "value": "56p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    3.2258,
+    -79.248
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R31",
+   "value": "56K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    2.2098,
+    -89.152
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D12",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.7898,
+    -68.326
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C11",
+   "value": "22.0uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    -3.81,
+    -30.654
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "F3",
+   "value": "15V 200mA",
+   "footprint": "Fuse:Fuse_0805_2012Metric",
+   "xy": [
+    -3.9222,
+    -93.468
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R20",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    2.2098,
+    -79.248
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R22",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -3.6322,
+    -78.74
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D4",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.7549,
+    -13.1572
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R42",
+   "value": "X.X",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    7.8646,
+    -36.449
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": true
+  },
+  {
+   "ref": "R16",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    8.75,
+    -28.956
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R29",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    0.508,
+    -46.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D16",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -95.8596
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C29",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    1.5183,
+    -63.0769
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "L1",
+   "value": "FERRITE",
+   "footprint": "Inductor_SMD:L_0603_1608Metric",
+   "xy": [
+    -4.254,
+    -99.653
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D17",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -108.6104
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "F2",
+   "value": "15V 200mA",
+   "footprint": "Fuse:Fuse_0805_2012Metric",
+   "xy": [
+    -3.9729,
+    -108.468
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C32",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    9.721,
+    -77.218
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R35",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    10.496,
+    -75.493
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R3",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    6.236,
+    -63.718
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "Q1",
+   "value": "2N7002E",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    9.1835,
+    -62.518
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R12",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    2.4638,
+    -19.8628
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R7",
+   "value": "1K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    8.75,
+    -30.734
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R5",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -3.2258,
+    -35.6876
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C31",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -1.3108,
+    -64.8605
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J11",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -102.5612
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN12",
+   "value": "560R",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    -4.318,
+    -56.9335
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN9",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    -16.2052,
+    -40.2336
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R19",
+   "value": "56K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    2.7178,
+    -77.724
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R28",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -4.826,
+    -84.076
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D14",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -82.0928
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D8",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -40.7416
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN4",
+   "value": "14.3K",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    1.0038,
+    -22.479
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C20",
+   "value": "220pF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    6.0,
+    -22.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C24",
+   "value": "56p",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    -2.3622,
+    -89.154
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R1",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -4.2,
+    -5.89
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R14",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -3.556,
+    -46.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R17",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -2.54,
+    -46.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U3",
+   "value": "TL074 OP AMP",
+   "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+   "xy": [
+    2.0,
+    -27.813
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U6",
+   "value": "TCM809S (2.93V)",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    7.4335,
+    -65.968
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J7",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -47.4069
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN5",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    0.4318,
+    -78.486
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C2",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    3.0141,
+    -59.9263
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN13",
+   "value": "560R",
+   "footprint": "Resistor_SMD:R_Array_Convex_4x0402",
+   "xy": [
+    -1.048,
+    -56.9335
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R21",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    -1.524,
+    -46.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R32",
+   "value": "4K7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    5.842,
+    -89.152
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U10",
+   "value": "PCA9635 LED DRIVER",
+   "footprint": "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm",
+   "xy": [
+    0.364,
+    -70.578
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C15",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    6.75,
+    -79.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C21",
+   "value": "220pF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "xy": [
+    -1.27,
+    -22.578
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U7",
+   "value": "CY8CMBR3116",
+   "footprint": "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+   "xy": [
+    -2.7229,
+    -61.0425
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D3",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.7549,
+    -12.2428
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J4",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -6.0412
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J6",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -33.6183
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J8",
+   "value": "AUDIO JACK PJ-324M0",
+   "footprint": "AudioJacksFixed:pj324m",
+   "xy": [
+    -12.982,
+    -61.1955
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D13",
+   "value": "LED 0402 GREEN",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -81.1784
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U11",
+   "value": "LTV-357T",
+   "footprint": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+   "xy": [
+    7.746,
+    -72.068
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U5",
+   "value": "24AA025UIDT EEPROM",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "xy": [
+    -3.775,
+    -2.325
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C7",
+   "value": "2.2uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "xy": [
+    9.3679,
+    -58.2295
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J2",
+   "value": "CONN 2x6 P=2.54mm",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Horizontal",
+   "xy": [
+    2.0,
+    -16.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": true
+  },
+  {
+   "ref": "R43",
+   "value": "402K",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "xy": [
+    7.255,
+    -34.7726
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": true
+  },
+  {
+   "ref": "D10",
+   "value": "LED 0402 RED",
+   "footprint": "LED_SMD:LED_0402_1005Metric",
+   "xy": [
+    -18.739,
+    -54.5084
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C6",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -3.81,
+    -26.67
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RV3",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -22.6594
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RV4",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -50.2421
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D33",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -74.9872
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D27",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -6.0423
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D34",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -102.5651
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R37",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -5.504,
+    -68.043
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RV8",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -105.4076
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "REF**",
+   "value": "OSHW-Symbol_6.7x6mm_SilkScreen",
+   "footprint": "Symbol:OSHW-Symbol_6.7x6mm_SilkScreen",
+   "xy": [
+    4.318,
+    -44.196
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R40",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -7.8876,
+    -104.2194
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D30",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -47.4092
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D29",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -19.8313
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D28",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -33.6203
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q4",
+   "value": "MMBFJ111",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    -1.004,
+    -80.718
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R38",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -6.2524,
+    -89.968
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J3",
+   "value": "Conn_01x14_Socket",
+   "footprint": "ffc-ctxj:FFC_0.5-14P_CTXJ-H2.0_1",
+   "xy": [
+    -1.804,
+    -53.25
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "RV2",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -36.4507
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "REF**",
+   "value": "WEEE-Logo_5.6x8mm_SilkScreen",
+   "footprint": "Symbol:WEEE-Logo_5.6x8mm_SilkScreen",
+   "xy": [
+    0.746,
+    -72.718
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "RV5",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -64.0335
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "Q3",
+   "value": "MMBFJ111",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    -1.004,
+    -85.718
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RV6",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -91.6162
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D31",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -61.1982
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "RV1",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -8.868
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "Q2",
+   "value": "MMBFJ111",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    3.746,
+    -80.718
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "Q5",
+   "value": "MMBFJ111",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    3.746,
+    -85.718
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D32",
+   "value": "VBUS05L1",
+   "footprint": "LLP1006-2M:VISHAY-LLP1006-2M",
+   "xy": [
+    -16.354,
+    -88.7762
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R39",
+   "value": "100K",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    -6.2573,
+    -81.5118
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RV7",
+   "value": "Ceradiode 65V",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    -13.4265,
+    -77.8249
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  }
+ ]
+}

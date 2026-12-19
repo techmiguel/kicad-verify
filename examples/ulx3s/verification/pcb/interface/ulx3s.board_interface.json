@@ -1,0 +1,2880 @@
+{
+ "schema": "kicad-verify/board-interface@1",
+ "generated": "2026-12-19T16:51:33+00:00",
+ "pcb": "/workspace/kv-examples/ulx3s/ulx3s.kicad_pcb",
+ "pcb_sha1": "a792ea07cbc927bcf5ba9072e1bb2bf17ddd5436",
+ "step": "/workspace/kv-examples/ulx3s/verification/pcb/interface/ulx3s.step",
+ "step_user_origin": "0x0mm",
+ "units": "mm",
+ "board": {
+  "thickness": 1.6,
+  "outline_bbox": [
+   94.1,
+   -112.22,
+   188.08,
+   -61.42
+  ],
+  "z_bottom": 0.0,
+  "z_top": 1.6
+ },
+ "mounting_holes": [
+  {
+   "ref": "?",
+   "xy": [
+    102.99,
+    -108.41
+   ],
+   "drill": 3.2,
+   "net": "GND"
+  },
+  {
+   "ref": "?",
+   "xy": [
+    179.19,
+    -108.41
+   ],
+   "drill": 3.2,
+   "net": "GND"
+  },
+  {
+   "ref": "?",
+   "xy": [
+    179.19,
+    -65.23
+   ],
+   "drill": 3.2,
+   "net": "GND"
+  },
+  {
+   "ref": "?",
+   "xy": [
+    102.99,
+    -65.23
+   ],
+   "drill": 3.2,
+   "net": "GND"
+  }
+ ],
+ "components": [
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "audio-jack:CUI_SJ-43516-SMT",
+   "xy": [
+    124.468,
+    -69.6
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "lfe5bg381:BGA-381_pitch0.8mm_dia0.4mm",
+   "xy": [
+    138.48,
+    -87.8
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Mounting_Holes:MountingHole_3.2mm_M3_ISO14580_Pad",
+   "xy": [
+    102.99,
+    -108.41
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Mounting_Holes:MountingHole_3.2mm_M3_ISO14580_Pad",
+   "xy": [
+    179.19,
+    -108.41
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Mounting_Holes:MountingHole_3.2mm_M3_ISO14580_Pad",
+   "xy": [
+    179.19,
+    -65.23
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Mounting_Holes:MountingHole_3.2mm_M3_ISO14580_Pad",
+   "xy": [
+    102.99,
+    -65.23
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Socket_Strips:Socket_Strip_Angled_2x20",
+   "xy": [
+    97.91,
+    -62.69
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Socket_Strips:Socket_Strip_Angled_2x20",
+   "xy": [
+    184.27,
+    -110.95
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "st7789:st7789",
+   "xy": [
+    140.3,
+    -100.79
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "TSOP54:TSOP54",
+   "xy": [
+    165.093,
+    -87.8
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    118.23,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    140.201,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    142.995,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    145.789,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    148.964,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    138.7428,
+    -75.7636
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    141.598,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    144.392,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    130.8,
+    -105.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "conn-fci:CONN-10029449-111RLF",
+   "xy": [
+    145.296,
+    -69.312
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    120.77,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    118.23,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    115.69,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    113.15,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    110.61,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    108.07,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    105.53,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    147.567,
+    -75.759
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    102.99,
+    -82.502
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    128.3,
+    -108.7
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    120.77,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    115.69,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    113.15,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    108.07,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    105.545,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    102.99,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    128.3,
+    -105.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    125.8,
+    -105.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    130.8,
+    -108.7
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+   "xy": [
+    130.056,
+    -71.725
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Socket_Strips:Socket_Strip_Straight_2x03",
+   "xy": [
+    140.3,
+    -104.6
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.29x1.40mm_HandSolder",
+   "xy": [
+    130.564,
+    -69.566
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0805_2012Metric_Pad1.29x1.40mm_HandSolder",
+   "xy": [
+    134.247,
+    -69.566
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "usb_otg:USB-MICRO-B-FCI-10118192-0001LF",
+   "xy": [
+    111.88,
+    -63.325
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "usb_otg:USB-MICRO-B-FCI-10118192-0001LF",
+   "xy": [
+    170.3,
+    -63.325
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+   "xy": [
+    105.53,
+    -95.71
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "oscxo:Crystal_SMD_7050_4Pads",
+   "xy": [
+    105.672,
+    -72.36
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+   "xy": [
+    171.57,
+    -74.12
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+   "xy": [
+    105.53,
+    -89.36
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+   "xy": [
+    116.96,
+    -89.36
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+   "xy": [
+    160.14,
+    -99.52
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+   "xy": [
+    160.14,
+    -108.41
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+   "xy": [
+    148.71,
+    -108.41
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645",
+   "xy": [
+    171.57,
+    -108.41
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    172.967,
+    -97.107
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "dipswitch:SW_DIP_x4_W8.61mm_Slide_LowProfile",
+   "xy": [
+    160.14,
+    -74.12
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    110.61,
+    -79.599
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "max1112x-tqfn28:MAX1112x-TQFN-28-1EP_5x5mm_Pitch0.5mm",
+   "xy": [
+    177.285,
+    -100.155
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    172.967,
+    -103.33
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "micro-sd-schd3a0100-104031-811:SCHD3A100-104031-0811",
+   "xy": [
+    115.132,
+    -103.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    151.758,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    150.361,
+    -75.771
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "emard:emard12mm",
+   "xy": [
+    125.58,
+    -88.8
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "radiona:radiona",
+   "xy": [
+    149.78,
+    -87.6
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "hrvatski_proizvod_veci:hrvatski",
+   "xy": [
+    114.88,
+    -72.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "fer:fer4mm6",
+   "xy": [
+    159.78,
+    -65.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    125.8,
+    -108.7
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "TSOT-25:TSOT-25",
+   "xy": [
+    160.775,
+    -91.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "TSOT-25:TSOT-25",
+   "xy": [
+    103.825,
+    -75.815
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "TSOT-25:TSOT-25",
+   "xy": [
+    158.235,
+    -78.692
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Keystone_3000_1x12mm-CoinCell:Keystone_3000_1x12mm-CoinCell",
+   "xy": [
+    164.585,
+    -105.87
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "SOT96-1:SOT96-1",
+   "xy": [
+    173.49,
+    -93.315
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    134.501,
+    -68.55
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    154.86,
+    -96.91
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    155.06,
+    -90.63
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    155.06,
+    -92.535
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    163.315,
+    -91.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    152.52,
+    -82.375
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    152.52,
+    -79.2
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    152.52,
+    -77.295
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    160.775,
+    -78.565
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    109.54,
+    -72.005
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    109.54,
+    -75.18
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    175.38,
+    -76.025
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    105.276,
+    -99.012
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    174.379,
+    -87.473
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    138.5,
+    -91.62
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    138.5,
+    -81.42
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    138.5,
+    -86.62
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    155.314,
+    -98.504
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    106.746,
+    -82.292
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    140.9,
+    -86.22
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    136.9,
+    -91.22
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    140.1,
+    -91.22
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    134.9,
+    -91.02
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    140.9,
+    -88.42
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    164.3,
+    -82.22
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    157.5,
+    -82.22
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    177.3,
+    -94.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    146.88,
+    -105.2
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    103.6,
+    -70.02
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    102.736,
+    -86.439
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    179.063,
+    -87.981
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    179.598,
+    -103.711
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    159.52,
+    -96.49
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    169.172,
+    -96.236
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    136.1,
+    -88.42
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    173.729,
+    -68.55
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    164.585,
+    -70.31
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    109.54,
+    -77.085
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    150.234,
+    -74.882
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "xy": [
+    179.19,
+    -79.835
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    167.506,
+    -65.738
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    128.98,
+    -108.8
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    179.078,
+    -91.918
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    177.3,
+    -91.918
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    113.0,
+    -69.585
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    111.5,
+    -69.585
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    156.33,
+    -72.487
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    171.331,
+    -67.153
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    169.919,
+    -67.153
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    173.602,
+    -65.502
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    120.008,
+    -69.085
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    121.532,
+    -69.085
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    123.056,
+    -69.085
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    124.58,
+    -69.085
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    144.78,
+    -69.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    169.03,
+    -79.835
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    170.3,
+    -85.837
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    179.19,
+    -76.025
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    177.285,
+    -76.025
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    174.237,
+    -73.503
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    167.506,
+    -68.659
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    163.95,
+    -67.262
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    163.95,
+    -65.357
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    103.9035,
+    -72.785
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    103.117,
+    -93.061
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "SM8:SM8",
+   "xy": [
+    144.68,
+    -65.8015
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "L_1008_1210:L_1008_1210",
+   "xy": [
+    158.87,
+    -88.09
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "L_1008_1210:L_1008_1210",
+   "xy": [
+    156.33,
+    -74.755
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    170.3,
+    -82.375
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    172.84,
+    -79.835
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    162.48,
+    -70.31
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    176.015,
+    -80.47
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    174.11,
+    -76.025
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    178.555,
+    -84.915
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    102.228,
+    -90.503
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    170.935,
+    -79.835
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    152.139,
+    -103.076
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    119.2,
+    -73.12
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    114.8,
+    -81.72
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    125.596,
+    -80.26
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    125.596,
+    -78.736
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    125.596,
+    -77.212
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    125.596,
+    -75.67
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    130.422,
+    -74.773
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    131.961,
+    -74.773
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    133.485,
+    -74.773
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    135.009,
+    -74.773
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    140.0255,
+    -65.23
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    140.597,
+    -70.201
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    149.98,
+    -67.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    149.175,
+    -72.487
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    149.18,
+    -70.2
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    117.7675,
+    -84.7
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    117.695,
+    -73.118
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    113.3,
+    -81.72
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    116.2,
+    -73.12
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    129.08,
+    -97.9875
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    103.752,
+    -102.06
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    163.315,
+    -96.345
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    167.506,
+    -67.135
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    173.6,
+    -66.899
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    154.86,
+    -95.64
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    109.54,
+    -73.275
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    152.52,
+    -81.105
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    158.235,
+    -91.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    106.365,
+    -75.815
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    155.695,
+    -78.565
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    176.015,
+    -78.565
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "L_1008_1210:L_1008_1210",
+   "xy": [
+    105.095,
+    -79.625
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    136.1,
+    -86.22
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "xy": [
+    181.872,
+    -111.603
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    170.935,
+    -76.025
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    103.5765,
+    -99.03
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "xy": [
+    176.015,
+    -84.28
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    174.252,
+    -71.74
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    173.998,
+    -70.201
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    179.078,
+    -95.474
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    176.284,
+    -103.711
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    155.391,
+    -84.186
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "jumper:R_0805_2012Metric_Pad1.29x1.40mm_HandSolder_Jumper_NC",
+   "xy": [
+    152.281,
+    -97.361
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "jumper:R_0805_2012Metric_Pad1.29x1.40mm_HandSolder_Jumper_NC",
+   "xy": [
+    149.472,
+    -78.311
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "jumper:R_0805_2012Metric_Pad1.29x1.40mm_HandSolder_Jumper_NC",
+   "xy": [
+    109.809,
+    -80.532
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    155.371,
+    -85.964
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    166.998,
+    -70.31
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "jumper:D_SMA_Jumper_NC",
+   "xy": [
+    164.854,
+    -73.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "jumper:D_SMA_Jumper_NC",
+   "xy": [
+    160.155,
+    -67.1
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "jumper:D_SMA_Jumper_NC",
+   "xy": [
+    155.68,
+    -67.1
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    177.285,
+    -71.344
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    179.19,
+    -71.344
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    103.752,
+    -103.6
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    165.982,
+    -88.471
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Inductor_SMD:L_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
+   "xy": [
+    167.887,
+    -88.471
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Inductor_SMD:L_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
+   "xy": [
+    169.792,
+    -88.471
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    169.157,
+    -92.916
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "xy": [
+    173.221,
+    -84.788
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    125.6,
+    -81.77
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "SOA008-150mil:SOA008-150-208mil",
+   "xy": [
+    118.345,
+    -79.222
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    142.0,
+    -91.12
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SMA",
+   "xy": [
+    111.98,
+    -65.2
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    130.58,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    136.18,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    137.68,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    139.18,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    140.68,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    142.18,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    133.58,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    158.312,
+    -84.313
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "koncar:koncar",
+   "xy": [
+    127.08,
+    -63.2
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    143.68,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "inem:inem",
+   "xy": [
+    141.58,
+    -76.0
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "emard:emard12mm",
+   "xy": [
+    147.58,
+    -89.3
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    152.93,
+    -72.6
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    146.68,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    145.18,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    132.08,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "xy": [
+    149.98,
+    -64.9
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "ft231x:FT231X-QFN-20-1EP_4x4mm_P0.5mm_EP2x2mm",
+   "xy": [
+    132.835,
+    -106.6
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "xy": [
+    114.0398,
+    -83.932
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "ESP32:ESP32",
+   "xy": [
+    117.3,
+    -102.72
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "Diode_SMD:D_SOD-323_HandSoldering",
+   "xy": [
+    170.3,
+    -84.059
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "dm:dm2mm",
+   "xy": [
+    129.864,
+    -69.073
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "oshw:oshw",
+   "xy": [
+    117.3,
+    -98.0
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "?",
+   "value": "",
+   "footprint": "abs07:Crystal_SMD_ABS07",
+   "xy": [
+    178.5685,
+    -99.922
+   ],
+   "side": "bottom",
+   "has_model": true,
+   "dnp": false
+  }
+ ]
+}

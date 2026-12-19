@@ -1,0 +1,588 @@
+{
+ "schema": "kicad-verify/board-interface@1",
+ "generated": "2026-12-19T16:51:02+00:00",
+ "pcb": "/workspace/kv-examples/floptini/floptini.kicad_pcb",
+ "pcb_sha1": "b14e906295860cb30fd4f0db0da188f2354ed8e8",
+ "step": null,
+ "step_user_origin": "0x0mm",
+ "units": "mm",
+ "board": {
+  "thickness": 1.6,
+  "outline_bbox": [
+   45.0,
+   -146.0,
+   145.0,
+   -46.0
+  ],
+  "z_bottom": 0.0,
+  "z_top": 1.6
+ },
+ "mounting_holes": [
+  {
+   "ref": "H1",
+   "xy": [
+    47.75,
+    -48.75
+   ],
+   "drill": 2.2,
+   "net": "GND"
+  },
+  {
+   "ref": "H2",
+   "xy": [
+    142.25,
+    -48.75
+   ],
+   "drill": 2.2,
+   "net": "GND"
+  },
+  {
+   "ref": "H3",
+   "xy": [
+    47.75,
+    -143.25
+   ],
+   "drill": 2.2,
+   "net": "GND"
+  },
+  {
+   "ref": "H4",
+   "xy": [
+    142.25,
+    -143.25
+   ],
+   "drill": 2.2,
+   "net": "GND"
+  }
+ ],
+ "components": [
+  {
+   "ref": "C3",
+   "value": "10u",
+   "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+   "xy": [
+    47.0,
+    -130.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C4",
+   "value": "0.1u",
+   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "xy": [
+    119.0,
+    -117.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C9",
+   "value": "0.1u",
+   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "xy": [
+    80.5,
+    -73.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C10",
+   "value": "0.1u",
+   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "xy": [
+    114.25,
+    -73.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C11",
+   "value": "0.1u",
+   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "xy": [
+    54.5,
+    -73.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "1N5819",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    46.75,
+    -136.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "H1",
+   "value": "M2",
+   "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+   "xy": [
+    47.75,
+    -48.75
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "H2",
+   "value": "M2",
+   "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+   "xy": [
+    142.25,
+    -48.75
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "H3",
+   "value": "M2",
+   "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+   "xy": [
+    47.75,
+    -143.25
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "H4",
+   "value": "M2",
+   "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad",
+   "xy": [
+    142.25,
+    -143.25
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "J1",
+   "value": "Barrel_Jack",
+   "footprint": "Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002",
+   "xy": [
+    66.5,
+    -131.45
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J2",
+   "value": "USB_B",
+   "footprint": "Connector_USB:USB_B_Lumberg_2411_02_Horizontal",
+   "xy": [
+    120.75,
+    -130.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J4",
+   "value": "FLOPPY",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x17_P2.54mm_Horizontal",
+   "xy": [
+    82.25,
+    -59.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "JP1",
+   "value": "PWR SRC",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal",
+   "xy": [
+    83.75,
+    -135.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R1",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    132.75,
+    -85.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN1",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Array_SIP9",
+   "xy": [
+    87.0,
+    -67.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "RN2",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Array_SIP9",
+   "xy": [
+    117.0,
+    -67.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U1",
+   "value": "LM7805CT",
+   "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+   "xy": [
+    49.75,
+    -124.15
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U3",
+   "value": "74LS541",
+   "footprint": "Package_DIP:DIP-20_W7.62mm",
+   "xy": [
+    85.0,
+    -81.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R7",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    132.75,
+    -131.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D7",
+   "value": "1N4728A",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    132.75,
+    -108.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D8",
+   "value": "1N4728A",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    132.75,
+    -136.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R8",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    73.75,
+    -67.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D3",
+   "value": "1N4728A",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    132.75,
+    -89.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C7",
+   "value": "10u",
+   "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+   "xy": [
+    133.5,
+    -61.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R4",
+   "value": "470",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    53.25,
+    -49.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D2",
+   "value": "LED",
+   "footprint": "LED_THT:LED_D3.0mm",
+   "xy": [
+    64.5,
+    -49.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C5",
+   "value": "0.1u",
+   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "xy": [
+    116.5,
+    -117.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U4",
+   "value": "74LS541",
+   "footprint": "Package_DIP:DIP-20_W7.62mm",
+   "xy": [
+    118.75,
+    -81.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R3",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    132.75,
+    -122.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D5",
+   "value": "1N4728A",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    132.75,
+    -117.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D6",
+   "value": "1N4728A",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    132.75,
+    -126.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R2",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    132.75,
+    -113.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D9",
+   "value": "1N4728A",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    132.75,
+    -99.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R10",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    132.75,
+    -94.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R5",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    132.75,
+    -103.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "D4",
+   "value": "LED",
+   "footprint": "LED_THT:LED_D3.0mm",
+   "xy": [
+    64.5,
+    -57.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R6",
+   "value": "470",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    53.25,
+    -57.0
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C6",
+   "value": "0.1u",
+   "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "xy": [
+    52.25,
+    -130.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "R11",
+   "value": "1K",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+   "xy": [
+    71.0,
+    -67.75
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "U5",
+   "value": "74LS07",
+   "footprint": "Package_DIP:DIP-14_W7.62mm",
+   "xy": [
+    59.0,
+    -81.25
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "J3",
+   "value": "Pi-Port",
+   "footprint": "Pi-Port:Pi-Port",
+   "xy": [
+    95.0,
+    -112.26
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "1N5819",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "xy": [
+    60.92,
+    -125.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  },
+  {
+   "ref": "C3",
+   "value": "10u",
+   "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
+   "xy": [
+    55.2949,
+    -142.5
+   ],
+   "side": "top",
+   "has_model": true,
+   "dnp": false
+  }
+ ]
+}

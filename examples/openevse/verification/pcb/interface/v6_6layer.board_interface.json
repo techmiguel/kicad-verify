@@ -1,0 +1,1355 @@
+{
+ "schema": "kicad-verify/board-interface@1",
+ "generated": "2026-12-19T16:51:09+00:00",
+ "pcb": "/workspace/kv-examples/openevse/v6_6layer.kicad_pcb",
+ "pcb_sha1": "5738a258f55482ef4598365f0bd25cf99e79760f",
+ "step": "/workspace/kv-examples/openevse/verification/pcb/interface/v6_6layer.step",
+ "step_user_origin": "0x0mm",
+ "units": "mm",
+ "board": {
+  "thickness": 1.6,
+  "outline_bbox": [
+   103.1,
+   -130.3,
+   193.8,
+   -79.2
+  ],
+  "z_bottom": 0.0,
+  "z_top": 1.6
+ },
+ "mounting_holes": [],
+ "components": [
+  {
+   "ref": "D2",
+   "value": "1N4148",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOD123",
+   "xy": [
+    105.3466,
+    -104.452
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "IC8",
+   "value": "HCPL-2731S",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SIL8-2",
+   "xy": [
+    162.2252,
+    -86.0135
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C12",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    133.8,
+    -93.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L3",
+   "value": "BLM21PG331SN1D",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:INDC2012X87",
+   "xy": [
+    123.8,
+    -86.5
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R34",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    177.4682,
+    -104.3777
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C1",
+   "value": "22pf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    120.0,
+    -97.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C18",
+   "value": "1uF",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    119.9708,
+    -95.8
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R23",
+   "value": "330",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    114.1,
+    -113.8
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R15",
+   "value": "20k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    127.558,
+    -116.0223
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D6",
+   "value": "1N4148",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOD123",
+   "xy": [
+    133.8918,
+    -88.6569
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C20",
+   "value": "1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    135.8,
+    -93.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C4",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    133.7,
+    -96.5
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R32",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    169.4134,
+    -95.8941
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "IC3",
+   "value": "LM358",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SO08_520",
+   "xy": [
+    133.587,
+    -120.0975
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D9",
+   "value": "1N4004",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SMA",
+   "xy": [
+    172.7408,
+    -82.3051
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R12",
+   "value": "1k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    112.5936,
+    -82.9401
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U$3",
+   "value": "HOLE",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:HOLE",
+   "xy": [
+    189.6572,
+    -123.7325
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "FID3",
+   "value": "FIDUCIAL1X2.5",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:FIDUCIAL-1X2.5",
+   "xy": [
+    185.8726,
+    -81.3907
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C16",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    129.9558,
+    -116.0881
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C22",
+   "value": "10uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:EIA3216",
+   "xy": [
+    123.3378,
+    -111.4135
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R7",
+   "value": "200k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    139.0,
+    -97.3
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R31",
+   "value": "10k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    126.3,
+    -100.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R26",
+   "value": "22",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:R1206",
+   "xy": [
+    114.4986,
+    -121.6243
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D7",
+   "value": "1N4004",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SMA",
+   "xy": [
+    174.0954,
+    -94.1819
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R10",
+   "value": "10k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    121.3052,
+    -82.6299
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C7",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    134.7,
+    -125.7
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C26",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    138.6032,
+    -109.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D3",
+   "value": "1N4148",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOD123",
+   "xy": [
+    139.3468,
+    -124.4761
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R29",
+   "value": "330",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    140.6,
+    -103.2
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C27",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    118.1054,
+    -81.3907
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "@HOLE0",
+   "value": "",
+   "footprint": "",
+   "xy": [
+    189.6572,
+    -83.6005
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R35",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    171.6866,
+    -104.6571
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R33",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    164.8414,
+    -94.9035
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D10",
+   "value": "1N4004",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SMA",
+   "xy": [
+    172.5884,
+    -86.9279
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R4",
+   "value": "10k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    118.207,
+    -84.0831
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q3",
+   "value": "2222A",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOT23",
+   "xy": [
+    111.3324,
+    -103.8137
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "FID1",
+   "value": "FIDUCIAL1X2.5",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:FIDUCIAL-1X2.5",
+   "xy": [
+    186.7108,
+    -128.1013
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R14",
+   "value": "100k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    127.5,
+    -120.7
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R21",
+   "value": "100k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    117.3734,
+    -119.2883
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D4",
+   "value": "1N4148",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOD123",
+   "xy": [
+    120.3302,
+    -115.7515
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C15",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    145.5535,
+    -103.5053
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R8",
+   "value": "100k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    143.4235,
+    -103.5185
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "@HOLE1",
+   "value": "",
+   "footprint": "",
+   "xy": [
+    107.3612,
+    -83.6005
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C33",
+   "value": "22",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805_510",
+   "xy": [
+    118.8,
+    -123.4
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C11",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    117.41,
+    -117.1617
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R6",
+   "value": "100k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    139.0,
+    -94.8
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R5",
+   "value": "56k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    139.0,
+    -92.2
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R3",
+   "value": "1k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    118.3024,
+    -86.1881
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R39",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    182.4182,
+    -92.4905
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R19",
+   "value": "10k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    117.8,
+    -114.4
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C21",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    121.2382,
+    -86.1
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C8",
+   "value": "1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    126.081,
+    -112.1501
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "G1",
+   "value": "M01PTH",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1X01",
+   "xy": [
+    189.9112,
+    -118.0683
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "IC2",
+   "value": "ATMEGA328P-AU",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:TQFP32-08",
+   "xy": [
+    127.5036,
+    -94.0581
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R17",
+   "value": "422",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:R1206",
+   "xy": [
+    107.1,
+    -115.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C23",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    128.1,
+    -112.0993
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C6",
+   "value": "10uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    138.7,
+    -113.1
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "IC7",
+   "value": "AQH2223",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SIL8",
+   "xy": [
+    156.7134,
+    -97.9261
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R27",
+   "value": "2.0",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    121.5,
+    -89.4
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R18",
+   "value": "100",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    132.4,
+    -126.1
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U$9",
+   "value": "HOLE",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:HOLE",
+   "xy": [
+    107.3612,
+    -123.7325
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q1",
+   "value": "16000",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:NX3225",
+   "xy": [
+    120.0,
+    -100.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C32",
+   "value": "100nf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805_510",
+   "xy": [
+    128.1,
+    -106.5
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D5",
+   "value": "1N4148",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOD123",
+   "xy": [
+    105.3,
+    -110.2
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R36",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    179.5226,
+    -82.2543
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "G2",
+   "value": "M01PTH",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1X01",
+   "xy": [
+    114.3,
+    -98.3
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R22",
+   "value": "10k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    135.8,
+    -96.4
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D11",
+   "value": "AZ23C2V7-7-F",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOT23",
+   "xy": [
+    114.5,
+    -127.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "IC1",
+   "value": "LMV358",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SO08_520",
+   "xy": [
+    142.5,
+    -111.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R1",
+   "value": "820",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    142.8,
+    -97.3
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C17",
+   "value": "10uF",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0603-POLAR",
+   "xy": [
+    119.9492,
+    -93.4511
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q2",
+   "value": "2222A",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOT23",
+   "xy": [
+    111.8882,
+    -110.7604
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C13",
+   "value": "10uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    132.812,
+    -115.3759
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R38",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    178.1002,
+    -88.2233
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "TVS",
+   "value": "P6SMB16CA",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SMB",
+   "xy": [
+    110.8124,
+    -92.6477
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C2",
+   "value": "22pf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    122.7,
+    -100.1
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D8",
+   "value": "1N4004",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SMA",
+   "xy": [
+    182.228,
+    -98.9867
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R20",
+   "value": "1k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    129.6,
+    -126.1
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R11",
+   "value": "330",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    114.8,
+    -105.7
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R25",
+   "value": "100k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    118.8,
+    -121.4
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R16",
+   "value": "100k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    136.9,
+    -125.6
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C10",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    136.5,
+    -113.1
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C29",
+   "value": "22",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805_510",
+   "xy": [
+    125.6,
+    -104.2
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C5",
+   "value": "10uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    136.5,
+    -109.0
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "IC4",
+   "value": "TC1044S",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SO08_520",
+   "xy": [
+    132.3,
+    -110.4
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "AZ23C5V6-7-F",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOT23",
+   "xy": [
+    118.9,
+    -126.6
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R2",
+   "value": "10k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    118.3044,
+    -88.3871
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "L2",
+   "value": "3.3uh",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MICROBUILDER_INDUCTOR_5X5MM_NR5040_NOTHERMALS",
+   "xy": [
+    131.8,
+    -103.7
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C3",
+   "value": ".1uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    129.9,
+    -123.4
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R9",
+   "value": "100k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    147.7,
+    -103.5
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R37",
+   "value": "180k",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:1210",
+   "xy": [
+    183.2564,
+    -86.4453
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C14",
+   "value": "10uf",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:EIA3216",
+   "xy": [
+    142.9252,
+    -124.8705
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "D12",
+   "value": "1N4148",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOD123",
+   "xy": [
+    133.9,
+    -85.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "U1",
+   "value": "AP63203",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SOT23-6",
+   "xy": [
+    124.7,
+    -106.9
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "R24",
+   "value": "330",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    115.0,
+    -110.8
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "C19",
+   "value": "0.1uF",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:0805",
+   "xy": [
+    120.0,
+    -91.3
+   ],
+   "side": "top",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "PILOT",
+   "value": "",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:SCREWTERMINAL-5MM-2",
+   "xy": [
+    107.434,
+    -94.4757
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "DC_RELAY",
+   "value": "DC_RELAY",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MOLEX_3",
+   "xy": [
+    107.627,
+    -106.5
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "JP2",
+   "value": "",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MOLEX-1X6_LOCK",
+   "xy": [
+    115.1336,
+    -94.3447
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "M1",
+   "value": "MOV",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MOV",
+   "xy": [
+    167.44,
+    -100.7771
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "F1",
+   "value": "BEL1.6AFUSE",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:BELFUSE1A",
+   "xy": [
+    167.7954,
+    -114.8133
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "I2C",
+   "value": "",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:JST-4-PTH-VERT",
+   "xy": [
+    141.1432,
+    -81.9241
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "ISP1",
+   "value": "ISP1",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:AVRISP",
+   "xy": [
+    151.7056,
+    -85.6775
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "M3",
+   "value": "MOV",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MOV",
+   "xy": [
+    182.434,
+    -122.0757
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "GFCI_CT",
+   "value": "GFCI_CT",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:GFCI_4",
+   "xy": [
+    105.8596,
+    -118.3079
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "FTDI",
+   "value": "JST6",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:JST6",
+   "xy": [
+    128.367,
+    -82.2035
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "M2",
+   "value": "MOV",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MOV",
+   "xy": [
+    173.444,
+    -112.1857
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "PS1",
+   "value": "IRM-10-5",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:IRM-10-5",
+   "xy": [
+    166.7,
+    -129.35
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "M4",
+   "value": "MOV",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MOV",
+   "xy": [
+    177.934,
+    -122.0757
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "AC0",
+   "value": "JST-VH-6",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:JST-VH-6",
+   "xy": [
+    189.5576,
+    -98.3447
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  },
+  {
+   "ref": "AMP_CT0",
+   "value": "AMP_CT",
+   "footprint": "OpenEVSE_PLUS_v6.5RC2:MOLEX_2",
+   "xy": [
+    114.7,
+    -124.3
+   ],
+   "side": "bottom",
+   "has_model": false,
+   "dnp": false
+  }
+ ]
+}
