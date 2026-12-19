@@ -1,0 +1,8 @@
+reports/*
+!reports/netlist_*.xml
+!reports/netlist_*.sig
+interface/*
+!interface/*.json
+state.json
+review/
+attestations/
