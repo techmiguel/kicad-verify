@@ -1,6 +1,6 @@
 """Unit tests that need neither KiCad nor network."""
 
-from kicadverify import netlist, review, sexp, waivers
+from kicadverify import cli, netlist, review, sexp, waivers
 from kicadverify.checks import circuit, fab, parity
 from kicadverify.report import FAIL, PASS, WARN, Result
 
@@ -108,6 +108,13 @@ def test_bidirectional_tvs_is_not_flagged_as_reversed():
 
 def _status(results, cid):
     return next(r.status for r in results if r.check_id == cid)
+
+
+def test_legacy_kicad5_project_gets_a_migration_hint(capsys, tmp_path):
+    (tmp_path / "old-board.pro").write_text("[$Histograms]\n")
+    assert cli.main(["verify", str(tmp_path)]) == cli.EXIT_NO_PROJECT
+    err = capsys.readouterr().err
+    assert "old-board.pro" in err and "KiCad 5" in err and "KiCad 6" in err
 
 
 def test_led_polarity_and_current():
