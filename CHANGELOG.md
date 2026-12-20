@@ -2,6 +2,16 @@
 
 ## Unreleased
 **New**
+- Agentic review: `kicadverify agent-review PATH` runs the deterministic verify, then one agent
+  session (the `claude` CLI, as `review` uses) over the findings. The agent builds its own
+  context in the review workspace (design context, datasheet text, project files) and classifies
+  every finding: real_defect, noise, intended_design or needs_human, each with file+quote
+  citations the harness validates verbatim; an unproven classification degrades to needs_human.
+  The finding's measurement is fixed: the agent judges it, never rewrites it. The report lands
+  in `review/agent_review.json` and `.md` with the session's tokens and cost. `--fix` applies
+  validated real_defect fixes to a copy of the project and re-runs the full verifier on the copy
+  as the gate: fixed findings gone and no new finding, or the copy is discarded.
+
 - Zone fill islands are judged by KiCad's own refill. When the engine can run KiCad's
   `pcbnew` module, committed fill islands that KiCad's zone filler keeps are reported as
   notes with a WARN, not FAILs; an island the filler removes still fails. Every verdict
