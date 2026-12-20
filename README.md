@@ -134,7 +134,8 @@ requirements:
 ## Commands
 
 ```bash
-kicadverify init PATH [--board X.kicad_pro] [--ci github]  # verification/pcb/ for one board (and a CI workflow)
+kicadverify init PATH [--board X.kicad_pro] [--ci github|github-pr]  # verification/pcb/ for one board
+                                                    # (and a CI workflow, or the PR bot)
 kicadverify verify PATH [--gate fab] [--fast] # deterministic checks; --fast skips ERC/DRC/re-plot (~4 s)
 kicadverify review PATH                      # + independent reviewer (Claude Code CLI, 2-5 min)
 kicadverify signoff HUM-FIT-001 --by "Name" --path PATH [--fail --note "..."]
@@ -150,6 +151,8 @@ kicadverify profiles [--from FAB.kicad_dru]  # built-in fab profiles, or one mad
 `kicadverify --help` lists every command. `verify` writes `verification/pcb/reports/verification_report.md` and `verify_report.json`; `--junit FILE` and `--markdown FILE` write copies for CI. Exit codes: 0 the gate passes, 1 blocked, 2 the requirement set has errors, 3 no KiCad project.
 
 **In CI.** The workflow written by `init --ci github` runs the fab gate on every push with kicad-cli from the official KiCad image. It publishes the report in the job summary, a JUnit file and the evidence, and pins the kicad-verify version that wrote it.
+
+**On pull requests.** `init --ci github-pr` also writes a PR bot: on a pull request that touches a `.kicad_pcb`, kicad-verify verifies each changed board and posts the findings (gate verdict, blockers, what it could not check) as one comment that updates itself on every new push instead of piling up comments. The bot only reports; add `--fail-on-blocked` to your copy to also make the job red when the gate does not pass. It runs with the default `GITHUB_TOKEN` (`pull-requests: write`); on a fork's pull request that token cannot comment, and the bot stays quiet.
 
 Install a tagged release rather than `main`: a new version can change verdicts and invalidate sign-offs ([CHANGELOG.md](CHANGELOG.md)).
 

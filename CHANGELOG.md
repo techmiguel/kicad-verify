@@ -2,6 +2,12 @@
 
 ## Unreleased
 **New**
+- The PR bot: `kicadverify pr-comment` (wired by `init --ci github-pr`) verifies the boards a pull
+  request actually changes and posts the findings - the gate verdict, the blockers and what it could
+  not check - as one PR comment that updates itself on every push instead of piling up comments. It
+  runs in GitHub Actions with the default token (`pull-requests: write`) and only reports;
+  `--fail-on-blocked` makes the job red when the gate does not pass.
+
 - PCB-USB-001 checks each USB data pair as a matched set: routed length within the skew budget
   (`params.pcb.usb_skew_mm`, 1.5 mm default, sized for full-speed USB; a high-speed design sets its
   own tighter budget), the same number of vias and the same layers on both

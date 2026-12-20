@@ -1,0 +1,47 @@
+# PR verification bot, written by `kicadverify init --ci github-pr`.
+# On a pull request that touches a .kicad_pcb, kicad-verify verifies each changed board and posts
+# the findings (gate verdict, blockers, what it could not check) as ONE comment that updates
+# itself on every new push instead of piling up comments. The bot only reports: the merge is not
+# blocked unless you add --fail-on-blocked. Waivers and the project's requirements are respected
+# exactly as in `kicadverify verify`.
+#
+# kicad-cli runs in the official KiCad image through a small wrapper; kicad-verify itself runs on
+# the runner's Python. HOME=/home/kicad inside the image keeps its global library tables (without
+# them ERC/DRC report every symbol and footprint as missing from its library).
+# kicad-verify is pinned to the version that wrote this file: a new version can change verdicts
+# and invalidate sign-offs (see its CHANGELOG), so bump it on purpose.
+name: hw-verify-pr
+on:
+  pull_request:
+    paths:
+      - "**/*.kicad_pcb"
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    env:
+      KICAD_IMAGE: kicad/kicad:10.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: kicad-cli wrapper
+        run: |
+          docker pull --quiet "$KICAD_IMAGE"
+          mkdir -p "$RUNNER_TEMP/bin"
+          cat > "$RUNNER_TEMP/bin/kicad-cli" <<'SH'
+          #!/bin/sh
+          exec docker run --rm -i -u 0:0 -e HOME=/home/kicad -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
+            -v /tmp:/tmp -w "$PWD" "$KICAD_IMAGE" kicad-cli "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/bin/kicad-cli"
+          echo "KICAD_CLI=$RUNNER_TEMP/bin/kicad-cli" >> "$GITHUB_ENV"
+      - name: Install kicad-verify
+        run: |
+          pip install --quiet "git+https://github.com/techmiguel/kicad-verify@v{{version}}"
+          kicadverify setup
+      - name: Comment the findings on the PR
+        run: kicadverify pr-comment --gate dev
