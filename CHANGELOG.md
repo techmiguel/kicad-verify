@@ -2,6 +2,13 @@
 
 ## Unreleased
 **New**
+- Zone fill islands are judged by KiCad's own refill. When the engine can run KiCad's
+  `pcbnew` module, committed fill islands that KiCad's zone filler keeps are reported as
+  notes with a WARN, not FAILs; an island the filler removes still fails. Every verdict
+  names what it compared (`kept`, `removed`), the refilled copy is cached next to the
+  report, and `verify.refill: off` disables the pass.
+
+**New**
 - Second-source verification: findings the engine also reports are tagged `[confirmed by kicad-cli
   DRC]` in the report, so agreement between the two independent readers is visible. The pass reuses
   the engine JSON the full run already keeps next to the report; `verify.second_source: off`

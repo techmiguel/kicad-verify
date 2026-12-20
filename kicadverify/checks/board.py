@@ -9,6 +9,7 @@ from .. import sexp
 from ..config import DATA
 from ..report import FAIL, NOT_VERIFIABLE, PASS, WARN, Result, count, coverage, not_verifiable
 from ..waivers import vkey
+from . import refill as refill_src
 
 POWER_RE = re.compile(r"(^|/)(\+|V)(\d|CC|DD|BUS|IN|BAT|SYS)|GND|VBAT|VMOT|VSYS", re.I)
 # a word after the rail name that makes it a control or status signal of that rail: VBUS_EN, VIN_SENSE
