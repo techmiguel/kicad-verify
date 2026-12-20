@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+**Improved**
+- An LED with no series resistor now gets the resistor it needs: the report suggests the smallest
+  E12 value that keeps the current at or under the target (`led_target_ma`, default 10 mA) from the
+  estimated drive voltage, or says when no resistor value can light the LED from that rail.
+
 ## 0.7.1 — 2026-12-20
 **Fixed**
 - The README demo GIF renders again on PyPI: the image now uses an absolute raw.githubusercontent URL instead of a repository-relative path, which PyPI cannot resolve.
