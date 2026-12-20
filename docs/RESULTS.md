@@ -145,13 +145,13 @@ Two unfabricated boards of the [NEO voice assistant](https://github.com/techmigu
 | Board | Layers | Applicable | Verified | Failed | Not verifiable | Not run | Fab gate |
 |---|---|---|---|---|---|---|---|
 | NEO Lite (31 × 43 mm, rev. C) | 2 | 53 | 37 | 2 | 4 | 10 | blocked by 6 |
-| NEO Compact (30 × 51 mm) | 4 | 55 | 38 | 1 | 6 | 10 | blocked by 7 |
+| NEO Compact (30 × 51 mm) | 4 | 55 | 39 | 0 | 6 | 10 | blocked by 6 |
 
 "Not run" is the independent reviewer (6) and the human sign-offs (4) in both rows. Neither board has a waiver yet: the blockers are left for the designer to fix or accept.
 
 | Blocker | NEO Lite | NEO Compact | Real defect? |
 |---|---|---|---|
-| PCB-USB-001 | pass | FAILED: D+/D− 3.36 mm apart, 3 vs 2 vias (auto-routed) | yes, minor at full speed |
+| PCB-USB-001 | pass | pass after a hand re-route; the auto-routed pair FAILED (3.36 mm apart, 3 vs 2 vias) | yes, fixed on the board |
 | PCB-KEEPOUT-001 | FAILED: 4 tracks and 1 via under the M2 washers | pass (stitching vias moved out after the first run) | yes, mechanical |
 | PCB-SILK-001 | FAILED: silkscreen over D1 pads and R7.2 in the PCB (the Gerbers clip it at the mask) | 1 pad shape not parsed | yes, cosmetic |
 | PCB-FOOT-001 | 2 footprints to approve | 6 footprints to approve | review task |
