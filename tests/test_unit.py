@@ -504,6 +504,18 @@ def test_board_to_board_link_edge_cases(tmp_path, monkeypatch):
     assert r.status == FAIL and "pins the connectors do not have: m:P1.21" in r.violations[0]["text"]
 
 
+def test_padnet_clears_declared_nc_pads():
+    from kicadverify.checks import board
+    # LoadPilot J3: pins 9-12 are left open on purpose, and now the design says so once
+    fp = _fp("J3", "Conn:CONN", [(str(n), None, "smd") for n in range(9, 13)])
+    b = {"footprints": [fp], "tracks": [], "vias": []}
+    res = {r.check_id: r for r in board.run(
+        b, "t", {"root": ".", "params": {"pcb": {"nc_pads": ["J3.9", "J3.10", "J3.11", "J3.12"]}}, "pins": {}})}
+    assert res["PCB-PADNET-001"].status == PASS, res["PCB-PADNET-001"].violations
+    res = {r.check_id: r for r in board.run(b, "t", {"root": ".", "params": {}, "pins": {}})}
+    assert [v["text"] for v in res["PCB-PADNET-001"].violations] == ["J3.9", "J3.10", "J3.11", "J3.12"]
+
+
 def test_cpl_accepts_the_footprint_origin_as_well_as_the_pad_centre(tmp_path):
     # a USB-C mid-mount at the board edge and a module with asymmetric pads sit on a footprint
     # whose origin is not its pad centre; the placement file carries the origin by design
