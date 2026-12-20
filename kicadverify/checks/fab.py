@@ -176,6 +176,12 @@ def find_outputs(root, params, unzip_to=None):
 GERBER_TOL_MM = 0.006
 
 
+def _x2(text):
+    """Gerber attributes written as X1 comments (`G04 #@! TF.FileFunction,...*`, what KiCad writes
+    with "Use extended X2 format" off, as JLCPCB's KiCad guide asks) rewritten in the X2 form."""
+    return re.sub(r"^G04 #@! (T[FAOD][^*]*)\*\s*$", r"%\1*%", text, flags=re.M)
+
+
 def _gerber_sets(files):
     """{FileFunction: {(x, y) mm}} of what is flashed/drawn with apertures that carry
     %TA.AperFunction, plus every flashed opening on mask and paste layers (KiCad gives those no
@@ -184,7 +190,7 @@ def _gerber_sets(files):
     outside the profile layer. Coordinates are converted to mm from the file's %FS format and %MO unit."""
     out = {}
     for f in files:
-        t = Path(f).read_text(encoding="utf-8", errors="ignore")
+        t = _x2(Path(f).read_text(encoding="utf-8", errors="ignore"))
         m = re.search(r"%TF\.FileFunction,([^*]+)\*%", t)
         if not m:
             continue

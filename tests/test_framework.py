@@ -544,6 +544,15 @@ def test_gerber_sets_normalise_format_and_skip_plot_artefacts(tmp_path):
         "F.Cu", "In1.Cu", "B.Cu", "B.Mask", "F.Paste", "F.Silkscreen", "Edge.Cuts", None]
 
 
+def test_gerber_sets_read_x1_attribute_comments(tmp_path):
+    # KiCad with X2 off: the same attributes as G04 #@! comments
+    x1 = tmp_path / "x1.gbr"
+    x1.write_text("G04 #@! TF.FileFunction,Copper,L2,Inr*\n%FSLAX46Y46*%\n%MOMM*%\n"
+                  "G04 #@! TA.AperFunction,ViaPad*\n%ADD10C,0.6*%\nG04 #@! TD*\n"
+                  "D10*\nX1000000Y-2000000D03*\nM02*\n", encoding="utf-8")
+    assert fab._gerber_sets([x1]) == {"Copper,L2,Inr": {(1.0, -2.0)}}
+
+
 def test_kicad_happy_defaults_and_duplicates():
     def f(rule, summary, conf="heuristic", sev="error"):
         return {"rule_id": rule, "severity": sev, "summary": summary, "confidence": conf, "components": ["U5"]}
