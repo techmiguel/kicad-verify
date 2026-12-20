@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased
+**New**
+- Second-source verification: findings the engine also reports are tagged `[confirmed by kicad-cli
+  DRC]` in the report, so agreement between the two independent readers is visible. The pass reuses
+  the engine JSON the full run already keeps next to the report; `verify.second_source: off`
+  disables it.
+
+- Committed copper pours count as routing copper. `board.load()` captures filled polygons on copper
+  layers that carry a net, `board.net_copper()` returns every source of copper for one net (track
+  length per layer, via count, pour layers), and `power_width` reports a power net routed only by a
+  pour as examined with a coverage note instead of unrouted.
+
+- ERC's `hier_label_mismatch` is judged by consequence: a sheet pin that is not wired on the parent
+  sheet is drawing hygiene (PCB-HYGIENE-001); a wired pin whose label vanished stays a connection
+  error. Extra ERC hygiene types are configurable with `params.erc_hygiene_types`.
+
+- `verify.embedded_symbols()` reads symbol pins from the schematic's own `lib_symbols` block, for
+  checks that need pin names or counts straight from the copy the schematic was drawn against.
+
+**Tests**
+- `tests/test_verify.py` locks out the false-positive classes behind each change: pour-only power
+  nets, unwired versus wired sheet pins (probed on the reference fixture), symbol pin counts from
+  the embedded library, and the gate's tagging and off switch. The two ERC end-to-end tests need
+  kicad-cli; they run wherever the engine is available and skip otherwise.
+
 ## 0.8.0 — 2026-12-20
 **New**
 - The PR bot: `kicadverify pr-comment` (wired by `init --ci github-pr`) verifies the boards a pull
