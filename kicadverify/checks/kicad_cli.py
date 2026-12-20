@@ -150,6 +150,13 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
         except Exception as e:
             return [_tool_failed(c, label, f"kicad-cli DRC did not run: {e}") for c in ("PCB-DRC-001", "PCB-CONN-001")]
         if not out.exists():
+            # Older engines (KiCad 9) reject the newer flag set and print usage instead of
+            # writing the report; retry with the flags every version accepts.
+            try:
+                _run([config.KICAD_CLI, "pcb", "drc", "--format", "json", "-o", str(out), str(pcb)])
+            except Exception:
+                pass
+        if not out.exists():
             return [_tool_failed(c, label, "DRC produced no report") for c in ("PCB-DRC-001", "PCB-CONN-001")]
         data = json.loads(out.read_text(encoding="utf-8"))
         kept = _keep(out, evidence_dir, f"{label}.drc.json")

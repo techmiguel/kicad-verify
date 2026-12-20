@@ -175,6 +175,16 @@ def design_hash(root):
     return h.hexdigest()
 
 
+def _strkeys(v):
+    """YAML reads a bare `13:` as an int key while `A1:` stays a string, and pin maps mix both;
+    the policy digest then cannot sort the dict. Stringify every mapping key on the way in."""
+    if isinstance(v, dict):
+        return {str(k): _strkeys(w) for k, w in v.items()}
+    if isinstance(v, list):
+        return [_strkeys(w) for w in v]
+    return v
+
+
 def load_project(root):
     from . import requirements as rq
     root = Path(root)
@@ -210,7 +220,7 @@ def load_project(root):
             "requirements": list(reqs.values()), "excluded": excluded,
             "disabled": {e["id"] for e in excluded},
             "waivers": (load_yaml(vd / "waivers.yaml", {}) or {}).get("waivers", []),
-            "pins": load_yaml(vd / "pins.yaml", {}) or {}}
+            "pins": _strkeys(load_yaml(vd / "pins.yaml", {}) or {})}
 
 
 def _merge(a, b):
