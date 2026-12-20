@@ -24,6 +24,9 @@ from .report import FAIL, WARN
 GUARD_ENV = _review.GUARD_ENV
 DATA = config.DATA
 VALID = ("real_defect", "noise", "intended_design", "needs_human")
+SEVERITY = ("critical", "functional", "quality", "advisory")
+# Known default severities for real defects, by check. The agent can always say otherwise.
+SEVERITY_BY_CHECK = {"PCB-SILK-001": "quality", "PCB-USB-001": "critical"}
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -32,6 +35,7 @@ SCHEMA = {
             "properties": {
                 "id": {"type": "string"},
                 "classification": {"type": "string", "enum": list(VALID)},
+                "severity": {"type": "string", "enum": list(SEVERITY)},
                 "rationale": {"type": "string"},
                 "confidence": {"type": "number"},
                 "cites": {"type": "array", "items": {
@@ -134,6 +138,15 @@ def check_fix(fx, root):
     return True, "ok"
 
 
+def _severity(f, cls, given):
+    """Severity label for a verdict: the agent's word when valid, else a default."""
+    if given in SEVERITY:
+        return given
+    if cls == "real_defect":
+        return SEVERITY_BY_CHECK.get(f["check"], "functional")
+    return "advisory"
+
+
 def validate(raw, fnd, root, bdir):
     """Applies the verdict rules to the agent's answer. Returns (verdicts, notes)."""
     by_id = {f["id"]: f for f in fnd}
@@ -158,6 +171,7 @@ def validate(raw, fnd, root, bdir):
                 "rejected_cites": [{"file": (c[0].get("file") or "")[:200], "reason": c[1]} for c in bad]}
         if bad and not cites:
             item["classification"], item["unproven"] = "needs_human", "every citation failed validation"
+        item["severity"] = _severity(f, item["classification"], v.get("severity"))
         fx = v.get("fix")
         if fx and item["classification"] == "real_defect":
             ok, why = check_fix(fx, root)
@@ -173,7 +187,8 @@ def validate(raw, fnd, root, bdir):
         have = {i["id"] for i in out}
         out += [{"id": f["id"], "check": f["check"], "status": f["status"], "text": f["text"],
                  "classification": "needs_human", "rationale": "no verdict from the agent",
-                 "confidence": None, "cites": [], "rejected_cites": []} for f in fnd if f["id"] not in have]
+                 "severity": "advisory", "confidence": None, "cites": [], "rejected_cites": []}
+                 for f in fnd if f["id"] not in have]
     return out, notes
 
 
@@ -242,11 +257,13 @@ def write_report(proj, meta, fnd, verdicts, notes, gate=None, fix_copy=None):
     """The review of the findings, next to the verify report."""
     d = proj["dir"] / "review"
     d.mkdir(parents=True, exist_ok=True)
-    counts = {}
+    counts, sev = {}, {}
     for v in verdicts:
         counts[v["classification"]] = counts.get(v["classification"], 0) + 1
+        k = v.get("severity") or "advisory"
+        sev[k] = sev.get(k, 0) + 1
     rep = {"schema": "kicad-verify/agent-review@1", "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "agent": meta, "findings_reviewed": len(fnd), "counts": counts, "notes": notes,
+           "agent": meta, "findings_reviewed": len(fnd), "counts": counts, "severities": sev, "notes": notes,
            "verdicts": verdicts}
     if gate:
         rep["fix_gate"] = gate
@@ -254,9 +271,10 @@ def write_report(proj, meta, fnd, verdicts, notes, gate=None, fix_copy=None):
     (d / "agent_review.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
     lines = [f"# Agent review ({meta.get('model')}, {meta.get('duration_s')} s, "
              f"${meta.get('cost_usd')})", ""]
+    lines.append("severity: " + ", ".join(f"{k} {sev.get(k, 0)}" for k in SEVERITY))
     lines.append(f"{len(verdicts)} findings: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
     for v in verdicts:
-        lines.append(f"\n## {v['classification']} · {v['id']} (confidence {v.get('confidence')})")
+        lines.append(f"\n## {v.get('severity')} · {v['classification']} · {v['id']} (confidence {v.get('confidence')})")
         lines.append(f"{v['text'][:200]}")
         if v["rationale"]:
             lines.append(v["rationale"])
