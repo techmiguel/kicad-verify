@@ -231,6 +231,11 @@ def run(nl, label, params):
     # ------------------------------------------------------------ polarity
     pol, pol_total, pol_gap = [], 0, []
 
+    def bidir_tvs(value):
+        """A TVS whose part number ends in digits + CA (SMBJ5.0CA, P6KE6.8CA) is bidirectional:
+        it has no polarity to get wrong, so the polarity check skips it entirely."""
+        return bool(re.search(r"\d(?:\.\d+)?CA$", value.strip(), re.I))
+
     def side_v(net, ref):
         """Voltage of a pin's side: its net, or the far end of one series resistor; a logic output or a
         transistor switch counts as a known (non-negative) drive."""
@@ -242,9 +247,10 @@ def run(nl, label, params):
 
     for r, k in cir.kind.items():
         c = cir.c[r]
-        if k in ("led", "diode", "clamp", "ecap"):
+        bidir = k == "clamp" and bidir_tvs(c["value"])
+        if k in ("led", "diode", "clamp", "ecap") and not bidir:
             pol_total += 1
-        if k in ("led", "diode", "clamp"):
+        if k in ("led", "diode", "clamp") and not bidir:
             chans = cir.led_channels(r) if k == "led" else \
                 [("", cir.pin_by_name(r, "A", "ANODE", "+"), cir.pin_by_name(r, "K", "CATHODE", "-"))]
             if not chans or not all(a and kk for _, a, kk in chans):
