@@ -91,8 +91,10 @@ def run(board, nl, label):
             pinmap.append(f"{ref}: footprint pads {', '.join(unused)} have no symbol pin "
                           "(wrong footprint or pin numbering?)")
     for ref, fp in pcb.items():
+        no_nets = not any(p["net"] for p in fp["pads"])
+        mech_only = all(p["type"] == "np_thru_hole" or p["number"] in NON_ELECTRICAL_PAD for p in fp["pads"])
         pcb_only = ("board_only" in fp["attr"] or fp["name"].split(":")[-1].startswith(PCB_ONLY)
-                    or ("exclude_from_bom" in fp["attr"] and not any(p["net"] for p in fp["pads"])))
+                    or (no_nets and (mech_only or "exclude_from_bom" in fp["attr"])))
         if ref not in comps and not ref.startswith("#") and not pcb_only:
             diffs.append(f"{ref}: on the PCB, not in the schematic")
     return [
