@@ -39,6 +39,9 @@
   flagged for footprints beyond those defaults, and a project list adds to or narrows them as before.
 
 **Fixed**
+- PCB-ZONE-001 no longer flags an unconnected island where a fill connects through thermal-relief
+  spokes: the pad centre sits in the fill's clearance hole, so the check now judges the pad's
+  copper outline and a track's whole run, not just pad centres and track ends.
 - The CPL check no longer flags a part whose placement file carries the footprint origin while
   the pad centre sits elsewhere (a USB-C mid-mount at the board edge, a module with asymmetric
   pads): the placement invariant is the origin, so a line matching either reference passes, and

@@ -699,7 +699,8 @@ def test_usb_absent_board_passes(tmp_path):
                if r.check_id == "PCB-USB-001")
     assert res.status == PASS and "no USB data pair found" in res.detail, res.violations
 
-def _xtal_board(c2_net="GND", c1_value="18p", c2_present=True, cl=None, four_pad=False, fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"):
+def _xtal_board(c2_net="GND", c1_value="18p", c2_present=True, cl=None, four_pad=False,
+                fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"):
     """A 8 MHz crystal on an MCU with two 18 p load capacitors; failures seeded per argument."""
     pas = {"name": "", "type": "passive"}
     comps = {"Y1": {"value": "8 MHz", "part": "Crystal", "footprint": fp,
@@ -813,7 +814,8 @@ def test_zone_net_fill_and_islands():
         fills=[gnd_fill, {"net": "GND", "layer": "B.Cu", "pts": []}]), "t")   # empty pts: not a fill
     assert r.status == FAIL
     texts = " | ".join(v["text"] for v in r.violations)
-    assert "no net assigned" in texts and "no copper fill" not in texts      # netless zone: one finding, keepout skipped
+    assert "no net assigned" in texts and "no copper fill" not in texts
+    # netless zone: one finding, keepout skipped
     assert "unconnected island" in texts                                     # the GND fill touches nothing here
     island = board.zone_planes(_mini_board(
         zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
@@ -825,3 +827,9 @@ def test_zone_net_fill_and_islands():
         zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
         fills=[gnd_fill]), "t")
     assert ok.status == PASS
+    spoke = board.zone_planes(_mini_board(
+        fp_pads=[{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
+                  "shape": "rect", "net": "GND", "x": 10.4, "y": 5}],
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
+        fills=[gnd_fill]), "t")
+    assert spoke.status == PASS   # thermal relief: centre outside the fill, its copper reaches it

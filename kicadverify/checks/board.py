@@ -401,6 +401,24 @@ def _pt_in_poly(pt, poly):
     return inside
 
 
+def _seg_cross(a1, a2, b1, b2):
+    d = (a2[0] - a1[0]) * (b2[1] - b1[1]) - (a2[1] - a1[1]) * (b2[0] - b1[0])
+    if d == 0:
+        return False
+    t = ((b1[0] - a1[0]) * (b2[1] - b1[1]) - (b1[1] - a1[1]) * (b2[0] - b1[0])) / d
+    u = ((b1[0] - a1[0]) * (a2[1] - a1[1]) - (b1[1] - a1[1]) * (a2[0] - a1[0])) / d
+    return 0 <= t <= 1 and 0 <= u <= 1
+
+
+def _polys_touch(a, b):
+    """Two closed polygons overlap or touch: a vertex of either inside the other, or any pair of
+    edges crossing (a thermal-relief spoke terminating on the pad edge has no vertex inside)."""
+    if _pt_in_poly(a[0], b) or _pt_in_poly(b[0], a):
+        return True
+    return any(_seg_cross(a[i], a[(i + 1) % len(a)], b[j], b[(j + 1) % len(b)])
+               for i in range(len(a)) for j in range(len(b)))
+
+
 def _pad_poly(p):
     """Copper outline of one pad on the board, or None for a shape the check does not parse."""
     size = p.get("size") or (0.0, 0.0)
@@ -646,14 +664,16 @@ def drill_vs_pads(board, label):
 
 def zone_planes(board, label):
     """PCB-ZONE-001: the plane story as drawn: every copper zone carries a net and copper on each
-    layer it claims, and no fill floats: a fill whose net touches no pad, track end or via is a
-    copper island that a DRC refill would delete from the exported Gerbers."""
+    layer it claims, and no fill floats: a fill whose net touches no pad, track or via is a copper
+    island that a DRC refill would delete from the exported Gerbers. A thermal-relief pad connects
+    through its spokes, so pads are judged on their copper outline, not their centre."""
     zones, fills = board.get("zones") or [], board.get("zone_fills") or []
     issues, keys, total, gaps = [], [], 0, []
     for z in zones:
         if z.get("keepout"):
             continue
-        net, layers = z.get("net"), [l for l in (z.get("layers") or []) if str(l).endswith(".Cu")]
+        net, layers = z.get("net"), [lay for lay in (z.get("layers") or [])
+                                     if str(lay).endswith(".Cu")]
         if not net:
             issues.append(f"zone on {', '.join(z.get('layers') or ['?'])} has no net assigned")
             keys.append(f"nonet@{'+'.join(z.get('layers') or ['?'])}")
@@ -663,29 +683,54 @@ def zone_planes(board, label):
                          "text": f"zone for {net or '?'}: no copper layer recognised"})
             continue
         total += len(layers)
-        for l in layers:
-            if not any(f["net"] == net and f["layer"] == l for f in fills):
-                issues.append(f"zone for {net} on {l} has no copper fill (refill the zones)")
-                keys.append(f"unfilled@{(net or '?')[:14]}@{l}")
-    pad_pts, track_pts = {}, {}
+        for lay in layers:
+            if not any(f["net"] == net and f["layer"] == lay for f in fills):
+                issues.append(f"zone for {net} on {lay} has no copper fill (refill the zones)")
+                keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+    pads, track_segs, via_pts = {}, {}, {}
     for fp in board["footprints"]:
         for p in fp["pads"]:
             if p["net"]:
-                pad_pts.setdefault(p["net"], []).append((p["x"], p["y"]))
+                pads.setdefault(p["net"], []).append(p)
     for t in board["tracks"]:
         if t["net"]:
-            track_pts.setdefault(t["net"], []).extend([t["start"], t["end"]])
+            track_segs.setdefault(t["net"], []).append((t["start"], t["end"]))
     for v in board["vias"]:
         if v["net"] and v["pos"]:
-            track_pts.setdefault(v["net"], []).append(tuple(v["pos"]))
+            via_pts.setdefault(v["net"], []).append(tuple(v["pos"]))
+
+    def touches_net(pts, net):
+        """Copper of `net` reaching the fill polygon: a thermal-relief pad connects through its
+        spokes (the pad centre sits in the clearance hole), so pads are judged on their copper
+        outline and tracks on their whole run, not just their ends."""
+        fx, fy = [p[0] for p in pts], [p[1] for p in pts]
+        lo_x, hi_x, lo_y, hi_y = min(fx), max(fx), min(fy), max(fy)
+        for p in pads.get(net, []):
+            r = max((p.get("size") or (0, 0))[0], (p.get("size") or (0, 0))[1]) / 2 + 1.0
+            if p["x"] < lo_x - r or p["x"] > hi_x + r or p["y"] < lo_y - r or p["y"] > hi_y + r:
+                continue
+            poly = _pad_poly(p)
+            if poly is None:
+                if _pt_in_poly((p["x"], p["y"]), pts):
+                    return True
+            elif _polys_touch(poly, pts):
+                return True
+        for s in track_segs.get(net, []):
+            (x1, y1), (x2, y2) = s
+            if max(x1, x2) < lo_x or min(x1, x2) > hi_x or max(y1, y2) < lo_y or min(y1, y2) > hi_y:
+                continue
+            n = max(2, int(math.hypot(x2 - x1, y2 - y1) / 0.3) + 2)
+            if any(_pt_in_poly((x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n), pts)
+                   for i in range(n + 1)):
+                return True
+        return any(_pt_in_poly(v, pts) for v in via_pts.get(net, []))
+
     for f in fills:
         pts = f.get("pts") or []
         if not pts:
             continue
         total += 1
-        inside = [pt for pt in pad_pts.get(f["net"], []) + track_pts.get(f["net"], [])
-                  if _pt_in_poly(pt, pts)]
-        if not inside:
+        if not touches_net(pts, f["net"]):
             issues.append(f"zone fill for {f['net']} on {f['layer']} near "
                           f"({pts[0][0]:.2f}, {pts[0][1]:.2f}) touches no pad, track or via of its net "
                           "- unconnected island")
