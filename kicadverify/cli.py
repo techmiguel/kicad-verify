@@ -389,6 +389,9 @@ def main(argv=None):
     root, initialised = config.find_root(start)
     if root is None:
         print("No KiCad project (.kicad_pro) found from", a.path, file=sys.stderr)
+        for p in sorted(q for q in start.glob("*.pro") if q.is_file() and not q.name.startswith("_autosave")):
+            print(f"  {p.name} is a KiCad 5 project: open it once in KiCad 6 or newer "
+                  "(File > Import > KiCad 5 Project) and save, then run kicad-verify again", file=sys.stderr)
         return EXIT_NO_PROJECT
     if getattr(a, "board", None):  # as typed, or relative to the project root (as the hint lists them)
         given = Path(a.board)

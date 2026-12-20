@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+**Fixed**
+- A KiCad 5 project (`.pro`, no `.kicad_pro`) no longer fails dry: verify now names the file
+  it found and says how to migrate it (open once in KiCad 6+ and save) before running again.
 **Improved**
 - An LED with no series resistor now gets the resistor it needs: the report suggests the smallest
   E12 value that keeps the current at or under the target (`led_target_ma`, default 10 mA) from the
