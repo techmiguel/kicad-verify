@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+**New**
+- PCB-SILK-001 flags silkscreen graphics that cover exposed copper pads (footprint art and
+  board-level art on F.SilkS and B.SilkS): each finding names the item and the pads it touches,
+  so ink thinning the solder is caught in fast mode, before the fab's DFM review. A deliberate
+  overlap (a label printed across connector pads) is accepted per pad or footprint in
+  `params.pcb.silk_pads_ok`; pad shapes the check does not parse are counted as unchecked
+  coverage instead of being guessed.
+
 **Changed**
 - PCB-FOOT-001 now ships the standard KiCad library prefixes as pre-approved defaults
   (`kicadverify/data/approved_footprints_default.txt`): a design without a project list only gets

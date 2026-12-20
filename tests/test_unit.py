@@ -575,3 +575,49 @@ def test_cpl_accepts_the_footprint_origin_as_well_as_the_pad_centre(tmp_path):
                  encoding="utf-8")
     diffs, warns, n = fab._cpl_check(board, str(f), 0.5)
     assert len(diffs) == 1 and "footprint origin" in diffs[0] and "pad centre" in diffs[0], diffs
+
+
+SILK_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (31 "F.SilkS" user) (32 "B.SilkS" user))
+ (net 0 "")
+ (net 1 "GND")
+ (footprint "R:R_0603" (layer "F.Cu") (at 10 10) (property "Reference" "R1")
+  (fp_line (start -0.4 0) (end 0.4 0) (stroke (width 0.12)) (layer "F.SilkS"))
+  (fp_line (start 10 0) (end 11 0) (stroke (width 0.12)) (layer "F.SilkS"))
+  (pad "1" smd rect (at -0.4 0) (size 0.8 0.8) (layers "F.Cu") (net 1 "GND"))
+  (pad "2" smd roundrect (at 0.4 0) (size 0.8 0.8) (roundrect_rratio 0.25) (layers "F.Cu") (net 1 "GND")))
+ (footprint "TestPoint:TestPoint" (layer "F.Cu") (at 30 10) (property "Reference" "TP1") (attr dnp)
+  (fp_line (start -0.2 0) (end 0.2 0) (stroke (width 0.12)) (layer "F.SilkS"))
+  (pad "1" smd circle (at 0 0) (size 1 1) (layers "F.Cu") (net 1 "GND")))
+ (gr_line (start 40 10) (end 41 10) (stroke (width 0.15)) (layer "F.SilkS"))
+ (footprint "Connector:J" (layer "F.Cu") (at 45 10) (property "Reference" "J1")
+  (pad "1" thru_hole oval (at 0 0) (size 2.4 1.4) (drill 1.2) (layers "*.Cu" "*.Mask") (net 1 "GND")))
+ (gr_line (start 45 10) (end 46 10) (stroke (width 0.15)) (layer "F.SilkS"))
+ (footprint "R:R_0603" (layer "F.Cu") (at 55 20) (property "Reference" "R3")
+  (pad "1" smd rect (at 0 0 90) (size 2 1) (layers "F.Cu") (net 1 "GND")))
+ (gr_line (start 55 19) (end 55 21) (stroke (width 0.15)) (layer "F.SilkS"))
+ (gr_line (start 55.8 19) (end 55.8 19.5) (stroke (width 0.15)) (layer "F.SilkS")))"""
+
+
+def test_silk_over_pads_flags_ink_on_exposed_copper(tmp_path):
+    from kicadverify.checks import board
+    f = tmp_path / "s.kicad_pcb"
+    f.write_text(SILK_PCB, encoding="utf-8")
+    b = board.load(f)
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    silk = res["PCB-SILK-001"]
+    assert silk.status == FAIL, silk.violations
+    assert [v["text"] for v in silk.violations] == [
+        "R1: F.SilkS line covers R1.1, R1.2",
+        "F.SilkS line at (45.0, 10.0) covers J1.1",
+        "F.SilkS line at (55.0, 19.0) covers R3.1",
+    ], silk.violations
+    assert silk.coverage["scope"] == "silkscreen items"
+    # a deliberate overlap is accepted per pad or footprint; a DNP's silk is not checked
+    res = {r.check_id: r for r in board.run(
+        b, "t", {"root": tmp_path, "params": {"pcb": {"silk_pads_ok": ["R1*"]}}, "pins": {}})}
+    assert [v["text"] for v in res["PCB-SILK-001"].violations] == [
+        "F.SilkS line at (45.0, 10.0) covers J1.1",
+        "F.SilkS line at (55.0, 19.0) covers R3.1",
+    ]

@@ -75,6 +75,13 @@ checks:
     inputs: [.kicad_pcb]
     covers: Electrical pads without a net (plated mounting-hole pads excluded; a pad that is no pin of its symbol is reported once, by PCB-PINMAP-001)
     limits: Whether the pin was meant to be NC (each one must be waived with the reason)
+  PCB-SILK-001:
+    title: Silkscreen over exposed pads (direct .kicad_pcb parse)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: Silkscreen ink over exposed copper pads, from footprint art and board-level art on F.SilkS and B.SilkS; each finding names the item and every pad it touches
+    limits: Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)
   PCB-WIDTH-001:
     title: Power track width
     layer: board
