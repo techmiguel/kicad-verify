@@ -502,3 +502,32 @@ def test_board_to_board_link_edge_cases(tmp_path, monkeypatch):
     link["mapping"] = {1: 1, 2: 2, 3: 3, 4: 21}
     r = interconnect.run(here, tmp_path, "t", {"interconnects": [link]}, tmp_path)[0]
     assert r.status == FAIL and "pins the connectors do not have: m:P1.21" in r.violations[0]["text"]
+
+
+def test_cpl_accepts_the_footprint_origin_as_well_as_the_pad_centre(tmp_path):
+    # a USB-C mid-mount at the board edge and a module with asymmetric pads sit on a footprint
+    # whose origin is not its pad centre; the placement file carries the origin by design
+    # (seen on a real board: J1 1.50 mm, U1 3.62 mm off, both correct placements)
+    board = {"aux_origin": (0.0, 0.0), "grid_origin": (0.0, 0.0),
+             "footprints": [
+                 {"ref": "J1", "name": "USB:USB_C", "value": "USB_C", "attr": [], "dnp": False,
+                  "layer": "F.Cu", "x": 10.0, "y": 10.0,
+                  "pads": [{"number": "1", "net": "VBUS", "type": "smd", "x": 12.0, "y": 10.0},
+                           {"number": "2", "net": "GND", "type": "smd", "x": 10.0, "y": 12.0}]},
+                 {"ref": "R1", "name": "R:R_0603", "value": "1k", "attr": [], "dnp": False,
+                  "layer": "F.Cu", "x": 20.0, "y": 20.0,
+                  "pads": [{"number": "1", "net": "A", "type": "smd", "x": 19.3, "y": 20.0},
+                           {"number": "2", "net": "B", "type": "smd", "x": 20.7, "y": 20.0}]}]}
+    f = tmp_path / "cpl.csv"
+    f.write_text("Designator,Mid X,Mid Y,Layer\nJ1,10,10,top\nR1,20,20,top\n", encoding="utf-8")
+    diffs, warns, n = fab._cpl_check(board, str(f), 0.5)
+    assert not diffs and not warns and n == 2, diffs
+
+    board["footprints"].append(
+        {"ref": "U9", "name": "X:MODULE", "value": "MOD", "attr": [], "dnp": False,
+         "layer": "F.Cu", "x": 30.0, "y": 30.0,
+         "pads": [{"number": "1", "net": "C", "type": "smd", "x": 30.0, "y": 30.0}]})
+    f.write_text("Designator,Mid X,Mid Y,Layer\nJ1,10,10,top\nR1,20,20,top\nU9,40,40,top\n",
+                 encoding="utf-8")
+    diffs, warns, n = fab._cpl_check(board, str(f), 0.5)
+    assert len(diffs) == 1 and "footprint origin" in diffs[0] and "pad centre" in diffs[0], diffs
