@@ -265,14 +265,20 @@ def init_project(root, ci=None, board=None):
     # after the loop: detection needs `board:` from project.yaml, whatever order the templates come in
     if vd / "requirements.yaml" in created:
         _write_detected_outputs(root, vd / "requirements.yaml")
-    if ci == "github":
+    workflows = {  # --ci choice: (template, workflow file, placeholders to substitute)
+        "github": ("github-workflow.yml", "hw-verify.yml", ("{{path}}", "{{version}}")),
+        "github-pr": ("github-pr-bot.yml", "hw-verify-pr.yml", ("{{version}}",)),
+    }
+    if ci in workflows:
+        src, name, subs = workflows[ci]
         repo = next((d for d in [root, *root.parents] if (d / ".git").exists()), root)
-        wf = repo / ".github" / "workflows" / "hw-verify.yml"
+        wf = repo / ".github" / "workflows" / name
         if not wf.exists():
             wf.parent.mkdir(parents=True, exist_ok=True)
-            rel = os.path.relpath(root, repo).replace("\\", "/")
-            wf.write_text((DATA / "ci" / "github-workflow.yml").read_text(encoding="utf-8").replace("{{path}}", rel)
-                          .replace("{{version}}", __version__),
-                          encoding="utf-8")
+            text = (DATA / "ci" / src).read_text(encoding="utf-8")
+            for ph in subs:
+                text = text.replace(ph, os.path.relpath(root, repo).replace("\\", "/") if ph == "{{path}}"
+                                    else __version__)
+            wf.write_text(text, encoding="utf-8")
             created.append(wf)
     return created

@@ -16,7 +16,7 @@ from .report import FAIL, PASS, SKIP, WARN, Result
 
 EXIT_OK, EXIT_BLOCKED, EXIT_CONFIG, EXIT_NO_PROJECT = 0, 1, 2, 3
 PROJECT_COMMANDS = (
-    ("init", "create verification/pcb/ with templates (and, with --ci github, a CI workflow)"),
+    ("init", "create verification/pcb/ with templates (and, with --ci github or github-pr, a CI workflow)"),
     ("verify", "run the deterministic verifiers and evaluate every requirement against a gate"),
     ("review", "verify, then run the independent reviewer (Claude Code CLI)"),
     ("release", "fab gate + review + sign-offs, then write the release manifest"),
@@ -285,7 +285,9 @@ def build_parser():
             p.add_argument("--rerun-review", action="store_true",
                            help="run the reviewer even when a review for this exact design is on record")
         if name == "init":
-            p.add_argument("--ci", choices=["github"], help="also write a CI workflow")
+            p.add_argument("--ci", choices=["github", "github-pr"],
+               help="also write a CI workflow: github runs the verify on every push and PR; "
+                    "github-pr is the PR bot that comments the findings on the PR")
             p.add_argument("--board", help="the .kicad_pro to verify when the folder holds several boards "
                                            "(recorded as `board:` in verification/pcb/project.yaml)")
         if name == "requirements":
@@ -315,6 +317,13 @@ def build_parser():
                    help="a fab's published KiCad rules (.kicad_pro, KiCad 5 .kicad_pcb template or .kicad_dru): "
                         "print a profile for params.fab.profile in requirements.yaml")
     p.add_argument("--name", help="profile name (default: the file name)")
+    p = sub.add_parser("pr-comment", help="post the findings of the PR's changed boards as a PR comment "
+                                          "(GitHub Actions; `init --ci github-pr` wires it up)")
+    p.add_argument("--gate", choices=requirements.GATES, default="dev",
+                   help="gate the comment reports (default dev)")
+    p.add_argument("--fail-on-blocked", action="store_true",
+                   help="exit 1 when the gate does not pass (by default the bot only reports)")
+    p.add_argument("--fast", action="store_true", help="skip ERC/DRC, Gerber re-plot and STEP export")
     sub.add_parser("setup", help="download the pinned kicad-happy engine")
     p = sub.add_parser("install-claude", help="install hooks and skills into ~/.claude")
     p.add_argument("--no-hooks", action="store_true", help="install the skills only")
@@ -333,6 +342,9 @@ def main(argv=None):
     if a.cmd == "setup":
         print("kicad-happy installed at", happy.install())
         return 0
+    if a.cmd == "pr-comment":
+        from . import prbot
+        return prbot.run(gate=a.gate, fail_on_blocked=a.fail_on_blocked, fast=a.fast)
     if a.cmd in ("install-claude", "uninstall-claude"):
         from . import claude_setup
         return claude_setup.install(hooks=not a.no_hooks) if a.cmd == "install-claude" else claude_setup.uninstall()
