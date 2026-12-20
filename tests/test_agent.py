@@ -152,7 +152,6 @@ def test_parity_empty_netlist_is_not_verifiable():
     """An export that parses to zero parts is not a netlist: parity must not report
     every PCB part as 'on the PCB, not in the schematic'."""
     from kicadverify.checks.parity import run as parity_run
-    from kicadverify.report import NOT_VERIFIABLE
     rs = parity_run({}, {"components": {}, "nets": {}, "pin_net": {}}, "x")
     assert all(r.status == SKIP and r.outcome == NOT_VERIFIABLE for r in rs)
     assert all("no schematic netlist" in r.detail for r in rs)
