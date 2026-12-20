@@ -33,7 +33,7 @@ Any agent that can run commands can use it. **In Claude Code**, `kicadverify ins
 Requires Python 3.10+ and KiCad 10 (`kicad-cli`, tested with 10.0.5 and 10.0.6).
 
 ```bash
-pip install "git+https://github.com/techmiguel/kicad-verify@v0.6.0"
+pip install kicad-verify
 kicadverify setup                               # downloads the pinned kicad-happy engine
 kicadverify init path/to/project --ci github    # verification/pcb/ + a GitHub Actions workflow
 kicadverify verify path/to/project --gate fab   # ready to fabricate? (10-20 s on a two-layer board)
@@ -84,6 +84,22 @@ Defects seeded into a board that was fabricated and assembled ([smartRele](https
 | USB D+ routed longer than D-, a via on one line only | PCB-USB-001 |
 | EN pull-up 10 kΩ → 10 MΩ, fuse 500 mA → 50 A | no rule: caught by the reviewer at the release gate |
 | Board-to-board header reversed (ground on the I2C lines of the mating board) | BRD-LINK-001 (declared connections) |
+
+## Does it work? The labelled bench
+
+`bench/boards.yaml` is a bench of real public boards whose verdicts were confirmed by hand:
+the defects the December 2026 review hunt confirmed in upstream projects, findings a human
+cleared that must not FAIL, and [smartRele](https://github.com/techmiguel/smartRele), a board
+that was fabricated and works, as a negative control. Every change to the checkers is judged
+against it:
+
+```bash
+kicadverify bench bench/boards.yaml        # full mode, about 10 min for the ten boards
+```
+
+Full run on `main`, 2026-12-20: recall over labelled defects **7/7**, known noise still
+FAILing **0/2**, no board failed. The report lists, per board, each labelled verdict caught
+or missed, and the unlabelled findings left for future labels.
 
 ## How it works
 
