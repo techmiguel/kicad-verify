@@ -21,6 +21,36 @@ VF = [(re.compile(r"\b(ir|infrared)\b", re.I), 1.2), (re.compile(r"red|rojo|ambe
       (re.compile(r"green|verde", re.I), 2.2)]
 
 
+E12 = (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82)
+
+
+def _e12_up(ohms):
+    """Smallest E12 value at or above `ohms`, so the suggested resistor cannot overshoot the target."""
+    if ohms <= 0:
+        return None
+    v, decade = ohms, 0
+    while v > 82:
+        v /= 10
+        decade += 1
+    return next((e * 10 ** decade for e in E12 if e >= v), 10 * 10 ** (decade + 1))
+
+
+def _series_suggestion(cir, ref, a, kk, vf, logic_v, target_ma):
+    """Text for an LED with no series resistor: the resistor to add, or why none can light it."""
+    va, ha = cir.drive_level(a, ref)
+    va = logic_v if ha == "logic" else va
+    vk, hk = cir.drive_level(kk, ref)
+    vk = 0.2 if hk == "switch" else (0.0 if hk == "logic" else vk)
+    if va is None or vk is None:
+        return "no series resistor found (constant-current driver?)"
+    drop = va - vk - vf
+    if drop <= 0:
+        return (f"no series resistor found and none can work: {va:g} V against Vf≈{vf:g} V leaves "
+                f"{drop:+.1f} V headroom; drive it from a higher rail or a current source")
+    return (f"no series resistor found: a ~{_e12_up(drop * 1000 / target_ma):g} Ω one (E12) gives "
+            f"≈{target_ma:g} mA from {va:g} V (Vf≈{vf:g} V)")
+
+
 def net_voltage_from_name(name):
     n = (name or "").split("/")[-1].strip()
     if not n:
@@ -194,6 +224,7 @@ def run(nl, label, params):
     logic_v = float(params.get("logic_high_v", 3.3))
     led_max = float(params.get("led_max_ma", 20))
     led_min = float(params.get("led_min_ma", 0.3))
+    led_target = min(max(float(params.get("led_target_ma", 10)), led_min), led_max)
     gpio_max = float(params.get("gpio_max_ma", 12))
     res = []
 
@@ -339,7 +370,7 @@ def run(nl, label, params):
                         led_issues.append((WARN, txt + f" < {led_min} mA (too dim or not lit)"))
             near = cir.others(a, r) + cir.others(kk, r)
             if not found and not any(cir.kind.get(n["ref"]) == "resistor" for n in near):
-                led_issues.append((WARN, f"{name}: no series resistor found (constant-current driver?)"))
+                led_issues.append((WARN, f"{name}: {_series_suggestion(cir, r, a, kk, vf, logic_v, led_target)}"))
             elif not found:
                 led_gap.append({"key": vkey("ledgap", name), "text": f"{name}: current not computable (drive level or "
                                                                   "resistor value unknown)"})

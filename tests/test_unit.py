@@ -136,6 +136,30 @@ def test_rgb_led_one_channel_per_cathode():
     assert _status(hot, "CIR-LED-001") == FAIL
 
 
+def test_led_without_series_resistor_suggests_an_e12_value():
+    pas = {"name": "", "type": "passive"}
+    comps = {"D1": {"value": "LED red", "part": "LED",
+                    "pins": {"1": {"name": "K", "type": "passive"}, "2": {"name": "A", "type": "passive"}}}}
+    nets = {"+3V3": [{"ref": "D1", "pin": "2", "name": "A", **pas}],
+            "GND": [{"ref": "D1", "pin": "1", "name": "K", **pas}]}
+    res, _ = circuit.run(_nl(comps, nets), "t", {})
+    led = next(r for r in res if r.check_id == "CIR-LED-001")
+    assert _status(res, "CIR-POL-001") == PASS and _status(res, "CIR-LED-001") == WARN
+    text = next(v["text"] for v in led.violations)
+    assert "150 Ω" in text and "10 mA" in text and "3.3 V" in text  # (3.3 V - 2 V) / 10 mA = 130 Ω -> 150 Ω
+
+
+def test_led_no_headroom_says_a_resistor_cannot_fix_it():
+    pas = {"name": "", "type": "passive"}
+    comps = {"D1": {"value": "LED red", "part": "LED",
+                    "pins": {"1": {"name": "K", "type": "passive"}, "2": {"name": "A", "type": "passive"}}}}
+    nets = {"+1V8": [{"ref": "D1", "pin": "2", "name": "A", **pas}],
+            "GND": [{"ref": "D1", "pin": "1", "name": "K", **pas}]}
+    res, _ = circuit.run(_nl(comps, nets), "t", {})
+    text = next(r for r in res if r.check_id == "CIR-LED-001").violations[0]["text"]
+    assert "none can work" in text
+
+
 def test_routed_slots_are_not_round_holes(tmp_path):
     drl = tmp_path / "x-NPTH.drl"
     drl.write_text("M48\nMETRIC\nT1C0.580\nT2C0.660\n%\nG90\nG05\nT2\nX96.25Y-116.0\n"
