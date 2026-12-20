@@ -140,7 +140,7 @@ Defects found in total on this board: 4 by the reviewer (JP37, D5, D6, C13), 1 b
 
 ## Real boards: NEO Lite and NEO Compact
 
-Two unfabricated boards of the [NEO voice assistant](https://github.com/techmiguel/neo-robot), designed to be ordered from JLCPCB, at commit `6cfc423` (branch `hw/NE-H3-placa-compacta`). They are run with `kicadverify verify <board>/kicad --gate fab` and the fixes below, on KiCad 10.0.5. Each board's `verification/pcb/` holds its requirements; the per-blocker detail is in `hardware/neo-lite/docs/fase6b-puerta-fab.md` § 5 and `hardware/neo-compact/docs/fase6-fabricacion.md`.
+Two unfabricated boards of the [NEO voice assistant](https://github.com/techmiguel/neo-robot), designed to be ordered from JLCPCB, at commit `6cfc423` for NEO Lite and `b35faf0` for NEO Compact (branch `hw/NE-H3-placa-compacta`). They are run with `kicadverify verify <board>/kicad --gate fab` and the fixes below, on KiCad 10.0.5. Each board's `verification/pcb/` holds its requirements; the per-blocker detail is in `hardware/neo-lite/docs/fase6b-puerta-fab.md` § 5 and `hardware/neo-compact/docs/fase6-fabricacion.md`.
 
 | Board | Layers | Applicable | Verified | Failed | Not verifiable | Not run | Fab gate |
 |---|---|---|---|---|---|---|---|
