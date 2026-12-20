@@ -2,6 +2,7 @@
 that generated the design)."""
 import math
 import re
+from fnmatch import fnmatch
 from pathlib import Path
 
 from .. import sexp
@@ -345,14 +346,21 @@ def _seg_dist(p, a, b):
 
 
 def approved_footprints(root):
-    names = set()
-    for f in [DATA / "approved_footprints.txt", Path(root) / "verification" / "pcb" / "approved_footprints.txt"]:
+    """Footprints approved for this design, as (exact names, glob patterns).
+
+    The shipped defaults (data/approved_footprints_default.txt) cover the standard
+    KiCad library prefixes; the project may extend or narrow them with its own list
+    at verification/pcb/approved_footprints.txt.
+    """
+    names, patterns = set(), set()
+    for f in [DATA / "approved_footprints_default.txt", DATA / "approved_footprints.txt",
+              Path(root) / "verification" / "pcb" / "approved_footprints.txt"]:
         if f.exists():
             for line in f.read_text(encoding="utf-8").splitlines():
                 line = line.split("#")[0].strip()
                 if line:
-                    names.add(line)
-    return names
+                    (patterns if any(c in line for c in "*?[") else names).add(line)
+    return names, patterns
 
 
 def _norm(n):
@@ -363,21 +371,28 @@ def run(board, label, proj, pcb=None, nl=None):
     root, params, pins = proj["root"], proj["params"], proj["pins"]
     res = []
 
-    approved = approved_footprints(root)
+    approved, patterns = approved_footprints(root)
+    user_list = Path(root) / "verification" / "pcb" / "approved_footprints.txt"
+
+    def is_approved(name):
+        return name in approved or any(fnmatch(name, p) for p in patterns)
+
     used = sorted({fp["name"] for fp in board["footprints"]})
-    if not approved:
-        res.append(Result("PCB-FOOT-001", WARN,
-                          f"{label}: no approved-footprint list; {count(len(used), 'footprint')} awaiting approval "
+    unapproved = [n for n in used if not is_approved(n)]
+    if not user_list.exists():
+        res.append(Result("PCB-FOOT-001", WARN if unapproved else PASS,
+                          f"{label}: no project approved-footprint list; {count(len(unapproved), 'footprint')} "
+                          "beyond the built-in KiCad-library defaults awaiting approval "
                           "(add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
-                          violations=[{"key": vkey("foot", n), "text": n} for n in used], outcome=NOT_VERIFIABLE,
+                          violations=[{"key": vkey("foot", n), "text": n} for n in unapproved],
+                          outcome=NOT_VERIFIABLE if unapproved else None,
                           coverage=coverage("footprints", len(used),
                                             [{"key": vkey("foot", n), "text": f"{n}: not approved yet"}
-                                             for n in used])))
+                                             for n in unapproved])))
     else:
-        bad = [n for n in used if n not in approved]
-        res.append(Result("PCB-FOOT-001", FAIL if bad else PASS,
-                          f"{label}: {count(len(bad), 'footprint')} not approved",
-                          violations=[{"key": vkey("foot", n), "text": n} for n in bad],
+        res.append(Result("PCB-FOOT-001", FAIL if unapproved else PASS,
+                          f"{label}: {count(len(unapproved), 'footprint')} not approved",
+                          violations=[{"key": vkey("foot", n), "text": n} for n in unapproved],
                           coverage=coverage("footprints", len(used))))
 
     nomodel = [fp for fp in board["footprints"] if not fp["models"] and needs_model(fp)]

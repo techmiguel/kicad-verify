@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+**Changed**
+- PCB-FOOT-001 now ships the standard KiCad library prefixes as pre-approved defaults
+  (`kicadverify/data/approved_footprints_default.txt`): a design without a project list only gets
+  flagged for footprints beyond those defaults, and a project list adds to or narrows them as before.
+
 **Fixed**
 - A bidirectional TVS (part number ending in digits + CA, e.g. SMBJ5.0CA, P6KE6.8CA) no longer
   reports a reversed clamp: a bidirectional part has no polarity to get wrong, so CIR-POL-001

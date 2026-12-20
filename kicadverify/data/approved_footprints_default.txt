@@ -1,0 +1,51 @@
+# Footprints kicad-verify approves by default (library prefixes shipped with KiCad).
+# A design needs no project list to verify as long as all its footprints match these
+# globs; anything else still lands on PCB-FOOT-001 to be approved deliberately in
+# verification/pcb/approved_footprints.txt.
+# Formats: exact name or glob with * ? [..]; lines starting with # and blanks are ignored.
+
+Resistor_SMD:*
+Resistor_THT:*
+Capacitor_SMD:*
+Capacitor_THT:*
+Inductor_SMD:*
+Diode_SMD:*
+Diode_THT:*
+LED_SMD:*
+LED_THT:*
+LED:*
+Button_Switch_SMD:*
+Button_Switch_THT:*
+Fuse:*
+Package_TO_SOT_SMD:*
+Package_TO_SOT_THT:*
+Package_SO:*
+Package_SOIC:*
+Package_QFP:*
+Package_QFN:*
+Package_DFN_QFN:*
+Package_BGA:*
+Package_DIP:*
+Package_TO:*
+Package_CSP:*
+Connector_PinHeader_2.54mm:*
+Connector_PinSocket_2.54mm:*
+Connector_JST:*
+Connector_Molex:*
+Connector_USB:*
+Connector_Coaxial:*
+Connector_BarrelJack:*
+TestPoint:*
+MountingHole:*
+Fiducial:*
+Crystal:*
+Oscillator:*
+Transformer_SMD:*
+Relay_THT:*
+Relay_SMD:*
+Mechanical:*
+Symbol:*
+Connector_RJ:*
+Connector_Audio:*
+Connector_Dsub:*
+Inductor_THT:*
