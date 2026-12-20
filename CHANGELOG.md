@@ -2,6 +2,9 @@
 
 ## Unreleased
 **Fixed**
+- A bidirectional TVS (part number ending in digits + CA, e.g. SMBJ5.0CA, P6KE6.8CA) no longer
+  reports a reversed clamp: a bidirectional part has no polarity to get wrong, so CIR-POL-001
+  skips it instead of flagging the anode-on-rail orientation every board actually wants.
 - A KiCad 5 project (`.pro`, no `.kicad_pro`) no longer fails dry: verify now names the file
   it found and says how to migrate it (open once in KiCad 6+ and save) before running again.
 **Improved**
