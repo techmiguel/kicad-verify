@@ -9,7 +9,7 @@ import pytest
 from kicadverify import config
 from kicadverify.checks import board as board_mod
 from kicadverify.checks import kicad_cli, verify
-from kicadverify.report import FAIL, Result
+from kicadverify.report import FAIL, WARN, Result
 
 PCB = """(kicad_pcb (version 20241229) (generator "pcbnew")
 	(general (thickness 1.6))
@@ -117,6 +117,50 @@ def test_gate_is_silent_without_the_engine_or_off(tmp_path):
     assert "[confirmed" not in r.violations[0]["text"]
     verify.gate([r], "brd", {"verify": {"second_source": "off"}}, tmp_path)
     assert "[confirmed" not in r.violations[0]["text"]
+
+
+def test_disagreement_demotes_when_the_engine_says_routed(tmp_path):
+    ev = tmp_path / "evidence"
+    ev.mkdir()
+    (ev / "brd.drc.json").write_text(json.dumps({"unconnected_items": []}))
+    r = Result("KH-RT-001", FAIL, "brd: kicad-happy RT-001: 1 finding",
+               violations=[{"key": "k1",
+                            "text": "Unrouted net Net-(U7-FB) (4 pads) [C11, R12, R13, U7]"}])
+    verify.gate([r], "brd", {}, ev)
+    assert r.status == WARN
+    assert "[kicad-cli DRC: net routed, contradicts]" in r.violations[0]["text"]
+    assert r.violations[0]["key"] == "k1"  # waiver keys stay untouched
+
+
+def test_disagreement_keeps_a_claim_the_engine_confirms(tmp_path):
+    ev = tmp_path / "evidence"
+    ev.mkdir()
+    (ev / "brd.drc.json").write_text(json.dumps({"unconnected_items": [
+        {"description": "Missing connection between items",
+         "items": [{"description": "Track [row2] on F.Cu, length 2.27 mm"}]}]}))
+    r = Result("KH-RT-001", FAIL, "brd: kicad-happy RT-001: 2 findings",
+               violations=[{"key": "k1", "text": "Unrouted net row2 (2 pads) [SW2, U1]"},
+                           {"key": "k2", "text": "Unrouted net Net-(U7-FB) (4 pads) [C11, U7]"}])
+    verify.gate([r], "brd", {}, ev)
+    assert r.status == FAIL
+    assert "contradicts" not in r.violations[0]["text"]
+    assert "contradicts" in r.violations[1]["text"]
+
+
+def test_disagreement_is_silent_without_the_engine_or_off(tmp_path):
+    ev = tmp_path / "evidence"
+    ev.mkdir()
+    (ev / "brd.drc.json").write_text(json.dumps({"unconnected_items": []}))
+    r = Result("KH-RT-001", FAIL, "brd: kicad-happy RT-001: 1 finding",
+               violations=[{"key": "k1", "text": "Unrouted net Net-(U7-FB) (4 pads) [C11, U7]"}])
+    verify.gate([r], "brd", {"verify": {"second_source": "off"}}, ev)
+    assert r.status == FAIL
+    assert "contradicts" not in r.violations[0]["text"]
+    other = Result("KH-RT-001", FAIL, "other: kicad-happy RT-001: 1 finding",
+                   violations=[{"key": "k1", "text": "Unrouted net Net-(U7-FB) (4 pads) [C11, U7]"}])
+    verify.gate([other], "brd", {}, ev)
+    assert other.status == FAIL
+    assert "contradicts" not in other.violations[0]["text"]
 
 
 def _kicad_ok():
