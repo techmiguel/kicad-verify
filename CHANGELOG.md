@@ -15,6 +15,13 @@
   `params.pcb.silk_pads_ok`; pad shapes the check does not parse are counted as unchecked
   coverage instead of being guessed.
 
+- CIR-XTAL-001 checks crystals on the schematic netlist: both load capacitors present and
+  reaching ground, the two pins not shorted onto one net, no unconnected pin, and a declared
+  load capacitance (`crystal_cl`: ref to CL in pF) verified against 2 x (CL - stray,
+  `crystal_cstray_pf` 3 pF) within `crystal_cl_tol` 30%. Oscillator modules and resonators
+  (built-in caps) are skipped; a crystal wired without ground-referenced load caps by design
+  is declared in `xtal_no_caps`.
+
 **Changed**
 - PCB-FOOT-001 now ships the standard KiCad library prefixes as pre-approved defaults
   (`kicadverify/data/approved_footprints_default.txt`): a design without a project list only gets

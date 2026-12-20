@@ -698,3 +698,74 @@ def test_usb_absent_board_passes(tmp_path):
     res = next(r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})
                if r.check_id == "PCB-USB-001")
     assert res.status == PASS and "no USB data pair found" in res.detail, res.violations
+
+def _xtal_board(c2_net="GND", c1_value="18p", c2_present=True, cl=None, four_pad=False, fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"):
+    """A 8 MHz crystal on an MCU with two 18 p load capacitors; failures seeded per argument."""
+    pas = {"name": "", "type": "passive"}
+    comps = {"Y1": {"value": "8 MHz", "part": "Crystal", "footprint": fp,
+                    "pins": {"1": dict(pas), "2": dict(pas)}},
+             "U1": {"value": "MCU", "part": "MCU", "pins": {"1": {"name": "OSC_IN", "type": "input"},
+                                                            "2": {"name": "OSC_OUT", "type": "output"}}},
+             "C1": {"value": c1_value, "part": "C", "pins": {"1": dict(pas), "2": dict(pas)}}}
+    if four_pad:
+        comps["Y1"]["pins"] = {"1": dict(pas), "3": dict(pas), "2": {"name": "", "type": "passive"},
+                               "4": {"name": "", "type": "passive"}}
+    if c2_present:
+        comps["C2"] = {"value": c1_value, "part": "C", "pins": {"1": dict(pas), "2": dict(pas)}}
+    nets = {"/OSC_IN": [{"ref": "Y1", "pin": "1", **pas}, {"ref": "C1", "pin": "1", **pas},
+                        {"ref": "U1", "pin": "1", "name": "OSC_IN", "type": "input"}],
+            "/OSC_OUT": [{"ref": "Y1", "pin": "2" if not four_pad else "3", **pas},
+                         {"ref": "U1", "pin": "2", "name": "OSC_OUT", "type": "output"}],
+            "GND": [{"ref": "C1", "pin": "2", **pas}]}
+    if c2_present:
+        nets["/OSC_OUT"].append({"ref": "C2", "pin": "1", **pas})
+        nets.setdefault(c2_net, []).append({"ref": "C2", "pin": "2", **pas})
+    if four_pad:
+        nets["GND"] += [{"ref": "Y1", "pin": "2", **pas}, {"ref": "Y1", "pin": "4", **pas}]
+    params = {"crystal_cl": cl} if cl else {}
+    return _nl(comps, nets), params
+
+
+def test_crystal_load_caps():
+    res, _ = circuit.run(_xtal_board()[0], "t", {})
+    x = _status(res, "CIR-XTAL-001")
+    assert x == PASS
+    cov = next(r for r in res if r.check_id == "CIR-XTAL-001").coverage
+    assert cov["total"] == 1 and not cov["unchecked"]
+
+
+def test_crystal_missing_load_cap_fails():
+    res, _ = circuit.run(_xtal_board(c2_present=False)[0], "t", {})
+    x = next(r for r in res if r.check_id == "CIR-XTAL-001")
+    assert x.status == FAIL and "no load capacitor" in x.violations[0]["text"]
+
+
+def test_crystal_load_cap_not_on_ground_fails():
+    res, _ = circuit.run(_xtal_board(c2_net="/OTHER")[0], "t", {})
+    x = next(r for r in res if r.check_id == "CIR-XTAL-001")
+    assert x.status == FAIL and "does not reach ground" in x.violations[0]["text"]
+
+
+def test_crystal_cl_declared_value_checked():
+    nl, params = _xtal_board(cl={"Y1": 12})
+    res, _ = circuit.run(nl, "t", params)
+    assert _status(res, "CIR-XTAL-001") == PASS           # 18 p = 2 x (12 - 3)
+    nl, params = _xtal_board(c1_value="100n", cl={"Y1": 12})
+    bad, _ = circuit.run(nl, "t", params)
+    x = next(r for r in bad if r.check_id == "CIR-XTAL-001")
+    assert x.status == FAIL and "wants about" in x.violations[0]["text"]
+
+
+def test_crystal_short_and_four_pad_and_escapes():
+    nl, _ = _xtal_board()
+    nl["pin_net"][("Y1", "2")] = "/OSC_IN"
+    nl["nets"]["/OSC_IN"].append({"ref": "Y1", "pin": "2", "name": "", "type": "passive"})
+    nl["nets"]["/OSC_OUT"] = [n for n in nl["nets"]["/OSC_OUT"] if n["ref"] != "Y1"]
+    res, _ = circuit.run(nl, "t", {})
+    assert _status(res, "CIR-XTAL-001") == FAIL
+    res, _ = circuit.run(_xtal_board(four_pad=True)[0], "t", {})
+    assert _status(res, "CIR-XTAL-001") == PASS           # 4-pad SMD crystal: half the pads are ground
+    res, _ = circuit.run(_xtal_board(c2_present=False)[0], "t", {"xtal_no_caps": ["Y1"]})
+    assert _status(res, "CIR-XTAL-001") == PASS
+
+

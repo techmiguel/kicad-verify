@@ -122,6 +122,10 @@ requirements:
   - id: CIR-BJT-001
     text: "Bipolar transistors have a base resistor and base current within gpio_max_ma"
     source: {kind: datasheet, ref: "MCU GPIO source current limit (project limit gpio_max_ma)"}
+  - id: CIR-XTAL-001
+    text: "Each crystal has its two load capacitors to ground, pins not shorted together, and load capacitance matching the declared CL"
+    gate: dev
+    source: {kind: datasheet, ref: "Crystal load capacitance CL: CL = (C1 x C2)/(C1+C2) + stray (datasheet field crystal_cl)"}
   - id: CIR-FLOAT-001
     text: "Enable/reset/boot pins are not floating"
     source: {kind: best_practice, ref: "Floating control inputs cause random resets and start-up failures"}

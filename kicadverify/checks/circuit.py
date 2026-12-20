@@ -1,7 +1,8 @@
 """Deterministic circuit checks on the schematic netlist (kicad-cli export, independent of the
 kicad-happy parser). They cover gaps measured on seeded errors that kicad-happy v2.3.1 does not flag:
 reversed LEDs and diodes, fixed-regulator output vs rail, LED and BJT base current, floating
-enable/reset pins.
+enable/reset pins, crystals without their load capacitors (or load caps that do not reach ground,
+or values that contradict a declared load capacitance).
 
 Net voltages come from net names (+3V3, 5V, VBUS, GND...), fixed-regulator outputs and the
 `net_voltages` parameter. Anything that cannot be resolved is left unknown and never guessed.
@@ -216,10 +217,65 @@ def _vf(c, colour=""):
     return 2.0
 
 
+# ------------------------------------------------------------------ crystals
+FREQ_RE = re.compile(r"\b\d+(?:\.\d+)?\s*[mk]?hz\b", re.I)
+CAP_REF = re.compile(r"^C\d+$", re.I)
+
+
+def _is_crystal(c):
+    """A crystal symbol: a Crystal footprint (Resonator and Oscillator modules are not), or a
+    two-pin part whose value is a frequency (8 MHz, 32.768 kHz)."""
+    fp, val = (c.get("footprint") or "").lower(), (c.get("value") or "").lower()
+    if "resonator" in fp or "osc" in fp or "osc" in val:
+        return False
+    if fp.startswith("crystal:"):
+        return True
+    return FREQ_RE.search(val) is not None and len(c.get("pins") or {}) == 2
+
+
+def _farads(c):
+    v = parse_value(c["value"])
+    return v if v is not None and 0 < v < 1e-3 else None
+
+
+def _fmt_f(f):
+    return f"{f * 1e12:.4g} pF" if f < 1e-9 else f"{f * 1e9:.4g} nF"
+
+
+def _crystal_signal_nets(cir, ref):
+    """Nets that carry the crystal, skipping ground pins (4-pad SMD crystals ground half their pads)
+    and unconnected pins."""
+    out = []
+    for num, p in cir.c[ref]["pins"].items():
+        n = cir.pin_net.get((ref, num))
+        if n and not n.startswith("unconnected-") and not GND_RE.match(n.split("/")[-1]) and cir.v.get(n) != 0.0:
+            out.append(n)
+    return out
+
+
+def _load_caps(cir, net, crystal_ref):
+    """Capacitors on `net` besides the crystal: [(ref, farads, ground?)], ground judged by net name
+    or resolved 0 V."""
+    out = []
+    for node in cir.others(net, crystal_ref):
+        r = node["ref"]
+        if not CAP_REF.match(r) or r == crystal_ref:
+            continue
+        f = _farads(cir.c[r])
+        if f is None:
+            continue
+        a, b = cir.two_pins(r)
+        far = b if a == net else a
+        gnd = far is not None and (cir.v.get(far) == 0.0 or GND_RE.match(far.split("/")[-1]))
+        out.append((r, f, gnd))
+    return out
+
+
+
 def run(nl, label, params):
     if nl is None:
         return [not_verifiable(c, f"{label}: no schematic netlist") for c in
-                ("CIR-POL-001", "CIR-REG-001", "CIR-LED-001", "CIR-BJT-001", "CIR-FLOAT-001")], None
+                ("CIR-POL-001", "CIR-REG-001", "CIR-LED-001", "CIR-BJT-001", "CIR-FLOAT-001", "CIR-XTAL-001")], None
     cir = Circuit(nl, params)
     logic_v = float(params.get("logic_high_v", 3.3))
     led_max = float(params.get("led_max_ma", 20))
@@ -445,4 +501,50 @@ def run(nl, label, params):
                       f"{label}: {count(len(flo), 'enable/reset pin')} floating",
                       violations=[{"key": vkey("float", x.split(' ')[0]), "text": x} for x in flo],
                       coverage=coverage("enable/reset/boot pins", ctl_total)))
+
+    # ------------------------------------------------------------ crystals
+    xtal, xt_total, xt_gap = [], 0, []
+    no_caps = {str(r).strip() for r in (params.get("xtal_no_caps") or [])}
+    cls = params.get("crystal_cl") or {}
+    cstray = float(params.get("crystal_cstray_pf", 3.0))
+    tol = float(params.get("crystal_cl_tol", 0.3))
+    for r, c in cir.c.items():
+        if r.startswith("#") or c.get("dnp") or c.get("exclude_from_board") or not _is_crystal(c):
+            continue
+        xt_total += 1
+        if r in no_caps:
+            continue
+        freq = c["value"].strip() or "crystal"
+        sig = _crystal_signal_nets(cir, r)
+        dead = [num for num, p in c["pins"].items()
+                if cir.pin_net.get((r, num)) is None or cir.pin_net.get((r, num), "").startswith("unconnected-")]
+        if dead:
+            xtal.append(f"{r} ({freq}): pin {', '.join(dead)} is not connected")
+        if len(sig) != 2:
+            xt_gap.append({"key": vkey("xtalgap", r),
+                           "text": f"{r} ({freq}): {count(len(sig), 'signal net')} recognised, the load-capacitor "
+                                   "check needs exactly 2"})
+            continue
+        if sig[0] == sig[1]:
+            xtal.append(f"{r} ({freq}): both pins on {sig[0]} - shorted")
+            continue
+        for n in dict.fromkeys(sig):
+            caps = _load_caps(cir, n, r)
+            gnd_caps = [(cr, f) for cr, f, g in caps if g]
+            if not gnd_caps:
+                xtal.append(f"{r} ({freq}): {caps[0][0]} on {n} does not reach ground on its other pin - "
+                            "not a load capacitor" if caps else f"{r} ({freq}): no load capacitor on {n}")
+                continue
+            cl = cls.get(r, cls.get(r.lstrip("/")))
+            if cl is None:
+                continue
+            want = 2.0 * (float(cl) - cstray) * 1e-12
+            near = min(gnd_caps, key=lambda cf: abs(cf[1] - want))
+            if abs(near[1] - want) > tol * want and want > 0:
+                xtal.append(f"{r} ({freq}): load cap {near[0]} = {_fmt_f(near[1])} on {n}, but CL = {cl} pF "
+                            f"wants about {_fmt_f(want)} per side (2 x (CL - stray {cstray:g} pF))")
+    res.append(Result("CIR-XTAL-001", FAIL if xtal else PASS,
+                      f"{label}: {count(len(xtal), 'crystal wiring problem')} ({count(xt_total, 'crystal')} recognised)",
+                      violations=[{"key": vkey("xtal", x.split(" ")[0], x[-18:]), "text": x} for x in xtal],
+                      coverage=coverage("crystals", xt_total, xt_gap)))
     return res, cir
