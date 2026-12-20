@@ -82,19 +82,26 @@ def build_workspace(root, proj, designs, kh, results, mode="full"):
 
 def run_agent(root, bdir, model, timeout_s=1800, runner=None):
     """One agent session over the workspace: the agent reads the design files, the datasheets and
-    the project context on its own, then returns structured verdicts for every finding."""
+    the project context on its own, then returns structured verdicts for every finding.
+
+    `runner` chooses the backend: None runs the `claude` CLI, a callable is a test hook with the
+    claude argv, and a shell-command string is any agentic backend that reads the prompt on stdin
+    and answers claude-style JSON (`{"structured_output": ...}` or `{"result": "..."}`)."""
     claude = shutil.which("claude")
-    if not claude:
+    if runner is None and not claude:
         raise RuntimeError("`claude` CLI not found in PATH")
     prompt = (DATA / "agent_prompt.md").read_text(encoding="utf-8").format(
         root=str(root), bundle=str(bdir.relative_to(Path(root)).as_posix()))
-    cmd = [claude, "-p", "--model", model, "--output-format", "json",
+    cmd = [claude or "claude", "-p", "--model", model, "--output-format", "json",
            "--json-schema", json.dumps(SCHEMA), "--no-session-persistence",
            "--allowedTools", "Read", "Grep", "Glob"]
     env = dict(os.environ, **{GUARD_ENV: "1"})
     t0 = time.time()
-    if runner:
+    if callable(runner):
         p = runner(cmd, cwd=str(root), input=prompt, timeout=timeout_s)
+    elif isinstance(runner, str):
+        p = subprocess.run(runner, shell=True, cwd=str(root), input=prompt, capture_output=True,
+                           text=True, timeout=timeout_s, env=env, encoding="utf-8", errors="replace")
     else:
         p = subprocess.run(cmd, cwd=str(root), input=prompt, capture_output=True, text=True,
                            timeout=timeout_s, env=env, encoding="utf-8", errors="replace")

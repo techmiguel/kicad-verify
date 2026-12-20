@@ -81,9 +81,18 @@ def _datasheets(root, params, comps):
 
 def build_bundle(root, proj, designs, report, kh_summaries):
     bdir = proj["dir"] / "review" / "bundle"
+    keep = {}
     if bdir.exists():
+        # the agent's own output survives a rebuild: the manual two-phase flow reruns this
+        # after the agent has written its verdicts
+        for name in ("agent_raw.json", "agent_prompt.md"):
+            f = bdir / name
+            if f.is_file():
+                keep[name] = f.read_text(encoding="utf-8")
         shutil.rmtree(bdir)
     bdir.mkdir(parents=True)
+    for name, txt in keep.items():
+        (bdir / name).write_text(txt, encoding="utf-8")
     reqs = [{"id": r["id"], "text": r["text"]} for r in proj["requirements"] if r.get("method") == "model"]
     (bdir / "requirements.json").write_text(json.dumps(reqs, indent=1), encoding="utf-8")
     (bdir / "verify_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")

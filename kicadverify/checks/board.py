@@ -825,7 +825,8 @@ def zone_planes(board, label, refilled=None):
             else:
                 stale += 1
         drawn = []
-    detail = (f"{label}: {count(len(issues), 'zone problem')} (net assigned and filled on every layer "
+    n_zone = len(issues) + len(drawn) + len(kept)  # islands are zone problems too
+    detail = (f"{label}: {count(n_zone, 'zone problem')} (net assigned and filled on every layer "
               "it claims, no unconnected fill island)")
     if kept or stale:
         parts = []

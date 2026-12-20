@@ -286,6 +286,10 @@ def build_parser():
             p.add_argument("--model", help="reviewer model (default: project reviewer_model)")
         if name == "agent-review":
             p.add_argument("--model", help="reviewer model (default: project reviewer_model)")
+            p.add_argument("--runner",
+                           help="agent backend: a shell command that reads the review prompt on stdin "
+                                "and answers claude-style JSON on stdout, or `manual` to prepare the "
+                                "review workspace for an agent you run yourself")
             p.add_argument("--fix", action="store_true",
                            help="apply validated real_defect fixes to a copy of the project and "
                                 "re-run the full verifier on it as the gate")
@@ -608,17 +612,35 @@ def _agent_review(root, a):
     model = a.model or proj["project"].get("reviewer_model") or \
         (proj["params"].get("review") or {}).get("model", "opus")
     timeout = int((proj["params"].get("review") or {}).get("timeout_s", 1800))
+    runner = getattr(a, "runner", None) or (proj["params"].get("review") or {}).get("runner")
     det, designs, kh = checks(root, proj, "full")
     fnd = agent.findings(det)
     if not fnd:
         print("No findings to review: the deterministic pass came back clean.")
         return EXIT_OK
     bdir, fnd = agent.build_workspace(root, proj, designs, kh, det)
-    try:
-        raw, meta = agent.run_agent(root, bdir, model, timeout)
-    except Exception as e:
-        print(f"agent review failed: {e}", file=sys.stderr)
-        return EXIT_CONFIG
+    if runner == "manual":
+        # two-phase: prepare the review workspace and the exact prompt, let any agent do the
+        # pass, then this same command validates the verdicts and writes the report
+        raw_path = bdir / "agent_raw.json"
+        if not raw_path.exists():
+            prompt = (agent.DATA / "agent_prompt.md").read_text(encoding="utf-8").format(
+                root=str(root), bundle=str(bdir.relative_to(Path(root)).as_posix()))
+            (bdir / "agent_prompt.md").write_text(prompt, encoding="utf-8")
+            print(f"review workspace ready: {bdir}")
+            print(f"agent prompt written: {bdir / 'agent_prompt.md'}")
+            print("run your agent on that prompt (it may only read the workspace), then have it "
+                  "write agent_raw.json beside it (schema: kicadverify/agent.py SCHEMA) and rerun "
+                  "the same command to validate the verdicts and write the report")
+            return EXIT_CONFIG
+        raw = json.loads(raw_path.read_text(encoding="utf-8"))
+        meta = {"model": model or "manual", "duration_s": None, "runner": "manual"}
+    else:
+        try:
+            raw, meta = agent.run_agent(root, bdir, model, timeout, runner=runner)
+        except Exception as e:
+            print(f"agent review failed: {e}", file=sys.stderr)
+            return EXIT_CONFIG
     (bdir / "agent_raw.json").write_text(json.dumps(raw, indent=1, ensure_ascii=False), encoding="utf-8")
     verdicts, notes = agent.validate(raw, fnd, root, bdir)
     gate, fix_copy = None, None
