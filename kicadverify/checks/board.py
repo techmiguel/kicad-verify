@@ -157,15 +157,47 @@ def power_width(board, label, params):
             gaps.append({"key": vkey("widthgap", net),
                          "text": f"{net}: tracks down to {open_w} mm{_reaches(board, net, open_pts)}; declare the "
                                  "net's current in params.net_currents to check them against IPC-2221"})
-    n = len(by_net)
+    # a power net with no tracks is not unrouted when a committed pour carries it: it counts as
+    # examined, with a note, because a pour has no trace width to judge
+    pour_nets = {}
+    for src in (board.get("pours", []), board.get("zone_fills", [])):
+        for p in src:
+            net = p.get("net") or ""
+            if net and net not in by_net and (any(r.search(net) for r in extra)
+                                              or _current(params, net) is not None
+                                              or (POWER_RE.search(net)
+                                                  and not SIGNAL_RE.search(net.rsplit("/", 1)[-1]))):
+                pour_nets.setdefault(net, set()).add(p["layer"])
+    pour_only = sorted(pour_nets)
+    n = len(by_net) + len(pour_only)
     if explicit is not None and not viol:
         detail = f"{label}: no power net below {explicit} mm outside decoupling stubs"
     else:
         detail = f"{label}: {count(len(viol), 'power track')} too narrow for its current or limit"
     if gaps:
         detail += f"; {count(len(gaps), 'net')} with thin tracks and no declared current"
+    if pour_only:
+        detail += f"; {count(len(pour_only), 'net')} routed by copper pour only"
+    gaps = gaps + [{"key": vkey("widthpour", net),
+                    "text": f"{net}: routed only by copper pour on {', '.join(sorted(pour_nets[net]))}; "
+                            "a pour has no trace width to judge"} for net in pour_only]
     return Result("PCB-WIDTH-001", FAIL if viol else PASS, detail, violations=viol,
                   coverage=coverage("routed power nets", n, gaps))
+
+
+def net_copper(board, net):
+    """Every source of copper for one net: routed track length (mm per layer), via count, and the
+    layers where a committed pour or a zone fill carries it. `has_copper` is the union, so a net
+    nobody drew a track on is not unrouted when a pour carries it."""
+    per_layer = {}
+    for t in board["tracks"]:
+        if t.get("net") == net and t.get("start") and t.get("end"):
+            per_layer[t["layer"]] = per_layer.get(t["layer"], 0.0) + math.dist(t["start"], t["end"])
+    vias = sum(1 for v in board["vias"] if v.get("net") == net)
+    pour_layers = sorted({p["layer"] for p in board.get("pours", []) if p.get("net") == net}
+                         | {f["layer"] for f in board.get("zone_fills", []) if f.get("net") == net})
+    return {"tracks_mm": per_layer, "vias": vias, "pour_layers": pour_layers,
+            "has_copper": bool(per_layer or vias or pour_layers)}
 
 
 def _reaches(board, net, points, limit=8):
@@ -280,6 +312,16 @@ def load(pcb):
             if ly in ("F.SilkS", "B.SilkS"):
                 silk.append({"layer": ly, "kind": kind.split("_", 1)[1], "w": _stroke_w(g),
                              "segs": _outline_segments(kind.replace("gr_", "fp_"), g)})
+    # a committed copper pour: a filled polygon on a copper layer carrying a net, drawn outside any
+    # zone block. It is real routing copper: a net carried only by one of these is not unrouted.
+    pours = []
+    for kind in ("gr_poly", "gr_rect", "gr_circle", "gr_line", "gr_arc"):
+        for g in sexp.children(tree, kind):
+            ly = (sexp.child(g, "layer") or ["", ""])[1]
+            net = _net(g, names)
+            if ly.endswith(".Cu") and net:
+                pours.append({"net": net, "layer": ly, "kind": kind.split("_", 1)[1],
+                              "segs": _outline_segments(kind.replace("gr_", "fp_"), g)})
     edge = [p for s in edge_segments for p in s]
     zone_fills = []
     for z in sexp.children(tree, "zone"):
@@ -298,6 +340,7 @@ def load(pcb):
         if (sexp.child(ly, "type") or ["", ""])[1] == "copper" and sexp.child(ly, "thickness"):
             copper_mm[ly[1]] = sexp.num(sexp.child(ly, "thickness")[1])
     return {"footprints": fps, "tracks": tracks, "vias": vias, "zones": zones, "silk": silk,
+            "pours": pours,
             "edge_segments": edge_segments, "zone_fills": zone_fills,
             "aux_origin": _xy(setup, "aux_axis_origin") or (0.0, 0.0),
             "grid_origin": _xy(setup, "grid_origin") or (0.0, 0.0),
