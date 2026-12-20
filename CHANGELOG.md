@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+**Changed**
+- PCB-FOOT-001 now ships the standard KiCad library prefixes as pre-approved defaults
+  (`kicadverify/data/approved_footprints_default.txt`): a design without a project list only gets
+  flagged for footprints beyond those defaults, and a project list adds to or narrows them as before.
+
 **Fixed**
 - The CPL check no longer flags a part whose placement file carries the footprint origin while
   the pad centre sits elsewhere (a USB-C mid-mount at the board edge, a module with asymmetric

@@ -225,6 +225,21 @@ def _fp(ref, name, pads, attr=(), value=""):
                       "x": 0.0, "y": 0.0, "size": (1.0, 1.0), "layers": ["F.Cu"]} for n, net, ty in pads]}
 
 
+def test_foot_001_ships_kicad_library_defaults(tmp_path):
+    from kicadverify.checks import board
+    b = {"footprints": [_fp("R1", "Resistor_SMD:R_0603_1608Metric", []),
+                        _fp("U2", "Vendor:X_Custom_Pack", [])], "tracks": [], "vias": []}
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    foot = res["PCB-FOOT-001"]
+    assert foot.status == WARN  # only the footprint beyond the shipped KiCad defaults is left
+    assert [v["text"] for v in foot.violations] == ["Vendor:X_Custom_Pack"]
+    d = tmp_path / "verification" / "pcb"
+    d.mkdir(parents=True)
+    (d / "approved_footprints.txt").write_text("Vendor:X_Custom_Pack\n", encoding="utf-8")
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    assert res["PCB-FOOT-001"].status == PASS
+
+
 def test_pinmap_accepts_symbol_pins_drawn_on_a_shared_pad():
     # a 4-pin push-button symbol (1/4 and 2/3 are the two contacts) on the 2-contact KMR2 footprint
     pins = {n: {"name": n, "type": "passive"} for n in "1234"}
