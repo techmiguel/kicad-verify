@@ -3,6 +3,7 @@
 [![tests](https://github.com/techmiguel/kicad-verify/actions/workflows/tests.yml/badge.svg)](https://github.com/techmiguel/kicad-verify/actions/workflows/tests.yml)
 [![release](https://img.shields.io/github/v/tag/techmiguel/kicad-verify?label=release)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/kicad-verify)](https://pypi.org/project/kicad-verify/)
 
 **kicad-verify checks a KiCad board before you send it to the fab, and tells you what is wrong, what it could not check, and why. It is built to be driven by AI agents as well as by people and CI.**
 
