@@ -18,6 +18,11 @@ For every finding:
    - noise: the check is wrong about this case; explain what it missed.
    - intended_design: the design does this deliberately; point at the evidence for the intent.
    - needs_human: the decision needs the designer (a trade-off, missing context, ambiguity).
+   Then give every finding a severity in the "severity" field:
+   - critical: breaks function or safety (shorts, unrouted nets, reversed polarity).
+   - functional: a reliability or yield risk without a certain failure.
+   - quality: cosmetic or assembly polish (silkscreen, legend, part clearance).
+   - advisory: process, tooling or environment (unverified checks, production decisions).
 3. Back every classification with at least one citation: a file (workspace-relative) and a
    quote found verbatim in that file. The harness checks every quote and drops the ones it
    cannot find; a classification with no surviving citation degrades to needs_human, so quote

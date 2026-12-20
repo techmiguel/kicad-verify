@@ -111,3 +111,27 @@ def test_report_written(tmp_path):
     rep = json.loads((proj["dir"] / "review" / "agent_review.json").read_text(encoding="utf-8"))
     assert rep["counts"] == {"real_defect": 1} and rep["fix_gate"]["gate"] == "pass"
     assert p.name == "agent_review.md"
+
+
+def test_severity_labels(tmp_path):
+    root, bdir = _workspace(tmp_path)
+    (root / "notes.txt").write_text("The silk overhang is cosmetic only.", encoding="utf-8")
+    cite = {"file": "notes.txt", "quote": "silk overhang is cosmetic"}
+    fnd = [{"id": "PCB-SILK-001:a", "check": "PCB-SILK-001", "status": FAIL, "text": "silk over pad",
+            "rule": {"title": "t", "covers": "", "limits": ""}, "evidence": []},
+           {"id": "PCB-Q:b", "check": "PCB-Q-999", "status": WARN, "text": "unknown check",
+            "rule": {"title": "t", "covers": "", "limits": ""}, "evidence": []},
+           {"id": "PCB-Q:c", "check": "PCB-Q-999", "status": WARN, "text": "another",
+            "rule": {"title": "t", "covers": "", "limits": ""}, "evidence": []}]
+    raw = {"findings": [
+        {"id": "PCB-SILK-001:a", "classification": "real_defect", "rationale": "x", "confidence": 0.9,
+         "cites": [cite]},
+        {"id": "PCB-Q:b", "classification": "real_defect", "severity": "critical", "rationale": "y",
+         "confidence": 0.8, "cites": [cite]},
+        {"id": "PCB-Q:c", "classification": "noise", "severity": "blocking", "rationale": "z",
+         "confidence": 0.7, "cites": [cite]}]}
+    verdicts, _ = agent.validate(raw, fnd, root, bdir)
+    sev = {v["id"]: v["severity"] for v in verdicts}
+    assert sev["PCB-SILK-001:a"] == "quality"
+    assert sev["PCB-Q:b"] == "critical"
+    assert sev["PCB-Q:c"] == "advisory"

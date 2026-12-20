@@ -595,11 +595,12 @@ def _agent_review(root, a):
     if a.fix:
         fix_copy, _applied, gate = agent.apply_fixes(root, fnd, verdicts)
     path = agent.write_report(proj, meta, fnd, verdicts, notes, gate, fix_copy)
-    counts = {}
+    sev = {}
     for v in verdicts:
-        counts[v["classification"]] = counts.get(v["classification"], 0) + 1
+        k = v.get("severity") or "advisory"
+        sev[k] = sev.get(k, 0) + 1
     print(f"agent review ({meta.get('model')}, {meta.get('duration_s')} s, ${meta.get('cost_usd')}, "
-          f"{meta.get('num_turns')} turns): " + ", ".join(f"{k} {n}" for k, n in sorted(counts.items())))
+          f"{meta.get('num_turns')} turns): " + ", ".join(f"{k} {sev.get(k, 0)}" for k in agent.SEVERITY))
     if gate:
         print(f"fix gate: {gate['gate']} ({len(gate['applied'])} applied)"
               + ("" if gate["gate"] == "pass" else f"; new: {gate['new_findings'][:2]}"))
