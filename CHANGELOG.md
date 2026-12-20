@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+**Fixed**
+- Parity no longer reports artwork and mechanical footprints (a logo with no pads, screw holes with
+  unplated drills) as parts missing from the schematic: a footprint that carries no electrical
+  connection cannot create a schematic/PCB difference. Parts with nets, connectors included, are
+  still reported.
+
 ## 0.7.1 — 2026-12-20
 **Fixed**
 - The README demo GIF renders again on PyPI: the image now uses an absolute raw.githubusercontent URL instead of a repository-relative path, which PyPI cannot resolve.

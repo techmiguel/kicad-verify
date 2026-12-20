@@ -136,6 +136,24 @@ def test_rgb_led_one_channel_per_cathode():
     assert _status(hot, "CIR-LED-001") == FAIL
 
 
+def test_parity_ignores_artwork_and_mechanical_footprints():
+    pins = {"1": {"name": "", "type": "passive"}, "2": {"name": "", "type": "passive"}}
+    nl = {"components": {"R9": {"value": "220", "footprint": "R:R_0603", "pins": pins}},
+          "pin_net": {("R9", "1"): "A", ("R9", "2"): "B"}}
+
+    def fp(ref, name, pads):
+        return {"ref": ref, "name": name, "value": "220" if ref == "R9" else "", "attr": [], "pads": pads}
+
+    board = {"footprints": [
+        fp("R9", "R:R_0603", [{"number": "1", "net": "A", "type": "smd"}, {"number": "2", "net": "B", "type": "smd"}]),
+        fp("ART1", "Custom:logo", []),                                   # artwork: no pads at all
+        fp("H1", "Custom:screw_hole", [{"number": "1", "net": "", "type": "np_thru_hole"}]),
+        fp("X1", "Connector:USB", [{"number": "1", "net": "VBUS", "type": "smd"}]),
+    ]}
+    ok = parity.run(board, nl, "t")[0]
+    assert ok.status == FAIL and [v["text"] for v in ok.violations] == ["X1: on the PCB, not in the schematic"], ok.violations
+
+
 def test_routed_slots_are_not_round_holes(tmp_path):
     drl = tmp_path / "x-NPTH.drl"
     drl.write_text("M48\nMETRIC\nT1C0.580\nT2C0.660\n%\nG90\nG05\nT2\nX96.25Y-116.0\n"
