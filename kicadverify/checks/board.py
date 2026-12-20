@@ -638,7 +638,9 @@ def drill_vs_pads(board, label):
                              "text": f"{fp['ref']}.{p['number']}: pad size not readable, drill not compared"})
                 continue
             if d2:
-                if d2 > min(w, h) + 1e-9 or d > max(w, h) + 1e-9:
+                # short side against short side, long against long: the slot is written in the pad's axes,
+                # either way round (a 0.6 x 1.7 slot in a 1.0 x 2.1 pad keeps 0.2 mm of ring)
+                if min(d, d2) > min(w, h) + 1e-9 or max(d, d2) > max(w, h) + 1e-9:
                     bad.append(f"{fp['ref']}.{p['number']} ({fp['name']}): slot {d} x {d2} mm fills the "
                                f"{w} x {h} mm pad, no annular ring left")
                     keys.append(f"{fp['ref']}.{p['number']}")

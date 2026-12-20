@@ -790,14 +790,18 @@ def test_drill_fills_pad_is_flagged():
             {"number": "3", "type": "np_thru_hole", "drill": 3.2, "drill2": None, "size": (3.2, 3.2),
              "net": "", "x": 5, "y": 0},
             {"number": "4", "type": "thru_hole", "drill": 2.2, "drill2": 1.0, "size": (2.6, 1.4),
-             "net": "/BUS", "x": 8, "y": 0}]
+             "net": "/BUS", "x": 8, "y": 0},
+            # USB-C shell slot written short side first (HRO TYPE-C-31-M-12): 0.2 mm of ring
+            {"number": "SH", "type": "thru_hole", "drill": 0.6, "drill2": 1.7, "size": (1.0, 2.1),
+             "net": "GND", "x": 11, "y": 0}]
     r = board.drill_vs_pads(_mini_board(fp_pads=pads, vias=[
         {"net": "GND", "pos": (3.0, 3.0), "drill": 0.4, "size": 0.4},      # fills its annulus
         {"net": "GND", "pos": (4.0, 3.0), "drill": 0.3, "size": 0.6}]), "t")
     assert r.status == FAIL
     texts = " | ".join(v["text"] for v in r.violations)
     assert "MH1.1" in texts and "via" in texts and "MH1.2" not in texts and "MH1.3" not in texts
-    assert r.coverage["total"] == 6 and not r.coverage["unchecked"]
+    assert "MH1.SH" not in texts
+    assert r.coverage["total"] == 7 and not r.coverage["unchecked"]
     ok = board.drill_vs_pads(_mini_board(fp_pads=pads[1:], vias=[
         {"net": "GND", "pos": (4.0, 3.0), "drill": 0.3, "size": 0.6}]), "t")
     assert ok.status == PASS
