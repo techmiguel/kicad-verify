@@ -91,6 +91,21 @@ def _led_board(anode_net, cathode_net, r_value="1k"):
     return _nl(comps, nets)
 
 
+def _clamp_board(value):
+    comps = {"D4": {"value": value, "part": "TVS", "pins": {"1": {"name": "K", "type": "passive"},
+                                                           "2": {"name": "A", "type": "passive"}}}}
+    nets = {"+5V": [{"ref": "D4", "pin": "2", "name": "A", "type": "passive"}],
+            "GND": [{"ref": "D4", "pin": "1", "name": "K", "type": "passive"}]}
+    return _nl(comps, nets)
+
+
+def test_bidirectional_tvs_is_not_flagged_as_reversed():
+    ok, _ = circuit.run(_clamp_board("SMBJ5.0CA"), "t", {})
+    assert _status(ok, "CIR-POL-001") == PASS
+    uni, _ = circuit.run(_clamp_board("SMBJ5.0A"), "t", {})
+    assert _status(uni, "CIR-POL-001") == FAIL
+
+
 def _status(results, cid):
     return next(r.status for r in results if r.check_id == cid)
 
