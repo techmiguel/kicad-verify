@@ -2412,7 +2412,7 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory",
-        "status": "FAILED",
+        "status": "VERIFIED",
         "severity": "error",
         "reason": "ld5: 6 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
         "coverage": {

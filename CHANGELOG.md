@@ -15,6 +15,10 @@
   in `review/agent_review.json` and `.md` with the session's tokens and cost. `--fix` applies
   validated real_defect fixes to a copy of the project and re-runs the full verifier on the copy
   as the gate: fixed findings gone and no new finding, or the copy is discarded.
+- A hand-verified verdict bench: `kicadverify bench <manifest>` runs a folder of boards
+  against a manifest of labels (known defects, known noise, negative controls) and reports
+  recall, known noise still FAILing, and unlabelled findings, so every change is judged
+  against boards whose verdicts were confirmed by hand.
 - Zone fill islands are judged by KiCad's own refill. When the engine can run KiCad's
   `pcbnew` module, committed fill islands that KiCad's zone filler keeps are reported as
   notes with a WARN, not FAILs; an island the filler removes still fails. Every verdict
@@ -54,6 +58,13 @@
   nets, unwired versus wired sheet pins (probed on the reference fixture), symbol pin counts from
   the embedded library, and the gate's tagging and off switch. The two ERC end-to-end tests need
   kicad-cli; they run wherever the engine is available and skip otherwise.
+
+**Fixed**
+- Gerbers exported without X2 attributes (KiCad's "Use extended X2 format" off, as JLCPCB asks)
+  were read as empty: FAB-GERBER-001 failed and FAB-STALE-001 could not compare. Attributes written
+  as `G04 #@!` comments are now read like the X2 form.
+- PCB-DRILL-001 compared an oval slot's long side with its pad's short side and failed USB-C shell
+  slots that keep their annular ring; sides are now compared short with short and long with long.
 
 ## 0.8.0 — 2026-12-20
 **New**
