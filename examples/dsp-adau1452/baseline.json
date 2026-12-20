@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ohdsp",
   "mode": "fast",
-  "time": "2026-12-20T02:40:35+00:00",
+  "time": "2026-12-20T03:18:44+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -94,136 +94,136 @@
           "text": "TP206.1: net /ADAU1452/GLB_RESET on PCB vs /GLB_RESET in schematic"
         },
         {
-          "key": "78a27618c7",
-          "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
-        },
-        {
-          "key": "80853b1dd4",
-          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
+          "key": "4baec2b4aa",
+          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
         },
         {
           "key": "a6bde94816",
           "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
         },
         {
-          "key": "16b3c962a4",
-          "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
-        },
-        {
-          "key": "445365b3bc",
-          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
-        },
-        {
           "key": "2b1811bcfa",
           "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
-        },
-        {
-          "key": "456cbae0af",
-          "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
-        },
-        {
-          "key": "6ffc3dc23a",
-          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
-        },
-        {
-          "key": "6e171bee47",
-          "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
-        },
-        {
-          "key": "33ec029011",
-          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "b1e7d20371",
-          "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
-        },
-        {
-          "key": "00f8f01392",
-          "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
-        },
-        {
-          "key": "3a8c2f7a81",
-          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
-        },
-        {
-          "key": "35786d1070",
-          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
         },
         {
           "key": "080e1be389",
           "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
         },
         {
+          "key": "6571e64649",
+          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+        },
+        {
+          "key": "3221896d9d",
+          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
+        },
+        {
           "key": "9a074b9aaa",
           "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
-        },
-        {
-          "key": "d50a2f6146",
-          "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
-        },
-        {
-          "key": "65070b9d72",
-          "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
         },
         {
           "key": "d602339db2",
           "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
         },
         {
-          "key": "5639d3415f",
-          "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
-        },
-        {
-          "key": "d5b27da992",
-          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-        },
-        {
-          "key": "765904363b",
-          "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
-        },
-        {
-          "key": "b3b2b76380",
-          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
-        },
-        {
-          "key": "6995158324",
-          "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
-        },
-        {
-          "key": "6571e64649",
-          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+          "key": "20f98d56da",
+          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
         },
         {
           "key": "01871db4fe",
           "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
         },
         {
-          "key": "34ac7ce136",
-          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
+          "key": "5639d3415f",
+          "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
         },
         {
-          "key": "f574f79a43",
-          "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
+          "key": "445365b3bc",
+          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
+        },
+        {
+          "key": "6e171bee47",
+          "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
+        },
+        {
+          "key": "b3b2b76380",
+          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
         },
         {
           "key": "b119b4d70d",
           "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
         },
         {
-          "key": "20f98d56da",
-          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
+          "key": "f574f79a43",
+          "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
+        },
+        {
+          "key": "80853b1dd4",
+          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
+        },
+        {
+          "key": "456cbae0af",
+          "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
+        },
+        {
+          "key": "6995158324",
+          "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
+        },
+        {
+          "key": "3a8c2f7a81",
+          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
         },
         {
           "key": "cd0e73792e",
           "text": "U201.65: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
         },
         {
-          "key": "4baec2b4aa",
-          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
+          "key": "34ac7ce136",
+          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
         },
         {
-          "key": "3221896d9d",
-          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
+          "key": "78a27618c7",
+          "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
+        },
+        {
+          "key": "6ffc3dc23a",
+          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
+        },
+        {
+          "key": "00f8f01392",
+          "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
+        },
+        {
+          "key": "b1e7d20371",
+          "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
+        },
+        {
+          "key": "33ec029011",
+          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
+        },
+        {
+          "key": "35786d1070",
+          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+        },
+        {
+          "key": "65070b9d72",
+          "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
+        },
+        {
+          "key": "16b3c962a4",
+          "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
+        },
+        {
+          "key": "765904363b",
+          "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
+        },
+        {
+          "key": "d5b27da992",
+          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
+        },
+        {
+          "key": "d50a2f6146",
+          "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
         },
         {
           "key": "2453c41541",
@@ -282,36 +282,32 @@
           "text": "D512.2: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
         },
         {
-          "key": "466c12f467",
-          "text": "P506.5: net /ADAU1452/SPI_MISO on PCB vs /SPI_MISO in schematic"
-        },
-        {
-          "key": "5135081199",
-          "text": "P506.3: net /ADAU1452/I2C_SDA on PCB vs /I2C_SDA in schematic"
-        },
-        {
           "key": "0a1df099bb",
           "text": "P506.1: net /ADAU1452/I2C_SCL on PCB vs /I2C_SCL in schematic"
-        },
-        {
-          "key": "0ff3f06ed8",
-          "text": "P506.8: net /ADAU1452/SPI_MOSI on PCB vs /SPI_MOSI in schematic"
-        },
-        {
-          "key": "02df00e9dd",
-          "text": "P506.9: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
         },
         {
           "key": "39d177ff66",
           "text": "P506.7: net /ADAU1452/SPI_SCLK on PCB vs /SPI_SCLK in schematic"
         },
         {
-          "key": "4787593230",
-          "text": "P511.10: pad has no net on the PCB (schematic: /Connectors/GPIO)"
+          "key": "466c12f467",
+          "text": "P506.5: net /ADAU1452/SPI_MISO on PCB vs /SPI_MISO in schematic"
         },
         {
-          "key": "e22a5cb4f2",
-          "text": "P511.8: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
+          "key": "02df00e9dd",
+          "text": "P506.9: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
+        },
+        {
+          "key": "0ff3f06ed8",
+          "text": "P506.8: net /ADAU1452/SPI_MOSI on PCB vs /SPI_MOSI in schematic"
+        },
+        {
+          "key": "5135081199",
+          "text": "P506.3: net /ADAU1452/I2C_SDA on PCB vs /I2C_SDA in schematic"
+        },
+        {
+          "key": "4787593230",
+          "text": "P511.10: pad has no net on the PCB (schematic: /Connectors/GPIO)"
         },
         {
           "key": "32f8de3817",
@@ -326,12 +322,12 @@
           "text": "P511.6: net /ADAU1452/SPI_MOSI on PCB vs /SPI_MOSI in schematic"
         },
         {
-          "key": "c4369278b7",
-          "text": "P512.12: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
+          "key": "e22a5cb4f2",
+          "text": "P511.8: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
         },
         {
-          "key": "e2dc67832f",
-          "text": "P512.8: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
+          "key": "c4369278b7",
+          "text": "P512.12: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
         },
         {
           "key": "08e8c2e947",
@@ -340,6 +336,10 @@
         {
           "key": "bfe5b81e00",
           "text": "P512.6: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
+        },
+        {
+          "key": "e2dc67832f",
+          "text": "P512.8: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
         },
         {
           "key": "8b60ca66e3",
@@ -2789,6 +2789,21 @@
       }
     },
     {
+      "check": "PCB-USB-001",
+      "status": "PASS",
+      "detail": "DSP-ADAU1452: no USB data pair found (declare one in params.pcb.usb_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 189,
+        "checked": 189,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-WIDTH-001",
       "status": "PASS",
       "detail": "DSP-ADAU1452: 0 power tracks too narrow for its current or limit; 1 net with thin tracks and no declared current",
@@ -3161,13 +3176,8 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "78a27618c7",
-            "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "80853b1dd4",
-            "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
+            "key": "4baec2b4aa",
+            "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -3176,18 +3186,23 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "16b3c962a4",
-            "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "445365b3bc",
-            "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
             "key": "2b1811bcfa",
             "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "080e1be389",
+            "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "6571e64649",
+            "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "3221896d9d",
+            "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
           }
         ],
         "deviations": []
@@ -4008,6 +4023,46 @@
             "text": "U502: B.SilkS line covers U502.1"
           }
         ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-USB-001",
+        "text": "Each USB data pair is routed as a matched set: routed length within params.pcb.usb_skew_mm, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "USB D+ and D- routed with different lengths or unmatched layer changes fail enumeration or fail at speed"
+        },
+        "verified_by": [
+          "PCB-USB-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the default budget is sized for full-speed USB, a high-speed design sets its own",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "DSP-ADAU1452: no USB data pair found (declare one in params.pcb.usb_pairs to check it)",
+        "coverage": {
+          "scope": "nets on the board",
+          "total": 189,
+          "checked": 189,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-USB-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "DSP-ADAU1452: no USB data pair found (declare one in params.pcb.usb_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -4929,16 +4984,16 @@
       }
     ],
     "summary": {
-      "total": 40,
+      "total": 41,
       "by_status": {
-        "VERIFIED": 6,
+        "VERIFIED": 7,
         "FAILED": 4,
         "NOT_VERIFIABLE": 14,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 6,
+          "VERIFIED": 7,
           "FAILED": 4,
           "NOT_VERIFIABLE": 14,
           "NOT_RUN": 6
@@ -4956,12 +5011,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 15.0,
-      "with_source": 40,
+      "verified_pct": 17.1,
+      "with_source": 41,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 4340,
-        "checked": 4293
+        "total": 4529,
+        "checked": 4482
       },
       "deviations": 0,
       "excluded": 1
@@ -5338,22 +5393,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:f057116d060595ce0ce0738e4c1f0b813da005386c7c210411d5feda62460a47",
+      "digest": "sha256:60a7807a9a73524360f5851d75b84803f8e0476ad6e7aca0cd26a9053bf87ede",
       "components": {
-        "requirements": "sha256:65b020cf8fdaa65ac81e6599ee9b976efce2be69dfc2a974df4b3d1170fcf4f1",
+        "requirements": "sha256:d1cd7fe54cf86789b471cbb779ca3206adf943e53afffb13c8b99df040c1787a",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:ea2d9972f38f6045ad92f9ec6cc4b36861283d0219fb1785eaf0c0f5f4c7773c",
+        "verifier_registry": "sha256:fd19005f7dcde1e1cb4945ae48c18030a5f37362907e0e90e83fa88ada75b129",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4fcf7b7f29b3950cc31c5e87c25f8eb7af8e8ec73ee4ee5d65dc0deec62be902"
+          "sha256": "a3ed20fbac6f6c0faf216032c6fad0bdd6265fa404dd8257bc99baefea815d39"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -5361,7 +5416,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "55d24db6dc14f851344ca6eeac0110cf44000de3fe6356aedb88ea2d8438d236"
+          "sha256": "ece51d543111812fece227498e3fe81b71e80d3740f1fc29473184f6c236eb79"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -5380,7 +5435,7 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 40,
+      "requirements": 41,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
@@ -5388,9 +5443,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.7.1",
-        "code_digest": "sha256:2589219ef9c31f596cd3031b0baf2c8778522d5048e11e27af65e2e92147750e",
+        "code_digest": "sha256:9fd1f91d532ee7b4771214e5c42aef58c29471af4984a2de58866406d9b78a68",
         "git": {
-          "commit": "0b7f78324e0a478c18c5ea0b9b9105886a11995b",
+          "commit": "74d6368b26193a45d51f55005a5bc87ffcf8e79e",
           "dirty": true
         }
       },

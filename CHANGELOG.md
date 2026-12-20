@@ -2,6 +2,12 @@
 
 ## Unreleased
 **New**
+- PCB-USB-001 checks each USB data pair as a matched set: routed length within the skew budget
+  (`params.pcb.usb_skew_mm`, 1.5 mm default, sized for full-speed USB; a high-speed design sets its
+  own tighter budget), the same number of vias and the same layers on both
+  lines. Pairs are matched by name (D+/D-, DP/DM, USB_D_P, USB0_DP...); a pair under another naming
+  is declared in `params.pcb.usb_pairs`.
+
 - PCB-SILK-001 flags silkscreen graphics that cover exposed copper pads (footprint art and
   board-level art on F.SilkS and B.SilkS): each finding names the item and the pads it touches,
   so ink thinning the solder is caught in fast mode, before the fab's DFM review. A deliberate

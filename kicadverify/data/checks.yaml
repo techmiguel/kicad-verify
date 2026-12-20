@@ -82,6 +82,13 @@ checks:
     inputs: [.kicad_pcb]
     covers: Silkscreen ink over exposed copper pads, from footprint art and board-level art on F.SilkS and B.SilkS; each finding names the item and every pad it touches
     limits: Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)
+  PCB-USB-001:
+    title: USB data pair match (direct .kicad_pcb parse)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "The two lines of a USB data pair matched: routed length within the skew budget (params.pcb.usb_skew_mm), the same layer changes and the same layers; pairs matched by name (D+/D-, DP/DM, USB_D_P...) or declared in params.pcb.usb_pairs"
+    limits: "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the default budget is sized for full-speed USB, a high-speed design sets its own"
   PCB-WIDTH-001:
     title: Power track width
     layer: board

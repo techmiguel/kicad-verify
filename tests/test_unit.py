@@ -621,3 +621,80 @@ def test_silk_over_pads_flags_ink_on_exposed_copper(tmp_path):
         "F.SilkS line at (45.0, 10.0) covers J1.1",
         "F.SilkS line at (55.0, 19.0) covers R3.1",
     ]
+
+
+USB_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (1 "In1.Cu" signal) (2 "B.Cu" signal))
+ (net 0 "")
+ (net 1 "USB_DP") (net 2 "USB_DM") (net 3 "GND") (net 4 "USB_DP2")
+ (footprint "R:R_0603" (layer "F.Cu") (at 10 10) (property "Reference" "R1")
+  (pad "1" smd rect (at 0 0) (size 0.8 0.8) (layers "F.Cu") (net 1 "USB_DP"))
+  (pad "2" smd rect (at 2 0) (size 0.8 0.8) (layers "F.Cu") (net 3 "GND")))
+ (footprint "R:R_0603" (layer "F.Cu") (at 10 20) (property "Reference" "R2")
+  (pad "1" smd rect (at 0 0) (size 0.8 0.8) (layers "F.Cu") (net 2 "USB_DM")))
+ (footprint "R:R_0603" (layer "F.Cu") (at 60 20) (property "Reference" "R3")
+  (pad "1" smd rect (at 0 0) (size 0.8 0.8) (layers "F.Cu") (net 4 "USB_DP2")))
+ (segment (start 10 10) (end 40 10) (width 0.3) (layer "F.Cu") (net 1))
+ (segment (start 10 20) (end 33 20) (width 0.3) (layer "F.Cu") (net 2))
+ (segment (start 33 20) (end 33 21) (width 0.3) (layer "In1.Cu") (net 2))
+ (via (at 33 20) (size 0.6) (drill 0.3) (layers "F.Cu" "In1.Cu") (net 2)))"""
+
+
+def _usb_run(tmp_path, text, params=None):
+    from kicadverify.checks import board
+    f = tmp_path / "u.kicad_pcb"
+    f.write_text(text, encoding="utf-8")
+    b = board.load(f)
+    return next(r for r in board.run(b, "t", {"root": tmp_path,
+                                              "params": params or {}, "pins": {}})
+                if r.check_id == "PCB-USB-001")
+
+
+def test_usb_pair_skew_is_flagged(tmp_path):
+    res = _usb_run(tmp_path, USB_PCB)
+    assert res.status == FAIL, res.violations
+    assert any("6.00 mm apart (limit 1.5 mm" in v["text"] for v in res.violations), res.violations
+
+
+def test_usb_pair_matched_passes(tmp_path):
+    ok = (USB_PCB.replace(' (segment (start 33 20) (end 33 21) (width 0.3) (layer "In1.Cu") (net 2))', "")
+          .replace(' (via (at 33 20) (size 0.6) (drill 0.3) (layers "F.Cu" "In1.Cu") (net 2))', "")
+          .replace("(end 33 20)", "(end 40 20)")
+          .replace(' (footprint "R:R_0603" (layer "F.Cu") (at 60 20) (property "Reference" "R3")\n'
+                   '  (pad "1" smd rect (at 0 0) (size 0.8 0.8) (layers "F.Cu") (net 4 "USB_DP2")))', ""))
+    res = _usb_run(tmp_path, ok)
+    assert res.status == PASS, res.violations
+
+
+def test_usb_pair_unmatched_via_warns(tmp_path):
+    even = USB_PCB.replace("(end 33 20)", "(end 40 20)")  # lengths equal, via only on USB_DM
+    res = _usb_run(tmp_path, even)
+    assert res.status == WARN, res.violations
+    assert any("0 vias against 1 via" in v["text"] for v in res.violations), res.violations
+    assert any("routed on F.Cu against F.Cu, In1.Cu" in v["text"] for v in res.violations), res.violations
+
+
+def test_usb_line_without_partner_warns(tmp_path):
+    res = _usb_run(tmp_path, USB_PCB)
+    assert any("USB_DP2: no matching D- net" in v["text"] for v in res.violations), res.violations
+
+
+def test_usb_declared_pair_with_a_missing_side(tmp_path):
+    res = _usb_run(tmp_path, USB_PCB, {"pcb": {"usb_pairs": [["A_P", "A_M"]]}})
+    assert res.status == FAIL and any("A_M not routed" in v["text"] for v in res.violations)
+
+
+def test_usb_skew_budget_is_configurable(tmp_path):
+    res = _usb_run(tmp_path, USB_PCB, {"pcb": {"usb_skew_mm": 10}})
+    assert not any("mm apart" in v["text"] for v in res.violations), res.violations
+
+
+def test_usb_absent_board_passes(tmp_path):
+    from kicadverify.checks import board
+    f = tmp_path / "g.kicad_pcb"
+    f.write_text(SILK_PCB, encoding="utf-8")  # GND only: no USB nets at all
+    b = board.load(f)
+    res = next(r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})
+               if r.check_id == "PCB-USB-001")
+    assert res.status == PASS and "no USB data pair found" in res.detail, res.violations
