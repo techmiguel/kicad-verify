@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-20
 **New**
 - Token usage accounting for AI-driven verification: the installed hooks record an up-front
   estimate of the context kicad-verify hands the agent (skill instructions, project config,
