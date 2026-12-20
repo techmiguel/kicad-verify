@@ -11,7 +11,7 @@ import yaml
 from . import (__version__, attest, config, interface, manifest, netlist, outputs, provenance, report, requirements,
                review, signoff, waivers)
 from .checks import assertions, board as board_mod
-from .checks import circuit, dfm, fab, happy, interconnect, isolation, kicad_cli, parity
+from .checks import circuit, dfm, fab, happy, interconnect, isolation, kicad_cli, parity, verify
 from .report import FAIL, PASS, SKIP, WARN, Result
 
 EXIT_OK, EXIT_BLOCKED, EXIT_CONFIG, EXIT_NO_PROJECT = 0, 1, 2, 3
@@ -55,7 +55,7 @@ def checks(root, proj, mode):
     cache = proj["dir"] / "reports"
     ev_dir = cache / "evidence"
     kicads = config.discover(root)
-    results, designs, kh_summaries, jobs = [], {}, {}, []
+    results, designs, kh_summaries, jobs, labelled = [], {}, {}, [], []
     if not kicads:
         results.append(Result("DISCOVER", SKIP, "no KiCad project found"))
     elif len(kicads) > 1:  # never mixed: the checks and the design hash are about one board
@@ -67,6 +67,7 @@ def checks(root, proj, mode):
         gerber_dir = gerbers[0].parent
     for k in kicads:
         label = k["label"]
+        labelled.append((label, k))
         nl, b = None, None
         if k["sch"].exists():
             try:
@@ -88,7 +89,7 @@ def checks(root, proj, mode):
         if k["pcb"].exists():
             try:
                 b = board_mod.load(k["pcb"])
-                results += board_mod.run(b, label, proj, k["pcb"], nl)
+                results += board_mod.run(b, label, proj, k["pcb"], nl, refill=(mode == "full"))
                 results += parity.run(b, nl, label)
                 results += dfm.run(b, k["pro"], label, params, k["pcb"])
                 results += isolation.run(b, k["pro"], label, params, k["pcb"])
@@ -112,11 +113,17 @@ def checks(root, proj, mode):
             if k["pcb"].exists():
                 jobs.append(lambda p=k["pcb"], lab=label, d=dnp: kicad_cli.drc(p, lab, ev_dir, d))
                 jobs.append(lambda kk=k: _interface(kk, params, proj))
-            jobs.append(lambda s=k["sch"], lab=label: kicad_cli.erc(s, lab, ev_dir))
+            jobs.append(lambda s=k["sch"], lab=label: kicad_cli.erc(s, lab, ev_dir, params))
     if jobs:  # ERC, DRC and the STEP export take tens of seconds each: run them in parallel
         with ThreadPoolExecutor(max_workers=4) as ex:
             for r in ex.map(lambda j: j(), jobs):
                 results += r
+    for lab, _k in labelled:  # second-source pass: tag what the engine also reports
+        try:
+            results = verify.gate(results, lab, params, ev_dir if mode == "full" else None)
+        except Exception as e:
+            results.append(Result("VERIFY-GATE", WARN, f"{lab}: second-source gate failed: {e}",
+                                  outcome=report.NOT_VERIFIABLE))
     return results, designs, kh_summaries
 
 

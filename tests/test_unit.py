@@ -837,3 +837,51 @@ def test_zone_net_fill_and_islands():
         zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
         fills=[gnd_fill]), "t")
     assert spoke.status == PASS   # thermal relief: centre outside the fill, its copper reaches it
+
+
+def test_zone_refill_verdicts():
+    from kicadverify.checks import board
+    isl = {"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}
+    zones = [{"net": "GND", "layers": ["F.Cu"], "keepout": False}]
+    # an island the engine's own refill keeps is a note, not a FAIL
+    kept = board.zone_planes(_mini_board(zones=zones, fills=[isl]), "t",
+                             refilled=_mini_board(zones=zones, fills=[isl]))
+    assert kept.status == WARN
+    assert "[KiCad refill keeps it" in kept.violations[0]["text"]
+    assert "refill keeps" in kept.detail
+    # a structural problem (zone with no net) still FAILs beside a kept island
+    bad = board.zone_planes(_mini_board(
+        zones=zones + [{"net": "", "layers": ["F.Cu"], "keepout": False}],
+        fills=[isl]), "t", refilled=_mini_board(zones=zones, fills=[isl]))
+    assert bad.status == FAIL
+    # an island the refill clears was stale fill: dropped, PASS
+    stale = board.zone_planes(_mini_board(zones=zones, fills=[isl]), "t",
+                              refilled=_mini_board(zones=zones, fills=[]))
+    assert stale.status == PASS and stale.violations == []
+    assert "refill clears" in stale.detail
+    # without a refill the finding stands as drawn
+    plain = board.zone_planes(_mini_board(zones=zones, fills=[isl]), "t")
+    assert plain.status == FAIL
+
+
+def test_zone_refill_match_consumes():
+    from kicadverify.checks import board
+    assert board._islands_of(_mini_board(
+        fills=[{"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}]))\
+        == [("GND", "F.Cu", (20.0, 20.0))]
+    # one partner only: a second nearby island must not claim the same match
+    partner = [("GND", "F.Cu", (20.0, 20.0))]
+    first = {"net": "GND", "layer": "F.Cu", "first": (20.2, 20.1)}
+    second = {"net": "GND", "layer": "F.Cu", "first": (20.5, 20.2)}
+    assert board._kept_island(first, partner) and not board._kept_island(second, [])
+def test_yaml_int_pin_keys_stringified(tmp_path):
+    from kicadverify import config, provenance
+    d = tmp_path / "proj"
+    (d / config.DIRNAME).mkdir(parents=True)
+    (d / config.DIRNAME / "pins.yaml").write_text(
+        "K1:\n  A1: '~/?COIL_N'\n  A2: '+5V'\n  13: '~/?L_IN'\n  14: '~/?L_OUT'\n")
+    proj = config.load_project(d)
+    pins = proj["pins"]["K1"]
+    assert pins["13"] == "~/?L_IN" and pins["A1"] == "~/?COIL_N"
+    assert all(isinstance(k, str) for k in pins)
+    provenance.policy(proj)   # the policy digest must not crash on mixed key types

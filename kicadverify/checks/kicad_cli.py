@@ -9,6 +9,7 @@ from pathlib import Path
 from .. import config
 from ..report import FAIL, NOT_VERIFIABLE, PASS, WARN, Result, count, not_verifiable
 from ..waivers import vkey
+from . import verify
 
 PARITY_TYPES = {
     "missing_footprint", "extra_footprint", "net_conflict", "footprint_symbol_mismatch",
@@ -85,7 +86,25 @@ def _tool_failed(cid, label, what):
     return Result(cid, WARN, f"{label}: {what}", outcome=NOT_VERIFIABLE)
 
 
-def erc(sch, label, evidence_dir=None):
+def _sheet_pin_wired(sch, violation, cache):
+    """A hier_label_mismatch only breaks the circuit when the parent side of the sheet pin is
+    wired: a pin nobody connects is a leftover label (ERC hygiene), a wired pin whose label
+    vanished is a real connection error."""
+    name, pos = None, None
+    for it in violation.get("items", []):
+        m = re.search(r"[Ss]heet [Pp]in (\S+)", it.get("description", ""))
+        if m and it.get("pos"):
+            name, pos = m.group(1), it["pos"]
+            break
+    if not name or not pos:
+        return True  # cannot check: keep the engine's word
+    key = (name, round(pos["x"], 4), round(pos["y"], 4))
+    if key not in cache:
+        cache[key] = verify.sheet_pin_wired(Path(sch), name, pos["x"], pos["y"])
+    return cache[key]
+
+
+def erc(sch, label, evidence_dir=None, params=None):
     cid = "PCB-ERC-001"
     if not Path(sch).exists():
         return [not_verifiable(cid, f"{label}: no schematic")]
@@ -101,11 +120,21 @@ def erc(sch, label, evidence_dir=None):
         data = json.loads(out.read_text(encoding="utf-8"))
         kept = _keep(out, evidence_dir, f"{label}.erc.json")
     allv = [v for s in data.get("sheets", []) for v in s.get("violations", [])]
-    raw = [v for v in allv if v.get("type") not in HYGIENE_TYPES]
+    extra_hyg = {str(t) for t in (params or {}).get("erc_hygiene_types") or []}
+    wired_cache = {}
+    raw, hyg_raw = [], []
+    for v in allv:
+        if v.get("type") == "hier_label_mismatch" and not _sheet_pin_wired(sch, v, wired_cache):
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [the sheet pin is not "
+                                                "wired on the parent sheet: drawing hygiene]"})
+        elif v.get("type") in HYGIENE_TYPES | extra_hyg:
+            hyg_raw.append(v)
+        else:
+            raw.append(v)
     vs = [_violation(v, f"erc:{label}") for v in raw]
     ev = [str(sch)] + ([kept] if kept else [])
     return [Result(cid, _status(raw), f"{label}: {count(len(raw), 'ERC violation')}", violations=vs, evidence=ev),
-            _hygiene([v for v in allv if v.get("type") in HYGIENE_TYPES], label, "ERC", ev)]
+            _hygiene(hyg_raw, label, "ERC", ev)]
 
 
 def drc(pcb, label, evidence_dir=None, dnp=()):
@@ -120,6 +149,13 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
                   "--all-track-errors", "--refill-zones", "-o", str(out), str(pcb)])
         except Exception as e:
             return [_tool_failed(c, label, f"kicad-cli DRC did not run: {e}") for c in ("PCB-DRC-001", "PCB-CONN-001")]
+        if not out.exists():
+            # Older engines (KiCad 9) reject the newer flag set and print usage instead of
+            # writing the report; retry with the flags every version accepts.
+            try:
+                _run([config.KICAD_CLI, "pcb", "drc", "--format", "json", "-o", str(out), str(pcb)])
+            except Exception:
+                pass
         if not out.exists():
             return [_tool_failed(c, label, "DRC produced no report") for c in ("PCB-DRC-001", "PCB-CONN-001")]
         data = json.loads(out.read_text(encoding="utf-8"))
