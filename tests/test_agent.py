@@ -3,7 +3,7 @@ import json
 
 
 from kicadverify import agent
-from kicadverify.report import FAIL, PASS, WARN, Result
+from kicadverify.report import FAIL, NOT_VERIFIABLE, PASS, SKIP, WARN, Result
 
 
 def test_findings_pack():
@@ -20,10 +20,9 @@ def test_findings_pack():
 
 def _workspace(tmp_path):
     root = tmp_path / "proj"
-    root.mkdir(parents=True)
+    (root / "bundle").mkdir(parents=True)
     (root / "board.kicad_pcb").write_text("(kicad_pcb (version 20241229) (generator \"kicad\"))", encoding="utf-8")
-    bdir = tmp_path / "bundle"
-    bdir.mkdir()
+    bdir = root / "bundle"
     (bdir / "findings.json").write_text("[]", encoding="utf-8")
     return root, bdir
 
@@ -135,3 +134,24 @@ def test_severity_labels(tmp_path):
     assert sev["PCB-SILK-001:a"] == "quality"
     assert sev["PCB-Q:b"] == "critical"
     assert sev["PCB-Q:c"] == "advisory"
+
+
+def test_run_agent_shell_runner(tmp_path):
+    """A runner may be any shell command: prompt on stdin, claude-style JSON on stdout."""
+    import sys
+    root, bdir = _workspace(tmp_path)
+    raw, meta = agent.run_agent(
+        root, bdir, "test-model",
+        runner=sys.executable + " -c \"import json,sys; sys.stdin.read(); "
+                           "json.dump({'structured_output': {'findings': []}}, sys.stdout)\"")
+    assert raw == {"findings": []}
+    assert meta["returncode"] == 0 and meta["model"] == "test-model"
+
+
+def test_parity_empty_netlist_is_not_verifiable():
+    """An export that parses to zero parts is not a netlist: parity must not report
+    every PCB part as 'on the PCB, not in the schematic'."""
+    from kicadverify.checks.parity import run as parity_run
+    rs = parity_run({}, {"components": {}, "nets": {}, "pin_net": {}}, "x")
+    assert all(r.status == SKIP and r.outcome == NOT_VERIFIABLE for r in rs)
+    assert all("no schematic netlist" in r.detail for r in rs)

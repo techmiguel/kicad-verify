@@ -85,7 +85,12 @@ def parse(xml_text):
 
 
 def load(sch, cache_dir=None):
-    return parse(export_xml(sch, cache_dir))
+    parsed = parse(export_xml(sch, cache_dir))
+    if parsed is not None and not parsed.get("components"):
+        # an export that parsed to zero parts is not a netlist: the checks downstream
+        # would report every part as "on the PCB, not in the schematic"
+        return None
+    return parsed
 
 
 # ------------------------------------------------------------------ value helpers

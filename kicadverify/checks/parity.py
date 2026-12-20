@@ -27,7 +27,7 @@ def _members(pin_net, pcb):
 
 
 def run(board, nl, label):
-    if nl is None:
+    if nl is None or not nl.get("components"):
         return [not_verifiable("PCB-PARITY-001", f"{label}: no schematic netlist"),
                 not_verifiable("PCB-PINMAP-001", f"{label}: no schematic netlist")]
     comps, pin_net = nl["components"], nl["pin_net"]
