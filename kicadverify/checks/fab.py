@@ -617,8 +617,13 @@ def _cpl_check(board, f, tol):
             cx, cy = padcenter(want[d])
             e = entries[d]
             err = math.hypot(e[0] - (cx - ox), e[1] - sy * (cy - oy))
-            if err > tol:
-                diffs.append(f"{d}: CPL position {err:.2f} mm from the pad centre (tolerance {tol} mm)")
+            # a footprint whose origin is not its pad centre (a USB-C mid-mount at the board edge, a
+            # module with asymmetric pads) exports its origin by design: the placement invariant is
+            # the footprint origin, so a CPL line matching either reference is consistent with the PCB
+            org_err = math.hypot(e[0] - (want[d]["x"] - ox), e[1] - sy * (want[d]["y"] - oy))
+            if err > tol and org_err > tol:
+                diffs.append(f"{d}: CPL position {min(err, org_err):.2f} mm off "
+                             f"(pad centre {err:.2f} mm, footprint origin {org_err:.2f} mm; tolerance {tol} mm)")
             side = "bottom" if want[d]["layer"].startswith("B.") else "top"
             if e[2] and not e[2].startswith(side[0]):
                 diffs.append(f"{d}: side {e[2]} in CPL vs {side} on PCB")
