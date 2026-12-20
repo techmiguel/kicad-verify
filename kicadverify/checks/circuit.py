@@ -246,10 +246,13 @@ def _crystal_signal_nets(cir, ref):
     """Nets that carry the crystal, skipping ground pins (4-pad SMD crystals ground half their pads)
     and unconnected pins."""
     out = []
-    for num, p in cir.c[ref]["pins"].items():
+    for num in cir.c[ref]["pins"]:
         n = cir.pin_net.get((ref, num))
-        if n and not n.startswith("unconnected-") and not GND_RE.match(n.split("/")[-1]) and cir.v.get(n) != 0.0:
-            out.append(n)
+        if not n or n.startswith("unconnected-"):
+            continue
+        if GND_RE.match(n.split("/")[-1]) or cir.v.get(n) == 0.0:
+            continue
+        out.append(n)
     return out
 
 
@@ -543,8 +546,10 @@ def run(nl, label, params):
             if abs(near[1] - want) > tol * want and want > 0:
                 xtal.append(f"{r} ({freq}): load cap {near[0]} = {_fmt_f(near[1])} on {n}, but CL = {cl} pF "
                             f"wants about {_fmt_f(want)} per side (2 x (CL - stray {cstray:g} pF))")
+    n_problems = count(len(xtal), 'crystal wiring problem')
     res.append(Result("CIR-XTAL-001", FAIL if xtal else PASS,
-                      f"{label}: {count(len(xtal), 'crystal wiring problem')} ({count(xt_total, 'crystal')} recognised)",
-                      violations=[{"key": vkey("xtal", x.split(" ")[0], x[-18:]), "text": x} for x in xtal],
+                      f"{label}: {n_problems} ({count(xt_total, 'crystal')} recognised)",
+                      violations=[{"key": vkey("xtal", x.split(" ")[0], x[-18:]),
+                                   "text": x} for x in xtal],
                       coverage=coverage("crystals", xt_total, xt_gap)))
     return res, cir
