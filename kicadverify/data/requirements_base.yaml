@@ -99,6 +99,10 @@ requirements:
   - id: PCB-KEEPOUT-001
     text: "No track, via or pad of another net inside the mounting-hole keep-out"
     source: {kind: lesson_learned, ref: "Screw washer shorting copper near a mounting hole (seeded bank, track_in_MH1_keepout)"}
+  - id: PCB-SILK-001
+    text: "No silkscreen ink over an exposed pad (each deliberate overlap accepted in params.pcb.silk_pads_ok or waived with a reason)"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "Ink on a pad thins the solder joint; fabs flag silkscreen-over-pad at DFM"}
   # --- deterministic: circuit
   - id: CIR-POL-001
     text: "LEDs, diodes, clamps and polarized capacitors are not reversed"

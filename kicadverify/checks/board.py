@@ -55,6 +55,13 @@ def _drill(node):
     return (vals[0], vals[1] if len(vals) > 1 and dr[1] == "oval" else vals[0])
 
 
+def _stroke_w(g):
+    """Ink width of one drawing item: 0 when the item carries no stroke (a hairline)."""
+    st = sexp.child(g, "stroke")
+    w = sexp.child(st, "width") if st else None
+    return sexp.num(w[1]) if w and len(w) > 1 else 0.0
+
+
 # a chain of thin tracks that ends at a single capacitor or test point is a stub (decoupling, probing):
 # no DC load current flows in it, so its width is not a current-capacity question
 STUB_REF = re.compile(r"^(C|CP|TP)\d+$", re.I)
@@ -207,8 +214,20 @@ def load(pcb):
                 "drill": d[0] if d else None, "drill2": d[1] if d else None,
                 "size": _xy(p, "size") or (0.0, 0.0),
                 "layers": list((sexp.child(p, "layers") or [])[1:]),
+                "board_angle": rot + (sexp.num(pat[3]) if len(pat) > 3 else 0.0),
+                "rratio": sexp.num((sexp.child(p, "roundrect_rratio") or [None, None])[1]),
             })
         attr = [x for x in (sexp.child(fp, "attr") or [])[1:]]
+        silk_fp = []
+        for kind in ("fp_line", "fp_arc", "fp_rect", "fp_circle", "fp_poly"):
+            for g in sexp.children(fp, kind):
+                ly = (sexp.child(g, "layer") or ["", ""])[1]
+                if ly in ("F.SilkS", "B.SilkS"):
+                    segs = [((fx + x * math.cos(a) + y * math.sin(a), fy - x * math.sin(a) + y * math.cos(a)),
+                             (fx + u * math.cos(a) + v * math.sin(a), fy - u * math.sin(a) + v * math.cos(a)))
+                            for (x, y), (u, v) in _outline_segments(kind, g)]
+                    silk_fp.append({"layer": ly, "kind": kind.split("_", 1)[1], "w": _stroke_w(g),
+                                    "segs": segs})
         edges_fp = []
         for kind in ("fp_line", "fp_arc", "fp_rect", "fp_circle", "fp_poly"):
             for g in sexp.children(fp, kind):
@@ -222,6 +241,7 @@ def load(pcb):
             "value": sexp.prop(fp, "Value") or "", "layer": (sexp.child(fp, "layer") or ["", "F.Cu"])[1],
             "x": fx, "y": fy, "rot": rot, "attr": attr, "dnp": "dnp" in attr,
             "models": [m[1] for m in sexp.children(fp, "model") if len(m) > 1], "pads": pads,
+            "silk": silk_fp,
         })
     tracks = []
     for kind in ("segment", "arc"):
@@ -252,6 +272,13 @@ def load(pcb):
         for g in sexp.children(tree, kind):
             if (sexp.child(g, "layer") or ["", ""])[1] == "Edge.Cuts":
                 edge_segments += _outline_segments(kind.replace("gr_", "fp_"), g)
+    silk = []
+    for kind in ("gr_line", "gr_arc", "gr_rect", "gr_circle", "gr_poly"):
+        for g in sexp.children(tree, kind):
+            ly = (sexp.child(g, "layer") or ["", ""])[1]
+            if ly in ("F.SilkS", "B.SilkS"):
+                silk.append({"layer": ly, "kind": kind.split("_", 1)[1], "w": _stroke_w(g),
+                             "segs": _outline_segments(kind.replace("gr_", "fp_"), g)})
     edge = [p for s in edge_segments for p in s]
     zone_fills = []
     for z in sexp.children(tree, "zone"):
@@ -269,7 +296,7 @@ def load(pcb):
     for ly in sexp.children(sexp.child(setup, "stackup") or [], "layer"):
         if (sexp.child(ly, "type") or ["", ""])[1] == "copper" and sexp.child(ly, "thickness"):
             copper_mm[ly[1]] = sexp.num(sexp.child(ly, "thickness")[1])
-    return {"footprints": fps, "tracks": tracks, "vias": vias, "zones": zones,
+    return {"footprints": fps, "tracks": tracks, "vias": vias, "zones": zones, "silk": silk,
             "edge_segments": edge_segments, "zone_fills": zone_fills,
             "aux_origin": _xy(setup, "aux_axis_origin") or (0.0, 0.0),
             "grid_origin": _xy(setup, "grid_origin") or (0.0, 0.0),
@@ -361,6 +388,110 @@ def approved_footprints(root):
                 if line:
                     (patterns if any(c in line for c in "*?[") else names).add(line)
     return names, patterns
+
+
+def _pt_in_poly(pt, poly):
+    x, y = pt
+    inside = False
+    for i, (x1, y1) in enumerate(poly):
+        x2, y2 = poly[(i + 1) % len(poly)]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
+
+
+def _pad_poly(p):
+    """Copper outline of one pad on the board, or None for a shape the check does not parse."""
+    size = p.get("size") or (0.0, 0.0)
+    w, h = size[0], size[1]
+    if w <= 0 or h <= 0:
+        return None
+    shape = p.get("shape") or ""
+    if shape == "circle":
+        return _circle_pts(p["x"], p["y"], w / 2, n=16)
+    a = math.radians(p.get("board_angle") or 0.0)
+    ca, sa = math.cos(a), math.sin(a)
+
+    def place(dx, dy):
+        return (p["x"] + dx * ca + dy * sa, p["y"] - dx * sa + dy * ca)
+
+    if shape == "oval":
+        r = min(w, h) / 2
+        L = abs(w - h) / 2
+        if L <= 1e-9:
+            return _circle_pts(p["x"], p["y"], r, n=16)
+        pts = _circle_pts(-L, 0, r, a0=math.pi / 2, sweep=math.pi, n=8)
+        pts += _circle_pts(L, 0, r, a0=-math.pi / 2, sweep=math.pi, n=8)
+        return [place(x, y) for x, y in pts]
+    if shape not in ("rect", "roundrect"):
+        return None
+    hw, hh = w / 2, h / 2
+    rr = ((p.get("rratio") if p.get("rratio") is not None else 0.25) * min(w, h) / 2
+          if shape == "roundrect" else 0.0)
+    if rr <= 1e-9:
+        return [place(x, y) for x, y in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh))]
+    pts = []
+    for sx, sy in ((1, -1), (1, 1), (-1, 1), (-1, -1)):
+        a0 = 0.0 if sx > 0 else math.pi
+        a1 = math.pi / 2 if sy > 0 else -math.pi / 2
+        sweep = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        pts += _circle_pts(sx * (hw - rr), sy * (hh - rr), rr, a0=a0, sweep=sweep, n=4)
+    return [place(x, y) for x, y in pts]
+
+
+def _silk_hits(seg, poly, sw):
+    """A silkscreen segment touches a pad when it enters its outline or runs within half the ink
+    width of the copper edge."""
+    a, b = seg
+    if _pt_in_poly(a, poly) or _pt_in_poly(b, poly):
+        return True
+    return min(_seg_dist(c, a, b) for c in poly) <= sw / 2 + 1e-9
+
+
+def silk_over_pads(board, params):
+    """PCB-SILK-001. Silkscreen ink over an exposed pad thins the solder the joint needs, so fabs
+    flag it at DFM. Footprint and board-level graphics on F.SilkS/B.SilkS are checked against the
+    exposed copper of every fitted footprint; a deliberate overlap (a label printed across
+    connector pads) is accepted per pad or footprint in params.pcb.silk_pads_ok."""
+    ok = {x.strip() for x in ((params.get("pcb") or {}).get("silk_pads_ok") or [])}
+
+    def allowed(name):
+        return name in ok or any(fnmatch(name, p) for p in ok)
+
+    exposed = {"F": [], "B": []}
+    gaps = []
+    for fp in board["footprints"]:
+        if fp["dnp"]:
+            continue
+        for p in fp["pads"]:
+            if p.get("type") not in ("smd", "thru_hole"):
+                continue
+            name = f"{fp['ref']}.{p['number']}" if p["number"] else fp["ref"]
+            poly = _pad_poly(p)
+            if poly is None:
+                gaps.append({"key": vkey("silkgap", name),
+                             "text": f"{name}: pad shape not parsed (not checked)"})
+                continue
+            lys = set(p.get("layers") or [])
+            for side in ("F", "B"):
+                if any(cu in lys for cu in (side + ".Cu", "*.Cu", "*")):
+                    exposed[side].append((name, poly))
+    bad, n = [], 0
+    items = [(fp["ref"], it) for fp in board["footprints"] for it in fp.get("silk", [])]
+    items += [("", it) for it in board.get("silk", [])]
+    for src, it in items:
+        n += 1
+        hits = sorted({name for name, poly in exposed.get(it["layer"][0], [])
+                       if any(_silk_hits(s, poly, it["w"]) for s in it["segs"])})
+        hits = [h for h in hits if not allowed(h)]
+        if not hits:
+            continue
+        at = "" if src else f" at ({it['segs'][0][0][0]:.1f}, {it['segs'][0][0][1]:.1f})"
+        more = f" and {len(hits) - 4} more" if len(hits) > 4 else ""
+        bad.append({"key": vkey("silk", src or "board", it["kind"], hits[0]),
+                    "text": f"{src + ': ' if src else ''}{it['layer']} {it['kind']}{at} covers "
+                            f"{', '.join(hits[:4])}{more}"})
+    return bad, n, gaps
 
 
 def _norm(n):
@@ -501,6 +632,12 @@ def run(board, label, proj, pcb=None, nl=None):
                           f"{label}: {count(len(bad), 'item')} inside the mounting-hole keep-out (washer/screw head)",
                           violations=[{"key": vkey("keepout", b), "text": b} for b in bad],
                           coverage=coverage("mounting holes", len(mhs))))
+    bad, n_silk, silk_gaps = silk_over_pads(board, params)
+    res.append(Result("PCB-SILK-001", FAIL if bad else PASS,
+                      f"{label}: {count(len(bad), 'silkscreen item')} over exposed pads "
+                      f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
+                      "params.pcb.silk_pads_ok)",
+                      violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
     for r in res:
         r.evidence = [pcb or label] + list(r.evidence)
     return res
