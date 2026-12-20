@@ -1,6 +1,7 @@
 # Reference configuration for the smartRele fixture (tests/fixtures.py): what a fully configured
 # project looks like. The fab gate passes on the unmodified board; every seeded defect blocks it.
 params:
+  pcb: {silk_pads_ok: ["U2*"]}  # the real board prints lines across U2's pads on purpose
   fab:
     profile: jlcpcb-1-2-layer-standard
     dir: fabrication
