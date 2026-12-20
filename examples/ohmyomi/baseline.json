@@ -390,7 +390,7 @@
    "violations": [
     {
      "key": "schematic:DS-001:9820bbea68d9",
-     "text": "No datasheets directory found and no BOM parts have MPNs. Review is a consistency check only \u2014 manufacturer specs cannot be verified. (deterministic)"
+     "text": "No datasheets directory found and no BOM parts have MPNs. Review is a consistency check only — manufacturer specs cannot be verified. (deterministic)"
     }
    ]
   },
@@ -402,11 +402,11 @@
    "violations": [
     {
      "key": "pcb:FD-001:838624849a9c",
-     "text": "No fiducials on B.Cu (4 SMD components) (finest pad dim 1.00mm \u2014 coarse pitch only) (deterministic)"
+     "text": "No fiducials on B.Cu (4 SMD components) (finest pad dim 1.00mm — coarse pitch only) (deterministic)"
     },
     {
      "key": "pcb:FD-001:d99ec7611ef0",
-     "text": "No fiducials on F.Cu (46 SMD components) (finest pad dim 0.15mm \u2014 BGA/fine-pitch QFN present) (deterministic)"
+     "text": "No fiducials on F.Cu (46 SMD components) (finest pad dim 0.15mm — BGA/fine-pitch QFN present) (deterministic)"
     }
    ]
   },
@@ -2754,29 +2754,23 @@
        }
       ],
       "check": "FAB-CPL-001",
-      "detail": "omi: 1 CPL/PCB mismatch, 0 warnings (rotations NOT verified)",
-      "outcome": "FAILED",
-      "status": "FAIL"
+      "detail": "omi: 0 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
+      "outcome": "VERIFIED",
+      "status": "PASS"
      }
     ],
-    "findings": [
-     {
-      "check": "FAB-CPL-001",
-      "key": "415edf7e85",
-      "text": "J1: CPL position 1.50 mm from the pad centre (tolerance 0.5 mm)"
-     }
-    ],
+    "findings": [],
     "gate": "fab",
     "id": "FAB-CPL-001",
     "limits": "Rotations - every fab house applies its own offsets (HUM-CPL-001)",
     "method": "auto",
-    "reason": "omi: 1 CPL/PCB mismatch, 0 warnings (rotations NOT verified)",
-    "severity": "error",
+    "reason": "omi: 0 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
+    "severity": null,
     "source": {
      "kind": "lesson_learned",
      "ref": "CPL at the body centre instead of the pad centre (parts offset 3.8 mm and 1.4 mm on a real board)"
     },
-    "status": "FAILED",
+    "status": "VERIFIED",
     "text": "CPL lists every assembled part at its pad centre, on the right side",
     "verified_by": [
      "FAB-CPL-001"
