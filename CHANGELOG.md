@@ -8,6 +8,9 @@
 - A KiCad 5 project (`.pro`, no `.kicad_pro`) no longer fails dry: verify now names the file
   it found and says how to migrate it (open once in KiCad 6+ and save) before running again.
 **Improved**
+- Pads without a net can be declared once instead of being flagged every run: list them as
+  `REF.pin` strings in `params.pcb.nc_pads` (pins left open on purpose, like unused connector
+  pins) and PCB-PADNET-001 clears them while still reporting every other open pad.
 - An LED with no series resistor now gets the resistor it needs: the report suggests the smallest
   E12 value that keeps the current at or under the target (`led_target_ma`, default 10 mA) from the
   estimated drive voltage, or says when no resistor value can light the LED from that rail.

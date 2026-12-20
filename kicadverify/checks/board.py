@@ -394,9 +394,12 @@ def run(board, label, proj, pcb=None, nl=None):
                   if p["type"] in ("smd", "thru_hole") and p["number"]
                   and "mountinghole" not in fp["name"].lower()  # a plated mounting hole is not a pin
                   and (fp["ref"] not in sym or p["number"] in sym[fp["ref"]])]
-    nonet = [(r, p["number"]) for r, p in electrical if not p["net"]]
+    declared_nc = {x.strip().upper() for x in ((params.get("pcb") or {}).get("nc_pads") or [])}
+    nonet = [(r, p["number"]) for r, p in electrical if not p["net"]
+             and f"{r}.{p['number']}".upper() not in declared_nc]
     res.append(Result("PCB-PADNET-001", WARN if nonet else PASS,
-                      f"{label}: {count(len(nonet), 'pad')} without a net (fine only if the pin is NC)",
+                      f"{label}: {count(len(nonet), 'pad')} without a net (fine only if the pin is NC; "
+                      "declare known NC pads in params.pcb.nc_pads to clear them)",
                       violations=[{"key": vkey("padnet", r, n), "text": f"{r}.{n}"} for r, n in nonet],
                       coverage=coverage("electrical pads", len(electrical))))
 
