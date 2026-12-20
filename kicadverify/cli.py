@@ -325,6 +325,17 @@ def build_parser():
     p.add_argument("--path", default=".")
     p = sub.add_parser("checks", help="list the verifiers with what they cover and do not cover")
     p.add_argument("--markdown", action="store_true", help="print the table as Markdown (docs/COVERAGE.md)")
+    p = sub.add_parser("bench", help="run the labelled bench: boards with hand-verified verdicts, "
+                                     "scored for recall and noise leakage")
+    p.add_argument("manifest", help="bench manifest YAML")
+    p.add_argument("--mode", choices=["fast", "full"], default="full",
+                   help="verification mode per board (default full)")
+    p.add_argument("--init", action="store_true", help="run init on boards that are not initialised yet")
+    p.add_argument("--only", help="comma-separated board names to run (default: all)")
+    p.add_argument("--fresh", action="store_true", help="re-run every board even when its findings are cached")
+    p.add_argument("--out", default="bench-out",
+                   help="directory for reports and the findings cache (default bench-out)")
+    p.add_argument("--json", action="store_true", help="print the JSON summary")
     p = sub.add_parser("profiles", help="list the built-in fab capability profiles, or make one from a fab's "
                                         "KiCad rules (--from)")
     p.add_argument("--from", dest="from_file", metavar="FILE",
@@ -407,6 +418,25 @@ def main(argv=None):
             return EXIT_NO_PROJECT
         print(usage.summary(troot))
         return 0
+
+    if a.cmd == "bench":
+        from . import bench
+        try:
+            s = bench.run(a.manifest, mode=a.mode, init_missing=a.init,
+                          only=set(a.only.split(",")) if a.only else None,
+                          cache_dir=Path(a.out) / "findings", fresh=a.fresh)
+        except bench.BoardError as e:
+            print(str(e), file=sys.stderr)
+            return EXIT_CONFIG
+        md = bench.write_report(a.out, s)
+        if a.json:
+            print(json.dumps({"recall": s["recall"], "leak": s["leak"], "extras": s["extras"],
+                              "failed": s["failed"]}, ensure_ascii=False))
+        else:
+            print(f"recall {s['recall'][0]}/{s['recall'][1]}, noise leaking {s['leak'][0]}/{s['leak'][1]}, "
+                  f"unlabelled {s['extras']}, failed boards: {', '.join(s['failed']) or 'none'}")
+        print(f"reports: {md}")
+        return 0 if not s["failed"] else 1
 
     chosen = None
     start = Path(a.path)
