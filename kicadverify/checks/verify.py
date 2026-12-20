@@ -7,11 +7,15 @@
 - gate: findings a second source (the engine) also reports carry a confirmation tag. The registry
   below documents what the engine has an opinion on; an absence is never a contradiction, because
   the engine's rules measure different things.
+- DISAGREE: claims the engine can affirmatively contradict. The DRC enumerates every unrouted
+  connection, so a net it does not list is routed; a finding whose claims are all ruled out is
+  demoted. No engine evidence still means nothing.
 """
 import json
 import re
 from pathlib import Path
 
+from ..report import FAIL, WARN
 from .. import sexp
 
 
@@ -77,6 +81,25 @@ GATE = {"PCB-SILK-001": {"kind": "drc", "types": ("silk_over_copper", "silk_over
                          "tag": "confirmed by kicad-cli DRC"}}
 
 
+# Claims the engine can affirmatively contradict. The engine's DRC enumerates every unrouted
+# connection, so a net absent from that enumeration is affirmatively routed, not merely
+# unconfirmed: the claim gets a contradiction tag, and a finding whose every claim is ruled out is
+# demoted. No engine evidence still means nothing and never demotes.
+DISAGREE = {"KH-RT-001": {"kind": "drc", "pattern": r"Unrouted net (\S+)",
+                          "tag": "kicad-cli DRC: net routed, contradicts"}}
+
+
+def _engine_unconnected_nets(drc):
+    """Net names the engine reports as having unrouted connections, from the bracketed net tokens
+    in its own descriptions ("Track [row2] on F.Cu")."""
+    out = set()
+    for v in drc.get("unconnected_items", []):
+        texts = [v.get("description", "")] + [i.get("description", "") for i in v.get("items", [])]
+        for t in texts:
+            out.update(re.findall(r"\[([^\]]+)\]", t))
+    return out
+
+
 def gate(results, label, params, evidence_dir=None):
     """Second-source pass over finished results: findings the engine also reports are tagged, so the
     report shows where the two independent readers agree. Evidence is the engine's own JSON kept
@@ -97,6 +120,24 @@ def gate(results, label, params, evidence_dir=None):
             m = re.match(r"([^:\s]+):", v["text"])
             if m and re.search(rf"\b{re.escape(m.group(1))}\b", engine) and "[confirmed" not in v["text"]:
                 v["text"] += f" [{spec['tag']}]"
+    for r in results:
+        spec = DISAGREE.get(r.check_id)
+        if not spec or not src.get(spec["kind"]) or not r.detail.startswith(f"{label}:"):
+            continue
+        unconn = src[spec["kind"]].get("unconnected_items")
+        if unconn is None:
+            continue
+        routed = _engine_unconnected_nets(src[spec["kind"]])
+        tagged = 0
+        for v in r.violations:
+            m = re.search(spec["pattern"], v["text"])
+            if m and m.group(1) not in routed and "[contradicts" not in v["text"]:
+                v["text"] += f" [{spec['tag']}]"
+                tagged += 1
+        if tagged and tagged == len(r.violations) and r.status == FAIL:
+            r.status = WARN
+            r.detail += ("; every claim contradicted by kicad-cli DRC "
+                         f"({len(routed)} net(s) with unrouted connections elsewhere)")
     return results
 
 

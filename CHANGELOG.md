@@ -7,6 +7,16 @@
   the engine JSON the full run already keeps next to the report; `verify.second_source: off`
   disables it.
 
+- Disagreement pass: the engine's DRC enumerates every unrouted connection, so a net it does not
+  list is affirmatively routed, not merely unconfirmed. A claim it rules out is tagged
+  `[kicad-cli DRC: net routed, contradicts]`, and a finding whose every claim is ruled out
+  (kicad-happy RT-001 on PocketMage's keyboard board, for example) is demoted to a warning. No
+  engine evidence still means nothing; the same `verify.second_source` switch governs both passes.
+
+- On engines older than KiCad 10 the DRC call printed usage instead of a report (the
+  `--severity-all` flag set is KiCad 10-only), which silently disabled the second-source oracle;
+  the call now retries with the flags every version accepts.
+
 - Committed copper pours count as routing copper. `board.load()` captures filled polygons on copper
   layers that carry a net, `board.net_copper()` returns every source of copper for one net (track
   length per layer, via count, pour layers), and `power_width` reports a power net routed only by a
