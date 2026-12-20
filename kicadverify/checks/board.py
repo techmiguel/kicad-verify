@@ -9,6 +9,7 @@ from .. import sexp
 from ..config import DATA
 from ..report import FAIL, NOT_VERIFIABLE, PASS, WARN, Result, count, coverage, not_verifiable
 from ..waivers import vkey
+from . import refill as refill_src
 
 POWER_RE = re.compile(r"(^|/)(\+|V)(\d|CC|DD|BUS|IN|BAT|SYS)|GND|VBAT|VMOT|VSYS", re.I)
 # a word after the rail name that makes it a control or status signal of that rail: VBUS_EN, VIN_SENSE
@@ -705,13 +706,82 @@ def drill_vs_pads(board, label):
                   coverage=coverage("drilled holes", total, gaps))
 
 
-def zone_planes(board, label):
+def _copper_maps(bd):
+    """Copper per net of a board dict: pads by net, track segments by net, via points by net."""
+    pads, track_segs, via_pts = {}, {}, {}
+    for fp in bd["footprints"]:
+        for p in fp["pads"]:
+            if p["net"]:
+                pads.setdefault(p["net"], []).append(p)
+    for t in bd["tracks"]:
+        if t["net"]:
+            track_segs.setdefault(t["net"], []).append((t["start"], t["end"]))
+    for v in bd["vias"]:
+        if v["net"] and v["pos"]:
+            via_pts.setdefault(v["net"], []).append(tuple(v["pos"]))
+    return pads, track_segs, via_pts
+
+
+def _touches_net(net, pts, pads, track_segs, via_pts):
+    """Copper of `net` reaching the fill polygon: a thermal-relief pad connects through its
+    spokes (the pad centre sits in the clearance hole), so pads are judged on their copper
+    outline and tracks on their whole run, not just their ends."""
+    fx, fy = [p[0] for p in pts], [p[1] for p in pts]
+    lo_x, hi_x, lo_y, hi_y = min(fx), max(fx), min(fy), max(fy)
+    for p in pads.get(net, []):
+        r = max((p.get("size") or (0, 0))[0], (p.get("size") or (0, 0))[1]) / 2 + 1.0
+        if p["x"] < lo_x - r or p["x"] > hi_x + r or p["y"] < lo_y - r or p["y"] > hi_y + r:
+            continue
+        poly = _pad_poly(p)
+        if poly is None:
+            if _pt_in_poly((p["x"], p["y"]), pts):
+                return True
+        elif _polys_touch(poly, pts):
+            return True
+    for s in track_segs.get(net, []):
+        (x1, y1), (x2, y2) = s
+        if max(x1, x2) < lo_x or min(x1, x2) > hi_x or max(y1, y2) < lo_y or min(y1, y2) > hi_y:
+            continue
+        n = max(2, int(math.hypot(x2 - x1, y2 - y1) / 0.3) + 2)
+        if any(_pt_in_poly((x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n), pts)
+               for i in range(n + 1)):
+            return True
+    return any(_pt_in_poly(v, pts) for v in via_pts.get(net, []))
+
+
+def _islands_of(bd):
+    """(net, layer, first point) of every fill island on a board dict, the same rule zone_planes
+    applies, used to judge the original run's islands against a refilled copy."""
+    pads, track_segs, via_pts = _copper_maps(bd)
+    out = []
+    for f in bd.get("zone_fills") or []:
+        pts = f.get("pts") or []
+        if pts and not _touches_net(f["net"], pts, pads, track_segs, via_pts):
+            out.append((f["net"], f["layer"], (pts[0][0], pts[0][1])))
+    return out
+
+
+def _kept_island(island, theirs, tol=5.0):
+    """True when the refilled copy still has this island: same net and layer, first point within
+    `tol` mm. The matched one is consumed, so two nearby islands do not claim the same partner."""
+    for i, (net, layer, first) in enumerate(theirs):
+        if (net == island["net"] and layer == island["layer"]
+                and math.hypot(first[0] - island["first"][0], first[1] - island["first"][1]) <= tol):
+            theirs.pop(i)
+            return True
+    return False
+
+
+def zone_planes(board, label, refilled=None):
     """PCB-ZONE-001: the plane story as drawn: every copper zone carries a net and copper on each
     layer it claims, and no fill floats: a fill whose net touches no pad, track or via is a copper
-    island that a DRC refill would delete from the exported Gerbers. A thermal-relief pad connects
-    through its spokes, so pads are judged on their copper outline, not their centre."""
+    island. A thermal-relief pad connects through its spokes, so pads are judged on their copper
+    outline, not their centre. When `refilled` holds the board after a refill by KiCad's own
+    filler, it is the authority on the islands: one the refill keeps is what the board's
+    island-removal policy allows (a note, not a defect); one the refill clears was stale
+    committed fill. Without a refill the findings stand as drawn."""
     zones, fills = board.get("zones") or [], board.get("zone_fills") or []
-    issues, keys, total, gaps = [], [], 0, []
+    issues, keys, total, gaps, islands = [], [], 0, [], []
     for z in zones:
         if z.get("keepout"):
             continue
@@ -730,59 +800,47 @@ def zone_planes(board, label):
             if not any(f["net"] == net and f["layer"] == lay for f in fills):
                 issues.append(f"zone for {net} on {lay} has no copper fill (refill the zones)")
                 keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
-    pads, track_segs, via_pts = {}, {}, {}
-    for fp in board["footprints"]:
-        for p in fp["pads"]:
-            if p["net"]:
-                pads.setdefault(p["net"], []).append(p)
-    for t in board["tracks"]:
-        if t["net"]:
-            track_segs.setdefault(t["net"], []).append((t["start"], t["end"]))
-    for v in board["vias"]:
-        if v["net"] and v["pos"]:
-            via_pts.setdefault(v["net"], []).append(tuple(v["pos"]))
-
-    def touches_net(pts, net):
-        """Copper of `net` reaching the fill polygon: a thermal-relief pad connects through its
-        spokes (the pad centre sits in the clearance hole), so pads are judged on their copper
-        outline and tracks on their whole run, not just their ends."""
-        fx, fy = [p[0] for p in pts], [p[1] for p in pts]
-        lo_x, hi_x, lo_y, hi_y = min(fx), max(fx), min(fy), max(fy)
-        for p in pads.get(net, []):
-            r = max((p.get("size") or (0, 0))[0], (p.get("size") or (0, 0))[1]) / 2 + 1.0
-            if p["x"] < lo_x - r or p["x"] > hi_x + r or p["y"] < lo_y - r or p["y"] > hi_y + r:
-                continue
-            poly = _pad_poly(p)
-            if poly is None:
-                if _pt_in_poly((p["x"], p["y"]), pts):
-                    return True
-            elif _polys_touch(poly, pts):
-                return True
-        for s in track_segs.get(net, []):
-            (x1, y1), (x2, y2) = s
-            if max(x1, x2) < lo_x or min(x1, x2) > hi_x or max(y1, y2) < lo_y or min(y1, y2) > hi_y:
-                continue
-            n = max(2, int(math.hypot(x2 - x1, y2 - y1) / 0.3) + 2)
-            if any(_pt_in_poly((x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n), pts)
-                   for i in range(n + 1)):
-                return True
-        return any(_pt_in_poly(v, pts) for v in via_pts.get(net, []))
+    pads, track_segs, via_pts = _copper_maps(board)
 
     for f in fills:
         pts = f.get("pts") or []
         if not pts:
             continue
         total += 1
-        if not touches_net(pts, f["net"]):
-            issues.append(f"zone fill for {f['net']} on {f['layer']} near "
-                          f"({pts[0][0]:.2f}, {pts[0][1]:.2f}) touches no pad, track or via of its net "
-                          "- unconnected island")
-            keys.append(f"island@{(f['net'] or '?')[:14]}@{f['layer']}@{pts[0][0]:.1f},{pts[0][1]:.1f}")
-    return Result("PCB-ZONE-001", FAIL if issues else PASS,
-                  f"{label}: {count(len(issues), 'zone problem')} (net assigned and filled on every layer "
-                  "it claims, no unconnected fill island)",
-                  violations=[{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)],
-                  coverage=coverage("copper zones and fills", total, gaps))
+        if not _touches_net(f["net"], pts, pads, track_segs, via_pts):
+            islands.append({"net": f["net"], "layer": f["layer"], "first": (pts[0][0], pts[0][1]),
+                            "text": f"zone fill for {f['net']} on {f['layer']} near "
+                                    f"({pts[0][0]:.2f}, {pts[0][1]:.2f}) touches no pad, track or "
+                                    "via of its net - unconnected island",
+                            "key": f"island@{(f['net'] or '?')[:14]}@{f['layer']}"
+                                   f"@{pts[0][0]:.1f},{pts[0][1]:.1f}"})
+    kept, stale, drawn = [], 0, list(islands)
+    if refilled is not None and islands:
+        theirs = _islands_of(refilled)
+        for isl in islands:
+            if _kept_island(isl, theirs):
+                kept.append(isl)
+            else:
+                stale += 1
+        drawn = []
+    detail = (f"{label}: {count(len(issues), 'zone problem')} (net assigned and filled on every layer "
+              "it claims, no unconnected fill island)")
+    if kept or stale:
+        parts = []
+        if kept:
+            parts.append(f"{count(len(kept), 'fill island')} the engine's own refill keeps "
+                         "(island removal allows them)")
+        if stale:
+            parts.append(f"{count(stale, 'stale fill finding')} a refill clears")
+        detail += "; " + ", ".join(parts)
+    violations = [{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)]
+    violations += [{"key": vkey("zone", isl["key"]), "text": isl["text"]} for isl in drawn]
+    violations += [{"key": vkey("zone", isl["key"]),
+                    "text": isl["text"] + " [KiCad refill keeps it: island removal allows it]"}
+                   for isl in kept]
+    return Result("PCB-ZONE-001",
+                  FAIL if issues or drawn else (WARN if kept else PASS), detail,
+                  violations=violations, coverage=coverage("copper zones and fills", total, gaps))
 
 
 
@@ -790,7 +848,7 @@ def _norm(n):
     return (n or "").lstrip("/").upper()
 
 
-def run(board, label, proj, pcb=None, nl=None):
+def run(board, label, proj, pcb=None, nl=None, refill=False):
     root, params, pins = proj["root"], proj["params"], proj["pins"]
     res = []
 
@@ -932,7 +990,8 @@ def run(board, label, proj, pcb=None, nl=None):
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
     res.append(usb_skew(board, label, params))
     res.append(drill_vs_pads(board, label))
-    res.append(zone_planes(board, label))
+    rf = refill_src.load_refilled(Path(pcb)) if refill and pcb else None
+    res.append(zone_planes(board, label, rf))
     for r in res:
         r.evidence = [pcb or label] + list(r.evidence)
     return res
