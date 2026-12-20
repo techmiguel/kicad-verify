@@ -2,6 +2,10 @@
 
 ## Unreleased
 **Fixed**
+- The CPL check no longer flags a part whose placement file carries the footprint origin while
+  the pad centre sits elsewhere (a USB-C mid-mount at the board edge, a module with asymmetric
+  pads): the placement invariant is the origin, so a line matching either reference passes, and
+  a real mismatch now reports both distances.
 - A bidirectional TVS (part number ending in digits + CA, e.g. SMBJ5.0CA, P6KE6.8CA) no longer
   reports a reversed clamp: a bidirectional part has no polarity to get wrong, so CIR-POL-001
   skips it instead of flagging the anode-on-rail orientation every board actually wants.
