@@ -833,3 +833,16 @@ def test_zone_net_fill_and_islands():
         zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
         fills=[gnd_fill]), "t")
     assert spoke.status == PASS   # thermal relief: centre outside the fill, its copper reaches it
+
+
+def test_yaml_int_pin_keys_stringified(tmp_path):
+    from kicadverify import config, provenance
+    d = tmp_path / "proj"
+    (d / config.DIRNAME).mkdir(parents=True)
+    (d / config.DIRNAME / "pins.yaml").write_text(
+        "K1:\n  A1: '~/?COIL_N'\n  A2: '+5V'\n  13: '~/?L_IN'\n  14: '~/?L_OUT'\n")
+    proj = config.load_project(d)
+    pins = proj["pins"]["K1"]
+    assert pins["13"] == "~/?L_IN" and pins["A1"] == "~/?COIL_N"
+    assert all(isinstance(k, str) for k in pins)
+    provenance.policy(proj)   # the policy digest must not crash on mixed key types
