@@ -1,0 +1,114 @@
+schema: kicad-verify/bench@1
+# Boards with hand-verified verdicts, measured against the board files (December 2026).
+# The defects are the findings confirmed by hand during the December review hunt; the noise
+# labels are findings a human cleared and the tool must not FAIL on; ignore_checks lists
+# environment-dependent checks the bench machine cannot run (KiCad 9 CLI has no DRC export).
+# Clone the `source` repos anywhere and point `root:` at the folder that holds them.
+root: /tmp/pool2
+
+boards:
+  - name: smartrele-v31
+    path: /tmp/smartrele-v31
+    role: negative_control
+    source: https://github.com/techmiguel/smartRele
+    verdict_source: bank-tested and commissioned at 100% (board owner); hand-checked 2026-12
+    ignore_checks: [PCB-NETLIST, PCB-DRC-001]
+    tolerated: 0
+    expect:
+      defects:
+        - check: PCB-SILK-001
+          match: covers U2.8
+
+  - name: einkpda-keyboard-v36
+    path: PocketMage_PDA
+    board: Resources/PCB/V3.6/einkPDA_keyboard/einkPDA_keyboard.kicad_pro
+    source: https://github.com/TalismanDesign/PocketMage_PDA
+    verdict_source: hand-checked 2026-12; the kept fill islands are intentional pours
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      noise:
+        - check: PCB-ZONE-001
+
+  - name: 4wd-camera-robot
+    path: 4wd_camera_robot_neo
+    board: kicad/4wd_camera_robot_neo.kicad_pro
+    source: https://github.com/abourdim/4wd_camera_robot_neo
+    verdict_source: USB pair lengths hand-measured from the file, 2026-12
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      defects:
+        - check: PCB-USB-001
+          match: "26.04"
+
+  - name: ohmyomi
+    path: OhMyOmi
+    board: pcb/omi.kicad_pro
+    source: https://github.com/acidvegas/OhMyOmi
+    verdict_source: USB pair lengths hand-measured from the file, 2026-12
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      defects:
+        - check: PCB-USB-001
+          match: "4.11"
+
+  - name: mp3-v3
+    path: Pseudo-Vinyl-MP3-Player
+    board: MP3PlayerPCB_v3/MP3PlayerPCB_v3.kicad_pro
+    source: https://github.com/PotatoPeaSea/Pseudo-Vinyl-MP3-Player
+    verdict_source: USB pair lengths hand-measured from the file, 2026-12
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      defects:
+        - check: PCB-USB-001
+          match: "1.85"
+
+  - name: kut-1
+    path: kut-1
+    board: hw/watch1/kut1/prototype/watch1.kicad_pro
+    source: https://github.com/jemkox/kut-1
+    verdict_source: USB stub hand-measured from the file, 2026-12
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      defects:
+        - check: PCB-USB-001
+          match: not routed
+
+  - name: stack-chan
+    path: stack-chan
+    board: schematics/m5-pantilt/m5-pantilt.kicad_pro
+    source: https://github.com/stack-chan/stack-chan
+    verdict_source: via coordinates vs keep-out circles hand-measured, 2026-12
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      defects:
+        - check: PCB-KEEPOUT-001
+          match: via
+
+  - name: openevse-6layer
+    path: OpenEVSE_PLUS
+    board: OpenEVSE_PLUS_v6.5.1_6Layer/v6_6layer.kicad_pro
+    source: https://github.com/OpenEVSE/OpenEVSE_PLUS
+    verdict_source: schematic vs PCB compared by hand, 2026-12 (C9 in sch, absent from pcb)
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      defects:
+        - check: PCB-PARITY-001
+          match: "on PCB vs"
+
+  - name: eurorack-pmod-r35
+    path: eurorack-pmod
+    board: hardware/eurorack-pmod-r3.5/eurorack-pmod-pcb.kicad_pro
+    source: https://github.com/apfaudio/eurorack-pmod
+    verdict_source: the schematic's +3V0_AREF sheet pin is an ERC hygiene false alarm, hand-checked 2026-12
+    ignore_checks: [PCB-DRC-001]
+    expect:
+      noise:
+        - check: PCB-HYGIENE-001
+          match: hier_label
+
+  - name: sergei
+    path: sergei
+    board: pcb/v0/ld5.kicad_pro
+    source: https://github.com/machdyne/sergei
+    verdict_source: no defect found (the December candidate was refuted by hand); its other findings are unreviewed
+    ignore_checks: [PCB-DRC-001]
