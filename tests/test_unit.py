@@ -769,3 +769,36 @@ def test_crystal_short_and_four_pad_and_escapes():
     assert _status(res, "CIR-XTAL-001") == PASS
 
 
+
+def _mini_board(fp_pads=None, vias=None, zones=None, fills=None, tracks=None):
+    """A board dict for the drill and zone checks, built by hand."""
+    return {
+        "footprints": [{"ref": "MH1", "name": "MountingHole:MountingHole_3.2mm_M3",
+                        "pads": fp_pads or []}],
+        "vias": vias or [], "zones": zones or [], "zone_fills": fills or [],
+        "tracks": tracks or [], "copper_layers": ["F.Cu", "B.Cu"],
+    }
+
+
+def test_drill_fills_pad_is_flagged():
+    from kicadverify.checks import board
+    pads = [{"number": "1", "type": "thru_hole", "drill": 1.0, "drill2": None, "size": (1.0, 1.0),
+             "net": "GND", "x": 0, "y": 0},
+            {"number": "2", "type": "thru_hole", "drill": 0.8, "drill2": None, "size": (1.4, 1.4),
+             "net": "GND", "x": 2, "y": 0},
+            {"number": "3", "type": "np_thru_hole", "drill": 3.2, "drill2": None, "size": (3.2, 3.2),
+             "net": "", "x": 5, "y": 0},
+            {"number": "4", "type": "thru_hole", "drill": 2.2, "drill2": 1.0, "size": (2.6, 1.4),
+             "net": "/BUS", "x": 8, "y": 0}]
+    r = board.drill_vs_pads(_mini_board(fp_pads=pads, vias=[
+        {"net": "GND", "pos": (3.0, 3.0), "drill": 0.4, "size": 0.4},      # fills its annulus
+        {"net": "GND", "pos": (4.0, 3.0), "drill": 0.3, "size": 0.6}]), "t")
+    assert r.status == FAIL
+    texts = " | ".join(v["text"] for v in r.violations)
+    assert "MH1.1" in texts and "via" in texts and "MH1.2" not in texts and "MH1.3" not in texts
+    assert r.coverage["total"] == 6 and not r.coverage["unchecked"]
+    ok = board.drill_vs_pads(_mini_board(fp_pads=pads[1:], vias=[
+        {"net": "GND", "pos": (4.0, 3.0), "drill": 0.3, "size": 0.6}]), "t")
+    assert ok.status == PASS
+
+

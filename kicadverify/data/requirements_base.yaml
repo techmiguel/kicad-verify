@@ -107,6 +107,10 @@ requirements:
     text: "Each USB data pair is routed as a matched set: routed length within params.pcb.usb_skew_mm, the same layer changes and the same layers"
     acceptance: no_findings
     source: {kind: lesson_learned, ref: "USB D+ and D- routed with different lengths or unmatched layer changes fail enumeration or fail at speed"}
+  - id: PCB-DRILL-001
+    text: "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "A drill the size of its pad etches the annulus away: no copper ring left for plating, the fab rejects the board"}
   # --- deterministic: circuit
   - id: CIR-POL-001
     text: "LEDs, diodes, clamps and polarized capacitors are not reversed"

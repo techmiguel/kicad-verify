@@ -22,6 +22,12 @@
   (built-in caps) are skipped; a crystal wired without ground-referenced load caps by design
   is declared in `xtal_no_caps`.
 
+- PCB-DRILL-001 compares every drilled hole with its pad: a round drill at or wider than
+  the pad's narrowest side, a slot wider or longer than its pad, or a via whose drill fills
+  its annulus leaves no annular ring and the fab rejects the board (or etches the pad away).
+  Mounting-hole pads are skipped; drill position is not modelled (KiCad centres the hole),
+  annulus width below the fab minimum stays FAB-RULES-001/DRC territory.
+
 **Changed**
 - PCB-FOOT-001 now ships the standard KiCad library prefixes as pre-approved defaults
   (`kicadverify/data/approved_footprints_default.txt`): a design without a project list only gets

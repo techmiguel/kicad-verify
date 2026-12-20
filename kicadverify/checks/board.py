@@ -600,6 +600,49 @@ def usb_skew(board, label, params):
                   violations=bad + warn, coverage=coverage("USB data pairs", n_all))
 
 
+def drill_vs_pads(board, label):
+    """PCB-DRILL-001: every drilled hole must leave copper to carry current on: a round drill wider
+    than its pad's narrowest side, a slot wider than its pad, or a via whose drill fills its annulus
+    has no annular ring left and the fab either rejects the board or etches the pad away."""
+    bad, keys, total, gaps = [], [], 0, []
+    for fp in board["footprints"]:
+        for p in fp["pads"]:
+            d, d2 = p["drill"], p["drill2"]
+            if not d:
+                continue
+            total += 1
+            w, h = p["size"] or (0.0, 0.0)
+            if p["type"] == "np_thru_hole":
+                continue
+            if not w or not h:
+                gaps.append({"key": vkey("drillgap", fp["ref"], p["number"]),
+                             "text": f"{fp['ref']}.{p['number']}: pad size not readable, drill not compared"})
+                continue
+            if d2:
+                if d2 > min(w, h) + 1e-9 or d > max(w, h) + 1e-9:
+                    bad.append(f"{fp['ref']}.{p['number']} ({fp['name']}): slot {d} x {d2} mm fills the "
+                               f"{w} x {h} mm pad, no annular ring left")
+                    keys.append(f"{fp['ref']}.{p['number']}")
+            elif d >= min(w, h):
+                bad.append(f"{fp['ref']}.{p['number']} ({fp['name']}): drill Ø{d} mm fills the "
+                           f"{w:g} x {h:g} mm pad, no annular ring left")
+                keys.append(f"{fp['ref']}.{p['number']}")
+    for v in board["vias"]:
+        d, sz = v["drill"], v["size"]
+        if not d or not sz:
+            continue
+        total += 1
+        if d >= sz:
+            bad.append(f"via {v['net'] or '?'} at ({v['pos'][0]:.2f}, {v['pos'][1]:.2f}): drill Ø{d} mm "
+                       f"fills the Ø{sz} mm annulus")
+            keys.append(f"via@{v['pos'][0]:.2f},{v['pos'][1]:.2f}")
+    return Result("PCB-DRILL-001", FAIL if bad else PASS,
+                  f"{label}: {count(len(bad), 'hole')} with no annular ring left (drill fills its pad; "
+                  "the fab either rejects it or etches the copper away)",
+                  violations=[{"key": vkey("drill2", k), "text": x} for x, k in zip(bad, keys, strict=False)],
+                  coverage=coverage("drilled holes", total, gaps))
+
+
 def _norm(n):
     return (n or "").lstrip("/").upper()
 
@@ -745,6 +788,7 @@ def run(board, label, proj, pcb=None, nl=None):
                       "params.pcb.silk_pads_ok)",
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
     res.append(usb_skew(board, label, params))
+    res.append(drill_vs_pads(board, label))
     for r in res:
         r.evidence = [pcb or label] + list(r.evidence)
     return res
