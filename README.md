@@ -52,9 +52,7 @@ Requirements: 41 applicable  VERIFIED 26  FAILED 5  NOT_VERIFIABLE 0  NOT_RUN 10
 Gate fab: BLOCKED by 4
 ```
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/techmiguel/kicad-verify/main/docs/media/verify.gif" alt="kicadverify verify catching two real CPL placement errors (J1, U1) on LoadPilot" width="856">
-</p>
+![kicadverify verifying the LoadPilot board end to end: install, full verify with findings, markdown and junit reports, an agent-facing usage guide and suggested next steps](docs/media/demo.mp4)
 
 The first run on a new project is expected to block on NOT_VERIFIABLE requirements: they name the input they need, such as the target fab profile, the critical pins from the datasheets, the mounting holes or the approved footprints. Provide it, or exclude the requirement with a reason. [`tests/reference/rele`](tests/reference/rele) is a complete configuration for a real board.
 
