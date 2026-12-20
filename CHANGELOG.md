@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-20
 **New**
 - The PR bot: `kicadverify pr-comment` (wired by `init --ci github-pr`) verifies the boards a pull
   request actually changes and posts the findings - the gate verdict, the blockers and what it could
