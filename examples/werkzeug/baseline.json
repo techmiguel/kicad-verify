@@ -756,11 +756,11 @@
    "violations": [
     {
      "key": "3921f20b62",
-     "text": "D1: 0.1 mA through R7 (10K) from 3.3 V, Vf\u22482.0 V < 0.3 mA (too dim or not lit)"
+     "text": "D1: 0.1 mA through R7 (10K) from 3.3 V, Vf≈2.0 V < 0.3 mA (too dim or not lit)"
     },
     {
      "key": "fe3b6d8f8c",
-     "text": "D2: 0.1 mA through R7 (10K) from 3.3 V, Vf\u22482.0 V < 0.3 mA (too dim or not lit)"
+     "text": "D2: 0.1 mA through R7 (10K) from 3.3 V, Vf≈2.0 V < 0.3 mA (too dim or not lit)"
     }
    ]
   },
@@ -860,7 +860,7 @@
    "violations": [
     {
      "key": "schematic:DS-001:9820bbea68d9",
-     "text": "No datasheets directory found and no BOM parts have MPNs. Review is a consistency check only \u2014 manufacturer specs cannot be verified. (deterministic)"
+     "text": "No datasheets directory found and no BOM parts have MPNs. Review is a consistency check only — manufacturer specs cannot be verified. (deterministic)"
     }
    ]
   },
@@ -872,7 +872,7 @@
    "violations": [
     {
      "key": "pcb:FD-001:53f3bfc4940e",
-     "text": "No fiducials on F.Cu (44 SMD components) (finest pad dim 0.20mm \u2014 BGA/fine-pitch QFN present) (deterministic)"
+     "text": "No fiducials on F.Cu (44 SMD components) (finest pad dim 0.20mm — BGA/fine-pitch QFN present) (deterministic)"
     }
    ]
   },
@@ -1881,29 +1881,23 @@
      {
       "artifacts": [],
       "check": "PCB-PARITY-001",
-      "detail": "werkzeug: 1 schematic/PCB difference",
-      "outcome": "FAILED",
-      "status": "FAIL"
+      "detail": "werkzeug: 0 schematic/PCB differences",
+      "outcome": "VERIFIED",
+      "status": "PASS"
      }
     ],
-    "findings": [
-     {
-      "check": "PCB-PARITY-001",
-      "key": "d6a2b1d9b6",
-      "text": "G***: on the PCB, not in the schematic"
-     }
-    ],
+    "findings": [],
     "gate": "dev",
     "id": "PCB-PARITY-001",
     "limits": "Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored",
     "method": "auto",
-    "reason": "werkzeug: 1 schematic/PCB difference",
-    "severity": "error",
+    "reason": "werkzeug: 0 schematic/PCB differences",
+    "severity": null,
     "source": {
      "kind": "best_practice",
      "ref": "Board built from the reviewed schematic (KiCad 'Update PCB from Schematic' parity)"
     },
-    "status": "FAILED",
+    "status": "VERIFIED",
     "text": "Schematic and PCB have the same parts, values, footprints and net per pin",
     "verified_by": [
      "PCB-PARITY-001"
