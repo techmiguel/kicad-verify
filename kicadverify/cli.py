@@ -27,6 +27,8 @@ PROJECT_COMMANDS = (
     ("interface", "export the board STEP and interface JSON for mechanical checks"),
     ("datasheets", "download the datasheets linked from the schematic"),
     ("tokens", "token usage of the AI sessions driving this project: initial estimate vs running consumption"),
+    ("agent-review", "verify, then an agent pass that classifies every finding with citations "
+                     "from the design and the datasheets"),
 )
 
 
@@ -282,6 +284,11 @@ def build_parser():
                                 "fabricate; release: everything VERIFIED)")
         if name in ("review", "release"):
             p.add_argument("--model", help="reviewer model (default: project reviewer_model)")
+        if name == "agent-review":
+            p.add_argument("--model", help="reviewer model (default: project reviewer_model)")
+            p.add_argument("--fix", action="store_true",
+                           help="apply validated real_defect fixes to a copy of the project and "
+                                "re-run the full verifier on it as the gate")
         if name in ("verify", "review", "release", "attest"):
             p.add_argument("--attest", action="store_true", default=name in ("release", "attest"),
                            help="write an in-toto attestation of this verification to verification/pcb/attestations/")
@@ -485,6 +492,9 @@ def main(argv=None):
         print(f"Signed {a.id} ({'FAIL' if a.fail else 'pass'}) for design {config.design_hash(root)[:12]} "
               f"under policy {provenance.policy(proj)['digest'][7:19]}")
         return 0
+    if a.cmd == "agent-review":
+        return _agent_review(root, a)
+
     if a.cmd in ("datasheets", "interface") and len(config.discover(root)) > 1:
         print(_ambiguous(root), file=sys.stderr)
         return EXIT_CONFIG
@@ -558,6 +568,43 @@ def main(argv=None):
               "Run `kicadverify audit` before uploading the files to the fab.")
         return 0
     return 0
+
+
+def _agent_review(root, a):
+    """Deterministic verify, then the agent pass over its findings, with validated citations."""
+    from . import agent
+    root = Path(root)
+    proj = config.load_project(root)
+    model = a.model or proj["project"].get("reviewer_model") or \
+        (proj["params"].get("review") or {}).get("model", "opus")
+    timeout = int((proj["params"].get("review") or {}).get("timeout_s", 1800))
+    det, designs, kh = checks(root, proj, "full")
+    fnd = agent.findings(det)
+    if not fnd:
+        print("No findings to review: the deterministic pass came back clean.")
+        return EXIT_OK
+    bdir, fnd = agent.build_workspace(root, proj, designs, kh, det)
+    try:
+        raw, meta = agent.run_agent(root, bdir, model, timeout)
+    except Exception as e:
+        print(f"agent review failed: {e}", file=sys.stderr)
+        return EXIT_CONFIG
+    (bdir / "agent_raw.json").write_text(json.dumps(raw, indent=1, ensure_ascii=False), encoding="utf-8")
+    verdicts, notes = agent.validate(raw, fnd, root, bdir)
+    gate, fix_copy = None, None
+    if a.fix:
+        fix_copy, _applied, gate = agent.apply_fixes(root, fnd, verdicts)
+    path = agent.write_report(proj, meta, fnd, verdicts, notes, gate, fix_copy)
+    counts = {}
+    for v in verdicts:
+        counts[v["classification"]] = counts.get(v["classification"], 0) + 1
+    print(f"agent review ({meta.get('model')}, {meta.get('duration_s')} s, ${meta.get('cost_usd')}, "
+          f"{meta.get('num_turns')} turns): " + ", ".join(f"{k} {n}" for k, n in sorted(counts.items())))
+    if gate:
+        print(f"fix gate: {gate['gate']} ({len(gate['applied'])} applied)"
+              + ("" if gate["gate"] == "pass" else f"; new: {gate['new_findings'][:2]}"))
+    print(f"Report: {path}")
+    return EXIT_OK
 
 
 def _attest(root, proj, rep, key=None):
