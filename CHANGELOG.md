@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 — 2026-12-20
+**Fixed**
+- The README demo GIF renders again on PyPI: the image now uses an absolute raw.githubusercontent URL instead of a repository-relative path, which PyPI cannot resolve.
+
 ## 0.7.0 — 2026-12-20
 **New**
 - Token usage accounting for AI-driven verification: the installed hooks record an up-front
