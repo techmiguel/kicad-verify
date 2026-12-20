@@ -494,6 +494,112 @@ def silk_over_pads(board, params):
     return bad, n, gaps
 
 
+# USB data pair nets: the last path component of the name is D+/D-, DP/DM, USB_D_P, USB0_DP... A pair
+# named another way is declared in params.pcb.usb_pairs.
+USB_PAIR_RE = re.compile(r"^(?:.*USB\d*[_\-.]?)?D[_\-.]?(P(?:LUS)?|M(?:INUS)?|N|[+\-])(\d*)$", re.I)
+USB_MINUS = ("m", "minus", "n", "-")
+
+
+def _usb_pair_key(net):
+    """(group key, is_plus) of a USB-shaped data net name, or None. The key keeps everything but the
+    polarity letter, so USB0_DP and USB0_DM group and DP1 pairs with DM1."""
+    last = (net or "").rsplit("/", 1)[-1]
+    m = USB_PAIR_RE.fullmatch(last)
+    if not m:
+        return None
+    return last[:m.start(1)].rstrip("_-.") + "#" + m.group(2), m.group(1).lower() not in USB_MINUS
+
+
+def usb_pairs(board, params):
+    """(declared, found, lone) USB data pairs on the board. `found` pairs the nets matched by name;
+    `declared` comes from params.pcb.usb_pairs ([plus, minus] each, or {plus, minus}) and is checked
+    even when a side is missing from the board; `lone` holds the polarity nets without a partner."""
+    declared = []
+    for item in (params.get("pcb") or {}).get("usb_pairs") or []:
+        if isinstance(item, dict):
+            declared.append((str(item.get("plus") or ""), str(item.get("minus") or "")))
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            declared.append((str(item[0]), str(item[1])))
+    nets = ({t["net"] for t in board["tracks"]} | {v["net"] for v in board["vias"]}
+            | {p["net"] for fp in board["footprints"] for p in fp["pads"]})
+    groups = {}
+    for net in nets:
+        if net:
+            pair = _usb_pair_key(net)
+            if pair:
+                groups.setdefault(pair[0], []).append(net)
+    found, lone = [], []
+    for group in groups.values():
+        sides = sorted((_usb_pair_key(n)[1], n) for n in group)
+        if len(group) == 2 and sides[0][0] != sides[1][0]:
+            found.append((sides[1][1], sides[0][1]))  # (plus, minus)
+        else:
+            lone += [n for _, n in sides]
+    return declared, sorted(found), sorted(lone)
+
+
+def _usb_route(board, net):
+    """(routed length, layers, via count, has tracks) of one net on the copper."""
+    segs = [t for t in board["tracks"] if t["net"] == net and t["start"] and t["end"]]
+    return (sum(math.dist(t["start"], t["end"]) for t in segs),
+            {t["layer"] for t in segs},
+            sum(1 for v in board["vias"] if v["net"] == net and v["pos"]),
+            bool(segs))
+
+
+def usb_skew(board, label, params):
+    """PCB-USB-001. The two lines of a USB data pair reach the receiver as a matched set: the same
+    routed length within the skew budget, the same layer changes (a via on one line only adds skew
+    and a stub) and the same layers. The budget defaults to 1.5 mm, which leaves full-speed and
+    low-speed USB alone and asks a high-speed (480 Mbps) design to set params.pcb.usb_skew_mm to its
+    own budget (0.5 mm or tighter). Pairs are matched by name; a pair named another way is declared
+    in params.pcb.usb_pairs."""
+    pcb = params.get("pcb") or {}
+    tol = float(pcb.get("usb_skew_mm", 1.5))
+    declared, found, lone = usb_pairs(board, params)
+    bad, warn = [], []
+    checked = 0
+    for plus, minus in declared + found:
+        checked += 1
+        lp, ly_p, vp, has_p = _usb_route(board, plus)
+        lm, ly_m, vm, has_m = _usb_route(board, minus)
+        if not has_p or not has_m:
+            missing = " and ".join(n for n, has in ((plus, has_p), (minus, has_m)) if not has)
+            bad.append({"key": vkey("usb", plus, minus, "route"),
+                        "text": f"{plus} and {minus}: {missing} not routed on the board"})
+            continue
+        skew = abs(lp - lm)
+        if skew > tol:
+            bad.append({"key": vkey("usb", plus, minus, "skew"),
+                        "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart (limit {tol:g} mm, "
+                                "params.pcb.usb_skew_mm)"})
+        if vp != vm:
+            warn.append({"key": vkey("usb", plus, minus, "via"),
+                         "text": f"{plus} and {minus}: {count(vp, 'via')} against {count(vm, 'via')} "
+                                 "(an unmatched layer change adds skew and a stub)"})
+        if ly_p != ly_m:
+            warn.append({"key": vkey("usb", plus, minus, "layer"),
+                         "text": f"{plus} and {minus}: routed on {', '.join(sorted(ly_p))} against "
+                                 f"{', '.join(sorted(ly_m))}"})
+    for net in lone:
+        if any(net in pair for pair in declared):
+            continue
+        warn.append({"key": vkey("usb", net, "pair"),
+                     "text": f"{net}: no matching {'D-' if _usb_pair_key(net)[1] else 'D+'} net on the board "
+                             "(the pair's other line is missing or named differently; declare the pair in "
+                             "params.pcb.usb_pairs)"})
+    n_all = checked + len(lone)
+    if not n_all:
+        return Result("PCB-USB-001", PASS,
+                      f"{label}: no USB data pair found (declare one in params.pcb.usb_pairs to check it)",
+                      coverage=coverage("nets on the board",
+                                        len({t["net"] for t in board["tracks"]})))
+    return Result("PCB-USB-001", FAIL if bad else WARN if warn else PASS,
+                  f"{label}: {count(len(bad), 'USB data pair')} out of match over {count(checked, 'USB data pair')} "
+                  f"({count(len(lone), 'line')} without its partner; declare unusual names in params.pcb.usb_pairs)",
+                  violations=bad + warn, coverage=coverage("USB data pairs", n_all))
+
+
 def _norm(n):
     return (n or "").lstrip("/").upper()
 
@@ -638,6 +744,7 @@ def run(board, label, proj, pcb=None, nl=None):
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
                       "params.pcb.silk_pads_ok)",
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
+    res.append(usb_skew(board, label, params))
     for r in res:
         r.evidence = [pcb or label] + list(r.evidence)
     return res

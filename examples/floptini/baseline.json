@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "floptini",
   "mode": "fast",
-  "time": "2026-12-20T02:41:04+00:00",
+  "time": "2026-12-20T03:19:13+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -818,6 +818,21 @@
       }
     },
     {
+      "check": "PCB-USB-001",
+      "status": "PASS",
+      "detail": "floptini: 0 USB data pairs out of match over 1 USB data pair (0 lines without its partner; declare unusual names in params.pcb.usb_pairs)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/floptini/floptini.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "USB data pairs",
+        "total": 1,
+        "checked": 1,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-WIDTH-001",
       "status": "PASS",
       "detail": "floptini: 0 power tracks too narrow for its current or limit",
@@ -1474,6 +1489,46 @@
             "status": "PASS",
             "outcome": "VERIFIED",
             "detail": "floptini: 0 silkscreen items over exposed pads (736 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "artifacts": [
+              {
+                "path": "floptini.kicad_pcb",
+                "sha256": "d4b9690577e27a216f18c97450137ad1238ea5882859b22c000e06f8228f630a"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-USB-001",
+        "text": "Each USB data pair is routed as a matched set: routed length within params.pcb.usb_skew_mm, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "USB D+ and D- routed with different lengths or unmatched layer changes fail enumeration or fail at speed"
+        },
+        "verified_by": [
+          "PCB-USB-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the default budget is sized for full-speed USB, a high-speed design sets its own",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "floptini: 0 USB data pairs out of match over 1 USB data pair (0 lines without its partner; declare unusual names in params.pcb.usb_pairs)",
+        "coverage": {
+          "scope": "USB data pairs",
+          "total": 1,
+          "checked": 1,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-USB-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "floptini: 0 USB data pairs out of match over 1 USB data pair (0 lines without its partner; declare unusual names in params.pcb.usb_pairs)",
             "artifacts": [
               {
                 "path": "floptini.kicad_pcb",
@@ -2607,16 +2662,16 @@
       }
     ],
     "summary": {
-      "total": 40,
+      "total": 41,
       "by_status": {
-        "VERIFIED": 4,
+        "VERIFIED": 5,
         "FAILED": 5,
         "NOT_VERIFIABLE": 15,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 4,
+          "VERIFIED": 5,
           "FAILED": 5,
           "NOT_VERIFIABLE": 15,
           "NOT_RUN": 6
@@ -2634,12 +2689,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 10.0,
-      "with_source": 40,
+      "verified_pct": 12.2,
+      "with_source": 41,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 1112,
-        "checked": 1104
+        "total": 1113,
+        "checked": 1105
       },
       "deviations": 0,
       "excluded": 1
@@ -3048,22 +3103,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:bb00672ae06dc6567b36a32f75dc8269cb941ef2371a454b9f54d9ee014623a1",
+      "digest": "sha256:b6e923feeafe1b07fba48e9d84171f5905679ee1834e6232762d5486e42ca5d2",
       "components": {
-        "requirements": "sha256:65b020cf8fdaa65ac81e6599ee9b976efce2be69dfc2a974df4b3d1170fcf4f1",
+        "requirements": "sha256:d1cd7fe54cf86789b471cbb779ca3206adf943e53afffb13c8b99df040c1787a",
         "params": "sha256:05926a0c06af23ebf509762ee573dd017381548d9c8003fbb96575e0e63cf57c",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:ea2d9972f38f6045ad92f9ec6cc4b36861283d0219fb1785eaf0c0f5f4c7773c",
+        "verifier_registry": "sha256:fd19005f7dcde1e1cb4945ae48c18030a5f37362907e0e90e83fa88ada75b129",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4fcf7b7f29b3950cc31c5e87c25f8eb7af8e8ec73ee4ee5d65dc0deec62be902"
+          "sha256": "a3ed20fbac6f6c0faf216032c6fad0bdd6265fa404dd8257bc99baefea815d39"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3071,7 +3126,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "55d24db6dc14f851344ca6eeac0110cf44000de3fe6356aedb88ea2d8438d236"
+          "sha256": "ece51d543111812fece227498e3fe81b71e80d3740f1fc29473184f6c236eb79"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -3090,7 +3145,7 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 40,
+      "requirements": 41,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
@@ -3098,9 +3153,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.7.1",
-        "code_digest": "sha256:2589219ef9c31f596cd3031b0baf2c8778522d5048e11e27af65e2e92147750e",
+        "code_digest": "sha256:9fd1f91d532ee7b4771214e5c42aef58c29471af4984a2de58866406d9b78a68",
         "git": {
-          "commit": "0b7f78324e0a478c18c5ea0b9b9105886a11995b",
+          "commit": "74d6368b26193a45d51f55005a5bc87ffcf8e79e",
           "dirty": true
         }
       },

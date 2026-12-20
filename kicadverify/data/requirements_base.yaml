@@ -103,6 +103,10 @@ requirements:
     text: "No silkscreen ink over an exposed pad (each deliberate overlap accepted in params.pcb.silk_pads_ok or waived with a reason)"
     acceptance: no_findings
     source: {kind: lesson_learned, ref: "Ink on a pad thins the solder joint; fabs flag silkscreen-over-pad at DFM"}
+  - id: PCB-USB-001
+    text: "Each USB data pair is routed as a matched set: routed length within params.pcb.usb_skew_mm, the same layer changes and the same layers"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "USB D+ and D- routed with different lengths or unmatched layer changes fail enumeration or fail at speed"}
   # --- deterministic: circuit
   - id: CIR-POL-001
     text: "LEDs, diodes, clamps and polarized capacitors are not reversed"
