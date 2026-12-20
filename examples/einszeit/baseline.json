@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "einszeit",
   "mode": "fast",
-  "time": "2026-12-20T03:18:48+00:00",
+  "time": "2026-12-20T03:52:55+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -611,6 +611,50 @@
       }
     },
     {
+      "check": "PCB-ZONE-001",
+      "status": "FAIL",
+      "detail": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "1e4160139d",
+          "text": "zone fill for GND on F.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
+        },
+        {
+          "key": "dc4caffa6a",
+          "text": "zone fill for GND on F.Cu near (107.50, 112.15) touches no pad, track or via of its net - unconnected island"
+        },
+        {
+          "key": "4ecc179978",
+          "text": "zone fill for GND on F.Cu near (110.02, 109.27) touches no pad, track or via of its net - unconnected island"
+        },
+        {
+          "key": "70503624a4",
+          "text": "zone fill for GND on F.Cu near (119.50, 103.19) touches no pad, track or via of its net - unconnected island"
+        },
+        {
+          "key": "d75b854b0a",
+          "text": "zone fill for GND on F.Cu near (105.04, 100.32) touches no pad, track or via of its net - unconnected island"
+        },
+        {
+          "key": "a9a06084af",
+          "text": "zone fill for GND on B.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
+        },
+        {
+          "key": "93bdfeed7e",
+          "text": "zone fill for GND on In1.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
+        }
+      ],
+      "coverage": {
+        "scope": "copper zones and fills",
+        "total": 37,
+        "checked": 37,
+        "unchecked": []
+      }
+    },
+    {
       "check": "KH-CC-002",
       "status": "WARN",
       "detail": "einszeit: kicad-happy CC-002: 19 findings",
@@ -1120,6 +1164,21 @@
       "violations": []
     },
     {
+      "check": "PCB-DRILL-001",
+      "status": "PASS",
+      "detail": "einszeit: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "drilled holes",
+        "total": 90,
+        "checked": 90,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-MODEL-001",
       "status": "PASS",
       "detail": "einszeit: 0 footprints without a 3D model (missing from the board STEP, so enclosure fit cannot be checked for them)",
@@ -1230,6 +1289,16 @@
     },
     {
       "check": "CIR-REG-001",
+      "status": "SKIP",
+      "detail": "einszeit: no schematic netlist",
+      "evidence": [
+        "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_sch"
+      ],
+      "violations": [],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "CIR-XTAL-001",
       "status": "SKIP",
       "detail": "einszeit: no schematic netlist",
       "evidence": [
@@ -1943,6 +2012,122 @@
         "deviations": []
       },
       {
+        "id": "PCB-DRILL-001",
+        "text": "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "A drill the size of its pad etches the annulus away: no copper ring left for plating, the fab rejects the board"
+        },
+        "verified_by": [
+          "PCB-DRILL-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "einszeit: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+        "coverage": {
+          "scope": "drilled holes",
+          "total": 90,
+          "checked": 90,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DRILL-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "einszeit: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "artifacts": [
+              {
+                "path": "einszeit.kicad_pcb",
+                "sha256": "462b71cb0a1443719123e97f60abcc71c0300c3519b4c60683bb2a5738ede879"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-ZONE-001",
+        "text": "Every copper zone carries a net, is filled on each copper layer it claims, and its fill touches copper of that net",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "An unfilled or netless zone vanishes on the next DRC refill: a plane the Gerbers do not have"
+        },
+        "verified_by": [
+          "PCB-ZONE-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
+        "status": "FAILED",
+        "severity": "error",
+        "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "coverage": {
+          "scope": "copper zones and fills",
+          "total": 37,
+          "checked": 37,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-ZONE-001",
+            "status": "FAIL",
+            "outcome": "FAILED",
+            "detail": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "artifacts": [
+              {
+                "path": "einszeit.kicad_pcb",
+                "sha256": "462b71cb0a1443719123e97f60abcc71c0300c3519b4c60683bb2a5738ede879"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-ZONE-001",
+            "key": "1e4160139d",
+            "text": "zone fill for GND on F.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
+          },
+          {
+            "check": "PCB-ZONE-001",
+            "key": "dc4caffa6a",
+            "text": "zone fill for GND on F.Cu near (107.50, 112.15) touches no pad, track or via of its net - unconnected island"
+          },
+          {
+            "check": "PCB-ZONE-001",
+            "key": "4ecc179978",
+            "text": "zone fill for GND on F.Cu near (110.02, 109.27) touches no pad, track or via of its net - unconnected island"
+          },
+          {
+            "check": "PCB-ZONE-001",
+            "key": "70503624a4",
+            "text": "zone fill for GND on F.Cu near (119.50, 103.19) touches no pad, track or via of its net - unconnected island"
+          },
+          {
+            "check": "PCB-ZONE-001",
+            "key": "d75b854b0a",
+            "text": "zone fill for GND on F.Cu near (105.04, 100.32) touches no pad, track or via of its net - unconnected island"
+          },
+          {
+            "check": "PCB-ZONE-001",
+            "key": "a9a06084af",
+            "text": "zone fill for GND on B.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
+          },
+          {
+            "check": "PCB-ZONE-001",
+            "key": "93bdfeed7e",
+            "text": "zone fill for GND on In1.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
+          }
+        ],
+        "deviations": []
+      },
+      {
         "id": "CIR-POL-001",
         "text": "LEDs, diodes, clamps and polarized capacitors are not reversed",
         "method": "auto",
@@ -2068,6 +2253,41 @@
         "evidence": [
           {
             "check": "CIR-BJT-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "einszeit: no schematic netlist",
+            "artifacts": [
+              {
+                "path": "einszeit.kicad_sch",
+                "sha256": "ace6ce5440830f9445e3f4d5aacb585340936b7925eb9181099a2f431ae191c5"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "CIR-XTAL-001",
+        "text": "Each crystal has its two load capacitors to ground, pins not shorted together, and load capacitance matching the declared CL",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Crystal load capacitance CL: CL = (C1 x C2)/(C1+C2) + stray (datasheet field crystal_cl)"
+        },
+        "verified_by": [
+          "CIR-XTAL-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "dev",
+        "limits": "Oscillator modules and resonators (built-in caps) are skipped; a crystal wired without ground-referenced load caps by design needs `xtal_no_caps`",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "einszeit: no schematic netlist",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "CIR-XTAL-001",
             "status": "SKIP",
             "outcome": "NOT_VERIFIABLE",
             "detail": "einszeit: no schematic netlist",
@@ -3085,18 +3305,18 @@
       }
     ],
     "summary": {
-      "total": 41,
+      "total": 44,
       "by_status": {
-        "VERIFIED": 4,
-        "FAILED": 4,
-        "NOT_VERIFIABLE": 17,
+        "VERIFIED": 5,
+        "FAILED": 5,
+        "NOT_VERIFIABLE": 18,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 4,
-          "FAILED": 4,
-          "NOT_VERIFIABLE": 17,
+          "VERIFIED": 5,
+          "FAILED": 5,
+          "NOT_VERIFIABLE": 18,
           "NOT_RUN": 6
         },
         "model": {
@@ -3112,12 +3332,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 9.8,
-      "with_source": 41,
+      "verified_pct": 11.4,
+      "with_source": 44,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 494,
-        "checked": 481
+        "total": 621,
+        "checked": 608
       },
       "deviations": 0,
       "excluded": 1
@@ -3130,6 +3350,12 @@
             "id": "PCB-SILK-001",
             "status": "FAILED",
             "reason": "einszeit: 4 silkscreen items over exposed pads (113 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-ZONE-001",
+            "status": "FAILED",
+            "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3225,6 +3451,12 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
+            "id": "PCB-ZONE-001",
+            "status": "FAILED",
+            "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
             "id": "CIR-POL-001",
             "status": "NOT_VERIFIABLE",
             "reason": "einszeit: no schematic netlist",
@@ -3244,6 +3476,12 @@
           },
           {
             "id": "CIR-BJT-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "einszeit: no schematic netlist",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "CIR-XTAL-001",
             "status": "NOT_VERIFIABLE",
             "reason": "einszeit: no schematic netlist",
             "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
@@ -3385,6 +3623,12 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
+            "id": "PCB-ZONE-001",
+            "status": "FAILED",
+            "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
             "id": "CIR-POL-001",
             "status": "NOT_VERIFIABLE",
             "reason": "einszeit: no schematic netlist",
@@ -3404,6 +3648,12 @@
           },
           {
             "id": "CIR-BJT-001",
+            "status": "NOT_VERIFIABLE",
+            "reason": "einszeit: no schematic netlist",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
+          },
+          {
+            "id": "CIR-XTAL-001",
             "status": "NOT_VERIFIABLE",
             "reason": "einszeit: no schematic netlist",
             "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
@@ -3550,22 +3800,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:b6e923feeafe1b07fba48e9d84171f5905679ee1834e6232762d5486e42ca5d2",
+      "digest": "sha256:7d66c99fb8d6d3fa1ef921d682d97eeb4b8ee1011a7f7384e04f04d441565104",
       "components": {
-        "requirements": "sha256:d1cd7fe54cf86789b471cbb779ca3206adf943e53afffb13c8b99df040c1787a",
+        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
         "params": "sha256:05926a0c06af23ebf509762ee573dd017381548d9c8003fbb96575e0e63cf57c",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:fd19005f7dcde1e1cb4945ae48c18030a5f37362907e0e90e83fa88ada75b129",
+        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "a3ed20fbac6f6c0faf216032c6fad0bdd6265fa404dd8257bc99baefea815d39"
+          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3573,7 +3823,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "ece51d543111812fece227498e3fe81b71e80d3740f1fc29473184f6c236eb79"
+          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -3592,7 +3842,7 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 41,
+      "requirements": 44,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
@@ -3600,9 +3850,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.7.1",
-        "code_digest": "sha256:9fd1f91d532ee7b4771214e5c42aef58c29471af4984a2de58866406d9b78a68",
+        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
         "git": {
-          "commit": "74d6368b26193a45d51f55005a5bc87ffcf8e79e",
+          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
           "dirty": true
         }
       },
