@@ -1,6 +1,6 @@
 """Unit tests that need neither KiCad nor network."""
 
-from kicadverify import netlist, review, sexp, waivers
+from kicadverify import cli, netlist, review, sexp, waivers
 from kicadverify.checks import circuit, fab, parity
 from kicadverify.report import FAIL, PASS, WARN, Result
 
@@ -91,8 +91,30 @@ def _led_board(anode_net, cathode_net, r_value="1k"):
     return _nl(comps, nets)
 
 
+def _clamp_board(value):
+    comps = {"D4": {"value": value, "part": "TVS", "pins": {"1": {"name": "K", "type": "passive"},
+                                                           "2": {"name": "A", "type": "passive"}}}}
+    nets = {"+5V": [{"ref": "D4", "pin": "2", "name": "A", "type": "passive"}],
+            "GND": [{"ref": "D4", "pin": "1", "name": "K", "type": "passive"}]}
+    return _nl(comps, nets)
+
+
+def test_bidirectional_tvs_is_not_flagged_as_reversed():
+    ok, _ = circuit.run(_clamp_board("SMBJ5.0CA"), "t", {})
+    assert _status(ok, "CIR-POL-001") == PASS
+    uni, _ = circuit.run(_clamp_board("SMBJ5.0A"), "t", {})
+    assert _status(uni, "CIR-POL-001") == FAIL
+
+
 def _status(results, cid):
     return next(r.status for r in results if r.check_id == cid)
+
+
+def test_legacy_kicad5_project_gets_a_migration_hint(capsys, tmp_path):
+    (tmp_path / "old-board.pro").write_text("[$Histograms]\n")
+    assert cli.main(["verify", str(tmp_path)]) == cli.EXIT_NO_PROJECT
+    err = capsys.readouterr().err
+    assert "old-board.pro" in err and "KiCad 5" in err and "KiCad 6" in err
 
 
 def test_led_polarity_and_current():
@@ -151,8 +173,31 @@ def test_parity_ignores_artwork_and_mechanical_footprints():
         fp("X1", "Connector:USB", [{"number": "1", "net": "VBUS", "type": "smd"}]),
     ]}
     ok = parity.run(board, nl, "t")[0]
-    assert ok.status == FAIL and [v["text"] for v in ok.violations] == ["X1: on the PCB, not in the schematic"], ok.violations
+    assert ok.status == FAIL and [v["text"] for v in ok.violations] == ["X1: on the PCB, not in the schematic"]
 
+
+def test_led_without_series_resistor_suggests_an_e12_value():
+    pas = {"name": "", "type": "passive"}
+    comps = {"D1": {"value": "LED red", "part": "LED",
+                    "pins": {"1": {"name": "K", "type": "passive"}, "2": {"name": "A", "type": "passive"}}}}
+    nets = {"+3V3": [{"ref": "D1", "pin": "2", "name": "A", **pas}],
+            "GND": [{"ref": "D1", "pin": "1", "name": "K", **pas}]}
+    res, _ = circuit.run(_nl(comps, nets), "t", {})
+    led = next(r for r in res if r.check_id == "CIR-LED-001")
+    assert _status(res, "CIR-POL-001") == PASS and _status(res, "CIR-LED-001") == WARN
+    text = next(v["text"] for v in led.violations)
+    assert "150 Ω" in text and "10 mA" in text and "3.3 V" in text  # (3.3 V - 2 V) / 10 mA = 130 Ω -> 150 Ω
+
+
+def test_led_no_headroom_says_a_resistor_cannot_fix_it():
+    pas = {"name": "", "type": "passive"}
+    comps = {"D1": {"value": "LED red", "part": "LED",
+                    "pins": {"1": {"name": "K", "type": "passive"}, "2": {"name": "A", "type": "passive"}}}}
+    nets = {"+1V8": [{"ref": "D1", "pin": "2", "name": "A", **pas}],
+            "GND": [{"ref": "D1", "pin": "1", "name": "K", **pas}]}
+    res, _ = circuit.run(_nl(comps, nets), "t", {})
+    text = next(r for r in res if r.check_id == "CIR-LED-001").violations[0]["text"]
+    assert "none can work" in text
 
 def test_routed_slots_are_not_round_holes(tmp_path):
     drl = tmp_path / "x-NPTH.drl"
@@ -474,3 +519,32 @@ def test_board_to_board_link_edge_cases(tmp_path, monkeypatch):
     link["mapping"] = {1: 1, 2: 2, 3: 3, 4: 21}
     r = interconnect.run(here, tmp_path, "t", {"interconnects": [link]}, tmp_path)[0]
     assert r.status == FAIL and "pins the connectors do not have: m:P1.21" in r.violations[0]["text"]
+
+
+def test_cpl_accepts_the_footprint_origin_as_well_as_the_pad_centre(tmp_path):
+    # a USB-C mid-mount at the board edge and a module with asymmetric pads sit on a footprint
+    # whose origin is not its pad centre; the placement file carries the origin by design
+    # (seen on a real board: J1 1.50 mm, U1 3.62 mm off, both correct placements)
+    board = {"aux_origin": (0.0, 0.0), "grid_origin": (0.0, 0.0),
+             "footprints": [
+                 {"ref": "J1", "name": "USB:USB_C", "value": "USB_C", "attr": [], "dnp": False,
+                  "layer": "F.Cu", "x": 10.0, "y": 10.0,
+                  "pads": [{"number": "1", "net": "VBUS", "type": "smd", "x": 12.0, "y": 10.0},
+                           {"number": "2", "net": "GND", "type": "smd", "x": 10.0, "y": 12.0}]},
+                 {"ref": "R1", "name": "R:R_0603", "value": "1k", "attr": [], "dnp": False,
+                  "layer": "F.Cu", "x": 20.0, "y": 20.0,
+                  "pads": [{"number": "1", "net": "A", "type": "smd", "x": 19.3, "y": 20.0},
+                           {"number": "2", "net": "B", "type": "smd", "x": 20.7, "y": 20.0}]}]}
+    f = tmp_path / "cpl.csv"
+    f.write_text("Designator,Mid X,Mid Y,Layer\nJ1,10,10,top\nR1,20,20,top\n", encoding="utf-8")
+    diffs, warns, n = fab._cpl_check(board, str(f), 0.5)
+    assert not diffs and not warns and n == 2, diffs
+
+    board["footprints"].append(
+        {"ref": "U9", "name": "X:MODULE", "value": "MOD", "attr": [], "dnp": False,
+         "layer": "F.Cu", "x": 30.0, "y": 30.0,
+         "pads": [{"number": "1", "net": "C", "type": "smd", "x": 30.0, "y": 30.0}]})
+    f.write_text("Designator,Mid X,Mid Y,Layer\nJ1,10,10,top\nR1,20,20,top\nU9,40,40,top\n",
+                 encoding="utf-8")
+    diffs, warns, n = fab._cpl_check(board, str(f), 0.5)
+    assert len(diffs) == 1 and "footprint origin" in diffs[0] and "pad centre" in diffs[0], diffs

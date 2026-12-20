@@ -2,11 +2,23 @@
 
 ## Unreleased
 **Fixed**
+- The CPL check no longer flags a part whose placement file carries the footprint origin while
+  the pad centre sits elsewhere (a USB-C mid-mount at the board edge, a module with asymmetric
+  pads): the placement invariant is the origin, so a line matching either reference passes, and
+  a real mismatch now reports both distances.
+- A bidirectional TVS (part number ending in digits + CA, e.g. SMBJ5.0CA, P6KE6.8CA) no longer
+  reports a reversed clamp: a bidirectional part has no polarity to get wrong, so CIR-POL-001
+  skips it instead of flagging the anode-on-rail orientation every board actually wants.
+- A KiCad 5 project (`.pro`, no `.kicad_pro`) no longer fails dry: verify now names the file
+  it found and says how to migrate it (open once in KiCad 6+ and save) before running again.
+**Improved**
+- An LED with no series resistor now gets the resistor it needs: the report suggests the smallest
+  E12 value that keeps the current at or under the target (`led_target_ma`, default 10 mA) from the
+  estimated drive voltage, or says when no resistor value can light the LED from that rail.
 - Parity no longer reports artwork and mechanical footprints (a logo with no pads, screw holes with
   unplated drills) as parts missing from the schematic: a footprint that carries no electrical
   connection cannot create a schematic/PCB difference. Parts with nets, connectors included, are
   still reported.
-
 ## 0.7.1 — 2026-12-20
 **Fixed**
 - The README demo GIF renders again on PyPI: the image now uses an absolute raw.githubusercontent URL instead of a repository-relative path, which PyPI cannot resolve.
