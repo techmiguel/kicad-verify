@@ -802,3 +802,26 @@ def test_drill_fills_pad_is_flagged():
     assert ok.status == PASS
 
 
+
+def test_zone_net_fill_and_islands():
+    from kicadverify.checks import board
+    gnd_fill = {"net": "GND", "layer": "F.Cu", "pts": [(0, 0), (10, 0), (10, 10), (0, 10)]}
+    r = board.zone_planes(_mini_board(
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False},
+               {"net": "", "layers": ["F.Cu"], "keepout": False},
+               {"net": "GND", "layers": ["F.Cu"], "keepout": True}],
+        fills=[gnd_fill, {"net": "GND", "layer": "B.Cu", "pts": []}]), "t")   # empty pts: not a fill
+    assert r.status == FAIL
+    texts = " | ".join(v["text"] for v in r.violations)
+    assert "no net assigned" in texts and "no copper fill" not in texts      # netless zone: one finding, keepout skipped
+    assert "unconnected island" in texts                                     # the GND fill touches nothing here
+    island = board.zone_planes(_mini_board(
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
+        fills=[{"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}]), "t")
+    assert island.status == FAIL and "unconnected island" in island.violations[0]["text"]
+    ok = board.zone_planes(_mini_board(
+        fp_pads=[{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
+                  "net": "GND", "x": 5, "y": 5}],
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
+        fills=[gnd_fill]), "t")
+    assert ok.status == PASS

@@ -111,6 +111,10 @@ requirements:
     text: "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad"
     acceptance: no_findings
     source: {kind: lesson_learned, ref: "A drill the size of its pad etches the annulus away: no copper ring left for plating, the fab rejects the board"}
+  - id: PCB-ZONE-001
+    text: "Every copper zone carries a net, is filled on each copper layer it claims, and its fill touches copper of that net"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "An unfilled or netless zone vanishes on the next DRC refill: a plane the Gerbers do not have"}
   # --- deterministic: circuit
   - id: CIR-POL-001
     text: "LEDs, diodes, clamps and polarized capacitors are not reversed"

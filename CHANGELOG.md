@@ -28,6 +28,11 @@
   Mounting-hole pads are skipped; drill position is not modelled (KiCad centres the hole),
   annulus width below the fab minimum stays FAB-RULES-001/DRC territory.
 
+- PCB-ZONE-001 checks the plane story as drawn: every copper zone carries a net, is filled
+  on each copper layer it claims, and every fill touches a pad, track or via of that net.
+  An unconnected island or an unfilled zone in the file is copper the next DRC refill
+  deletes from the Gerbers. Keepout zones are skipped.
+
 **Changed**
 - PCB-FOOT-001 now ships the standard KiCad library prefixes as pre-approved defaults
   (`kicadverify/data/approved_footprints_default.txt`): a design without a project list only gets

@@ -265,7 +265,8 @@ def load(pcb):
         vias.append({"net": _net(v, names), "pos": _xy(v, "at"), "drill": d[0] if d else None,
                      "size": sexp.num(size[1]) if size else 0.0})
     zones = [{"net": (sexp.child(z, "net_name") or [None, None])[1] or _net(z, names),
-              "layers": list((sexp.child(z, "layers") or sexp.child(z, "layer") or [])[1:])}
+              "layers": list((sexp.child(z, "layers") or sexp.child(z, "layer") or [])[1:]),
+              "keepout": bool(sexp.child(z, "keepout") or sexp.child(z, "rule"))}
              for z in sexp.children(tree, "zone")]
     edge_segments = [s for fp in fps for s in fp["edges"]]
     for kind in ("gr_line", "gr_arc", "gr_rect", "gr_circle", "gr_poly"):
@@ -643,6 +644,60 @@ def drill_vs_pads(board, label):
                   coverage=coverage("drilled holes", total, gaps))
 
 
+def zone_planes(board, label):
+    """PCB-ZONE-001: the plane story as drawn: every copper zone carries a net and copper on each
+    layer it claims, and no fill floats: a fill whose net touches no pad, track end or via is a
+    copper island that a DRC refill would delete from the exported Gerbers."""
+    zones, fills = board.get("zones") or [], board.get("zone_fills") or []
+    issues, keys, total, gaps = [], [], 0, []
+    for z in zones:
+        if z.get("keepout"):
+            continue
+        net, layers = z.get("net"), [l for l in (z.get("layers") or []) if str(l).endswith(".Cu")]
+        if not net:
+            issues.append(f"zone on {', '.join(z.get('layers') or ['?'])} has no net assigned")
+            keys.append(f"nonet@{'+'.join(z.get('layers') or ['?'])}")
+            continue
+        if not layers:
+            gaps.append({"key": vkey("zonegap", (net or "?")[:12]),
+                         "text": f"zone for {net or '?'}: no copper layer recognised"})
+            continue
+        total += len(layers)
+        for l in layers:
+            if not any(f["net"] == net and f["layer"] == l for f in fills):
+                issues.append(f"zone for {net} on {l} has no copper fill (refill the zones)")
+                keys.append(f"unfilled@{(net or '?')[:14]}@{l}")
+    pad_pts, track_pts = {}, {}
+    for fp in board["footprints"]:
+        for p in fp["pads"]:
+            if p["net"]:
+                pad_pts.setdefault(p["net"], []).append((p["x"], p["y"]))
+    for t in board["tracks"]:
+        if t["net"]:
+            track_pts.setdefault(t["net"], []).extend([t["start"], t["end"]])
+    for v in board["vias"]:
+        if v["net"] and v["pos"]:
+            track_pts.setdefault(v["net"], []).append(tuple(v["pos"]))
+    for f in fills:
+        pts = f.get("pts") or []
+        if not pts:
+            continue
+        total += 1
+        inside = [pt for pt in pad_pts.get(f["net"], []) + track_pts.get(f["net"], [])
+                  if _pt_in_poly(pt, pts)]
+        if not inside:
+            issues.append(f"zone fill for {f['net']} on {f['layer']} near "
+                          f"({pts[0][0]:.2f}, {pts[0][1]:.2f}) touches no pad, track or via of its net "
+                          "- unconnected island")
+            keys.append(f"island@{(f['net'] or '?')[:14]}@{f['layer']}@{pts[0][0]:.1f},{pts[0][1]:.1f}")
+    return Result("PCB-ZONE-001", FAIL if issues else PASS,
+                  f"{label}: {count(len(issues), 'zone problem')} (net assigned and filled on every layer "
+                  "it claims, no unconnected fill island)",
+                  violations=[{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)],
+                  coverage=coverage("copper zones and fills", total, gaps))
+
+
+
 def _norm(n):
     return (n or "").lstrip("/").upper()
 
@@ -789,6 +844,7 @@ def run(board, label, proj, pcb=None, nl=None):
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
     res.append(usb_skew(board, label, params))
     res.append(drill_vs_pads(board, label))
+    res.append(zone_planes(board, label))
     for r in res:
         r.evidence = [pcb or label] + list(r.evidence)
     return res

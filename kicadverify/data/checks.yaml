@@ -33,6 +33,13 @@ checks:
     inputs: [.kicad_pcb]
     covers: "Round drills at or wider than their pad's narrowest side, slots wider or longer than their pad, and vias whose drill fills their annulus: no copper ring left, the fab rejects the board or etches the pad away"
     limits: "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory"
+  PCB-ZONE-001:
+    title: Copper zones and plane fills
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "Every copper zone carries a net, is filled on each copper layer it claims, and every fill touches a pad, track or via of its net (an unconnected island in the file is copper the next DRC refill deletes from the Gerbers)"
+    limits: "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped"
   BRD-LINK-001:
     title: Board-to-board connections (params.interconnects)
     layer: circuit
