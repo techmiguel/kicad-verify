@@ -870,3 +870,14 @@ def test_zone_refill_match_consumes():
     first = {"net": "GND", "layer": "F.Cu", "first": (20.2, 20.1)}
     second = {"net": "GND", "layer": "F.Cu", "first": (20.5, 20.2)}
     assert board._kept_island(first, partner) and not board._kept_island(second, [])
+def test_yaml_int_pin_keys_stringified(tmp_path):
+    from kicadverify import config, provenance
+    d = tmp_path / "proj"
+    (d / config.DIRNAME).mkdir(parents=True)
+    (d / config.DIRNAME / "pins.yaml").write_text(
+        "K1:\n  A1: '~/?COIL_N'\n  A2: '+5V'\n  13: '~/?L_IN'\n  14: '~/?L_OUT'\n")
+    proj = config.load_project(d)
+    pins = proj["pins"]["K1"]
+    assert pins["13"] == "~/?L_IN" and pins["A1"] == "~/?COIL_N"
+    assert all(isinstance(k, str) for k in pins)
+    provenance.policy(proj)   # the policy digest must not crash on mixed key types
