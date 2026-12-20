@@ -137,3 +137,31 @@ Defects found in total on this board: 4 by the reviewer (JP37, D5, D6, C13), 1 b
 - **CIR-POL-001 cannot check TVS parts whose pins are not named A/K** (D5 uses A1/A2, D6 is a three-pin array): 5 of 7 polarized parts checked.
 - **kicad-happy UC-002** does not recognise a TVS with pins named A1/A2 and reports a missing VBUS TVS that is on the board.
 - **Datasheet download.** `kicadverify datasheets` and plain HTTP clients get an HTML page instead of a PDF from LCSC's datasheet links; the PDF is behind a second URL (`datasheet.lcsc.com/...?productCode=`) found in that page.
+
+## Real boards: NEO Lite and NEO Compact
+
+Two unfabricated boards of the [NEO voice assistant](https://github.com/techmiguel/neo-robot), designed to be ordered from JLCPCB, at commit `6cfc423` (branch `hw/NE-H3-placa-compacta`). They are run with `kicadverify verify <board>/kicad --gate fab` and the fixes below, on KiCad 10.0.5. Each board's `verification/pcb/` holds its requirements; the per-blocker detail is in `hardware/neo-lite/docs/fase6b-puerta-fab.md` § 5 and `hardware/neo-compact/docs/fase6-fabricacion.md`.
+
+| Board | Layers | Applicable | Verified | Failed | Not verifiable | Not run | Fab gate |
+|---|---|---|---|---|---|---|---|
+| NEO Lite (31 × 43 mm, rev. C) | 2 | 53 | 37 | 2 | 4 | 10 | blocked by 6 |
+| NEO Compact (30 × 51 mm) | 4 | 55 | 38 | 1 | 6 | 10 | blocked by 7 |
+
+"Not run" is the independent reviewer (6) and the human sign-offs (4) in both rows. Neither board has a waiver yet: the blockers are left for the designer to fix or accept.
+
+| Blocker | NEO Lite | NEO Compact | Real defect? |
+|---|---|---|---|
+| PCB-USB-001 | pass | FAILED: D+/D− 3.36 mm apart, 3 vs 2 vias (auto-routed) | yes, minor at full speed |
+| PCB-KEEPOUT-001 | FAILED: 4 tracks and 1 via under the M2 washers | pass (stitching vias moved out after the first run) | yes, mechanical |
+| PCB-SILK-001 | FAILED: silkscreen over D1 pads and R7.2 in the PCB (the Gerbers clip it at the mask) | 1 pad shape not parsed | yes, cosmetic |
+| PCB-FOOT-001 | 2 footprints to approve | 6 footprints to approve | review task |
+| PCB-WIDTH-001 | pass | GND necks into the planes, no current declared | review task |
+| CIR-POL-001 | D1 has no A/K pins | D1 no A/K pins, D2 rail voltage unknown | review task |
+| ISO-SEP-001, PCB-HOLE-001 | no barriers / no enclosure positions declared | same | inputs not given |
+
+### False positives found on these boards
+
+Both are fixed with a regression test; the table above already uses the fix.
+
+- **Gerbers without X2 read as empty** (FAB-GERBER-001 FAILED, FAB-STALE-001 not verifiable). KiCad with "Use extended X2 format" off, as JLCPCB's KiCad guide asks, writes the attributes as `G04 #@! TF.FileFunction,...` comments. They are now read like the X2 form. On NEO Lite this cleared 2 of 8 blockers; FAB-CPL-001, its third false FAIL, already passes on 0.8.0.
+- **Oval slots compared crosswise** (PCB-DRILL-001 FAILED on NEO Compact). The slot's long side was compared with the pad's short side, so a USB-C shell slot of 0.6 × 1.7 mm in a 1.0 × 2.1 mm pad (0.2 mm of ring) read as having no ring. Short side is now compared with short side, and long with long.

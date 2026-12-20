@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+**Fixed**
+- Gerbers exported without X2 attributes (KiCad's "Use extended X2 format" off, as JLCPCB asks)
+  were read as empty: FAB-GERBER-001 failed and FAB-STALE-001 could not compare. Attributes written
+  as `G04 #@!` comments are now read like the X2 form.
+- PCB-DRILL-001 compared an oval slot's long side with its pad's short side and failed USB-C shell
+  slots that keep their annular ring; sides are now compared short with short and long with long.
+
 ## 0.8.0 — 2026-12-20
 **New**
 - The PR bot: `kicadverify pr-comment` (wired by `init --ci github-pr`) verifies the boards a pull
