@@ -265,7 +265,8 @@ def load(pcb):
         vias.append({"net": _net(v, names), "pos": _xy(v, "at"), "drill": d[0] if d else None,
                      "size": sexp.num(size[1]) if size else 0.0})
     zones = [{"net": (sexp.child(z, "net_name") or [None, None])[1] or _net(z, names),
-              "layers": list((sexp.child(z, "layers") or sexp.child(z, "layer") or [])[1:])}
+              "layers": list((sexp.child(z, "layers") or sexp.child(z, "layer") or [])[1:]),
+              "keepout": bool(sexp.child(z, "keepout") or sexp.child(z, "rule"))}
              for z in sexp.children(tree, "zone")]
     edge_segments = [s for fp in fps for s in fp["edges"]]
     for kind in ("gr_line", "gr_arc", "gr_rect", "gr_circle", "gr_poly"):
@@ -398,6 +399,24 @@ def _pt_in_poly(pt, poly):
         if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
             inside = not inside
     return inside
+
+
+def _seg_cross(a1, a2, b1, b2):
+    d = (a2[0] - a1[0]) * (b2[1] - b1[1]) - (a2[1] - a1[1]) * (b2[0] - b1[0])
+    if d == 0:
+        return False
+    t = ((b1[0] - a1[0]) * (b2[1] - b1[1]) - (b1[1] - a1[1]) * (b2[0] - b1[0])) / d
+    u = ((b1[0] - a1[0]) * (a2[1] - a1[1]) - (b1[1] - a1[1]) * (a2[0] - a1[0])) / d
+    return 0 <= t <= 1 and 0 <= u <= 1
+
+
+def _polys_touch(a, b):
+    """Two closed polygons overlap or touch: a vertex of either inside the other, or any pair of
+    edges crossing (a thermal-relief spoke terminating on the pad edge has no vertex inside)."""
+    if _pt_in_poly(a[0], b) or _pt_in_poly(b[0], a):
+        return True
+    return any(_seg_cross(a[i], a[(i + 1) % len(a)], b[j], b[(j + 1) % len(b)])
+               for i in range(len(a)) for j in range(len(b)))
 
 
 def _pad_poly(p):
@@ -600,6 +619,130 @@ def usb_skew(board, label, params):
                   violations=bad + warn, coverage=coverage("USB data pairs", n_all))
 
 
+def drill_vs_pads(board, label):
+    """PCB-DRILL-001: every drilled hole must leave copper to carry current on: a round drill wider
+    than its pad's narrowest side, a slot wider than its pad, or a via whose drill fills its annulus
+    has no annular ring left and the fab either rejects the board or etches the pad away."""
+    bad, keys, total, gaps = [], [], 0, []
+    for fp in board["footprints"]:
+        for p in fp["pads"]:
+            d, d2 = p["drill"], p["drill2"]
+            if not d:
+                continue
+            total += 1
+            w, h = p["size"] or (0.0, 0.0)
+            if p["type"] == "np_thru_hole":
+                continue
+            if not w or not h:
+                gaps.append({"key": vkey("drillgap", fp["ref"], p["number"]),
+                             "text": f"{fp['ref']}.{p['number']}: pad size not readable, drill not compared"})
+                continue
+            if d2:
+                if d2 > min(w, h) + 1e-9 or d > max(w, h) + 1e-9:
+                    bad.append(f"{fp['ref']}.{p['number']} ({fp['name']}): slot {d} x {d2} mm fills the "
+                               f"{w} x {h} mm pad, no annular ring left")
+                    keys.append(f"{fp['ref']}.{p['number']}")
+            elif d >= min(w, h):
+                bad.append(f"{fp['ref']}.{p['number']} ({fp['name']}): drill Ø{d} mm fills the "
+                           f"{w:g} x {h:g} mm pad, no annular ring left")
+                keys.append(f"{fp['ref']}.{p['number']}")
+    for v in board["vias"]:
+        d, sz = v["drill"], v["size"]
+        if not d or not sz:
+            continue
+        total += 1
+        if d >= sz:
+            bad.append(f"via {v['net'] or '?'} at ({v['pos'][0]:.2f}, {v['pos'][1]:.2f}): drill Ø{d} mm "
+                       f"fills the Ø{sz} mm annulus")
+            keys.append(f"via@{v['pos'][0]:.2f},{v['pos'][1]:.2f}")
+    return Result("PCB-DRILL-001", FAIL if bad else PASS,
+                  f"{label}: {count(len(bad), 'hole')} with no annular ring left (drill fills its pad; "
+                  "the fab either rejects it or etches the copper away)",
+                  violations=[{"key": vkey("drill2", k), "text": x} for x, k in zip(bad, keys, strict=False)],
+                  coverage=coverage("drilled holes", total, gaps))
+
+
+def zone_planes(board, label):
+    """PCB-ZONE-001: the plane story as drawn: every copper zone carries a net and copper on each
+    layer it claims, and no fill floats: a fill whose net touches no pad, track or via is a copper
+    island that a DRC refill would delete from the exported Gerbers. A thermal-relief pad connects
+    through its spokes, so pads are judged on their copper outline, not their centre."""
+    zones, fills = board.get("zones") or [], board.get("zone_fills") or []
+    issues, keys, total, gaps = [], [], 0, []
+    for z in zones:
+        if z.get("keepout"):
+            continue
+        net, layers = z.get("net"), [lay for lay in (z.get("layers") or [])
+                                     if str(lay).endswith(".Cu")]
+        if not net:
+            issues.append(f"zone on {', '.join(z.get('layers') or ['?'])} has no net assigned")
+            keys.append(f"nonet@{'+'.join(z.get('layers') or ['?'])}")
+            continue
+        if not layers:
+            gaps.append({"key": vkey("zonegap", (net or "?")[:12]),
+                         "text": f"zone for {net or '?'}: no copper layer recognised"})
+            continue
+        total += len(layers)
+        for lay in layers:
+            if not any(f["net"] == net and f["layer"] == lay for f in fills):
+                issues.append(f"zone for {net} on {lay} has no copper fill (refill the zones)")
+                keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+    pads, track_segs, via_pts = {}, {}, {}
+    for fp in board["footprints"]:
+        for p in fp["pads"]:
+            if p["net"]:
+                pads.setdefault(p["net"], []).append(p)
+    for t in board["tracks"]:
+        if t["net"]:
+            track_segs.setdefault(t["net"], []).append((t["start"], t["end"]))
+    for v in board["vias"]:
+        if v["net"] and v["pos"]:
+            via_pts.setdefault(v["net"], []).append(tuple(v["pos"]))
+
+    def touches_net(pts, net):
+        """Copper of `net` reaching the fill polygon: a thermal-relief pad connects through its
+        spokes (the pad centre sits in the clearance hole), so pads are judged on their copper
+        outline and tracks on their whole run, not just their ends."""
+        fx, fy = [p[0] for p in pts], [p[1] for p in pts]
+        lo_x, hi_x, lo_y, hi_y = min(fx), max(fx), min(fy), max(fy)
+        for p in pads.get(net, []):
+            r = max((p.get("size") or (0, 0))[0], (p.get("size") or (0, 0))[1]) / 2 + 1.0
+            if p["x"] < lo_x - r or p["x"] > hi_x + r or p["y"] < lo_y - r or p["y"] > hi_y + r:
+                continue
+            poly = _pad_poly(p)
+            if poly is None:
+                if _pt_in_poly((p["x"], p["y"]), pts):
+                    return True
+            elif _polys_touch(poly, pts):
+                return True
+        for s in track_segs.get(net, []):
+            (x1, y1), (x2, y2) = s
+            if max(x1, x2) < lo_x or min(x1, x2) > hi_x or max(y1, y2) < lo_y or min(y1, y2) > hi_y:
+                continue
+            n = max(2, int(math.hypot(x2 - x1, y2 - y1) / 0.3) + 2)
+            if any(_pt_in_poly((x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n), pts)
+                   for i in range(n + 1)):
+                return True
+        return any(_pt_in_poly(v, pts) for v in via_pts.get(net, []))
+
+    for f in fills:
+        pts = f.get("pts") or []
+        if not pts:
+            continue
+        total += 1
+        if not touches_net(pts, f["net"]):
+            issues.append(f"zone fill for {f['net']} on {f['layer']} near "
+                          f"({pts[0][0]:.2f}, {pts[0][1]:.2f}) touches no pad, track or via of its net "
+                          "- unconnected island")
+            keys.append(f"island@{(f['net'] or '?')[:14]}@{f['layer']}@{pts[0][0]:.1f},{pts[0][1]:.1f}")
+    return Result("PCB-ZONE-001", FAIL if issues else PASS,
+                  f"{label}: {count(len(issues), 'zone problem')} (net assigned and filled on every layer "
+                  "it claims, no unconnected fill island)",
+                  violations=[{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)],
+                  coverage=coverage("copper zones and fills", total, gaps))
+
+
+
 def _norm(n):
     return (n or "").lstrip("/").upper()
 
@@ -745,6 +888,8 @@ def run(board, label, proj, pcb=None, nl=None):
                       "params.pcb.silk_pads_ok)",
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
     res.append(usb_skew(board, label, params))
+    res.append(drill_vs_pads(board, label))
+    res.append(zone_planes(board, label))
     for r in res:
         r.evidence = [pcb or label] + list(r.evidence)
     return res

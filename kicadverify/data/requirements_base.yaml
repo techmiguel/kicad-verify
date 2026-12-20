@@ -107,6 +107,14 @@ requirements:
     text: "Each USB data pair is routed as a matched set: routed length within params.pcb.usb_skew_mm, the same layer changes and the same layers"
     acceptance: no_findings
     source: {kind: lesson_learned, ref: "USB D+ and D- routed with different lengths or unmatched layer changes fail enumeration or fail at speed"}
+  - id: PCB-DRILL-001
+    text: "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "A drill the size of its pad etches the annulus away: no copper ring left for plating, the fab rejects the board"}
+  - id: PCB-ZONE-001
+    text: "Every copper zone carries a net, is filled on each copper layer it claims, and its fill touches copper of that net"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "An unfilled or netless zone vanishes on the next DRC refill: a plane the Gerbers do not have"}
   # --- deterministic: circuit
   - id: CIR-POL-001
     text: "LEDs, diodes, clamps and polarized capacitors are not reversed"
@@ -122,6 +130,10 @@ requirements:
   - id: CIR-BJT-001
     text: "Bipolar transistors have a base resistor and base current within gpio_max_ma"
     source: {kind: datasheet, ref: "MCU GPIO source current limit (project limit gpio_max_ma)"}
+  - id: CIR-XTAL-001
+    text: "Each crystal has its two load capacitors to ground, pins not shorted together, and load capacitance matching the declared CL"
+    gate: dev
+    source: {kind: datasheet, ref: "Crystal load capacitance CL: CL = (C1 x C2)/(C1+C2) + stray (datasheet field crystal_cl)"}
   - id: CIR-FLOAT-001
     text: "Enable/reset/boot pins are not floating"
     source: {kind: best_practice, ref: "Floating control inputs cause random resets and start-up failures"}

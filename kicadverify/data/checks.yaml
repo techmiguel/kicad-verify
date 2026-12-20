@@ -26,6 +26,20 @@ checks:
     inputs: [.kicad_sch, .kicad_pcb, symbol and footprint library tables]
     covers: Symbols and footprints missing from the installed libraries or differing from them, wire ends off the connection grid; reported, never gating
     limits: Depends on the libraries installed where the check runs (a CI without the project's libraries reports every part); the design is checked on its embedded copies by PCB-ERC-001 and PCB-DRC-001
+  PCB-DRILL-001:
+    title: Drill vs pad (no annular ring left)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "Round drills at or wider than their pad's narrowest side, slots wider or longer than their pad, and vias whose drill fills their annulus: no copper ring left, the fab rejects the board or etches the pad away"
+    limits: "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory"
+  PCB-ZONE-001:
+    title: Copper zones and plane fills
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "Every copper zone carries a net, is filled on each copper layer it claims, and every fill touches a pad, track or via of its net (an unconnected island in the file is copper the next DRC refill deletes from the Gerbers)"
+    limits: "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped"
   BRD-LINK-001:
     title: Board-to-board connections (params.interconnects)
     layer: circuit
@@ -145,6 +159,13 @@ checks:
     inputs: [.kicad_sch]
     covers: NPN base driven without a resistor, base current above gpio_max_ma
     limits: PNP and MOSFET drive; saturation margin vs collector load
+  CIR-XTAL-001:
+    title: Crystals and their load capacitors (schematic netlist)
+    layer: circuit
+    modes: [fast, full]
+    inputs: [.kicad_sch]
+    covers: "Crystals with a missing load capacitor, a load capacitor that does not reach ground, both pins shorted onto one net, an unconnected crystal pin, and load-capacitor values that contradict a declared load capacitance (crystal_cl: ref to CL in pF, compared against 2 x (CL - stray, crystal_cstray_pf 3 pF) within crystal_cl_tol 30%)"
+    limits: Oscillator modules and resonators (built-in caps) are skipped; a crystal wired without ground-referenced load caps by design needs `xtal_no_caps`
   CIR-FLOAT-001:
     title: Floating enable/reset/boot pins
     layer: circuit

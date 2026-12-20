@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "openevse",
   "mode": "fast",
-  "time": "2026-12-20T03:19:22+00:00",
+  "time": "2026-12-20T03:53:35+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -18,8 +18,12 @@
       "evidence": [],
       "violations": [
         {
-          "key": "e146378949",
-          "text": "AC0.P$5: net ACTEST2 on PCB vs /ACTEST2 in schematic"
+          "key": "09e302095b",
+          "text": "AC0.P$6: net ACTEST1 on PCB vs /ACTEST1 in schematic"
+        },
+        {
+          "key": "42a4eeba13",
+          "text": "AC0.P$1: net ACLIN on PCB vs /ACLIN in schematic"
         },
         {
           "key": "9d3683678e",
@@ -30,16 +34,12 @@
           "text": "AC0.P$3: net ACNIN on PCB vs /ACNIN in schematic"
         },
         {
+          "key": "e146378949",
+          "text": "AC0.P$5: net ACTEST2 on PCB vs /ACTEST2 in schematic"
+        },
+        {
           "key": "1c7db92d91",
           "text": "AC0.P$4: net ACRELAY on PCB vs /ACRELAY in schematic"
-        },
-        {
-          "key": "09e302095b",
-          "text": "AC0.P$6: net ACTEST1 on PCB vs /ACTEST1 in schematic"
-        },
-        {
-          "key": "42a4eeba13",
-          "text": "AC0.P$1: net ACLIN on PCB vs /ACLIN in schematic"
         },
         {
           "key": "29be6e309a",
@@ -142,104 +142,104 @@
           "text": "IC1.3: net PWM on PCB vs /PWM in schematic"
         },
         {
-          "key": "9177f8b0a1",
-          "text": "IC2.30: net RX-I on PCB vs /RX-I in schematic"
-        },
-        {
-          "key": "062ccdd6ce",
-          "text": "IC2.14: net PWM on PCB vs /PWM in schematic"
-        },
-        {
-          "key": "79c1bd7f2f",
-          "text": "IC2.2: net GMI_LINE on PCB vs /GMI_LINE in schematic"
-        },
-        {
-          "key": "3fbfa22811",
-          "text": "IC2.4: net VCC on PCB vs /VCC in schematic"
-        },
-        {
-          "key": "7093803af2",
-          "text": "IC2.25: net PP_READ on PCB vs /PP_READ in schematic"
-        },
-        {
-          "key": "c0c474cf42",
-          "text": "IC2.32: net GFCI_INT on PCB vs /GFCI_INT in schematic"
-        },
-        {
-          "key": "bfb0fd18d1",
-          "text": "IC2.10: net DC_RELAY_2 on PCB vs /DC_RELAY_2 in schematic"
-        },
-        {
-          "key": "339f989c34",
-          "text": "IC2.6: net VCC on PCB vs /VCC in schematic"
+          "key": "8f5048843a",
+          "text": "IC2.27: net SDA on PCB vs /SDA in schematic"
         },
         {
           "key": "326ca89ec5",
           "text": "IC2.1: net WELD_DETECT on PCB vs /WELD_DETECT in schematic"
         },
         {
-          "key": "8342156008",
-          "text": "IC2.12: net GFCI_TEST on PCB vs /GFCI_TEST in schematic"
-        },
-        {
-          "key": "5781cab6be",
-          "text": "IC2.16: net MISO on PCB vs /MISO in schematic"
-        },
-        {
-          "key": "074fe68c3b",
-          "text": "IC2.24: net PILOTREAD on PCB vs /PILOTREAD in schematic"
-        },
-        {
-          "key": "32f1f8f44f",
-          "text": "IC2.29: net RESET on PCB vs /RESET in schematic"
-        },
-        {
-          "key": "ea39e5e8d1",
-          "text": "IC2.15: net MOSI on PCB vs /MOSI in schematic"
-        },
-        {
-          "key": "9d797fe35c",
-          "text": "IC2.17: net SCK on PCB vs /SCK in schematic"
-        },
-        {
-          "key": "7ede1a4ab4",
-          "text": "IC2.31: net TX on PCB vs /TX in schematic"
-        },
-        {
-          "key": "738af2f849",
-          "text": "IC2.26: net ADC3 on PCB vs /ADC3 in schematic"
-        },
-        {
-          "key": "5df45fb7e2",
-          "text": "IC2.22: net ADC7 on PCB vs /ADC7 in schematic"
-        },
-        {
-          "key": "8f5048843a",
-          "text": "IC2.27: net SDA on PCB vs /SDA in schematic"
-        },
-        {
-          "key": "a1237a590e",
-          "text": "IC2.28: net SCL on PCB vs /SCL in schematic"
-        },
-        {
-          "key": "74dc2e531a",
-          "text": "IC2.19: net ADC6 on PCB vs /ADC6 in schematic"
-        },
-        {
-          "key": "0a31fb2706",
-          "text": "IC2.20: net AREF on PCB vs /AREF in schematic"
-        },
-        {
-          "key": "db39dd34a1",
-          "text": "IC2.9: net DC_RELAY_1 on PCB vs /DC_RELAY_1 in schematic"
+          "key": "9177f8b0a1",
+          "text": "IC2.30: net RX-I on PCB vs /RX-I in schematic"
         },
         {
           "key": "52f1ce77ef",
           "text": "IC2.23: net AMP_READ on PCB vs /AMP_READ in schematic"
         },
         {
+          "key": "5781cab6be",
+          "text": "IC2.16: net MISO on PCB vs /MISO in schematic"
+        },
+        {
+          "key": "c0c474cf42",
+          "text": "IC2.32: net GFCI_INT on PCB vs /GFCI_INT in schematic"
+        },
+        {
+          "key": "062ccdd6ce",
+          "text": "IC2.14: net PWM on PCB vs /PWM in schematic"
+        },
+        {
+          "key": "74dc2e531a",
+          "text": "IC2.19: net ADC6 on PCB vs /ADC6 in schematic"
+        },
+        {
+          "key": "339f989c34",
+          "text": "IC2.6: net VCC on PCB vs /VCC in schematic"
+        },
+        {
+          "key": "bfb0fd18d1",
+          "text": "IC2.10: net DC_RELAY_2 on PCB vs /DC_RELAY_2 in schematic"
+        },
+        {
+          "key": "7ede1a4ab4",
+          "text": "IC2.31: net TX on PCB vs /TX in schematic"
+        },
+        {
+          "key": "a1237a590e",
+          "text": "IC2.28: net SCL on PCB vs /SCL in schematic"
+        },
+        {
+          "key": "3fbfa22811",
+          "text": "IC2.4: net VCC on PCB vs /VCC in schematic"
+        },
+        {
+          "key": "0a31fb2706",
+          "text": "IC2.20: net AREF on PCB vs /AREF in schematic"
+        },
+        {
+          "key": "32f1f8f44f",
+          "text": "IC2.29: net RESET on PCB vs /RESET in schematic"
+        },
+        {
+          "key": "79c1bd7f2f",
+          "text": "IC2.2: net GMI_LINE on PCB vs /GMI_LINE in schematic"
+        },
+        {
+          "key": "ea39e5e8d1",
+          "text": "IC2.15: net MOSI on PCB vs /MOSI in schematic"
+        },
+        {
+          "key": "8342156008",
+          "text": "IC2.12: net GFCI_TEST on PCB vs /GFCI_TEST in schematic"
+        },
+        {
+          "key": "5df45fb7e2",
+          "text": "IC2.22: net ADC7 on PCB vs /ADC7 in schematic"
+        },
+        {
           "key": "e4464f9014",
           "text": "IC2.13: net AC_RELAY_1 on PCB vs /AC_RELAY_1 in schematic"
+        },
+        {
+          "key": "9d797fe35c",
+          "text": "IC2.17: net SCK on PCB vs /SCK in schematic"
+        },
+        {
+          "key": "db39dd34a1",
+          "text": "IC2.9: net DC_RELAY_1 on PCB vs /DC_RELAY_1 in schematic"
+        },
+        {
+          "key": "738af2f849",
+          "text": "IC2.26: net ADC3 on PCB vs /ADC3 in schematic"
+        },
+        {
+          "key": "7093803af2",
+          "text": "IC2.25: net PP_READ on PCB vs /PP_READ in schematic"
+        },
+        {
+          "key": "074fe68c3b",
+          "text": "IC2.24: net PILOTREAD on PCB vs /PILOTREAD in schematic"
         },
         {
           "key": "2964534f0f",
@@ -250,20 +250,20 @@
           "text": "IC4: footprint OpenEVSE_PLUS_v6.5RC2:SO08_520 on PCB vs OpenEVSE_PLUS_v6.5RC2:SO-8 in schematic"
         },
         {
-          "key": "a9a25e43da",
-          "text": "IC7.P$8: net ACLIN on PCB vs /ACLIN in schematic"
-        },
-        {
           "key": "9e47dd540a",
           "text": "IC7.P$6: net ACRELAY on PCB vs /ACRELAY in schematic"
         },
         {
-          "key": "d4a34272b1",
-          "text": "IC8.P$7: net GMI_LINE on PCB vs /GMI_LINE in schematic"
+          "key": "a9a25e43da",
+          "text": "IC7.P$8: net ACLIN on PCB vs /ACLIN in schematic"
         },
         {
           "key": "8d4b9aabaa",
           "text": "IC8.P$6: net WELD_DETECT on PCB vs /WELD_DETECT in schematic"
+        },
+        {
+          "key": "d4a34272b1",
+          "text": "IC8.P$7: net GMI_LINE on PCB vs /GMI_LINE in schematic"
         },
         {
           "key": "5fc9d12201",
@@ -274,12 +274,12 @@
           "text": "ISP1.5: net RESET on PCB vs /RESET in schematic"
         },
         {
-          "key": "ee034b3202",
-          "text": "ISP1.1: net MISO on PCB vs /MISO in schematic"
-        },
-        {
           "key": "c6cffdc395",
           "text": "ISP1.3: net SCK on PCB vs /SCK in schematic"
+        },
+        {
+          "key": "ee034b3202",
+          "text": "ISP1.1: net MISO on PCB vs /MISO in schematic"
         },
         {
           "key": "f8d33538b3",
@@ -290,12 +290,12 @@
           "text": "JP2.5: net PP2 on PCB vs /PP2 in schematic"
         },
         {
-          "key": "56aefb7ff8",
-          "text": "JP2.1: net PILOT on PCB vs /PILOT in schematic"
-        },
-        {
           "key": "49f946a62d",
           "text": "JP2.3: net PP on PCB vs /PP in schematic"
+        },
+        {
+          "key": "56aefb7ff8",
+          "text": "JP2.1: net PILOT on PCB vs /PILOT in schematic"
         },
         {
           "key": "52729b3b6e",
@@ -346,24 +346,24 @@
           "text": "R1.1: net PILOT on PCB vs /PILOT in schematic"
         },
         {
-          "key": "91744bc8e0",
-          "text": "R2.1: net PP on PCB vs /PP in schematic"
-        },
-        {
           "key": "15f9203cb2",
           "text": "R2.2: net PP_READ on PCB vs /PP_READ in schematic"
+        },
+        {
+          "key": "91744bc8e0",
+          "text": "R2.1: net PP on PCB vs /PP in schematic"
         },
         {
           "key": "7ba6489b27",
           "text": "R3.2: net PP on PCB vs /PP in schematic"
         },
         {
-          "key": "8bf0e2bc33",
-          "text": "R4.1: net PP2 on PCB vs /PP2 in schematic"
-        },
-        {
           "key": "9d0990b1cf",
           "text": "R4.2: net ADC3 on PCB vs /ADC3 in schematic"
+        },
+        {
+          "key": "8bf0e2bc33",
+          "text": "R4.1: net PP2 on PCB vs /PP2 in schematic"
         },
         {
           "key": "a841027a27",
@@ -374,12 +374,12 @@
           "text": "R6.1: net PILOTREAD on PCB vs /PILOTREAD in schematic"
         },
         {
-          "key": "ccd5a661b8",
-          "text": "R7.1: net PILOTREAD on PCB vs /PILOTREAD in schematic"
-        },
-        {
           "key": "0f16f835c2",
           "text": "R7.2: net PILOT on PCB vs /PILOT in schematic"
+        },
+        {
+          "key": "ccd5a661b8",
+          "text": "R7.1: net PILOTREAD on PCB vs /PILOTREAD in schematic"
         },
         {
           "key": "f8c46026a4",
@@ -414,12 +414,12 @@
           "text": "R22.1: net ADC6 on PCB vs /ADC6 in schematic"
         },
         {
-          "key": "b3382fe180",
-          "text": "R23.1: net GFCI_TEST on PCB vs /GFCI_TEST in schematic"
-        },
-        {
           "key": "1066ed75ee",
           "text": "R23.2: net GFI_TEST_O on PCB vs Net-(GFCI_CT0-Pad3) in schematic"
+        },
+        {
+          "key": "b3382fe180",
+          "text": "R23.1: net GFCI_TEST on PCB vs /GFCI_TEST in schematic"
         },
         {
           "key": "8bb828f4c9",
@@ -1612,6 +1612,21 @@
       }
     },
     {
+      "check": "CIR-XTAL-001",
+      "status": "PASS",
+      "detail": "v6_6layer: 0 crystal wiring problems (0 crystals recognised)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_sch"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "crystals",
+        "total": 0,
+        "checked": 0,
+        "unchecked": []
+      }
+    },
+    {
       "check": "FAB-DRILL-001",
       "status": "PASS",
       "detail": "v6_6layer: 0 PCB/.drl drill mismatches (slots not compared)",
@@ -1679,6 +1694,21 @@
       "violations": []
     },
     {
+      "check": "PCB-DRILL-001",
+      "status": "PASS",
+      "detail": "v6_6layer: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "drilled holes",
+        "total": 220,
+        "checked": 220,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-PINMAP-001",
       "status": "PASS",
       "detail": "v6_6layer: 0 symbol-pin/footprint-pad mismatches",
@@ -1718,6 +1748,21 @@
         "scope": "routed power nets",
         "total": 4,
         "checked": 4,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-ZONE-001",
+      "status": "PASS",
+      "detail": "v6_6layer: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "copper zones and fills",
+        "total": 19,
+        "checked": 19,
         "unchecked": []
       }
     },
@@ -1966,8 +2011,13 @@
         "findings": [
           {
             "check": "PCB-PARITY-001",
-            "key": "e146378949",
-            "text": "AC0.P$5: net ACTEST2 on PCB vs /ACTEST2 in schematic"
+            "key": "09e302095b",
+            "text": "AC0.P$6: net ACTEST1 on PCB vs /ACTEST1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "42a4eeba13",
+            "text": "AC0.P$1: net ACLIN on PCB vs /ACLIN in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -1981,18 +2031,13 @@
           },
           {
             "check": "PCB-PARITY-001",
+            "key": "e146378949",
+            "text": "AC0.P$5: net ACTEST2 on PCB vs /ACTEST2 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
             "key": "1c7db92d91",
             "text": "AC0.P$4: net ACRELAY on PCB vs /ACRELAY in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "09e302095b",
-            "text": "AC0.P$6: net ACTEST1 on PCB vs /ACTEST1 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "42a4eeba13",
-            "text": "AC0.P$1: net ACLIN on PCB vs /ACLIN in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -2891,6 +2936,86 @@
         "deviations": []
       },
       {
+        "id": "PCB-DRILL-001",
+        "text": "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "A drill the size of its pad etches the annulus away: no copper ring left for plating, the fab rejects the board"
+        },
+        "verified_by": [
+          "PCB-DRILL-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "v6_6layer: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+        "coverage": {
+          "scope": "drilled holes",
+          "total": 220,
+          "checked": 220,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DRILL-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "v6_6layer: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_pcb",
+                "sha256": "261b53af9a3a347804de0d8848b4987f98c3a6b4336516ddfaa07f709aa607f7"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-ZONE-001",
+        "text": "Every copper zone carries a net, is filled on each copper layer it claims, and its fill touches copper of that net",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "An unfilled or netless zone vanishes on the next DRC refill: a plane the Gerbers do not have"
+        },
+        "verified_by": [
+          "PCB-ZONE-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "v6_6layer: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "coverage": {
+          "scope": "copper zones and fills",
+          "total": 19,
+          "checked": 19,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-ZONE-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "v6_6layer: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_pcb",
+                "sha256": "261b53af9a3a347804de0d8848b4987f98c3a6b4336516ddfaa07f709aa607f7"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
         "id": "CIR-POL-001",
         "text": "LEDs, diodes, clamps and polarized capacitors are not reversed",
         "method": "auto",
@@ -3096,6 +3221,46 @@
             "status": "PASS",
             "outcome": "VERIFIED",
             "detail": "v6_6layer: 0 transistor base-drive problems",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_sch",
+                "sha256": "835d283068127bff17ddd2b6b2a8e7b541e7d9d8245c3a989cbae441805d8459"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "CIR-XTAL-001",
+        "text": "Each crystal has its two load capacitors to ground, pins not shorted together, and load capacitance matching the declared CL",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "Crystal load capacitance CL: CL = (C1 x C2)/(C1+C2) + stray (datasheet field crystal_cl)"
+        },
+        "verified_by": [
+          "CIR-XTAL-001"
+        ],
+        "acceptance": "no_fail",
+        "gate": "dev",
+        "limits": "Oscillator modules and resonators (built-in caps) are skipped; a crystal wired without ground-referenced load caps by design needs `xtal_no_caps`",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "v6_6layer: 0 crystal wiring problems (0 crystals recognised)",
+        "coverage": {
+          "scope": "crystals",
+          "total": 0,
+          "checked": 0,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "CIR-XTAL-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "v6_6layer: 0 crystal wiring problems (0 crystals recognised)",
             "artifacts": [
               {
                 "path": "v6_6layer.kicad_sch",
@@ -3842,16 +4007,16 @@
       }
     ],
     "summary": {
-      "total": 41,
+      "total": 44,
       "by_status": {
-        "VERIFIED": 10,
+        "VERIFIED": 13,
         "FAILED": 4,
         "NOT_VERIFIABLE": 11,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 10,
+          "VERIFIED": 13,
           "FAILED": 4,
           "NOT_VERIFIABLE": 11,
           "NOT_RUN": 6
@@ -3869,12 +4034,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 24.4,
-      "with_source": 41,
+      "verified_pct": 29.5,
+      "with_source": 44,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 1538,
-        "checked": 1483
+        "total": 1777,
+        "checked": 1722
       },
       "deviations": 0,
       "excluded": 1
@@ -4215,22 +4380,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:60a7807a9a73524360f5851d75b84803f8e0476ad6e7aca0cd26a9053bf87ede",
+      "digest": "sha256:e0bfd60ff08db073033bb7d0389b666892983b9a55d93fe113b2f2676e614b6d",
       "components": {
-        "requirements": "sha256:d1cd7fe54cf86789b471cbb779ca3206adf943e53afffb13c8b99df040c1787a",
+        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:fd19005f7dcde1e1cb4945ae48c18030a5f37362907e0e90e83fa88ada75b129",
+        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "a3ed20fbac6f6c0faf216032c6fad0bdd6265fa404dd8257bc99baefea815d39"
+          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -4238,7 +4403,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "ece51d543111812fece227498e3fe81b71e80d3740f1fc29473184f6c236eb79"
+          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -4257,7 +4422,7 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 41,
+      "requirements": 44,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
@@ -4265,9 +4430,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.7.1",
-        "code_digest": "sha256:9fd1f91d532ee7b4771214e5c42aef58c29471af4984a2de58866406d9b78a68",
+        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
         "git": {
-          "commit": "74d6368b26193a45d51f55005a5bc87ffcf8e79e",
+          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
           "dirty": true
         }
       },

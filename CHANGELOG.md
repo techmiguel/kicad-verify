@@ -15,12 +15,33 @@
   `params.pcb.silk_pads_ok`; pad shapes the check does not parse are counted as unchecked
   coverage instead of being guessed.
 
+- CIR-XTAL-001 checks crystals on the schematic netlist: both load capacitors present and
+  reaching ground, the two pins not shorted onto one net, no unconnected pin, and a declared
+  load capacitance (`crystal_cl`: ref to CL in pF) verified against 2 x (CL - stray,
+  `crystal_cstray_pf` 3 pF) within `crystal_cl_tol` 30%. Oscillator modules and resonators
+  (built-in caps) are skipped; a crystal wired without ground-referenced load caps by design
+  is declared in `xtal_no_caps`.
+
+- PCB-DRILL-001 compares every drilled hole with its pad: a round drill at or wider than
+  the pad's narrowest side, a slot wider or longer than its pad, or a via whose drill fills
+  its annulus leaves no annular ring and the fab rejects the board (or etches the pad away).
+  Mounting-hole pads are skipped; drill position is not modelled (KiCad centres the hole),
+  annulus width below the fab minimum stays FAB-RULES-001/DRC territory.
+
+- PCB-ZONE-001 checks the plane story as drawn: every copper zone carries a net, is filled
+  on each copper layer it claims, and every fill touches a pad, track or via of that net.
+  An unconnected island or an unfilled zone in the file is copper the next DRC refill
+  deletes from the Gerbers. Keepout zones are skipped.
+
 **Changed**
 - PCB-FOOT-001 now ships the standard KiCad library prefixes as pre-approved defaults
   (`kicadverify/data/approved_footprints_default.txt`): a design without a project list only gets
   flagged for footprints beyond those defaults, and a project list adds to or narrows them as before.
 
 **Fixed**
+- PCB-ZONE-001 no longer flags an unconnected island where a fill connects through thermal-relief
+  spokes: the pad centre sits in the fill's clearance hole, so the check now judges the pad's
+  copper outline and a track's whole run, not just pad centres and track ends.
 - The CPL check no longer flags a part whose placement file carries the footprint origin while
   the pad centre sits elsewhere (a USB-C mid-mount at the board edge, a module with asymmetric
   pads): the placement invariant is the origin, so a line matching either reference passes, and

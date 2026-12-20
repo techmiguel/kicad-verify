@@ -698,3 +698,138 @@ def test_usb_absent_board_passes(tmp_path):
     res = next(r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})
                if r.check_id == "PCB-USB-001")
     assert res.status == PASS and "no USB data pair found" in res.detail, res.violations
+
+def _xtal_board(c2_net="GND", c1_value="18p", c2_present=True, cl=None, four_pad=False,
+                fp="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"):
+    """A 8 MHz crystal on an MCU with two 18 p load capacitors; failures seeded per argument."""
+    pas = {"name": "", "type": "passive"}
+    comps = {"Y1": {"value": "8 MHz", "part": "Crystal", "footprint": fp,
+                    "pins": {"1": dict(pas), "2": dict(pas)}},
+             "U1": {"value": "MCU", "part": "MCU", "pins": {"1": {"name": "OSC_IN", "type": "input"},
+                                                            "2": {"name": "OSC_OUT", "type": "output"}}},
+             "C1": {"value": c1_value, "part": "C", "pins": {"1": dict(pas), "2": dict(pas)}}}
+    if four_pad:
+        comps["Y1"]["pins"] = {"1": dict(pas), "3": dict(pas), "2": {"name": "", "type": "passive"},
+                               "4": {"name": "", "type": "passive"}}
+    if c2_present:
+        comps["C2"] = {"value": c1_value, "part": "C", "pins": {"1": dict(pas), "2": dict(pas)}}
+    nets = {"/OSC_IN": [{"ref": "Y1", "pin": "1", **pas}, {"ref": "C1", "pin": "1", **pas},
+                        {"ref": "U1", "pin": "1", "name": "OSC_IN", "type": "input"}],
+            "/OSC_OUT": [{"ref": "Y1", "pin": "2" if not four_pad else "3", **pas},
+                         {"ref": "U1", "pin": "2", "name": "OSC_OUT", "type": "output"}],
+            "GND": [{"ref": "C1", "pin": "2", **pas}]}
+    if c2_present:
+        nets["/OSC_OUT"].append({"ref": "C2", "pin": "1", **pas})
+        nets.setdefault(c2_net, []).append({"ref": "C2", "pin": "2", **pas})
+    if four_pad:
+        nets["GND"] += [{"ref": "Y1", "pin": "2", **pas}, {"ref": "Y1", "pin": "4", **pas}]
+    params = {"crystal_cl": cl} if cl else {}
+    return _nl(comps, nets), params
+
+
+def test_crystal_load_caps():
+    res, _ = circuit.run(_xtal_board()[0], "t", {})
+    x = _status(res, "CIR-XTAL-001")
+    assert x == PASS
+    cov = next(r for r in res if r.check_id == "CIR-XTAL-001").coverage
+    assert cov["total"] == 1 and not cov["unchecked"]
+
+
+def test_crystal_missing_load_cap_fails():
+    res, _ = circuit.run(_xtal_board(c2_present=False)[0], "t", {})
+    x = next(r for r in res if r.check_id == "CIR-XTAL-001")
+    assert x.status == FAIL and "no load capacitor" in x.violations[0]["text"]
+
+
+def test_crystal_load_cap_not_on_ground_fails():
+    res, _ = circuit.run(_xtal_board(c2_net="/OTHER")[0], "t", {})
+    x = next(r for r in res if r.check_id == "CIR-XTAL-001")
+    assert x.status == FAIL and "does not reach ground" in x.violations[0]["text"]
+
+
+def test_crystal_cl_declared_value_checked():
+    nl, params = _xtal_board(cl={"Y1": 12})
+    res, _ = circuit.run(nl, "t", params)
+    assert _status(res, "CIR-XTAL-001") == PASS           # 18 p = 2 x (12 - 3)
+    nl, params = _xtal_board(c1_value="100n", cl={"Y1": 12})
+    bad, _ = circuit.run(nl, "t", params)
+    x = next(r for r in bad if r.check_id == "CIR-XTAL-001")
+    assert x.status == FAIL and "wants about" in x.violations[0]["text"]
+
+
+def test_crystal_short_and_four_pad_and_escapes():
+    nl, _ = _xtal_board()
+    nl["pin_net"][("Y1", "2")] = "/OSC_IN"
+    nl["nets"]["/OSC_IN"].append({"ref": "Y1", "pin": "2", "name": "", "type": "passive"})
+    nl["nets"]["/OSC_OUT"] = [n for n in nl["nets"]["/OSC_OUT"] if n["ref"] != "Y1"]
+    res, _ = circuit.run(nl, "t", {})
+    assert _status(res, "CIR-XTAL-001") == FAIL
+    res, _ = circuit.run(_xtal_board(four_pad=True)[0], "t", {})
+    assert _status(res, "CIR-XTAL-001") == PASS           # 4-pad SMD crystal: half the pads are ground
+    res, _ = circuit.run(_xtal_board(c2_present=False)[0], "t", {"xtal_no_caps": ["Y1"]})
+    assert _status(res, "CIR-XTAL-001") == PASS
+
+
+
+def _mini_board(fp_pads=None, vias=None, zones=None, fills=None, tracks=None):
+    """A board dict for the drill and zone checks, built by hand."""
+    return {
+        "footprints": [{"ref": "MH1", "name": "MountingHole:MountingHole_3.2mm_M3",
+                        "pads": fp_pads or []}],
+        "vias": vias or [], "zones": zones or [], "zone_fills": fills or [],
+        "tracks": tracks or [], "copper_layers": ["F.Cu", "B.Cu"],
+    }
+
+
+def test_drill_fills_pad_is_flagged():
+    from kicadverify.checks import board
+    pads = [{"number": "1", "type": "thru_hole", "drill": 1.0, "drill2": None, "size": (1.0, 1.0),
+             "net": "GND", "x": 0, "y": 0},
+            {"number": "2", "type": "thru_hole", "drill": 0.8, "drill2": None, "size": (1.4, 1.4),
+             "net": "GND", "x": 2, "y": 0},
+            {"number": "3", "type": "np_thru_hole", "drill": 3.2, "drill2": None, "size": (3.2, 3.2),
+             "net": "", "x": 5, "y": 0},
+            {"number": "4", "type": "thru_hole", "drill": 2.2, "drill2": 1.0, "size": (2.6, 1.4),
+             "net": "/BUS", "x": 8, "y": 0}]
+    r = board.drill_vs_pads(_mini_board(fp_pads=pads, vias=[
+        {"net": "GND", "pos": (3.0, 3.0), "drill": 0.4, "size": 0.4},      # fills its annulus
+        {"net": "GND", "pos": (4.0, 3.0), "drill": 0.3, "size": 0.6}]), "t")
+    assert r.status == FAIL
+    texts = " | ".join(v["text"] for v in r.violations)
+    assert "MH1.1" in texts and "via" in texts and "MH1.2" not in texts and "MH1.3" not in texts
+    assert r.coverage["total"] == 6 and not r.coverage["unchecked"]
+    ok = board.drill_vs_pads(_mini_board(fp_pads=pads[1:], vias=[
+        {"net": "GND", "pos": (4.0, 3.0), "drill": 0.3, "size": 0.6}]), "t")
+    assert ok.status == PASS
+
+
+
+def test_zone_net_fill_and_islands():
+    from kicadverify.checks import board
+    gnd_fill = {"net": "GND", "layer": "F.Cu", "pts": [(0, 0), (10, 0), (10, 10), (0, 10)]}
+    r = board.zone_planes(_mini_board(
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False},
+               {"net": "", "layers": ["F.Cu"], "keepout": False},
+               {"net": "GND", "layers": ["F.Cu"], "keepout": True}],
+        fills=[gnd_fill, {"net": "GND", "layer": "B.Cu", "pts": []}]), "t")   # empty pts: not a fill
+    assert r.status == FAIL
+    texts = " | ".join(v["text"] for v in r.violations)
+    assert "no net assigned" in texts and "no copper fill" not in texts
+    # netless zone: one finding, keepout skipped
+    assert "unconnected island" in texts                                     # the GND fill touches nothing here
+    island = board.zone_planes(_mini_board(
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
+        fills=[{"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}]), "t")
+    assert island.status == FAIL and "unconnected island" in island.violations[0]["text"]
+    ok = board.zone_planes(_mini_board(
+        fp_pads=[{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
+                  "net": "GND", "x": 5, "y": 5}],
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
+        fills=[gnd_fill]), "t")
+    assert ok.status == PASS
+    spoke = board.zone_planes(_mini_board(
+        fp_pads=[{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
+                  "shape": "rect", "net": "GND", "x": 10.4, "y": 5}],
+        zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
+        fills=[gnd_fill]), "t")
+    assert spoke.status == PASS   # thermal relief: centre outside the fill, its copper reaches it
