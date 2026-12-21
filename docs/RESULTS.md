@@ -208,3 +208,54 @@ The two FAB-CPL-001 waivers of the board (U3 and J1 placement origin) are needed
 
 - The board has not been manufactured, so no later defect can be compared with what the gate reported.
 - Cost: kicad-verify does not estimate it. The board's own README gives a rough figure from the part count, about USD 25 for 5 assembled boards at JLCPCB before shipping and extended-part fees; it has not been quoted.
+
+# machine-copilot board (MC-H1)
+
+Another unfabricated board: the sensor module of [machine-copilot](https://github.com/techmiguel/machine-copilot), a two-layer KiCad 10 design (60 × 46 mm, ESP32-S3-WROOM-1, ICS-43434 microphone, ICM-42688-P IMU, 6–28 V buck, MCP73831 charger, RT9080 regulator, USB-C). Design only: not fabricated, not assembled. Runs of 21/12/2026, full mode, profile `jlcpcb-1-2-layer-standard`, KiCad 10.0.5 on Windows and 10.0.9 in the board's CI, kicad-verify main `c6a2602`, with `kicadverify verify hardware/machine-copilot --gate fab`. The requirements in `hardware/machine-copilot/verification/pcb/` were written with the layout. After the first run they gained one declared net voltage and one design-intent line; no limit was relaxed.
+
+The gate ran as the last step of the layout, so runs 1 and 2 are working states that were not committed. Runs 3 and 4 are branch `feat/MC-H1-pcb` at `37214ab`, run 5 is `d7df882`, and runs 6 and 7 are `fcc7f34`.
+
+| Run | Design hash | Applicable | Verified | Failed | Not verifiable | Not run | Fab gate |
+|---|---|---|---|---|---|---|---|
+| 1, first complete layout | `7d746692f1e1` | 55 | 35 | 6 | 4 | 10 | blocked by 7 |
+| 2, after the layout fixes | `6d83a102d0f3` | 55 | 39 | 4 | 2 | 10 | blocked by 4 |
+| 3, same board with four waivers | `6d83a102d0f3` | 55 | 43 | 1 | 1 | 10 | PASS |
+| 4, the same commit in CI (KiCad 10.0.9) | `09a78e351264` | 55 | 42 | 2 | 1 | 10 | blocked by 1 |
+| 5, CI, with four more waivers for run 4 | `09a78e351264` | 55 | 42 | 2 | 1 | 10 | blocked by 1 |
+| 6, power labels made global, those four waivers removed | `1157a87e5523` | 55 | 43 | 1 | 1 | 10 | PASS |
+| 7, the same commit in CI (KiCad 10.0.9) | `ee85be99ddd1` | 55 | 43 | 1 | 1 | 10 | PASS |
+
+"Not run" is the independent reviewer (6) and the human sign-offs (4) in every row. The design hash of the CI differs from the local one for the same commit; the cause was not investigated. The FAILED left in runs 3, 6 and 7 is PCB-GNDREF-001, outside the fab gate: 12 signal nets run part of their route without ground copper on the adjacent layer. PCB-VIS-001 has no visual review on record. In runs 6 and 7: ERC 0 violations, DRC 0 errors and 0 unconnected, 83 warnings, all silkscreen.
+
+KiCad's DRC already reported 0 errors on the layout of run 1.
+
+| Blocker | Finding | Real defect? |
+|---|---|---|
+| PCB-KEEPOUT-001 | A +3V3 track on the bottom layer inside the keep-out of the centre mounting hole H1 | **Yes, fixed.** This is the screw that couples the module to the machine. Track rerouted. |
+| PCB-ZONE-001 | Six pieces of GND fill that touch no pad, track or via | **Yes, fixed** with vias, tracks and a new outline of the microphone ground patch. One numeric sliver of 2.4e-8 mm² is left and waived. |
+| FAB-DFM-001 | Two pairs of vias 0.472 and 0.467 mm apart hole to hole, limit 0.5 mm | **Yes, fixed.** The board's own DRC rule was 0.25 mm, so KiCad accepted them. |
+| CIR-POL-001 | Voltage of the buzzer's low side unknown, so the polarity of D8 could not be checked | No, a missing input. Declared in `net_voltages`. |
+| PCB-PINMAP-001 | Buzzer pads 3 and 4 have no symbol pin | No. They are mechanical anchor pads. Waived. |
+| PCB-DEC-001 | C15 is 9.5 mm from the nearest supply pin | No. It decouples the microphone MK1, about 2 mm away (below). Waived. |
+| PCB-ERC-001 (runs 4 and 5) | Local labels +3V3, +BATT, VBUS and GND share their name with a power symbol | No, the netlist and the board have one net for each name. **Fixed anyway** by using global labels, because the waivers did not hold (below). |
+| PCB-WIDTH-001 | GND not checkable: thin tracks from pads to vias and planes | No. The planes carry the return current. Waived. |
+
+The waivers were written with the layout and are pending the owner's review.
+
+### Problems found in kicad-verify
+
+- **PCB-DEC-001 only looks at parts with a U reference.** The supply pin of a microphone named MK1 is not a candidate, so its capacitor is reported as far from every IC.
+- **A waiver on some ERC warnings does not hold between runs.** For `same_local_global_label`, KiCad 10.0.9 names one symbol per net, and on the same schematic it named different ones in runs 4 and 5. The finding key depends on that text, so three of the four waivers no longer matched. The barnowl-lp board has two waivers of this kind.
+- **`init` run in a subfolder can write to another folder.** A parent folder of the repository already had a `verification/pcb/`, and `init --ci github` took it as the project root and wrote its workflow there, outside the repository. Creating `verification/pcb/project.yaml` in the board folder first avoids it.
+- **The report can name the wrong version.** It reads the version of the installed package, not of the code that runs: these runs used a checkout of main and the report says 0.6.0, the version installed on that machine.
+
+### Coverage gaps observed
+
+- **PCB-SILK-001 checks silkscreen graphics, not text,** as on the barnowl-lp board: reference designators over pads are reported only by KiCad's DRC.
+- The 90 Ω impedance of the USB pair is not checked. On this 2-layer board it is not met by design, and the board's README says so.
+- MOD-* reviewer not run and no human sign-off recorded; no datasheets in the project (kicad-happy DS-001).
+
+### Not measured here
+
+- The board has not been manufactured, so no later defect can be compared with what the gate reported.
+- Cost: kicad-verify does not estimate it. The board's own README gives about USD 253 for 5 assembled boards, from a parts list snapshot and assumed fees, before shipping; it has not been quoted.
