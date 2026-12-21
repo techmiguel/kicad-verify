@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ohmyomi",
   "mode": "fast",
-  "time": "2026-12-21T02:54:54+00:00",
+  "time": "2026-12-21T03:14:41+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -516,30 +516,6 @@
       }
     },
     {
-      "check": "PCB-DIFF-001",
-      "status": "WARN",
-      "detail": "omi: 2 differential pairs out of match over 0 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "ffb8b6d1c4",
-          "text": "MOTOR_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
-        },
-        {
-          "key": "cd1c32d496",
-          "text": "SD_EN_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
-        }
-      ],
-      "coverage": {
-        "scope": "differential pairs",
-        "total": 2,
-        "checked": 2,
-        "unchecked": []
-      }
-    },
-    {
       "check": "PCB-FOOT-001",
       "status": "WARN",
       "detail": "omi: no project approved-footprint list; 6 footprints beyond the built-in KiCad-library defaults awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
@@ -885,6 +861,21 @@
       "detail": "omi: kicad-happy v2.3.1 ran (schematic, pcb, cross), 147 findings (90 gated)",
       "evidence": [],
       "violations": []
+    },
+    {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "omi: 0 differential pairs out of match over 0 differential pairs (2 lines without its partner on the board: MOTOR_N, SD_EN_N; declare unusual names in params.pcb.diff_pairs)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "differential pairs",
+        "total": 2,
+        "checked": 2,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-DRILL-001",
@@ -1863,9 +1854,9 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
-        "status": "FAILED",
-        "severity": "warning",
-        "reason": "omi: 2 differential pairs out of match over 0 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "omi: 0 differential pairs out of match over 0 differential pairs (2 lines without its partner on the board: MOTOR_N, SD_EN_N; declare unusual names in params.pcb.diff_pairs)",
         "coverage": {
           "scope": "differential pairs",
           "total": 2,
@@ -1875,9 +1866,9 @@
         "evidence": [
           {
             "check": "PCB-DIFF-001",
-            "status": "WARN",
-            "outcome": "FAILED",
-            "detail": "omi: 2 differential pairs out of match over 0 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "omi: 0 differential pairs out of match over 0 differential pairs (2 lines without its partner on the board: MOTOR_N, SD_EN_N; declare unusual names in params.pcb.diff_pairs)",
             "artifacts": [
               {
                 "path": "omi.kicad_pcb",
@@ -1886,18 +1877,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-DIFF-001",
-            "key": "ffb8b6d1c4",
-            "text": "MOTOR_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
-          },
-          {
-            "check": "PCB-DIFF-001",
-            "key": "cd1c32d496",
-            "text": "SD_EN_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -3156,15 +3136,15 @@
     "summary": {
       "total": 48,
       "by_status": {
-        "VERIFIED": 14,
-        "FAILED": 5,
+        "VERIFIED": 15,
+        "FAILED": 4,
         "NOT_VERIFIABLE": 13,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 14,
-          "FAILED": 5,
+          "VERIFIED": 15,
+          "FAILED": 4,
           "NOT_VERIFIABLE": 13,
           "NOT_RUN": 6
         },
@@ -3181,7 +3161,7 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 29.2,
+      "verified_pct": 31.2,
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
@@ -3273,12 +3253,6 @@
             "id": "PCB-USB-001",
             "status": "FAILED",
             "reason": "omi: 1 USB data pair out of match over 1 USB data pair (0 lines without its partner; declare unusual names in params.pcb.usb_pairs)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-DIFF-001",
-            "status": "FAILED",
-            "reason": "omi: 2 differential pairs out of match over 0 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3403,12 +3377,6 @@
             "id": "PCB-USB-001",
             "status": "FAILED",
             "reason": "omi: 1 USB data pair out of match over 1 USB data pair (0 lines without its partner; declare unusual names in params.pcb.usb_pairs)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-DIFF-001",
-            "status": "FAILED",
-            "reason": "omi: 2 differential pairs out of match over 0 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3595,9 +3563,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:04087b69d03b0dbee0c7deb08a3e8199d728447fe66de009614c1a4645e252ec",
+        "code_digest": "sha256:b79463c0f8b9bc42a659687de8efe1e1ba3ed158a34cc6132637d76675b25320",
         "git": {
-          "commit": "e16770be92d5be00e9267c2f14afd88b8aa3f4a0",
+          "commit": "64a04cfa49255d365e7bd762ff3bd132769bd0c7",
           "dirty": true
         }
       },

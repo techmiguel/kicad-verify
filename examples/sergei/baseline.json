@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "sergei",
   "mode": "fast",
-  "time": "2026-12-21T02:55:24+00:00",
+  "time": "2026-12-21T03:15:11+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -722,7 +722,7 @@
     {
       "check": "PCB-DIFF-001",
       "status": "FAIL",
-      "detail": "ld5: 5 differential pairs out of match over 11 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+      "detail": "ld5: 3 differential pairs out of match over 11 differential pairs (2 lines without its partner on the board: /ETH_RST_N, /SYS_RST_N; declare unusual names in params.pcb.diff_pairs)",
       "evidence": [
         "/workspace/kicad-verify/examples/sergei/ld5.kicad_pcb"
       ],
@@ -738,14 +738,6 @@
         {
           "key": "9956b043b5",
           "text": "/DS2_P and /DS2_N: /DS2_P and /DS2_N not routed on the board"
-        },
-        {
-          "key": "f220419e8d",
-          "text": "/ETH_RST_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
-        },
-        {
-          "key": "ccaac04f4e",
-          "text": "/SYS_RST_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
         }
       ],
       "coverage": {
@@ -2630,7 +2622,7 @@
         "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
         "status": "FAILED",
         "severity": "error",
-        "reason": "ld5: 5 differential pairs out of match over 11 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+        "reason": "ld5: 3 differential pairs out of match over 11 differential pairs (2 lines without its partner on the board: /ETH_RST_N, /SYS_RST_N; declare unusual names in params.pcb.diff_pairs)",
         "coverage": {
           "scope": "differential pairs",
           "total": 13,
@@ -2642,7 +2634,7 @@
             "check": "PCB-DIFF-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "ld5: 5 differential pairs out of match over 11 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+            "detail": "ld5: 3 differential pairs out of match over 11 differential pairs (2 lines without its partner on the board: /ETH_RST_N, /SYS_RST_N; declare unusual names in params.pcb.diff_pairs)",
             "artifacts": [
               {
                 "path": "ld5.kicad_pcb",
@@ -2666,16 +2658,6 @@
             "check": "PCB-DIFF-001",
             "key": "9956b043b5",
             "text": "/DS2_P and /DS2_N: /DS2_P and /DS2_N not routed on the board"
-          },
-          {
-            "check": "PCB-DIFF-001",
-            "key": "f220419e8d",
-            "text": "/ETH_RST_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
-          },
-          {
-            "check": "PCB-DIFF-001",
-            "key": "ccaac04f4e",
-            "text": "/SYS_RST_N: no matching polarity net on the board (the pair's other line is missing or named differently; declare the pair in params.pcb.diff_pairs)"
           }
         ],
         "deviations": []
@@ -4269,7 +4251,7 @@
           {
             "id": "PCB-DIFF-001",
             "status": "FAILED",
-            "reason": "ld5: 5 differential pairs out of match over 11 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+            "reason": "ld5: 3 differential pairs out of match over 11 differential pairs (2 lines without its partner on the board: /ETH_RST_N, /SYS_RST_N; declare unusual names in params.pcb.diff_pairs)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4355,7 +4337,7 @@
           {
             "id": "PCB-DIFF-001",
             "status": "FAILED",
-            "reason": "ld5: 5 differential pairs out of match over 11 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+            "reason": "ld5: 3 differential pairs out of match over 11 differential pairs (2 lines without its partner on the board: /ETH_RST_N, /SYS_RST_N; declare unusual names in params.pcb.diff_pairs)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4479,7 +4461,7 @@
           {
             "id": "PCB-DIFF-001",
             "status": "FAILED",
-            "reason": "ld5: 5 differential pairs out of match over 11 differential pairs (2 lines without its partner; declare unusual names in params.pcb.diff_pairs)",
+            "reason": "ld5: 3 differential pairs out of match over 11 differential pairs (2 lines without its partner on the board: /ETH_RST_N, /SYS_RST_N; declare unusual names in params.pcb.diff_pairs)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4666,9 +4648,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:04087b69d03b0dbee0c7deb08a3e8199d728447fe66de009614c1a4645e252ec",
+        "code_digest": "sha256:b79463c0f8b9bc42a659687de8efe1e1ba3ed158a34cc6132637d76675b25320",
         "git": {
-          "commit": "e16770be92d5be00e9267c2f14afd88b8aa3f4a0",
+          "commit": "64a04cfa49255d365e7bd762ff3bd132769bd0c7",
           "dirty": true
         }
       },

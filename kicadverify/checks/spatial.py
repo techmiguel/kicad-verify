@@ -108,14 +108,10 @@ def diff_skew(board, label, params):
             warn.append({"key": vkey("diff", plus, minus, "layer"),
                          "text": f"{plus} and {minus}: routed on {', '.join(sorted(ly_p))} against "
                                  f"{', '.join(sorted(ly_m))}"})
-    for net in lone:
-        if any(net in pair for pair in declared):
-            continue
-        warn.append({"key": vkey("diff", net, "pair"),
-                     "text": f"{net}: no matching polarity net on the board (the pair's other line "
-                             "is missing or named differently; declare the pair in "
-                             "params.pcb.diff_pairs)"})
     n_all = checked + len(lone)
+    # A lone polarity net is a naming guess, not a defect (COIL_N has no COIL_P and needs
+    # none): it belongs in the detail, never in the violations, so it can never gate a fab.
+    loose = [net for net in lone if not any(net in pair for pair in declared)]
     if not n_all:
         return Result("PCB-DIFF-001", PASS,
                       f"{label}: no differential pair found (declare one in params.pcb.diff_pairs "
@@ -124,8 +120,10 @@ def diff_skew(board, label, params):
                                         len({t["net"] for t in board["tracks"]})))
     return Result("PCB-DIFF-001", FAIL if bad else WARN if warn else PASS,
                   f"{label}: {count(len(bad) + len(warn), 'differential pair')} out of match over "
-                  f"{count(checked, 'differential pair')} ({count(len(lone), 'line')} without its "
-                  "partner; declare unusual names in params.pcb.diff_pairs)",
+                  f"{count(checked, 'differential pair')}"
+                  + (f" ({count(len(loose), 'line')} without its partner on the board: "
+                     f"{', '.join(loose)}; declare unusual names in params.pcb.diff_pairs)"
+                     if loose else ""),
                   violations=bad + warn, coverage=coverage("differential pairs", n_all))
 
 

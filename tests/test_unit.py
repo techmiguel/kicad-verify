@@ -983,7 +983,11 @@ def test_diff_skew_fast_budget_and_lone_partner():
                           _sp_track("CLK_N", (0, 6), (5, 6))])
     r = spatial.diff_skew(b, "T", {})
     text = " ".join(v["text"] for v in r.violations)
-    assert "diff_skew_fast_mm" in text and "CLK_N" in text
+    assert "diff_skew_fast_mm" in text
+    # a lone polarity net is a naming guess: it shows in the detail, never in violations
+    assert "CLK_N" in r.detail and "CLK_N" not in text
+    lone_only = spatial.diff_skew(_sp_board(tracks=[_sp_track("COIL_N", (0, 0), (5, 0))]), "T", {})
+    assert lone_only.status == PASS and "COIL_N" in lone_only.detail  # the rele gate regression
     assert "FOO_P and FOO_N" not in text  # 1 mm is inside the 3 mm slow-pair budget
 
 
