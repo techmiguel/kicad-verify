@@ -196,7 +196,7 @@ The two FAB-CPL-001 waivers of the board (U3 and J1 placement origin) are needed
 
 ### False positive found on this board
 
-- **Pad outlines of rotated footprints turned twice** (PCB-SILK-001 FAILED on U4). The board loader sets a pad's angle to the footprint rotation plus the pad's own angle, but a `.kicad_pcb` file stores the pad angle already including the footprint rotation. On a footprint at 90° or 270° every non-square pad is read turned 90°: the 1.95 × 0.6 mm SOIC pad of U4 was read lying across the pin-1 triangle, which is 0.27 mm from the real pad. PCB-SILK-001 and the zone-island test of PCB-ZONE-001 read pad outlines this way, so the same error can also hide a real overlap. Not fixed yet; it needs a regression test with a rotated footprint.
+- **Pad outlines of rotated footprints turned twice** (PCB-SILK-001 FAILED on U4). The board loader sets a pad's angle to the footprint rotation plus the pad's own angle, but a `.kicad_pcb` file stores the pad angle already including the footprint rotation. On a footprint at 90° or 270° every non-square pad is read turned 90°: the 1.95 × 0.6 mm SOIC pad of U4 was read lying across the pin-1 triangle, which is 0.27 mm from the real pad. PCB-SILK-001 and the zone-island test of PCB-ZONE-001 read pad outlines this way, so the same error can also hide a real overlap. Fixed after this run: the loader now keeps the angle the file stores instead of adding the footprint rotation again, with a regression test on a footprint at 90°.
 
 ### Coverage gaps observed
 

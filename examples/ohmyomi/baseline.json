@@ -3,12 +3,12 @@
   "tool": "kicad-verify",
   "project": "ohmyomi",
   "mode": "fast",
-  "time": "2026-12-21T03:35:54+00:00",
+  "time": "2026-12-21T11:53:46+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
-    "kicad-cli": "9.0.2",
-    "kicad-verify": "0.7.1"
+    "kicad-cli": "unavailable",
+    "kicad-verify": "0.8.0"
   },
   "results": [
     {
@@ -3554,14 +3554,14 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
+        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
         "git": {
-          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
+          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
           "dirty": true
         }
       },
       "kicad-cli": {
-        "version": "9.0.2",
+        "version": null,
         "path": "/workspace/kicad9/usr/bin/kicad-cli"
       },
       "kicad-happy": {
@@ -3573,7 +3573,10 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "environment": {
+        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
+      }
     },
     "intent": {
       "file": {

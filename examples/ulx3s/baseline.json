@@ -3,12 +3,12 @@
   "tool": "kicad-verify",
   "project": "ulx3s",
   "mode": "fast",
-  "time": "2026-12-21T03:38:10+00:00",
+  "time": "2026-12-21T11:55:06+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
-    "kicad-cli": "9.0.2",
-    "kicad-verify": "0.7.1"
+    "kicad-cli": "unavailable",
+    "kicad-verify": "0.8.0"
   },
   "results": [
     {
@@ -469,63 +469,11 @@
     {
       "check": "PCB-SILK-001",
       "status": "FAIL",
-      "detail": "ulx3s: 15 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "detail": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
       "evidence": [
         "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
       ],
       "violations": [
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "b7fdcac9b5",
-          "text": "?: F.SilkS line covers ?.1"
-        },
-        {
-          "key": "074bce27ff",
-          "text": "?: F.SilkS line covers ?.GM3, ?.GM4"
-        },
         {
           "key": "b7fdcac9b5",
           "text": "?: B.SilkS line covers ?.1"
@@ -3983,7 +3931,7 @@
         "limits": "Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)",
         "status": "FAILED",
         "severity": "error",
-        "reason": "ulx3s: 15 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+        "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
         "coverage": {
           "scope": "silkscreen items",
           "total": 1426,
@@ -3995,7 +3943,7 @@
             "check": "PCB-SILK-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "ulx3s: 15 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "detail": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "artifacts": [
               {
                 "path": "ulx3s.kicad_pcb",
@@ -4005,71 +3953,6 @@
           }
         ],
         "findings": [
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: F.SilkS line covers ?.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "074bce27ff",
-            "text": "?: F.SilkS line covers ?.GM3, ?.GM4"
-          },
           {
             "check": "PCB-SILK-001",
             "key": "b7fdcac9b5",
@@ -5687,7 +5570,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "ulx3s: 15 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5785,7 +5668,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "ulx3s: 15 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5957,7 +5840,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "ulx3s: 15 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6186,14 +6069,14 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
+        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
         "git": {
-          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
+          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
           "dirty": true
         }
       },
       "kicad-cli": {
-        "version": "9.0.2",
+        "version": null,
         "path": "/workspace/kicad9/usr/bin/kicad-cli"
       },
       "kicad-happy": {
@@ -6205,7 +6088,10 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "environment": {
+        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
+      }
     },
     "intent": {
       "file": {

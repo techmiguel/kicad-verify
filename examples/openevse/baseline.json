@@ -3,12 +3,12 @@
   "tool": "kicad-verify",
   "project": "openevse",
   "mode": "fast",
-  "time": "2026-12-21T03:36:02+00:00",
+  "time": "2026-12-21T11:53:51+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
-    "kicad-cli": "9.0.2",
-    "kicad-verify": "0.7.1"
+    "kicad-cli": "unavailable",
+    "kicad-verify": "0.8.0"
   },
   "results": [
     {
@@ -154,26 +154,6 @@
         "scope": "schematic components",
         "total": 108,
         "checked": 108,
-        "unchecked": []
-      }
-    },
-    {
-      "check": "PCB-SILK-001",
-      "status": "FAIL",
-      "detail": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "6d1070d885",
-          "text": "U1: F.SilkS circle covers U1.1"
-        }
-      ],
-      "coverage": {
-        "scope": "silkscreen items",
-        "total": 359,
-        "checked": 359,
         "unchecked": []
       }
     },
@@ -1573,6 +1553,21 @@
       }
     },
     {
+      "check": "PCB-SILK-001",
+      "status": "PASS",
+      "detail": "v6_6layer: 0 silkscreen items over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "silkscreen items",
+        "total": 359,
+        "checked": 359,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-USB-001",
       "status": "PASS",
       "detail": "v6_6layer: no USB data pair found (declare one in params.pcb.usb_pairs to check it)",
@@ -2724,9 +2719,9 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "v6_6layer: 0 silkscreen items over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
         "coverage": {
           "scope": "silkscreen items",
           "total": 359,
@@ -2736,9 +2731,9 @@
         "evidence": [
           {
             "check": "PCB-SILK-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "v6_6layer: 0 silkscreen items over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "artifacts": [
               {
                 "path": "v6_6layer.kicad_pcb",
@@ -2747,13 +2742,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-SILK-001",
-            "key": "6d1070d885",
-            "text": "U1: F.SilkS circle covers U1.1"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -4187,15 +4176,15 @@
     "summary": {
       "total": 48,
       "by_status": {
-        "VERIFIED": 14,
-        "FAILED": 6,
+        "VERIFIED": 15,
+        "FAILED": 5,
         "NOT_VERIFIABLE": 12,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 14,
-          "FAILED": 6,
+          "VERIFIED": 15,
+          "FAILED": 5,
           "NOT_VERIFIABLE": 12,
           "NOT_RUN": 6
         },
@@ -4212,7 +4201,7 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 29.2,
+      "verified_pct": 31.2,
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
@@ -4230,12 +4219,6 @@
             "id": "PCB-PARITY-001",
             "status": "FAILED",
             "reason": "v6_6layer: 33 schematic/PCB differences",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-SILK-001",
-            "status": "FAILED",
-            "reason": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           }
         ],
@@ -4299,12 +4282,6 @@
             "status": "NOT_VERIFIABLE",
             "reason": "v6_6layer: no mounting holes identified",
             "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
-          },
-          {
-            "id": "PCB-SILK-001",
-            "status": "FAILED",
-            "reason": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "PCB-DEC-001",
@@ -4429,12 +4406,6 @@
             "status": "NOT_VERIFIABLE",
             "reason": "v6_6layer: no mounting holes identified",
             "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
-          },
-          {
-            "id": "PCB-SILK-001",
-            "status": "FAILED",
-            "reason": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "PCB-DEC-001",
@@ -4620,14 +4591,14 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
+        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
         "git": {
-          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
+          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
           "dirty": true
         }
       },
       "kicad-cli": {
-        "version": "9.0.2",
+        "version": null,
         "path": "/workspace/kicad9/usr/bin/kicad-cli"
       },
       "kicad-happy": {
@@ -4639,7 +4610,10 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "environment": {
+        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
+      }
     },
     "intent": {
       "file": {
