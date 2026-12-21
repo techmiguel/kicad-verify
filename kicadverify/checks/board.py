@@ -266,6 +266,8 @@ def load(pcb):
                             for (x, y), (u, v) in _outline_segments(kind, g)]
                     silk_fp.append({"layer": ly, "kind": kind.split("_", 1)[1], "w": _stroke_w(g),
                                     "segs": segs})
+        silk_text_fp = [_text_item(g, fx, fy, rot) for g in sexp.children(fp, "fp_text")]
+        silk_text_fp = [it for it in silk_text_fp if it]
         edges_fp = []
         for kind in ("fp_line", "fp_arc", "fp_rect", "fp_circle", "fp_poly"):
             for g in sexp.children(fp, kind):
@@ -279,7 +281,7 @@ def load(pcb):
             "value": sexp.prop(fp, "Value") or "", "layer": (sexp.child(fp, "layer") or ["", "F.Cu"])[1],
             "x": fx, "y": fy, "rot": rot, "attr": attr, "dnp": "dnp" in attr,
             "models": [m[1] for m in sexp.children(fp, "model") if len(m) > 1], "pads": pads,
-            "silk": silk_fp,
+            "silk": silk_fp, "silk_text": silk_text_fp,
         })
     tracks = []
     for kind in ("segment", "arc"):
@@ -318,6 +320,7 @@ def load(pcb):
             if ly in ("F.SilkS", "B.SilkS"):
                 silk.append({"layer": ly, "kind": kind.split("_", 1)[1], "w": _stroke_w(g),
                              "segs": _outline_segments(kind.replace("gr_", "fp_"), g)})
+    silk_text = [it for g in sexp.children(tree, "gr_text") if (it := _text_item(g))]
     # a committed copper pour: a filled polygon on a copper layer carrying a net, drawn outside any
     # zone block. It is real routing copper: a net carried only by one of these is not unrouted.
     pours = []
@@ -341,10 +344,19 @@ def load(pcb):
     layers = sexp.child(tree, "layers") or []
     general = sexp.child(tree, "general") or []
     th = sexp.child(general, "thickness")
-    copper_mm = {}
+    copper_mm, stackup = {}, []
     for ly in sexp.children(sexp.child(setup, "stackup") or [], "layer"):
-        if (sexp.child(ly, "type") or ["", ""])[1] == "copper" and sexp.child(ly, "thickness"):
-            copper_mm[ly[1]] = sexp.num(sexp.child(ly, "thickness")[1])
+        typ = (sexp.child(ly, "type") or ["", ""])[1]
+        th = sexp.child(ly, "thickness")
+        if typ == "copper":
+            stackup.append({"kind": "copper", "name": ly[1],
+                            "thickness": sexp.num(th[1]) if th else None})
+            if th:
+                copper_mm[ly[1]] = sexp.num(th[1])
+        elif "dielectric" in typ:
+            er = sexp.child(ly, "epsilon_r")
+            stackup.append({"kind": "dielectric", "thickness": sexp.num(th[1]) if th else None,
+                            "er": sexp.num(er[1]) if er else None})
     return {"footprints": fps, "tracks": tracks, "vias": vias, "zones": zones, "silk": silk,
             "pours": pours,
             "edge_segments": edge_segments, "zone_fills": zone_fills,
@@ -356,6 +368,8 @@ def load(pcb):
                               and str(ly[1]).endswith(".Cu")],
             "thickness": sexp.num(th[1], 1.6) if th else 1.6,
             "copper_mm": copper_mm,  # per copper layer, from the board stackup (empty: not declared)
+            "stackup": stackup,      # the layer stack in order: copper and the dielectric between
+            "silk_text": silk_text,  # board-level text on the silk layers (footprints carry their own)
             "outline_bbox": ([min(p[0] for p in edge), min(p[1] for p in edge),
                               max(p[0] for p in edge), max(p[1] for p in edge)] if edge else None)}
 
@@ -507,6 +521,77 @@ def _pad_poly(p):
     return [place(x, y) for x, y in pts]
 
 
+def _text_item(g, fx=0.0, fy=0.0, rot=0.0):
+    """One text item printed on a silkscreen layer, in board coordinates, or None: footprint text
+    comes in local coordinates and is turned by the footprint's placement; board text is already
+    absolute. A hidden item is not printed, so it is not collected."""
+    txt = g[2] if len(g) > 2 and isinstance(g[2], str) else (g[1] if len(g) > 1 and isinstance(g[1], str) else None)
+    if not txt or not txt.strip():
+        return None
+    lyr = sexp.child(g, "layer")
+    ly = (lyr or ["", ""])[1]
+    if ly not in ("F.SilkS", "B.SilkS") or (lyr and "hide" in lyr[2:]):
+        return None
+    at = sexp.child(g, "at") or ["at", "0", "0"]
+    x, y = sexp.num(at[1]), sexp.num(at[2])
+    ang = sexp.num(at[3]) if len(at) > 3 else 0.0
+    eff = sexp.child(g, "effects")
+    font = sexp.child(eff, "font") if eff else []
+    size = sexp.child(font, "size") or ["size", "1.27", "1.27"]
+    h = sexp.num(size[1], 1.27)
+    w = sexp.num(size[2], h) if len(size) > 2 else h
+    a = math.radians(rot)
+    return {"layer": ly, "text": txt, "x": fx + x * math.cos(a) + y * math.sin(a),
+            "y": fy - x * math.sin(a) + y * math.cos(a), "angle": ang + rot, "h": h, "w": w}
+
+
+def _text_rect(it):
+    """Outline of the box one text item is printed in, as segments. Estimated, not measured: the
+    stroke font's advance is about 0.72 of the character height (stretched text widens by the
+    width axis), line spacing 1.4, default justification centred on the item's point."""
+    lines = (it.get("text") or "?").split("\n")
+    h = it.get("h") or 1.27
+    w = it.get("w") or h
+    adv = 0.72 * (w if w and abs(w - h) > 1e-9 else h)
+    bw = max(len(x) for x in lines) * adv * 0.92 / 2
+    bh = len(lines) * 1.4 * h * 0.92 / 2
+    a = math.radians(it.get("angle") or 0.0)
+    ca, sa = math.cos(a), math.sin(a)
+    cx, cy = it["x"], it["y"]
+    corners = [(-bw, -bh), (bw, -bh), (bw, bh), (-bw, bh), (-bw, -bh)]
+
+    def place(dx, dy):
+        return (cx + dx * ca + dy * sa, cy - dx * sa + dy * ca)
+    return [(place(dx, dy), place(ex, ey)) for (dx, dy), (ex, ey) in zip(corners, corners[1:], strict=False)]
+
+
+def _text_hits(it, poly):
+    """A text box touches a pad outline: any corner of one inside the other, or any two edges
+    cross, so a pad fully inside the box and a box fully inside a pad both count."""
+    segs = _text_rect(it)
+    pts = [s[0] for s in segs]
+    closed = pts + [pts[0]]
+    for (a, b) in segs:
+        if _pt_in_poly(a, poly) or _pt_in_poly(b, poly):
+            return True
+        for c in poly:
+            if _pt_in_poly(c, closed):
+                return True
+
+    def o(p, q, r):
+        s = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+        return (s > 1e-12) - (s < -1e-12)
+    for (a, b) in segs:
+        for (c, d) in _poly_edges(poly):
+            if o(a, b, c) * o(a, b, d) <= 0 and o(c, d, a) * o(c, d, b) <= 0:
+                return True
+    return False
+
+
+def _poly_edges(poly):
+    return [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]
+
+
 def _silk_hits(seg, poly, sw):
     """A silkscreen segment touches a pad when it enters its outline or runs within half the ink
     width of the copper edge."""
@@ -516,16 +601,9 @@ def _silk_hits(seg, poly, sw):
     return min(_seg_dist(c, a, b) for c in poly) <= sw / 2 + 1e-9
 
 
-def silk_over_pads(board, params):
-    """PCB-SILK-001. Silkscreen ink over an exposed pad thins the solder the joint needs, so fabs
-    flag it at DFM. Footprint and board-level graphics on F.SilkS/B.SilkS are checked against the
-    exposed copper of every fitted footprint; a deliberate overlap (a label printed across
-    connector pads) is accepted per pad or footprint in params.pcb.silk_pads_ok."""
-    ok = {x.strip() for x in ((params.get("pcb") or {}).get("silk_pads_ok") or [])}
-
-    def allowed(name):
-        return name in ok or any(fnmatch(name, p) for p in ok)
-
+def _exposed_pads(board):
+    """({side: [(name, pad outline)]}, gaps) of the exposed copper of every fitted footprint,
+    side F or B. Shared by the silkscreen checks."""
     exposed = {"F": [], "B": []}
     gaps = []
     for fp in board["footprints"]:
@@ -544,6 +622,20 @@ def silk_over_pads(board, params):
             for side in ("F", "B"):
                 if any(cu in lys for cu in (side + ".Cu", "*.Cu", "*")):
                     exposed[side].append((name, poly))
+    return exposed, gaps
+
+
+def silk_over_pads(board, params):
+    """PCB-SILK-001. Silkscreen ink over an exposed pad thins the solder the joint needs, so fabs
+    flag it at DFM. Footprint and board-level graphics on F.SilkS/B.SilkS are checked against the
+    exposed copper of every fitted footprint; a deliberate overlap (a label printed across
+    connector pads) is accepted per pad or footprint in params.pcb.silk_pads_ok."""
+    ok = {x.strip() for x in ((params.get("pcb") or {}).get("silk_pads_ok") or [])}
+
+    def allowed(name):
+        return name in ok or any(fnmatch(name, p) for p in ok)
+
+    exposed, gaps = _exposed_pads(board)
     bad, n = [], 0
     items = [(fp["ref"], it) for fp in board["footprints"] for it in fp.get("silk", [])]
     items += [("", it) for it in board.get("silk", [])]
@@ -560,6 +652,36 @@ def silk_over_pads(board, params):
                     "text": f"{src + ': ' if src else ''}{it['layer']} {it['kind']}{at} covers "
                             f"{', '.join(hits[:4])}{more}"})
     return bad, n, gaps
+
+
+def silk_text_over_pads(board, params):
+    """PCB-SILK-002. Silkscreen text printed over an exposed pad lands on the pad's mask opening,
+    where the fab clips the print at the copper edge: it arrives cut or unreadable, and KiCad's own
+    DRC reports the same. Footprint fields (the reference designator among them) and board text on
+    F.SilkS/B.SilkS are compared against the exposed copper by their estimated text box; a
+    deliberate overlap is accepted per pad or footprint in params.pcb.silk_pads_ok. Advisory: the
+    fab clips the print, so the joint is not at risk and the finding warns, never gates."""
+    ok = {x.strip() for x in ((params.get("pcb") or {}).get("silk_pads_ok") or [])}
+
+    def allowed(name):
+        return name in ok or any(fnmatch(name, p) for p in ok)
+
+    exposed, _ = _exposed_pads(board)
+    bad, n = [], 0
+    items = [(fp["ref"], it) for fp in board["footprints"] for it in fp.get("silk_text", [])]
+    items += [("", it) for it in board.get("silk_text", [])]
+    for src, it in items:
+        n += 1
+        hits = sorted({name for name, poly in exposed.get(it["layer"][0], [])
+                       if _text_hits(it, poly)})
+        hits = [h for h in hits if not allowed(h)]
+        if not hits:
+            continue
+        label = (src + ": " if src else "") + "'" + (it["text"] or "?").strip()[:20] + "'"
+        more = f" and {len(hits) - 4} more" if len(hits) > 4 else ""
+        bad.append({"key": vkey("silktext", src or "board", hits[0]),
+                    "text": f"{label} ({it['layer']}) covers {', '.join(hits[:4])}{more}"})
+    return bad, n
 
 
 # USB data pair nets: the last path component of the name is D+/D-, DP/DM, USB_D_P, USB0_DP... A pair
@@ -607,9 +729,18 @@ def usb_pairs(board, params):
 
 
 def _usb_route(board, net):
-    """(routed length, layers, via count, has tracks) of one net on the copper."""
+    """(routed length, layers, via count, has tracks) of one net on the copper: every segment the
+    net carries, counted once (a segment drawn twice with the same ends is one piece of copper),
+    detours included — the length the signal actually travels, not a shortest path across it."""
     segs = [t for t in board["tracks"] if t["net"] == net and t["start"] and t["end"]]
-    return (sum(math.dist(t["start"], t["end"]) for t in segs),
+    seen, length = set(), 0.0
+    for t in segs:
+        key = (tuple(sorted([(round(t["start"][0], 3), round(t["start"][1], 3)),
+                             (round(t["end"][0], 3), round(t["end"][1], 3))])), t["layer"])
+        if key not in seen:
+            seen.add(key)
+            length += math.dist(t["start"], t["end"])
+    return (length,
             {t["layer"] for t in segs},
             sum(1 for v in board["vias"] if v["net"] == net and v["pos"]),
             bool(segs))
@@ -994,12 +1125,20 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
                       "params.pcb.silk_pads_ok)",
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
+    bad_text, n_text = silk_text_over_pads(board, params)
+    res.append(Result("PCB-SILK-002", WARN if bad_text else PASS,
+                      f"{label}: {count(len(bad_text), 'silkscreen text')} over exposed pads, printed "
+                      f"cut at the mask opening ({count(n_text, 'text item')} checked; accept deliberate "
+                      "overlaps with params.pcb.silk_pads_ok)",
+                      violations=bad_text, coverage=coverage("silkscreen text items", n_text)))
     # a lazy import: spatial reads this module's helpers, so the cycle stays at call time
     from .spatial import decoupling, diff_skew, gnd_return
     res.append(usb_skew(board, label, params))
     res.append(diff_skew(board, label, params))
     res.append(decoupling(board, label, params))
     res.append(gnd_return(board, label, params))
+    from .impedance import impedance
+    res.append(impedance(board, label, params))
     # the vision pass: what the eye sees in the renders, recorded by vision-review
     from .vision import visual_review
     res.extend(visual_review(board, label, proj, pcb))

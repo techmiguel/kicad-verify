@@ -300,3 +300,24 @@ checks:
     covers: Produces the interface; verifies nothing by itself
     limits: Informational output
     informational: true
+  PCB-IMP-001:
+    title: Controlled-impedance geometry (differential pairs)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb, stackup in the board file]
+    covers: "The two lines of a differential pair built the same way: the same dominant trace width (measured, fails) and the same layer, and with a declared stackup a coupled geometry whose estimated differential impedance lands near the interface's target (USB 90 ohm, the other fast families 100; params.pcb.imp_targets overrides, params.pcb.imp_tol_pct is the tolerance, default 15%); single-ended controlled nets via params.pcb.imp_nets"
+    limits: "The impedance is the edge-coupled microstrip estimate: it does not see coplanar copper, via stubs or the fab's solver, so its findings advise (WARN); width symmetry is measured and fails; without a stackup the impedance is not estimated and the gap is reported"
+  PCB-SILK-002:
+    title: Silkscreen text over exposed pads (advisory)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "Text on F.SilkS/B.SilkS (footprint fields, the reference designator among them, and board text) whose estimated box covers an exposed pad: the fab clips the print at the mask opening, so it lands cut or unreadable, and KiCad's DRC reports the same; deliberate overlaps accepted in params.pcb.silk_pads_ok"
+    limits: "The text box is estimated from the font size and the character count, not measured from the font outlines; advisory (WARN), never gates"
+  CIR-ERCSET-001:
+    title: ERC and DRC settings audit (advisory)
+    layer: circuit
+    modes: [fast, full]
+    inputs: [.kicad_pro]
+    covers: "What the project's own settings silence: ERC and DRC rules set to ignore in the .kicad_pro, and exclusions recorded without a comment (advisory: the settings are the designer's call; this is the record that says what they are)"
+    limits: "Reads the project file only; whether the defaults are the right ones for the fab is FAB-RULES-001's question; never gates (WARN)"

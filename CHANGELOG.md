@@ -2,6 +2,19 @@
 
 ## Unreleased
 **New**
+- `kicadverify diff REV_A REV_B`: runs the verifiers on two revisions of the
+  project and reports what the change introduced, resolved or moved (each
+  finding named, not just counts). `--fast` skips ERC/DRC, Gerber re-plot and
+  STEP export for cheap geometry-level runs.
+- Controlled-impedance estimation (PCB-IMP-001): differential pair widths read
+  from the board's own layer stackup, a width-symmetry audit between pair
+  members, estimates with a real stackup, and the stackup captured in the
+  result context so the agent sees the geometry behind the number.
+- PCB-SILK-002: silkscreen text placed over pads, vias or thermal reliefs that
+  survives to the assembled board.
+- CIR-ERCSET-001: audits the project's own ERC and DRC settings. Rules the
+  project muted back to the tool defaults are recorded in detail instead of
+  flagged; exclusions without a comment still are.
 - Agent review verdicts carry a severity: critical, functional, quality, advisory. The
   summary leads with severity counts, so a board with no critical finding reads that way
   first, and the agent can set the severity itself; an unlabelled real defect takes the
@@ -24,6 +37,12 @@
   notes with a WARN, not FAILs; an island the filler removes still fails. Every verdict
   names what it compared (`kept`, `removed`), the refilled copy is cached next to the
   report, and `verify.refill: off` disables the pass.
+
+**Changed**
+- PCB-USB-001 routed-length metric: each distinct segment of a differential
+  pair counts once instead of once per route entry, while real detours still
+  count, so the skew number no longer inflates when the pair is drawn as
+  repeated route entries.
 
 **New**
 - Second-source verification: findings the engine also reports are tagged `[confirmed by kicad-cli

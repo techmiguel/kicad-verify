@@ -1147,3 +1147,145 @@ def test_vision_validate_normalizes():
     fs, notes = validate({"findings": [{"layer": "t-top.svg", "where": "C3", "what": "x",
                                         "severity": "Bogus"}], "notes": "n"})
     assert fs[0]["severity"] == "advisory" and notes == "n"
+
+
+SILK_TEXT_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "F.SilkS" user))
+ (net 0 "")
+ (net 1 "GND")
+ (footprint "R:R_0603" (layer "F.Cu") (at 10 10) (property "Reference" "R1")
+  (fp_text reference "R1" (at 0 -1.5) (layer "F.SilkS")
+   (effects (font (size 0.6 0.6) (thickness 0.1))))
+  (pad "1" smd rect (at 0 0) (size 0.8 0.8) (layers "F.Cu") (net 1 "GND")))
+ (gr_text "5V ONLY" (at 10 10) (layer "F.SilkS")
+  (effects (font (size 1.2 1.2) (thickness 0.15))))
+ (gr_text "HIDDEN" (at 10 10) (layer "F.SilkS" hide)))
+"""
+
+
+def test_silk_text_over_pads_flags_text_on_exposed_copper(tmp_path):
+    from kicadverify.checks import board
+    f = tmp_path / "s.kicad_pcb"
+    f.write_text(SILK_TEXT_PCB, encoding="utf-8")
+    b = board.load(f)
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    silk = res["PCB-SILK-002"]
+    assert silk.status == WARN, silk.violations
+    texts = [v["text"] for v in silk.violations]
+    # the hidden text is not collected at all
+    assert not any("HIDDEN" in x for x in texts)
+    # a deliberate overlap is accepted; with no text at all the check is clean
+    res = {r.check_id: r for r in board.run(
+        b, "t", {"root": tmp_path, "params": {"pcb": {"silk_pads_ok": ["R1*"]}}, "pins": {}})}
+    assert res["PCB-SILK-002"].status == PASS
+
+
+STACK_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "F.SilkS" user))
+ (net 0 "")
+ (setup (stackup (layer "F.SilkS" (type "Top Silk") (thickness 0.031))
+   (layer "F.Cu" (type "copper") (thickness 0.035))
+   (layer "dielectric 1" (type "dielectric") (thickness 0.2) (epsilon_r 4.4))
+   (layer "B.Cu" (type "copper") (thickness 0.035))))
+ (footprint "R:R_0603" (layer "F.Cu") (at 10 10) (property "Reference" "R1")
+  (pad "1" smd rect (at 0 0) (size 0.8 0.8) (layers "F.Cu") (net 1 "GND"))))
+"""
+
+
+def test_stackup_is_loaded_in_order():
+    from kicadverify.checks import board
+    from pathlib import Path
+    f = Path("/tmp/stack_test.kicad_pcb")
+    f.write_text(STACK_PCB, encoding="utf-8")
+    b = board.load(f)
+    kinds = [s["kind"] for s in b["stackup"]]
+    assert kinds == ["copper", "dielectric", "copper"], b["stackup"]
+    assert b["copper_mm"] == {"F.Cu": 0.035, "B.Cu": 0.035}
+    assert b["stackup"][1]["er"] == 4.4 and b["stackup"][1]["thickness"] == 0.2
+
+
+def test_usb_route_counts_a_segment_once():
+    from kicadverify.checks import board
+    segs = [((0, 0), (10, 0), "F.Cu"), ((0, 0), (10, 0), "F.Cu"), ((10, 0), (12, 0), "F.Cu")]
+    b = {"tracks": [{"net": "SIG", "layer": ly, "width": 0.2, "start": s, "end": e}
+                    for s, e, ly in segs],
+         "vias": [],
+         "footprints": [{"name": "f", "ref": "J1", "dnp": False, "edges": [], "silk": [],
+                         "pads": [{"number": "1", "type": "smd", "net": "SIG",
+                                   "x": 0.0, "y": 0.0, "size": (0.8, 0.8),
+                                   "layers": ["F.Cu"], "angle": 0.0, "drill": 0.0},
+                                  {"number": "2", "type": "smd", "net": "SIG",
+                                   "x": 12.0, "y": 0.0, "size": (0.8, 0.8),
+                                   "layers": ["F.Cu"], "angle": 0.0, "drill": 0.0}]}]}
+    # a segment drawn twice with the same ends is one piece of copper
+    assert board._usb_route(b, "SIG")[0] == 12.0
+    # a detour counts fully: the length is what the signal travels, not a shortest path
+    b["tracks"].append({"net": "SIG", "layer": "F.Cu", "width": 0.2,
+                        "start": (0, 0), "end": (0, 10)})
+    b["tracks"].append({"net": "SIG", "layer": "F.Cu", "width": 0.2,
+                        "start": (0, 10), "end": (10, 10)})
+    assert board._usb_route(b, "SIG")[0] == 32.0
+
+
+def test_impedance_flags_width_mismatch():
+    from kicadverify.checks import impedance
+
+    def bd(w_p, w_m):
+        def seg(s, e, w, n):
+            return {"net": n, "layer": "F.Cu", "width": w, "start": s, "end": e}
+        return {"tracks": [seg((0, 0), (20, 0), w_p, "USB_DP"), seg((0, 1), (20, 1), w_m, "USB_DM")],
+                "vias": [], "stackup": [], "copper_mm": {},
+                "footprints": [{"name": "f", "ref": "J1", "dnp": False, "edges": [],
+                                "silk": [],
+                                "pads": [{"number": "1", "type": "smd", "net": "USB_DP",
+                                          "x": 0.0, "y": 0.0, "size": (0.8, 0.8),
+                                          "layers": ["F.Cu"], "angle": 0.0, "drill": 0.0},
+                                         {"number": "1", "type": "smd", "net": "USB_DM",
+                                          "x": 0.0, "y": 1.0, "size": (0.8, 0.8),
+                                          "layers": ["F.Cu"], "angle": 0.0, "drill": 0.0}]}]}
+
+    # a 0.3 vs 0.25 width difference on the same layer is a FAIL, no stackup needed
+    res = impedance.impedance(bd(0.3, 0.25), "t", {})
+    assert res.status == FAIL, res.violations
+    assert "trace widths" in res.violations[0]["text"], res.violations
+    # the same widths pass, and report no estimate without a stackup
+    res = impedance.impedance(bd(0.3, 0.3), "t", {})
+    assert res.status == PASS and res.violations == [], res.violations
+    assert any("impedance not estimated" in g["text"] for g in res.coverage["unchecked"]), res.coverage
+
+
+def test_impedance_estimates_a_pair_from_the_stackup():
+    from kicadverify.checks import impedance
+    w, h, er = 0.35, 0.21, 4.4
+    zse = impedance.z_microstrip(w, h, er, 0.035)
+    z = impedance.z_diff(zse, 0.25, h)
+    # a 0.35 mm pair on a 0.21 mm dielectric sits near 90 ohm with a 0.25 mm gap
+    assert 40 < zse < 60, zse
+    assert 70 < z < 95, z
+    assert impedance.z_diff(zse, 3 * h + 0.01, h) == 2 * zse  # uncoupled at a wide gap
+    assert impedance.z_microstrip(0, h, er) is None
+
+
+def test_ercset_reads_the_project_file(tmp_path):
+    from kicadverify.checks import ercset
+    p = tmp_path / "b.kicad_pro"
+    p.write_text(
+        '{"erc": {"rule_severities": {"lib_symbol_issues": "ignore"},'
+        ' "erc_exclusions": [{"comment": "waived by hand", "type": "x"}]},'
+        ' "board": {"design_settings": {"rule_severities": {"silkscreen_overlap": "ignore"},'
+        ' "drc_exclusions": [{"comment": "", "type": "y"}]}}}', encoding="utf-8")
+    res = ercset.run(p, "t")
+    assert res.status == WARN, res.violations
+    texts = [v["text"] for v in res.violations]
+    assert any("exclusion without a comment" in x for x in texts), texts
+    # muted rules are recorded in the detail, not as findings (KiCad itself ships defaults muted)
+    assert "muted to ignore" in res.detail and "lib_symbol_issues" in res.detail
+    assert "silkscreen_overlap" in res.detail
+    assert res.coverage["scope"] == "ERC and DRC severities and exclusions"
+
+    p.write_text("{}", encoding="utf-8")
+    res = ercset.run(p, "t")
+    assert res.status == PASS and res.violations == []
+    assert "defaults in use" in res.detail

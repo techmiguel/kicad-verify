@@ -11,7 +11,7 @@ import yaml
 from . import (__version__, attest, config, interface, manifest, netlist, outputs, provenance, report, requirements,
                review, signoff, waivers)
 from .checks import assertions, board as board_mod
-from .checks import circuit, dfm, fab, happy, interconnect, isolation, kicad_cli, parity, verify
+from .checks import circuit, dfm, ercset, fab, happy, interconnect, isolation, kicad_cli, parity, verify
 from .report import FAIL, PASS, SKIP, WARN, Result
 
 EXIT_OK, EXIT_BLOCKED, EXIT_CONFIG, EXIT_NO_PROJECT = 0, 1, 2, 3
@@ -98,6 +98,7 @@ def checks(root, proj, mode):
                 results += dfm.run(b, k["pro"], label, params, k["pcb"])
                 results += isolation.run(b, k["pro"], label, params, k["pcb"])
                 results += fab.run(root, k["pcb"], b, label, params, mode)
+                results.append(ercset.run(k["pro"], label))
             except Exception as e:
                 results.append(Result("PCB-PARSE", FAIL, f"{label}: could not parse or check the PCB: {e}"))
         dnp = {fp["ref"] for fp in b["footprints"] if fp["dnp"]} if b else set()
@@ -263,6 +264,62 @@ def _exit(rep, gate):
     return EXIT_OK if rep["verification"]["gates"][gate]["pass"] else EXIT_BLOCKED
 
 
+def _side_results(path, fast):
+    """(results after waivers, design hash) of one project tree, deterministic checks only."""
+    root, _ = config.find_root(Path(path))
+    if root is None:
+        raise SystemExit(f"No KiCad project found from {path}")
+    proj = config.load_project(root)
+    raw = _filter_disabled(checks(root, proj, "fast" if fast else "full")[0], proj["disabled"])
+    return waivers.apply(copy.deepcopy(raw), proj["waivers"]), config.design_hash(root)
+
+
+def _diff_cmd(a):
+    """kicadverify diff REV_A REV_B: the findings of two revisions, side by side. A check reports
+    itself; the diff is what moved: statuses that changed, findings B added, findings B cleared."""
+    sides = {}
+    for tag, path in (("a", a.path_a), ("b", a.path_b)):
+        try:
+            sides[tag] = _side_results(path, a.fast)
+        except SystemExit as e:
+            print(e, file=sys.stderr)
+            return EXIT_NO_PROJECT
+    by_id = {}
+    for tag in ("a", "b"):
+        for r in sides[tag][0]:
+            by_id.setdefault(r.check_id, {})[tag] = r
+    status_changes, introduced, resolved = [], [], []
+    for cid, sides_of in sorted(by_id.items()):
+        ra, rb = sides_of.get("a"), sides_of.get("b")
+        if ra and rb and ra.status != rb.status:
+            status_changes.append({"check": cid, "a": ra.status, "b": rb.status})
+        ka = {v["key"] for v in (ra.violations if ra else [])}
+        kb = {v["key"] for v in (rb.violations if rb else [])}
+        introduced += [{"check": cid, "finding": v["text"]} for v in (rb.violations if rb else [])
+                       if v["key"] not in ka]
+        resolved += [{"check": cid, "finding": v["text"]} for v in (ra.violations if ra else [])
+                     if v["key"] not in kb]
+    quiet = len(by_id) - len(status_changes) - len({d["check"] for d in introduced + resolved})
+    if a.json:
+        print(json.dumps({"design_hash_a": sides["a"][1], "design_hash_b": sides["b"][1],
+                          "status_changes": status_changes, "introduced": introduced,
+                          "resolved": resolved}, indent=2, ensure_ascii=False))
+        return 0
+    print(f"diff {sides['a'][1][:12]} -> {sides['b'][1][:12]} "
+          f"({'fast' if a.fast else 'full'} mode)")
+    for c in status_changes:
+        print(f"  {c['check']:<16} {c['a']:<4} -> {c['b']}")
+    for tag, rows, head in (("b", introduced, "new findings (in the second tree)"),
+                            ("a", resolved, "resolved (only in the first tree)")):
+        if rows:
+            print(f"\n{head}:")
+            for d in rows:
+                side = "B" if tag == "b" else "A"
+                print(f"  [{side}] {d['check']}: {d['finding'][:110]}")
+    print(f"\n{quiet} of {len(by_id)} checks unchanged")
+    return 0
+
+
 def build_parser():
     ap = argparse.ArgumentParser(prog="kicadverify",
                                  description="Requirements-based verification for KiCad 10 projects: every "
@@ -322,6 +379,12 @@ def build_parser():
             p.add_argument("--markdown", action="store_true", help="print the requirement table as Markdown")
         if name == "audit":
             p.add_argument("--manifest", help="manifest to check (default verification/pcb/release/manifest.json)")
+    p = sub.add_parser("diff", help="run the verifiers on two revisions of the project and compare "
+                                    "their findings: what a change introduced, resolved or moved")
+    p.add_argument("path_a", help="first revision's project directory (or .kicad_pro)")
+    p.add_argument("path_b", help="second revision's project directory (or .kicad_pro)")
+    p.add_argument("--fast", action="store_true", help="skip ERC/DRC, Gerber re-plot and STEP export")
+    p.add_argument("--json", action="store_true", help="print the diff as JSON")
     p = sub.add_parser("signoff", help="record a human sign-off for the current design")
     p.add_argument("id", help="human requirement, e.g. HUM-FIT-001")
     p.add_argument("--by", required=True, help="who checked it")
@@ -383,6 +446,8 @@ def main(argv=None):
     if a.cmd == "pr-comment":
         from . import prbot
         return prbot.run(gate=a.gate, fail_on_blocked=a.fail_on_blocked, fast=a.fast)
+    if a.cmd == "diff":
+        return _diff_cmd(a)
     if a.cmd in ("install-claude", "uninstall-claude"):
         from . import claude_setup
         return claude_setup.install(hooks=not a.no_hooks) if a.cmd == "install-claude" else claude_setup.uninstall()
