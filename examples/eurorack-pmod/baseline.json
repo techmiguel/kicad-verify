@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "apfaudio",
   "mode": "fast",
-  "time": "2026-12-21T02:54:35+00:00",
+  "time": "2026-12-21T03:35:37+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -611,40 +611,24 @@
     {
       "check": "PCB-DEC-001",
       "status": "WARN",
-      "detail": "eurorack-pmod-pcb: 6 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+      "detail": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
       "evidence": [
         "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
       ],
       "violations": [
         {
-          "key": "2157fb8051",
-          "text": "C5: 8.8 mm from its nearest supply pin (U2.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
-        },
-        {
           "key": "b36307b83c",
-          "text": "C8: 8.5 mm from its nearest supply pin (U3.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
-        },
-        {
-          "key": "9e15112698",
-          "text": "C16: 3.7 mm from its nearest supply pin (U1.3 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
-        },
-        {
-          "key": "00360e81a2",
-          "text": "C11: 5.9 mm from its nearest supply pin (U3.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
-        },
-        {
-          "key": "f56ba0c21a",
-          "text": "C2: 3.7 mm from its nearest supply pin (U7.7 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C8: 8.5 mm from its nearest supply pin (U3.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "da772707f2",
-          "text": "C15: 7.0 mm from its nearest supply pin (U2.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C15: 7.0 mm from its nearest supply pin (U2.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
         }
       ],
       "coverage": {
         "scope": "bypass capacitors",
-        "total": 13,
-        "checked": 13,
+        "total": 7,
+        "checked": 7,
         "unchecked": []
       }
     },
@@ -2434,11 +2418,11 @@
         "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
         "status": "FAILED",
         "severity": "warning",
-        "reason": "eurorack-pmod-pcb: 6 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+        "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
         "coverage": {
           "scope": "bypass capacitors",
-          "total": 13,
-          "checked": 13,
+          "total": 7,
+          "checked": 7,
           "unchecked": []
         },
         "evidence": [
@@ -2446,7 +2430,7 @@
             "check": "PCB-DEC-001",
             "status": "WARN",
             "outcome": "FAILED",
-            "detail": "eurorack-pmod-pcb: 6 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+            "detail": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "artifacts": [
               {
                 "path": "eurorack-pmod-pcb.kicad_pcb",
@@ -2458,33 +2442,13 @@
         "findings": [
           {
             "check": "PCB-DEC-001",
-            "key": "2157fb8051",
-            "text": "C5: 8.8 mm from its nearest supply pin (U2.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
-          },
-          {
-            "check": "PCB-DEC-001",
             "key": "b36307b83c",
-            "text": "C8: 8.5 mm from its nearest supply pin (U3.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
-          },
-          {
-            "check": "PCB-DEC-001",
-            "key": "9e15112698",
-            "text": "C16: 3.7 mm from its nearest supply pin (U1.3 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
-          },
-          {
-            "check": "PCB-DEC-001",
-            "key": "00360e81a2",
-            "text": "C11: 5.9 mm from its nearest supply pin (U3.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
-          },
-          {
-            "check": "PCB-DEC-001",
-            "key": "f56ba0c21a",
-            "text": "C2: 3.7 mm from its nearest supply pin (U7.7 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C8: 8.5 mm from its nearest supply pin (U3.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "da772707f2",
-            "text": "C15: 7.0 mm from its nearest supply pin (U2.4 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C15: 7.0 mm from its nearest supply pin (U2.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
           }
         ],
         "deviations": []
@@ -3939,8 +3903,8 @@
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 2827,
-        "checked": 2750
+        "total": 2821,
+        "checked": 2744
       },
       "deviations": 0,
       "excluded": 1
@@ -4032,7 +3996,7 @@
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 6 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+            "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4174,7 +4138,7 @@
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 6 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+            "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4373,9 +4337,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:04087b69d03b0dbee0c7deb08a3e8199d728447fe66de009614c1a4645e252ec",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "e16770be92d5be00e9267c2f14afd88b8aa3f4a0",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },

@@ -1012,6 +1012,19 @@ def test_decoupling_distance_warns_only_when_far():
     assert "C2" in text and "U1.4 on +3V3" in text and "C1" not in text
 
 
+def test_decoupling_bulk_caps_are_not_bypass():
+    from kicadverify.checks import spatial
+    u1 = _sp_fp("U1", [_sp_pad("+5V", 0, 0, "3")])
+    bulk = _sp_fp("C1", [_sp_pad("+5V", 10, 0, "1"), _sp_pad("GND", 11, 0, "2")])
+    bulk["value"] = "470uF 10V"
+    r = spatial.decoupling(_sp_board(fps=[u1, bulk]), "T", {})
+    assert r.status == PASS and "C1" not in " ".join(v["text"] for v in r.violations)
+    small = _sp_fp("C2", [_sp_pad("+5V", 10, 0, "1"), _sp_pad("GND", 11, 0, "2")])
+    small["value"] = "100nF"
+    r2 = spatial.decoupling(_sp_board(fps=[u1, bulk, small]), "T", {})
+    assert r2.status == WARN and "C2" in " ".join(v["text"] for v in r2.violations)
+
+
 def test_decoupling_skips_dnp_and_non_bypass():
     from kicadverify.checks import spatial
     u1 = _sp_fp("U1", [_sp_pad("+3V3", 0, 0, "4")])

@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ohdsp",
   "mode": "fast",
-  "time": "2026-12-21T02:53:52+00:00",
+  "time": "2026-12-21T03:34:53+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -74,112 +74,92 @@
           "text": "SW201.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
         },
         {
-          "key": "d5b27da992",
-          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-        },
-        {
-          "key": "080e1be389",
-          "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
-        },
-        {
-          "key": "34ac7ce136",
-          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
-        },
-        {
-          "key": "33ec029011",
-          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "2b1811bcfa",
-          "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
+          "key": "4baec2b4aa",
+          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
         },
         {
           "key": "9a074b9aaa",
           "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
         },
         {
-          "key": "5639d3415f",
-          "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
-        },
-        {
-          "key": "35786d1070",
-          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
-        },
-        {
-          "key": "765904363b",
-          "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
-        },
-        {
-          "key": "d602339db2",
-          "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
-        },
-        {
-          "key": "6ffc3dc23a",
-          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
-        },
-        {
-          "key": "01871db4fe",
-          "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
+          "key": "3221896d9d",
+          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
         },
         {
           "key": "6e171bee47",
           "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
         },
         {
-          "key": "6571e64649",
-          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+          "key": "d50a2f6146",
+          "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
         },
         {
-          "key": "a6bde94816",
-          "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
-        },
-        {
-          "key": "b3b2b76380",
-          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
-        },
-        {
-          "key": "6995158324",
-          "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
+          "key": "d5b27da992",
+          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
         },
         {
           "key": "16b3c962a4",
           "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
         },
         {
+          "key": "33ec029011",
+          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
+        },
+        {
+          "key": "d602339db2",
+          "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
+        },
+        {
+          "key": "b3b2b76380",
+          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
+        },
+        {
+          "key": "456cbae0af",
+          "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
+        },
+        {
+          "key": "34ac7ce136",
+          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
+        },
+        {
+          "key": "a6bde94816",
+          "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
+        },
+        {
+          "key": "35786d1070",
+          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+        },
+        {
+          "key": "6571e64649",
+          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+        },
+        {
+          "key": "080e1be389",
+          "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
+        },
+        {
+          "key": "5639d3415f",
+          "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
+        },
+        {
+          "key": "2b1811bcfa",
+          "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
+        },
+        {
           "key": "cd0e73792e",
           "text": "U201.65: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
-        },
-        {
-          "key": "3221896d9d",
-          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
-        },
-        {
-          "key": "3a8c2f7a81",
-          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
-        },
-        {
-          "key": "78a27618c7",
-          "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
-        },
-        {
-          "key": "4baec2b4aa",
-          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
         },
         {
           "key": "b1e7d20371",
           "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
         },
         {
-          "key": "d50a2f6146",
-          "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
+          "key": "b119b4d70d",
+          "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
         },
         {
-          "key": "445365b3bc",
-          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
-        },
-        {
-          "key": "80853b1dd4",
-          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
+          "key": "20f98d56da",
+          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
         },
         {
           "key": "00f8f01392",
@@ -190,28 +170,48 @@
           "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
         },
         {
+          "key": "78a27618c7",
+          "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
+        },
+        {
+          "key": "80853b1dd4",
+          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
+        },
+        {
+          "key": "01871db4fe",
+          "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
+        },
+        {
           "key": "f574f79a43",
           "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
         },
         {
-          "key": "20f98d56da",
-          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
+          "key": "6ffc3dc23a",
+          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
         },
         {
-          "key": "b119b4d70d",
-          "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
+          "key": "3a8c2f7a81",
+          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
         },
         {
-          "key": "456cbae0af",
-          "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
+          "key": "445365b3bc",
+          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
         },
         {
-          "key": "2453c41541",
-          "text": "U204.5: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
+          "key": "765904363b",
+          "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
+        },
+        {
+          "key": "6995158324",
+          "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
         },
         {
           "key": "eecc515948",
           "text": "U204.6: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
+        },
+        {
+          "key": "2453c41541",
+          "text": "U204.5: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
         },
         {
           "key": "64800ba4c4",
@@ -266,12 +266,12 @@
           "text": "P511.10: pad has no net on the PCB (schematic: /Connectors/GPIO)"
         },
         {
-          "key": "c4369278b7",
-          "text": "P512.12: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
-        },
-        {
           "key": "bfe5b81e00",
           "text": "P512.6: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
+        },
+        {
+          "key": "c4369278b7",
+          "text": "P512.12: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
         },
         {
           "key": "08e8c2e947",
@@ -732,66 +732,58 @@
     {
       "check": "PCB-DEC-001",
       "status": "WARN",
-      "detail": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+      "detail": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
       "evidence": [
         "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
       ],
       "violations": [
         {
-          "key": "ce0a41ec45",
-          "text": "C301: 4.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
-        },
-        {
           "key": "acc6d55029",
-          "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "9da0bcd5e8",
-          "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "3d9d5a6dd0",
-          "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "3baf960b8c",
-          "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "a15f3c838f",
-          "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "ba1ba622ea",
-          "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "d3edcfba2b",
-          "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "d71196fe23",
-          "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
-        },
-        {
-          "key": "bf83ae5cf7",
-          "text": "C307: 3.2 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "5a448920ea",
-          "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "efe78f2fbe",
-          "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "5b30de46fb",
-          "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "0465ee5bba",
-          "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
         }
       ],
       "coverage": {
@@ -3421,28 +3413,8 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "d5b27da992",
-            "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "080e1be389",
-            "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "34ac7ce136",
-            "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "33ec029011",
-            "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "2b1811bcfa",
-            "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
+            "key": "4baec2b4aa",
+            "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -3451,33 +3423,8 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "5639d3415f",
-            "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "35786d1070",
-            "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "765904363b",
-            "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "d602339db2",
-            "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "6ffc3dc23a",
-            "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "01871db4fe",
-            "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
+            "key": "3221896d9d",
+            "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -3486,8 +3433,43 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "6571e64649",
-            "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+            "key": "d50a2f6146",
+            "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d5b27da992",
+            "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "16b3c962a4",
+            "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "33ec029011",
+            "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d602339db2",
+            "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "b3b2b76380",
+            "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "456cbae0af",
+            "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "34ac7ce136",
+            "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -3496,8 +3478,18 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "b3b2b76380",
-            "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
+            "key": "35786d1070",
+            "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "6571e64649",
+            "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "080e1be389",
+            "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
           }
         ],
         "deviations": []
@@ -4416,7 +4408,7 @@
         "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
         "status": "FAILED",
         "severity": "warning",
-        "reason": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+        "reason": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
         "coverage": {
           "scope": "bypass capacitors",
           "total": 15,
@@ -4428,7 +4420,7 @@
             "check": "PCB-DEC-001",
             "status": "WARN",
             "outcome": "FAILED",
-            "detail": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+            "detail": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
             "artifacts": [
               {
                 "path": "DSP-ADAU1452.kicad_pcb",
@@ -4440,73 +4432,63 @@
         "findings": [
           {
             "check": "PCB-DEC-001",
-            "key": "ce0a41ec45",
-            "text": "C301: 4.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
-          },
-          {
-            "check": "PCB-DEC-001",
             "key": "acc6d55029",
-            "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "9da0bcd5e8",
-            "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "3d9d5a6dd0",
-            "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "3baf960b8c",
-            "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "a15f3c838f",
-            "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "ba1ba622ea",
-            "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "d3edcfba2b",
-            "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "d71196fe23",
-            "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
-          },
-          {
-            "check": "PCB-DEC-001",
-            "key": "bf83ae5cf7",
-            "text": "C307: 3.2 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "5a448920ea",
-            "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "efe78f2fbe",
-            "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "5b30de46fb",
-            "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "0465ee5bba",
-            "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
           }
         ],
         "deviations": []
@@ -5893,7 +5875,7 @@
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+            "reason": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6047,7 +6029,7 @@
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+            "reason": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6246,9 +6228,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:04087b69d03b0dbee0c7deb08a3e8199d728447fe66de009614c1a4645e252ec",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "e16770be92d5be00e9267c2f14afd88b8aa3f4a0",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },

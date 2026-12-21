@@ -130,11 +130,28 @@ def diff_skew(board, label, params):
 def decoupling(board, label, params):
     """PCB-DEC-001. A bypass capacitor works only as close to the pin it feeds as its loop
     inductance allows: each ground-referenced capacitor on a supply rail sits within
-    params.pcb.dec_max_mm (default 3 mm) of the nearest IC pin on that rail. Distance is
-    pad-centre to pad-centre; the existence of a capacitor at all is the circuit layer's check."""
-    tol = float((params.get("pcb") or {}).get("dec_max_mm", 3.0))
-    caps = [fp for fp in board["footprints"]
-            if re.fullmatch(r"C\d+", fp["ref"] or "", re.I) and not fp["dnp"]]
+    params.pcb.dec_max_mm (default 5 mm) of the nearest IC pin on that rail. Bulk capacitors
+    (params.pcb.dec_bulk_uf, default 10 uF and up) store rail energy near the source instead of
+    feeding a pin, so the pin-distance rule does not apply to them. Distance is pad-centre to
+    pad-centre; the existence of a capacitor at all is the circuit layer's check."""
+    pcb = (params.get("pcb") or {})
+    tol = float(pcb.get("dec_max_mm", 5.0))
+    bulk_uf = float(pcb.get("dec_bulk_uf", 10.0))
+
+    def _cap_uf(value):
+        m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:[µμu])?(p|n|m)?f", (value or ""), re.I)
+        if not m:
+            return None
+        return float(m.group(1).replace(",", ".")) * {"p": 1e-6, "n": 1e-3, "m": 1e3}.get(m.group(2), 1.0)
+
+    caps = []
+    for fp in board["footprints"]:
+        if not (re.fullmatch(r"C\d+", fp["ref"] or "", re.I) and not fp["dnp"]):
+            continue
+        uf = _cap_uf(fp.get("value"))
+        if uf is not None and uf >= bulk_uf:
+            continue
+        caps.append(fp)
     ics = [fp for fp in board["footprints"]
            if (fp["ref"] or "").upper().startswith("U") and not fp["dnp"] and fp["pads"]]
     bypass, skipped = [], []

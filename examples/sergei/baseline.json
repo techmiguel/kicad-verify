@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "sergei",
   "mode": "fast",
-  "time": "2026-12-21T03:15:11+00:00",
+  "time": "2026-12-21T03:36:28+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -1743,8 +1743,8 @@
       "violations": [],
       "coverage": {
         "scope": "capacitors",
-        "total": 29,
-        "checked": 29,
+        "total": 27,
+        "checked": 27,
         "unchecked": []
       }
     },
@@ -2681,8 +2681,8 @@
         "reason": "ld5: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
         "coverage": {
           "scope": "capacitors",
-          "total": 29,
-          "checked": 29,
+          "total": 27,
+          "checked": 27,
           "unchecked": []
         },
         "evidence": [
@@ -4226,8 +4226,8 @@
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 1945,
-        "checked": 1929
+        "total": 1943,
+        "checked": 1927
       },
       "deviations": 0,
       "excluded": 1
@@ -4648,9 +4648,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:b79463c0f8b9bc42a659687de8efe1e1ba3ed158a34cc6132637d76675b25320",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "64a04cfa49255d365e7bd762ff3bd132769bd0c7",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },

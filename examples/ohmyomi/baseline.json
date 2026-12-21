@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ohmyomi",
   "mode": "fast",
-  "time": "2026-12-21T03:14:41+00:00",
+  "time": "2026-12-21T03:35:54+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -490,28 +490,24 @@
     {
       "check": "PCB-DEC-001",
       "status": "WARN",
-      "detail": "omi: 3 bypass capacitors beyond 3 mm of every IC pin it could feed, over 9 rail-side capacitors checked",
+      "detail": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
       "evidence": [
         "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
       ],
       "violations": [
         {
           "key": "84c902411c",
-          "text": "C11: 15.3 mm from its nearest supply pin (U5.1 on +3V3; limit 3 mm, params.pcb.dec_max_mm)"
-        },
-        {
-          "key": "f5cd1317aa",
-          "text": "C5: 4.2 mm from its nearest supply pin (U5.1 on +3V3; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C11: 15.3 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
         },
         {
           "key": "a04c2192d6",
-          "text": "C9: 11.6 mm from its nearest supply pin (U5.1 on +3V3; limit 3 mm, params.pcb.dec_max_mm)"
+          "text": "C9: 11.6 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
         }
       ],
       "coverage": {
         "scope": "bypass capacitors",
-        "total": 9,
-        "checked": 9,
+        "total": 7,
+        "checked": 7,
         "unchecked": []
       }
     },
@@ -1896,11 +1892,11 @@
         "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
         "status": "FAILED",
         "severity": "warning",
-        "reason": "omi: 3 bypass capacitors beyond 3 mm of every IC pin it could feed, over 9 rail-side capacitors checked",
+        "reason": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
         "coverage": {
           "scope": "bypass capacitors",
-          "total": 9,
-          "checked": 9,
+          "total": 7,
+          "checked": 7,
           "unchecked": []
         },
         "evidence": [
@@ -1908,7 +1904,7 @@
             "check": "PCB-DEC-001",
             "status": "WARN",
             "outcome": "FAILED",
-            "detail": "omi: 3 bypass capacitors beyond 3 mm of every IC pin it could feed, over 9 rail-side capacitors checked",
+            "detail": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "artifacts": [
               {
                 "path": "omi.kicad_pcb",
@@ -1921,17 +1917,12 @@
           {
             "check": "PCB-DEC-001",
             "key": "84c902411c",
-            "text": "C11: 15.3 mm from its nearest supply pin (U5.1 on +3V3; limit 3 mm, params.pcb.dec_max_mm)"
-          },
-          {
-            "check": "PCB-DEC-001",
-            "key": "f5cd1317aa",
-            "text": "C5: 4.2 mm from its nearest supply pin (U5.1 on +3V3; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C11: 15.3 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
           },
           {
             "check": "PCB-DEC-001",
             "key": "a04c2192d6",
-            "text": "C9: 11.6 mm from its nearest supply pin (U5.1 on +3V3; limit 3 mm, params.pcb.dec_max_mm)"
+            "text": "C9: 11.6 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
           }
         ],
         "deviations": []
@@ -3165,8 +3156,8 @@
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 1220,
-        "checked": 1182
+        "total": 1218,
+        "checked": 1180
       },
       "deviations": 0,
       "excluded": 1
@@ -3258,7 +3249,7 @@
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "omi: 3 bypass capacitors beyond 3 mm of every IC pin it could feed, over 9 rail-side capacitors checked",
+            "reason": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3382,7 +3373,7 @@
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "omi: 3 bypass capacitors beyond 3 mm of every IC pin it could feed, over 9 rail-side capacitors checked",
+            "reason": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3563,9 +3554,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:b79463c0f8b9bc42a659687de8efe1e1ba3ed158a34cc6132637d76675b25320",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "64a04cfa49255d365e7bd762ff3bd132769bd0c7",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },
