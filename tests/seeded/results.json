@@ -1,7 +1,8 @@
 {
   "fixture": "smartRele@6053b84d",
-  "baseline_fab_gate": true,
+  "baseline_fab_gate": false,
   "baseline_failed": [
+    "PCB-GNDREF-001",
     "PCB-MODEL-001"
   ],
   "rows": [
@@ -446,6 +447,35 @@
       "requirements_failed": [
         "PCB-PARITY-001"
       ],
+      "fab_gate_blocked": true
+    },
+    {
+      "mutation": "rgb_led_channel_resistor_missing",
+      "group": "circuit",
+      "expected": "KH-LR-001",
+      "applied": true,
+      "deterministic": true,
+      "deterministic_checks": [
+        "CIR-LED-001",
+        "KH-LR-001",
+        "KH-RS-001",
+        "KH-XV-001",
+        "PCB-ERC-001",
+        "PCB-HYGIENE-001",
+        "PCB-PARITY-001"
+      ],
+      "requirements_failed": [
+        "PCB-ERC-001",
+        "PCB-PARITY-001"
+      ],
+      "fab_gate_blocked": true
+    },
+    {
+      "mutation": "rgb_led_per_channel_resistors",
+      "group": "circuit",
+      "clean_variant": true,
+      "applied": true,
+      "quiet": true,
       "fab_gate_blocked": true
     }
   ]

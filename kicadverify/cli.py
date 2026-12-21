@@ -108,7 +108,8 @@ def checks(root, proj, mode):
         if (params.get("kicad_happy") or {}).get("enabled", True):
             try:
                 kh = happy.analyze(k, gerber_dir if mode == "full" else None, cache / "kicad_happy" / label, params)
-                results += happy.to_results(kh, label, params, dnp)
+                results += happy.to_results(kh, label, params, dnp,
+                                            circuit.Circuit(nl, params) if nl else None)
                 kh_summaries[label] = happy.summary_for_review(kh)
             except Exception as e:
                 results.append(Result("KH-ENGINE", WARN, f"{label}: kicad-happy failed: {e}",
