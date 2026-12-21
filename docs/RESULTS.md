@@ -165,3 +165,46 @@ Both are fixed with a regression test; the table above already uses the fix.
 
 - **Gerbers without X2 read as empty** (FAB-GERBER-001 FAILED, FAB-STALE-001 not verifiable). KiCad with "Use extended X2 format" off, as JLCPCB's KiCad guide asks, writes the attributes as `G04 #@! TF.FileFunction,...` comments. They are now read like the X2 form. On NEO Lite this cleared 2 of 8 blockers; FAB-CPL-001, its third false FAIL, already passes on 0.8.0.
 - **Oval slots compared crosswise** (PCB-DRILL-001 FAILED on NEO Compact). The slot's long side was compared with the pad's short side, so a USB-C shell slot of 0.6 × 1.7 mm in a 1.0 × 2.1 mm pad (0.2 mm of ring) read as having no ring. Short side is now compared with short side, and long with long.
+
+# barnowl-lp board (BO-H1)
+
+Another unfabricated board: the low-power board of the [barnowl](https://github.com/techmiguel/barnowl) weather station, a two-layer KiCad 10 design (60 × 42 mm, ESP32-WROOM-32E, MCP73831 charger, RT9080 regulator, CH340C, USB-C, AHT20 and BMP280 on a slotted corner). Design only: not fabricated, not assembled. Runs of 21/12/2026, full mode, profile `jlcpcb-1-2-layer-standard`, KiCad 10.0.9, with `kicadverify verify hardware/barnowl-lp --gate fab`. The requirements in `hardware/barnowl-lp/verification/pcb/` were written with the layout on 19/12/2026 and were not relaxed for these runs.
+
+Boards: branch `hw/BO-H1-placa-bajo-consumo` at `5bba0f3` (design hash `b3a74315b913`), and the same board after the fixes below, branch `hw/BO-KV-fab-gate-fixes` at `28822e5` (design hash `3c552ba69136`).
+
+| Board | kicad-verify | Applicable | Verified | Failed | Not verifiable | Not run | Fab gate |
+|---|---|---|---|---|---|---|---|
+| `5bba0f3` | v0.6.0 (pinned in the board's CI) | 46 | 34 | 1 | 1 | 10 | PASS |
+| `5bba0f3` | v0.8.0 | 51 | 36 | 4 | 1 | 10 | blocked by 3 |
+| `5bba0f3` | main `d04d2d2` | 51 | 37 | 3 | 1 | 10 | blocked by 2 |
+| `28822e5` | v0.8.0 | 51 | 38 | 2 | 1 | 10 | blocked by 1 |
+| `28822e5` | main `d04d2d2` | 51 | 39 | 1 | 1 | 10 | PASS |
+| `28822e5` | v0.6.0 | 46 | 34 | 1 | 1 | 10 | PASS |
+
+"Not run" is the independent reviewer (6) and the human sign-offs (4) in every row. The one FAILED left is PCB-MODEL-001, outside the fab gate: the AHT20 footprint has no 3D model. ERC 0 errors (3 warnings, waived), DRC 0 errors and 0 unconnected, 79 warnings before the fixes and 78 after.
+
+The v0.6.0 pin saw none of the blockers: PCB-SILK-001, PCB-USB-001 and PCB-DRILL-001 are three of the five requirements added after it (with CIR-XTAL-001 and PCB-ZONE-001).
+
+| Blocker | Finding | Real defect? |
+|---|---|---|
+| PCB-DRILL-001 (v0.8.0 only) | J1 USB-C shell slots 0.6 × 1.7 mm and 0.6 × 1.2 mm read as filling their pads | No. The crosswise slot comparison found on NEO Compact, fixed on main after v0.8.0. |
+| PCB-USB-001 | `/USB_DP` and `/USB_DN` 1.54 mm apart, limit 1.5 mm | **Yes, fixed**, though harmless for a 12 Mbps link: one `/USB_DN` segment was drawn twice with the same ends and counted twice. Removed; the copper is unchanged and the pair is 1.27 mm apart. KiCad's DRC does not report duplicate segments. |
+| PCB-SILK-001, U7 | Silkscreen line over pad 5 of the BMP280 | **Yes, fixed**, cosmetic. The KiCad 10 library footprint `Bosch_LGA-8_2x2.5mm_P0.65mm_ClockwisePinNumbering` has one corner mark 0.025 mm into the pad; KiCad's DRC reports it too. Moved to the corner on the board. |
+| PCB-SILK-001, U4 | CH340C pin-1 triangle over pad 1 | No, a false positive (below). Waived on the board with the reason. |
+
+The two FAB-CPL-001 waivers of the board (U3 and J1 placement origin) are needed by v0.6.0 and show as stale on v0.8.0, which passes both parts.
+
+### False positive found on this board
+
+- **Pad outlines of rotated footprints turned twice** (PCB-SILK-001 FAILED on U4). The board loader sets a pad's angle to the footprint rotation plus the pad's own angle, but a `.kicad_pcb` file stores the pad angle already including the footprint rotation. On a footprint at 90° or 270° every non-square pad is read turned 90°: the 1.95 × 0.6 mm SOIC pad of U4 was read lying across the pin-1 triangle, which is 0.27 mm from the real pad. PCB-SILK-001 and the zone-island test of PCB-ZONE-001 read pad outlines this way, so the same error can also hide a real overlap. Not fixed yet; it needs a regression test with a rotated footprint.
+
+### Coverage gaps observed
+
+- **PCB-SILK-001 checks silkscreen graphics, not text.** KiCad's DRC reports 41 reference designators printed over pads of nearby parts; kicad-verify reports none of them. The board's Gerbers are plotted with the solder mask subtracted, so those references print cut, not over the pads.
+- **PCB-USB-001 adds up all the copper of each net,** not the path from the connector to the receiver: the bridges between the duplicated D+/D− pads of the USB-C receptacle and any duplicated segment count as length. Here that difference was the whole failure.
+- MOD-* reviewer not run and no human sign-off recorded; no datasheets in the project (kicad-happy DS-002).
+
+### Not measured here
+
+- The board has not been manufactured, so no later defect can be compared with what the gate reported.
+- Cost: kicad-verify does not estimate it. The board's own README gives a rough figure from the part count, about USD 25 for 5 assembled boards at JLCPCB before shipping and extended-part fees; it has not been quoted.
