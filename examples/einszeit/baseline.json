@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "einszeit",
   "mode": "fast",
-  "time": "2026-12-20T03:52:55+00:00",
+  "time": "2026-12-21T03:34:58+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -613,38 +613,14 @@
     {
       "check": "PCB-ZONE-001",
       "status": "FAIL",
-      "detail": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "detail": "einszeit: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
       "evidence": [
         "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_pcb"
       ],
       "violations": [
         {
-          "key": "1e4160139d",
-          "text": "zone fill for GND on F.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "dc4caffa6a",
-          "text": "zone fill for GND on F.Cu near (107.50, 112.15) touches no pad, track or via of its net - unconnected island"
-        },
-        {
           "key": "4ecc179978",
           "text": "zone fill for GND on F.Cu near (110.02, 109.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "70503624a4",
-          "text": "zone fill for GND on F.Cu near (119.50, 103.19) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d75b854b0a",
-          "text": "zone fill for GND on F.Cu near (105.04, 100.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a9a06084af",
-          "text": "zone fill for GND on B.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "93bdfeed7e",
-          "text": "zone fill for GND on In1.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
         }
       ],
       "coverage": {
@@ -1113,6 +1089,130 @@
       "outcome": "NOT_VERIFIABLE"
     },
     {
+      "check": "PCB-GNDREF-001",
+      "status": "WARN",
+      "detail": "einszeit: 27 signal nets short of ground return over 16 signal nets routed",
+      "evidence": [
+        "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "b76f6f84df",
+          "text": "/LED: 7% of its 12.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5795f635b9",
+          "text": "/LED: 8.4 mm of its route without ground on an adjacent layer around (112.2, 113.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b5e2684377",
+          "text": "/PWR3V3: 70% of its 48.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3a03e88eb5",
+          "text": "/QSPI_SCLK: 6% of its 18.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0d0ef5df6a",
+          "text": "/QSPI_SCLK: 6.0 mm of its route without ground on an adjacent layer around (116.9, 107.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3fcd4570e0",
+          "text": "/QSPI_SD0: 12% of its 13.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d9c32cc558",
+          "text": "/QSPI_SD0: 6.1 mm of its route without ground on an adjacent layer around (121.2, 104.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ac2b271d3a",
+          "text": "/QSPI_SD1: 9% of its 17.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a32ca62592",
+          "text": "/QSPI_SD1: 6.7 mm of its route without ground on an adjacent layer around (121.5, 104.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a9db6bdbe5",
+          "text": "/QSPI_SD2: 20% of its 15.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c002fd3c07",
+          "text": "/QSPI_SD2: 7.4 mm of its route without ground on an adjacent layer around (118.8, 101.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3d405b46c0",
+          "text": "/QSPI_SD3: 8% of its 14.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "557645253d",
+          "text": "/QSPI_SD3: 7.4 mm of its route without ground on an adjacent layer around (121.1, 105.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "e1e647cd4b",
+          "text": "/QSPI_SS_FLASH: 22% of its 22.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6ff078931e",
+          "text": "/QSPI_SS_FLASH: 7.4 mm of its route without ground on an adjacent layer around (118.7, 101.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d43f2d4ca0",
+          "text": "/SD_CSN: 3% of its 19.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "674577627b",
+          "text": "/SD_CSN: 7.7 mm of its route without ground on an adjacent layer around (120.0, 111.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "559638b5e0",
+          "text": "/SD_MISO: 17% of its 10.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fe79244a77",
+          "text": "/SD_MISO: 6.2 mm of its route without ground on an adjacent layer around (122.1, 108.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "941e4c9e82",
+          "text": "/SD_MOSI: 4% of its 16.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d912d4dd6d",
+          "text": "/SD_MOSI: 6.9 mm of its route without ground on an adjacent layer around (120.2, 111.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "da7d20aee6",
+          "text": "/SD_SCLK: 9% of its 12.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9aedc81ef8",
+          "text": "/SD_SCLK: 6.5 mm of its route without ground on an adjacent layer around (124.4, 107.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4a839c09b3",
+          "text": "/USB_CONN_DN: 18% of its 17.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "262e72a909",
+          "text": "/USB_CONN_DN: 7.1 mm of its route without ground on an adjacent layer around (114.7, 102.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "13ea9b635a",
+          "text": "/USB_CONN_DP: 21% of its 15.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d920f881cd",
+          "text": "/USB_CONN_DP: 7.1 mm of its route without ground on an adjacent layer around (114.3, 102.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "signal nets",
+        "total": 16,
+        "checked": 16,
+        "unchecked": []
+      }
+    },
+    {
       "check": "GEN-INTENT-001",
       "status": "PASS",
       "detail": "0/7 intent fields declared (intent c3467747532c)",
@@ -1162,6 +1262,36 @@
       "detail": "einszeit: kicad-happy v2.3.1 ran (schematic, pcb, cross), 140 findings (76 gated)",
       "evidence": [],
       "violations": []
+    },
+    {
+      "check": "PCB-DEC-001",
+      "status": "PASS",
+      "detail": "einszeit: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "capacitors",
+        "total": 25,
+        "checked": 25,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "einszeit: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 33,
+        "checked": 33,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-DRILL-001",
@@ -1418,6 +1548,16 @@
           "text": "copy the critical pins of each IC/connector from its datasheet into pins.yaml"
         }
       ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-VIS-001",
+      "status": "SKIP",
+      "detail": "einszeit: no visual review on record (run `kicadverify vision-review`)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/einszeit/einszeit.kicad_pcb"
+      ],
+      "violations": [],
       "outcome": "NOT_VERIFIABLE"
     }
   ],
@@ -2012,6 +2152,287 @@
         "deviations": []
       },
       {
+        "id": "PCB-DIFF-001",
+        "text": "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"
+        },
+        "verified_by": [
+          "PCB-DIFF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "einszeit: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+        "coverage": {
+          "scope": "nets on the board",
+          "total": 33,
+          "checked": 33,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DIFF-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "einszeit: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "einszeit.kicad_pcb",
+                "sha256": "462b71cb0a1443719123e97f60abcc71c0300c3519b4c60683bb2a5738ede879"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DEC-001",
+        "text": "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"
+        },
+        "verified_by": [
+          "PCB-DEC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "einszeit: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+        "coverage": {
+          "scope": "capacitors",
+          "total": 25,
+          "checked": 25,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DEC-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "einszeit: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+            "artifacts": [
+              {
+                "path": "einszeit.kicad_pcb",
+                "sha256": "462b71cb0a1443719123e97f60abcc71c0300c3519b4c60683bb2a5738ede879"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-GNDREF-001",
+        "text": "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"
+        },
+        "verified_by": [
+          "PCB-GNDREF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "einszeit: 27 signal nets short of ground return over 16 signal nets routed",
+        "coverage": {
+          "scope": "signal nets",
+          "total": 16,
+          "checked": 16,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-GNDREF-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "einszeit: 27 signal nets short of ground return over 16 signal nets routed",
+            "artifacts": [
+              {
+                "path": "einszeit.kicad_pcb",
+                "sha256": "462b71cb0a1443719123e97f60abcc71c0300c3519b4c60683bb2a5738ede879"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "b76f6f84df",
+            "text": "/LED: 7% of its 12.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "5795f635b9",
+            "text": "/LED: 8.4 mm of its route without ground on an adjacent layer around (112.2, 113.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "b5e2684377",
+            "text": "/PWR3V3: 70% of its 48.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3a03e88eb5",
+            "text": "/QSPI_SCLK: 6% of its 18.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "0d0ef5df6a",
+            "text": "/QSPI_SCLK: 6.0 mm of its route without ground on an adjacent layer around (116.9, 107.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3fcd4570e0",
+            "text": "/QSPI_SD0: 12% of its 13.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d9c32cc558",
+            "text": "/QSPI_SD0: 6.1 mm of its route without ground on an adjacent layer around (121.2, 104.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ac2b271d3a",
+            "text": "/QSPI_SD1: 9% of its 17.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a32ca62592",
+            "text": "/QSPI_SD1: 6.7 mm of its route without ground on an adjacent layer around (121.5, 104.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a9db6bdbe5",
+            "text": "/QSPI_SD2: 20% of its 15.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "c002fd3c07",
+            "text": "/QSPI_SD2: 7.4 mm of its route without ground on an adjacent layer around (118.8, 101.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3d405b46c0",
+            "text": "/QSPI_SD3: 8% of its 14.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "557645253d",
+            "text": "/QSPI_SD3: 7.4 mm of its route without ground on an adjacent layer around (121.1, 105.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "e1e647cd4b",
+            "text": "/QSPI_SS_FLASH: 22% of its 22.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6ff078931e",
+            "text": "/QSPI_SS_FLASH: 7.4 mm of its route without ground on an adjacent layer around (118.7, 101.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d43f2d4ca0",
+            "text": "/SD_CSN: 3% of its 19.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "674577627b",
+            "text": "/SD_CSN: 7.7 mm of its route without ground on an adjacent layer around (120.0, 111.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "559638b5e0",
+            "text": "/SD_MISO: 17% of its 10.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "fe79244a77",
+            "text": "/SD_MISO: 6.2 mm of its route without ground on an adjacent layer around (122.1, 108.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "941e4c9e82",
+            "text": "/SD_MOSI: 4% of its 16.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d912d4dd6d",
+            "text": "/SD_MOSI: 6.9 mm of its route without ground on an adjacent layer around (120.2, 111.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "da7d20aee6",
+            "text": "/SD_SCLK: 9% of its 12.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "9aedc81ef8",
+            "text": "/SD_SCLK: 6.5 mm of its route without ground on an adjacent layer around (124.4, 107.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "4a839c09b3",
+            "text": "/USB_CONN_DN: 18% of its 17.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "262e72a909",
+            "text": "/USB_CONN_DN: 7.1 mm of its route without ground on an adjacent layer around (114.7, 102.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-VIS-001",
+        "text": "A vision pass over the board renders finds no visible defect: silkscreen over pads, broken or unconnected copper, copper where it should not be",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "A visual pass over the layer renders catches what geometry checks miss: ink on pads, broken traces, exposed copper"
+        },
+        "verified_by": [
+          "PCB-VIS-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Only what is visible in the renders; the geometry checks decide everything they can decide; no review on record is NOT_VERIFIABLE, never a failure",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "einszeit: no visual review on record (run `kicadverify vision-review`)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-VIS-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "einszeit: no visual review on record (run `kicadverify vision-review`)",
+            "artifacts": [
+              {
+                "path": "einszeit.kicad_pcb",
+                "sha256": "462b71cb0a1443719123e97f60abcc71c0300c3519b4c60683bb2a5738ede879"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
         "id": "PCB-DRILL-001",
         "text": "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad",
         "method": "auto",
@@ -2067,7 +2488,7 @@
         "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
         "status": "FAILED",
         "severity": "error",
-        "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "reason": "einszeit: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
         "coverage": {
           "scope": "copper zones and fills",
           "total": 37,
@@ -2079,7 +2500,7 @@
             "check": "PCB-ZONE-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "detail": "einszeit: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "artifacts": [
               {
                 "path": "einszeit.kicad_pcb",
@@ -2091,38 +2512,8 @@
         "findings": [
           {
             "check": "PCB-ZONE-001",
-            "key": "1e4160139d",
-            "text": "zone fill for GND on F.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "dc4caffa6a",
-            "text": "zone fill for GND on F.Cu near (107.50, 112.15) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
             "key": "4ecc179978",
             "text": "zone fill for GND on F.Cu near (110.02, 109.27) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "70503624a4",
-            "text": "zone fill for GND on F.Cu near (119.50, 103.19) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "d75b854b0a",
-            "text": "zone fill for GND on F.Cu near (105.04, 100.32) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "a9a06084af",
-            "text": "zone fill for GND on B.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "93bdfeed7e",
-            "text": "zone fill for GND on In1.Cu near (102.85, 115.15) touches no pad, track or via of its net - unconnected island"
           }
         ],
         "deviations": []
@@ -3305,18 +3696,18 @@
       }
     ],
     "summary": {
-      "total": 44,
+      "total": 48,
       "by_status": {
-        "VERIFIED": 5,
-        "FAILED": 5,
-        "NOT_VERIFIABLE": 18,
+        "VERIFIED": 7,
+        "FAILED": 6,
+        "NOT_VERIFIABLE": 19,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 5,
-          "FAILED": 5,
-          "NOT_VERIFIABLE": 18,
+          "VERIFIED": 7,
+          "FAILED": 6,
+          "NOT_VERIFIABLE": 19,
           "NOT_RUN": 6
         },
         "model": {
@@ -3332,12 +3723,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 11.4,
-      "with_source": 44,
+      "verified_pct": 14.6,
+      "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 621,
-        "checked": 608
+        "total": 695,
+        "checked": 682
       },
       "deviations": 0,
       "excluded": 1
@@ -3355,7 +3746,7 @@
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "einszeit: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3453,7 +3844,7 @@
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "einszeit: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3625,7 +4016,7 @@
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "einszeit: 7 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "einszeit: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3800,22 +4191,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:7d66c99fb8d6d3fa1ef921d682d97eeb4b8ee1011a7f7384e04f04d441565104",
+      "digest": "sha256:302cda5382e9c780acfdeecf03921df6a74697aa4af8b849b48cafa1f1de1fe6",
       "components": {
-        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
+        "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:05926a0c06af23ebf509762ee573dd017381548d9c8003fbb96575e0e63cf57c",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
+        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
+          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3823,7 +4214,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
+          "sha256": "2e0fbf06361eb3e67858d6e99ad2f2501dc064f23bd62877cc9852dbc11b69e6"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -3842,17 +4233,17 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 44,
+      "requirements": 48,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.7.1",
-        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
+        "version": "0.8.0",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },
@@ -3869,10 +4260,7 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
     },
     "intent": {
       "file": {

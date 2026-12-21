@@ -44,6 +44,17 @@ def norm_net(name):
     return (name or "").replace("{slash}", "/")
 
 
+def same_net_name(a, b):
+    """Two names for one net: the leading-slash difference Eagle and KiCad 5 imports carry
+    ('ACNIN' vs '/ACNIN') and a hierarchical sheet prefix ('/Board/NAME' vs '/NAME'). Genuinely
+    different leaf names (MAN_RESET vs MAN_RST_IN) are not the same net."""
+    a, b = norm_net(a or ""), norm_net(b or "")
+    if a == b:
+        return True
+    a2, b2 = a.lstrip("/"), b.lstrip("/")
+    return a2 == b2 or a2.endswith("/" + b2) or b2.endswith("/" + a2)
+
+
 def parse(xml_text):
     root = ET.fromstring(xml_text)
     libparts = {}

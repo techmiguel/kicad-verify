@@ -3,7 +3,7 @@
 Own implementation because `kicad-cli pcb drc --schematic-parity` hangs (>10 min, growing memory)
 with KiCad 10.0.5 on at least one real project, while the netlist export takes ~1 s.
 """
-from ..netlist import norm_net, same_value
+from ..netlist import norm_net, same_net_name, same_value
 from ..report import FAIL, PASS, WARN, Result, count, coverage, not_verifiable
 from ..waivers import vkey
 
@@ -77,7 +77,7 @@ def run(board, nl, label):
             if got is None:
                 if not want.startswith("unconnected-"):
                     diffs.append(f"{ref}.{pin}: pad has no net on the PCB (schematic: {want})")
-            elif norm_net(got) != norm_net(want):
+            elif not same_net_name(got, want):
                 # a name KiCad derived from a pin is not design intent: the same pins on both sides
                 # are the same net (an 'unconnected-(J3-VBUS-PadA4)' of four stacked pins in the
                 # schematic becomes 'Net-(J3-VBUS-PadA4)' once a track joins them on the PCB)

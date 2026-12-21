@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ohdsp",
   "mode": "fast",
-  "time": "2026-12-20T03:52:51+00:00",
+  "time": "2026-12-21T03:34:53+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -34,7 +34,7 @@
     {
       "check": "PCB-PARITY-001",
       "status": "FAIL",
-      "detail": "DSP-ADAU1452: 124 schematic/PCB differences",
+      "detail": "DSP-ADAU1452: 101 schematic/PCB differences",
       "evidence": [],
       "violations": [
         {
@@ -44,30 +44,6 @@
         {
           "key": "223b5eb6c0",
           "text": "P202.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
-        },
-        {
-          "key": "8033685de5",
-          "text": "R209.1: net /ADAU1452/I2C_SDA on PCB vs /I2C_SDA in schematic"
-        },
-        {
-          "key": "e69e980a92",
-          "text": "R210.1: net /ADAU1452/I2C_SCL on PCB vs /I2C_SCL in schematic"
-        },
-        {
-          "key": "2d455ef08e",
-          "text": "R211.1: net /ADAU1452/SPI_MISO on PCB vs /SPI_MISO in schematic"
-        },
-        {
-          "key": "5842a86458",
-          "text": "R212.1: net /ADAU1452/SPI_SCLK on PCB vs /SPI_SCLK in schematic"
-        },
-        {
-          "key": "2914795ec9",
-          "text": "R213.1: net /ADAU1452/SPI_MOSI on PCB vs /SPI_MOSI in schematic"
-        },
-        {
-          "key": "72d359b568",
-          "text": "R214.1: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
         },
         {
           "key": "97b8bcbf59",
@@ -86,18 +62,6 @@
           "text": "R229.2: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
         },
         {
-          "key": "0fa3602b3d",
-          "text": "R231.1: net /ADAU1452/GLB_RESET on PCB vs /GLB_RESET in schematic"
-        },
-        {
-          "key": "9c137e6319",
-          "text": "R234.1: net /ADAU1452/MCLK2 on PCB vs /MCLK2 in schematic"
-        },
-        {
-          "key": "be371ecec1",
-          "text": "R235.1: net /ADAU1452/MCLK on PCB vs /MCLK in schematic"
-        },
-        {
           "key": "77e7cdffad",
           "text": "R236.2: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
         },
@@ -110,52 +74,128 @@
           "text": "SW201.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
         },
         {
-          "key": "d44533cb69",
-          "text": "TP206.1: net /ADAU1452/GLB_RESET on PCB vs /GLB_RESET in schematic"
+          "key": "4baec2b4aa",
+          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
         },
         {
-          "key": "d602339db2",
-          "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
+          "key": "9a074b9aaa",
+          "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
         },
         {
-          "key": "cd0e73792e",
-          "text": "U201.65: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
+          "key": "3221896d9d",
+          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
+        },
+        {
+          "key": "6e171bee47",
+          "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
+        },
+        {
+          "key": "d50a2f6146",
+          "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
+        },
+        {
+          "key": "d5b27da992",
+          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
         },
         {
           "key": "16b3c962a4",
           "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
         },
         {
-          "key": "34ac7ce136",
-          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
+          "key": "33ec029011",
+          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
         },
         {
-          "key": "20f98d56da",
-          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
+          "key": "d602339db2",
+          "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
         },
         {
-          "key": "445365b3bc",
-          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
-        },
-        {
-          "key": "6ffc3dc23a",
-          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
-        },
-        {
-          "key": "6571e64649",
-          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+          "key": "b3b2b76380",
+          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
         },
         {
           "key": "456cbae0af",
           "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
         },
         {
-          "key": "3a8c2f7a81",
-          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
+          "key": "34ac7ce136",
+          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
+        },
+        {
+          "key": "a6bde94816",
+          "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
+        },
+        {
+          "key": "35786d1070",
+          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+        },
+        {
+          "key": "6571e64649",
+          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+        },
+        {
+          "key": "080e1be389",
+          "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
+        },
+        {
+          "key": "5639d3415f",
+          "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
+        },
+        {
+          "key": "2b1811bcfa",
+          "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
+        },
+        {
+          "key": "cd0e73792e",
+          "text": "U201.65: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
+        },
+        {
+          "key": "b1e7d20371",
+          "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
+        },
+        {
+          "key": "b119b4d70d",
+          "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
+        },
+        {
+          "key": "20f98d56da",
+          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
+        },
+        {
+          "key": "00f8f01392",
+          "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
+        },
+        {
+          "key": "65070b9d72",
+          "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
         },
         {
           "key": "78a27618c7",
           "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
+        },
+        {
+          "key": "80853b1dd4",
+          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
+        },
+        {
+          "key": "01871db4fe",
+          "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
+        },
+        {
+          "key": "f574f79a43",
+          "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
+        },
+        {
+          "key": "6ffc3dc23a",
+          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
+        },
+        {
+          "key": "3a8c2f7a81",
+          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
+        },
+        {
+          "key": "445365b3bc",
+          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
         },
         {
           "key": "765904363b",
@@ -166,92 +206,12 @@
           "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
         },
         {
-          "key": "65070b9d72",
-          "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
-        },
-        {
-          "key": "35786d1070",
-          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
-        },
-        {
-          "key": "6e171bee47",
-          "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
-        },
-        {
-          "key": "3221896d9d",
-          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
-        },
-        {
-          "key": "80853b1dd4",
-          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
-        },
-        {
-          "key": "33ec029011",
-          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "9a074b9aaa",
-          "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
-        },
-        {
-          "key": "b3b2b76380",
-          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
-        },
-        {
-          "key": "f574f79a43",
-          "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
-        },
-        {
-          "key": "2b1811bcfa",
-          "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
-        },
-        {
-          "key": "5639d3415f",
-          "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
-        },
-        {
-          "key": "01871db4fe",
-          "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
-        },
-        {
-          "key": "b1e7d20371",
-          "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
-        },
-        {
-          "key": "d5b27da992",
-          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-        },
-        {
-          "key": "a6bde94816",
-          "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
-        },
-        {
-          "key": "00f8f01392",
-          "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
-        },
-        {
-          "key": "d50a2f6146",
-          "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
-        },
-        {
-          "key": "4baec2b4aa",
-          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
-        },
-        {
-          "key": "b119b4d70d",
-          "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
-        },
-        {
-          "key": "080e1be389",
-          "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
+          "key": "eecc515948",
+          "text": "U204.6: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
         },
         {
           "key": "2453c41541",
           "text": "U204.5: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
-        },
-        {
-          "key": "eecc515948",
-          "text": "U204.6: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
         },
         {
           "key": "64800ba4c4",
@@ -302,60 +262,20 @@
           "text": "D512.2: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
         },
         {
-          "key": "5135081199",
-          "text": "P506.3: net /ADAU1452/I2C_SDA on PCB vs /I2C_SDA in schematic"
-        },
-        {
-          "key": "466c12f467",
-          "text": "P506.5: net /ADAU1452/SPI_MISO on PCB vs /SPI_MISO in schematic"
-        },
-        {
-          "key": "02df00e9dd",
-          "text": "P506.9: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
-        },
-        {
-          "key": "0a1df099bb",
-          "text": "P506.1: net /ADAU1452/I2C_SCL on PCB vs /I2C_SCL in schematic"
-        },
-        {
-          "key": "39d177ff66",
-          "text": "P506.7: net /ADAU1452/SPI_SCLK on PCB vs /SPI_SCLK in schematic"
-        },
-        {
-          "key": "0ff3f06ed8",
-          "text": "P506.8: net /ADAU1452/SPI_MOSI on PCB vs /SPI_MOSI in schematic"
-        },
-        {
-          "key": "4a1a2c2579",
-          "text": "P511.6: net /ADAU1452/SPI_MOSI on PCB vs /SPI_MOSI in schematic"
-        },
-        {
-          "key": "8074164a24",
-          "text": "P511.4: net /ADAU1452/SPI_SCLK on PCB vs /SPI_SCLK in schematic"
-        },
-        {
           "key": "4787593230",
           "text": "P511.10: pad has no net on the PCB (schematic: /Connectors/GPIO)"
-        },
-        {
-          "key": "32f8de3817",
-          "text": "P511.2: net /ADAU1452/SPI_MISO on PCB vs /SPI_MISO in schematic"
-        },
-        {
-          "key": "e22a5cb4f2",
-          "text": "P511.8: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
         },
         {
           "key": "bfe5b81e00",
           "text": "P512.6: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
         },
         {
-          "key": "08e8c2e947",
-          "text": "P512.4: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
-        },
-        {
           "key": "c4369278b7",
           "text": "P512.12: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
+        },
+        {
+          "key": "08e8c2e947",
+          "text": "P512.4: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
         },
         {
           "key": "e2dc67832f",
@@ -490,18 +410,6 @@
           "text": "R586.2: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
         },
         {
-          "key": "46ccd9d7af",
-          "text": "R587.2: net /ADAU1452/GLB_RESET on PCB vs /GLB_RESET in schematic"
-        },
-        {
-          "key": "3ba902f07d",
-          "text": "U501.5: net /ADAU1452/MCLK on PCB vs /MCLK in schematic"
-        },
-        {
-          "key": "35613d31fe",
-          "text": "U502.5: net /ADAU1452/MCLK2 on PCB vs /MCLK2 in schematic"
-        },
-        {
           "key": "3a1cd4a1ba",
           "text": "JP401.2: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
         },
@@ -606,658 +514,6 @@
         "scope": "silkscreen items",
         "total": 1656,
         "checked": 1656,
-        "unchecked": []
-      }
-    },
-    {
-      "check": "PCB-ZONE-001",
-      "status": "FAIL",
-      "detail": "DSP-ADAU1452: 159 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "ae941a9c93",
-          "text": "zone on F.Mask has no net assigned"
-        },
-        {
-          "key": "13abc9ee34",
-          "text": "zone on B.Mask has no net assigned"
-        },
-        {
-          "key": "68d24681b9",
-          "text": "zone fill for GNDD on F.Cu near (121.79, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "85ae197651",
-          "text": "zone fill for GNDD on F.Cu near (124.33, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3529ce8c92",
-          "text": "zone fill for GNDD on F.Cu near (126.87, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "9c6c3496a1",
-          "text": "zone fill for GNDD on F.Cu near (130.15, 128.58) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3d9604c71e",
-          "text": "zone fill for GNDD on F.Cu near (142.75, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "444ea82658",
-          "text": "zone fill for GNDD on F.Cu near (145.29, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "e080d578d7",
-          "text": "zone fill for GNDD on F.Cu near (147.83, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "9545db18c3",
-          "text": "zone fill for GNDD on F.Cu near (151.10, 128.58) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "4a8b808e32",
-          "text": "zone fill for GNDD on F.Cu near (163.70, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f15a05e7ab",
-          "text": "zone fill for GNDD on F.Cu near (166.24, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "966be095aa",
-          "text": "zone fill for GNDD on F.Cu near (168.78, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "161f0189dd",
-          "text": "zone fill for GNDD on F.Cu near (172.06, 128.58) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d91cf1e597",
-          "text": "zone fill for GNDD on F.Cu near (184.66, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "910b9463c7",
-          "text": "zone fill for GNDD on F.Cu near (187.20, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ba9e14f5bf",
-          "text": "zone fill for GNDD on F.Cu near (189.74, 128.87) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "62f40bd220",
-          "text": "zone fill for GNDD on F.Cu near (193.01, 128.58) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "0f52101e8e",
-          "text": "zone fill for GNDD on F.Cu near (128.97, 96.85) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3d937fbc26",
-          "text": "zone fill for GNDD on F.Cu near (115.67, 74.99) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "01f64aec61",
-          "text": "zone fill for GNDD on F.Cu near (118.21, 74.99) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "fe62503e5a",
-          "text": "zone fill for GNDD on F.Cu near (120.75, 74.99) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3888b1a016",
-          "text": "zone fill for GNDD on F.Cu near (123.29, 74.99) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "58376137e3",
-          "text": "zone fill for GNDD on F.Cu near (125.83, 74.99) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "fcd4b63ce3",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 116.89) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "41e98bfcf9",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 114.35) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "428e4d0f49",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 111.81) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "6de78a2404",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 109.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "16554a6cb2",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 116.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f4a0f5cf09",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 114.36) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "4d1913871a",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 111.82) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f73c148573",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 109.28) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "2da3e1b80d",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 95.81) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "41620358e2",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 93.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "910926bee7",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 90.73) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "b91df4c0ac",
-          "text": "zone fill for GNDD on F.Cu near (111.35, 88.19) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ac62a0a53e",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 95.81) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f1ccd6c41a",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 93.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "0f0d21053c",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 90.73) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "7d4b3daf6e",
-          "text": "zone fill for GNDD on F.Cu near (202.54, 88.19) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f27e59950a",
-          "text": "zone fill for GNDD on F.Cu near (141.65, 72.47) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "7fd0fe0920",
-          "text": "zone fill for GNDD on F.Cu near (140.58, 65.89) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "c6961cdeb7",
-          "text": "zone fill for GNDD on F.Cu near (115.67, 65.59) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d108886206",
-          "text": "zone fill for GNDD on F.Cu near (118.21, 65.59) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "b11db6a96e",
-          "text": "zone fill for GNDD on F.Cu near (120.75, 65.59) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d7321a6f74",
-          "text": "zone fill for GNDD on F.Cu near (176.24, 55.98) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "abdb22a1d9",
-          "text": "zone fill for GNDD on F.Cu near (181.31, 55.99) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "7883e5bade",
-          "text": "zone fill for GNDD on F.Cu near (141.33, 53.64) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "cc978179df",
-          "text": "zone fill for GNDD on F.Cu near (173.84, 61.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "17c39e089a",
-          "text": "zone fill for GNDD on F.Cu near (176.38, 61.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "9809c88af1",
-          "text": "zone fill for GNDD on F.Cu near (178.92, 61.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "0fe87bb4c5",
-          "text": "zone fill for GNDD on F.Cu near (181.46, 61.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "e42d74a182",
-          "text": "zone fill for GNDD on F.Cu near (184.00, 61.27) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "b97b3733b4",
-          "text": "zone fill for None on F.Mask near (116.44, 121.02) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "bdc252f943",
-          "text": "zone fill for GNDD on B.Cu near (121.80, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "9cfc764cd6",
-          "text": "zone fill for GNDD on B.Cu near (124.34, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "4e76c53c44",
-          "text": "zone fill for GNDD on B.Cu near (126.88, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "c5467a8f10",
-          "text": "zone fill for GNDD on B.Cu near (130.14, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3e83b3d5b8",
-          "text": "zone fill for GNDD on B.Cu near (142.76, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "576dedbdd0",
-          "text": "zone fill for GNDD on B.Cu near (145.30, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "91c60a29d0",
-          "text": "zone fill for GNDD on B.Cu near (147.84, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "773e3aefae",
-          "text": "zone fill for GNDD on B.Cu near (151.10, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f66bde2a80",
-          "text": "zone fill for GNDD on B.Cu near (163.71, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "9fc09f3914",
-          "text": "zone fill for GNDD on B.Cu near (166.25, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "c9ff002f22",
-          "text": "zone fill for GNDD on B.Cu near (168.79, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "26ecba4253",
-          "text": "zone fill for GNDD on B.Cu near (172.05, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "b63df6dd7e",
-          "text": "zone fill for GNDD on B.Cu near (202.53, 116.92) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ee0b66b050",
-          "text": "zone fill for GNDD on B.Cu near (202.53, 114.38) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "6ebe9935b7",
-          "text": "zone fill for GNDD on B.Cu near (202.53, 111.84) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "20fc4923de",
-          "text": "zone fill for GNDD on B.Cu near (201.08, 109.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "16c1207eff",
-          "text": "zone fill for GNDD on B.Cu near (202.53, 95.84) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f918eb0840",
-          "text": "zone fill for GNDD on B.Cu near (202.53, 93.30) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ef6daa8e66",
-          "text": "zone fill for GNDD on B.Cu near (202.53, 90.76) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "05e52cb278",
-          "text": "zone fill for GNDD on B.Cu near (201.08, 88.24) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a0f131bf5f",
-          "text": "zone fill for GNDD on B.Cu near (184.67, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ef1514f8c1",
-          "text": "zone fill for GNDD on B.Cu near (187.21, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "cfdaae99d3",
-          "text": "zone fill for GNDD on B.Cu near (189.75, 128.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "bfbc2ea1df",
-          "text": "zone fill for GNDD on B.Cu near (193.01, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "282f55fb04",
-          "text": "zone fill for GNDD on B.Cu near (114.21, 75.03) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "8988ad73f3",
-          "text": "zone fill for GNDD on B.Cu near (116.75, 75.03) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d8ec8715ca",
-          "text": "zone fill for GNDD on B.Cu near (119.29, 75.03) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "6bbcf0776d",
-          "text": "zone fill for GNDD on B.Cu near (121.83, 75.03) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "2432f81439",
-          "text": "zone fill for GNDD on B.Cu near (124.37, 75.03) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "5c15b75da4",
-          "text": "zone fill for GNDD on B.Cu near (145.00, 72.98) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "e26b662647",
-          "text": "zone fill for GNDD on B.Cu near (144.79, 71.31) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "dce93f5e2a",
-          "text": "zone fill for GNDD on B.Cu near (119.29, 65.64) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "6618d3da62",
-          "text": "zone fill for GNDD on B.Cu near (121.83, 65.64) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "5c80296bb6",
-          "text": "zone fill for GNDD on B.Cu near (124.37, 65.64) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a34d3b77df",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 116.94) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "2ef2e3f5e6",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 114.40) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "5e52c66bec",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 111.86) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "569607a851",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 109.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "19f3399ccd",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 95.86) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "13d6a0d2fc",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 93.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "0b3d549235",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 90.78) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "dc92bd010b",
-          "text": "zone fill for GNDD on B.Cu near (111.42, 88.24) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "1ddc1fe229",
-          "text": "zone fill for GNDD on B.Cu near (172.38, 61.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3d63172979",
-          "text": "zone fill for GNDD on B.Cu near (174.92, 61.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3d04116766",
-          "text": "zone fill for GNDD on B.Cu near (177.46, 61.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3891748ddd",
-          "text": "zone fill for GNDD on B.Cu near (180.00, 61.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "e752d3556b",
-          "text": "zone fill for GNDD on B.Cu near (182.54, 61.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "1dab330372",
-          "text": "zone fill for GNDD on B.Cu near (192.90, 44.15) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "bed563a1c2",
-          "text": "zone fill for None on B.Mask near (116.44, 121.02) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "06358cfd19",
-          "text": "zone fill for GNDD on In1.Cu near (130.14, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a6dc88ac1b",
-          "text": "zone fill for GNDD on In1.Cu near (151.10, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a753600872",
-          "text": "zone fill for GNDD on In1.Cu near (172.05, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "8022f67388",
-          "text": "zone fill for GNDD on In1.Cu near (193.01, 128.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "540fa43f12",
-          "text": "zone fill for GNDD on In1.Cu near (111.42, 116.94) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "044f6fb998",
-          "text": "zone fill for GNDD on In1.Cu near (201.08, 109.32) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ac5568b59e",
-          "text": "zone fill for GNDD on In1.Cu near (111.42, 95.86) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "310eecacd7",
-          "text": "zone fill for GNDD on In1.Cu near (201.08, 88.24) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "8da8ed98cd",
-          "text": "zone fill for GNDD on In2.Cu near (121.80, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a38e6bdd5c",
-          "text": "zone fill for GNDD on In2.Cu near (124.34, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "b58e1cf38d",
-          "text": "zone fill for GNDD on In2.Cu near (126.88, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "7d0ddd8ed0",
-          "text": "zone fill for GNDD on In2.Cu near (130.15, 128.59) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "8669d3b28d",
-          "text": "zone fill for GNDD on In2.Cu near (142.76, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "736a87c54f",
-          "text": "zone fill for GNDD on In2.Cu near (145.30, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "bdfbcf720c",
-          "text": "zone fill for GNDD on In2.Cu near (147.84, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "57dc68d737",
-          "text": "zone fill for GNDD on In2.Cu near (151.10, 128.59) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "18ee5fa4ee",
-          "text": "zone fill for GNDD on In2.Cu near (163.71, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f561ddc431",
-          "text": "zone fill for GNDD on In2.Cu near (166.25, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f12ea8b38f",
-          "text": "zone fill for GNDD on In2.Cu near (168.79, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "c925238a93",
-          "text": "zone fill for GNDD on In2.Cu near (172.06, 128.59) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "72c7115c17",
-          "text": "zone fill for GNDD on In2.Cu near (184.67, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "0cb86323da",
-          "text": "zone fill for GNDD on In2.Cu near (187.21, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "76e847e68d",
-          "text": "zone fill for GNDD on In2.Cu near (189.75, 128.90) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "e0bcb2af7b",
-          "text": "zone fill for GNDD on In2.Cu near (193.01, 128.59) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "6262e08115",
-          "text": "zone fill for GNDD on In2.Cu near (126.12, 84.96) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "c6ee767780",
-          "text": "zone fill for GNDD on In2.Cu near (115.67, 75.00) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f78d9ccc08",
-          "text": "zone fill for GNDD on In2.Cu near (118.21, 75.00) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "c78d6021ba",
-          "text": "zone fill for GNDD on In2.Cu near (120.75, 75.00) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a0182329df",
-          "text": "zone fill for GNDD on In2.Cu near (123.29, 75.00) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ffb1cf7214",
-          "text": "zone fill for GNDD on In2.Cu near (125.83, 75.00) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "f2e9302452",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 116.93) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "bade729931",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 114.39) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "7a4e4dfc98",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 111.85) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "b67c9824c4",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 109.31) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "4f8a331854",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 116.91) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "2094e9e9f7",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 114.37) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "8befa0c1aa",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 111.83) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "add8cb36c6",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 109.29) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "44de548ed0",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 95.85) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d3e911f9eb",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 93.31) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "59ff779be3",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 90.77) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "6ad293a994",
-          "text": "zone fill for GNDD on In2.Cu near (111.40, 88.23) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ec9b6eab9a",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 95.83) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "351161f61a",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 93.29) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "fd82ce92e9",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 90.75) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "3c2dbeefeb",
-          "text": "zone fill for GNDD on In2.Cu near (202.54, 88.21) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "4e027ce76c",
-          "text": "zone fill for GNDD on In2.Cu near (115.67, 65.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "777b9a2d5a",
-          "text": "zone fill for GNDD on In2.Cu near (118.21, 65.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "7f4473a3f7",
-          "text": "zone fill for GNDD on In2.Cu near (120.75, 65.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "339662c143",
-          "text": "zone fill for GNDD on In2.Cu near (123.29, 65.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d49730408d",
-          "text": "zone fill for GNDD on In2.Cu near (125.83, 65.60) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "1629181c18",
-          "text": "zone fill for GNDD on In2.Cu near (173.84, 61.28) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "a189a1c039",
-          "text": "zone fill for GNDD on In2.Cu near (176.38, 61.28) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "4c1750a7dd",
-          "text": "zone fill for GNDD on In2.Cu near (178.92, 61.28) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "da54ff9480",
-          "text": "zone fill for GNDD on In2.Cu near (181.46, 61.28) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "7fc0c2e873",
-          "text": "zone fill for GNDD on In2.Cu near (184.00, 61.28) touches no pad, track or via of its net - unconnected island"
-        }
-      ],
-      "coverage": {
-        "scope": "copper zones and fills",
-        "total": 311,
-        "checked": 311,
         "unchecked": []
       }
     },
@@ -1472,6 +728,70 @@
           "text": "1 component(s) in schematic but not PCB [MNT?] (deterministic)"
         }
       ]
+    },
+    {
+      "check": "PCB-DEC-001",
+      "status": "WARN",
+      "detail": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "acc6d55029",
+          "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "9da0bcd5e8",
+          "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "3d9d5a6dd0",
+          "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "3baf960b8c",
+          "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "a15f3c838f",
+          "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "ba1ba622ea",
+          "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "d3edcfba2b",
+          "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "d71196fe23",
+          "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "5a448920ea",
+          "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "efe78f2fbe",
+          "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "5b30de46fb",
+          "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "0465ee5bba",
+          "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "bypass capacitors",
+        "total": 15,
+        "checked": 15,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-FOOT-001",
@@ -1714,6 +1034,246 @@
         ]
       },
       "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-GNDREF-001",
+      "status": "WARN",
+      "detail": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "35acd74b3a",
+          "text": "/ADAU1452/ADCIN_LRCLK0: 59% of its 12.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "98bcf2293d",
+          "text": "/ADAU1452/ADCIN_LRCLK3: 75% of its 37.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a76393194c",
+          "text": "/ADAU1452/ADCIN_LRCLK3: 7.3 mm of its route without ground on an adjacent layer around (186.3, 95.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ef624c1da9",
+          "text": "/ADAU1452/AVDD: 21% of its 19.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "14ce4182ef",
+          "text": "/ADAU1452/AVDD: 6.9 mm of its route without ground on an adjacent layer around (169.0, 98.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4a1266dcf8",
+          "text": "/ADAU1452/DSP_RESET: 21% of its 23.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f6f879a4ec",
+          "text": "/ADAU1452/DSP_RESET: 15.8 mm of its route without ground on an adjacent layer around (150.4, 79.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "0c45b88517",
+          "text": "/ADAU1452/DVDD: 56% of its 61.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9aa5da9760",
+          "text": "/ADAU1452/DVDD: 7.1 mm of its route without ground on an adjacent layer around (157.8, 75.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6e4c48846d",
+          "text": "/ADAU1452/GLB_RESET: 40% of its 30.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "58630f58e1",
+          "text": "/ADAU1452/GLB_RESET: 10.2 mm of its route without ground on an adjacent layer around (141.5, 69.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "291c752eda",
+          "text": "/ADAU1452/IOVDD: 52% of its 58.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ab943b3349",
+          "text": "/ADAU1452/MCLK: 6% of its 29.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2eeb3cdd1a",
+          "text": "/ADAU1452/MCLK: 13.7 mm of its route without ground on an adjacent layer around (178.6, 113.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ed830cd7da",
+          "text": "/ADAU1452/MCLK_ADAU: 6% of its 14.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fc29e45006",
+          "text": "/ADAU1452/MCLK_ADAU: 8.6 mm of its route without ground on an adjacent layer around (154.1, 104.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "608381b691",
+          "text": "/ADAU1452/PVDD: 18% of its 34.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "62239c84b2",
+          "text": "/ADAU1452/PVDD: 6.1 mm of its route without ground on an adjacent layer around (165.4, 91.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ad848d8452",
+          "text": "/ADAU1452/SPI_SS: 71% of its 17.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4b76bc9b39",
+          "text": "/Connectors/I2C_RST: 57% of its 33.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d8968e51a0",
+          "text": "/Connectors/I2C_RST: 9.7 mm of its route without ground on an adjacent layer around (138.4, 85.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "350f9eb7f2",
+          "text": "/Connectors/MCLKA1: 10% of its 21.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8870c2897f",
+          "text": "/Connectors/MCLKA1: 11.5 mm of its route without ground on an adjacent layer around (166.4, 115.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "310b5e99a8",
+          "text": "/Connectors/MCLKA4: 26% of its 22.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a2be4217bd",
+          "text": "/Connectors/MCLKA4: 8.0 mm of its route without ground on an adjacent layer around (183.8, 97.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ef6ba3a4e9",
+          "text": "/Connectors/M_MUTE: 66% of its 58.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6d06554fde",
+          "text": "/Connectors/M_MUTE: 7.6 mm of its route without ground on an adjacent layer around (132.1, 96.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "751d82dc47",
+          "text": "/Connectors/M_SPI_SCLK: 73% of its 51.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2fca80af61",
+          "text": "/Connectors/M_SPI_SS: 75% of its 66.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "364a4d75e0",
+          "text": "/Connectors/M_SPI_SS: 7.0 mm of its route without ground on an adjacent layer around (130.6, 97.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a0fdd98abe",
+          "text": "Net-(C233-Pad1): 0% of its 13.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0df7b05566",
+          "text": "Net-(C233-Pad1): 10.0 mm of its route without ground on an adjacent layer around (144.0, 62.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f74872e846",
+          "text": "Net-(C236-Pad1): 52% of its 15.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fc1240397c",
+          "text": "Net-(C261-Pad1): 75% of its 10.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4e3df79a39",
+          "text": "Net-(C329-Pad1): 71% of its 13.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "87ca7c121b",
+          "text": "Net-(C402-Pad1): 50% of its 51.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "101fc5ce82",
+          "text": "Net-(C402-Pad1): 6.2 mm of its route without ground on an adjacent layer around (194.8, 48.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "42a6031b4d",
+          "text": "Net-(P507-Pad8): 79% of its 34.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3fd212eae2",
+          "text": "Net-(P508-Pad4): 75% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fffdeacedf",
+          "text": "Net-(P508-Pad6): 78% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fb72324569",
+          "text": "Net-(P508-Pad8): 74% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "60326d706b",
+          "text": "Net-(P509-Pad4): 77% of its 24.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5c7de54a03",
+          "text": "Net-(P509-Pad6): 70% of its 19.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "cf58f6c173",
+          "text": "Net-(P509-Pad8): 79% of its 21.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "301f08000a",
+          "text": "Net-(R216-Pad2): 0% of its 11.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e70b70d6ff",
+          "text": "Net-(R216-Pad2): 6.4 mm of its route without ground on an adjacent layer around (160.4, 59.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a4f85b8ce7",
+          "text": "Net-(R217-Pad2): 0% of its 10.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "40be849395",
+          "text": "Net-(R217-Pad2): 6.6 mm of its route without ground on an adjacent layer around (160.5, 62.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f66c2cf9d3",
+          "text": "Net-(R230-Pad1): 50% of its 31.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1bd2efa030",
+          "text": "Net-(R230-Pad1): 6.9 mm of its route without ground on an adjacent layer around (146.3, 95.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "491aab3051",
+          "text": "Net-(R236-Pad1): 32% of its 12.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "dcf9ebfca2",
+          "text": "Net-(R236-Pad1): 5.4 mm of its route without ground on an adjacent layer around (150.1, 108.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a89ba5fca2",
+          "text": "Net-(R248-Pad1): 18% of its 14.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d8133422f1",
+          "text": "Net-(R248-Pad1): 6.1 mm of its route without ground on an adjacent layer around (150.7, 101.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ae7bee4fae",
+          "text": "VAA: 42% of its 128.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "123c4bbafa",
+          "text": "VAA: 6.9 mm of its route without ground on an adjacent layer around (134.2, 64.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "signal nets",
+        "total": 97,
+        "checked": 97,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-MODEL-001",
@@ -3448,6 +3008,21 @@
       "violations": []
     },
     {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 189,
+        "checked": 189,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-DRILL-001",
       "status": "PASS",
       "detail": "DSP-ADAU1452: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
@@ -3508,6 +3083,21 @@
             "text": "GNDD: tracks down to 0.135 mm (thin tracks reach C222.2, C241.2, C263.2, C264.2, C319.2, C321.2, D302.1, D307.1 and 52 more); declare the net's current in params.net_currents to check them against IPC-2221"
           }
         ]
+      }
+    },
+    {
+      "check": "PCB-ZONE-001",
+      "status": "PASS",
+      "detail": "DSP-ADAU1452: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "copper zones and fills",
+        "total": 309,
+        "checked": 309,
+        "unchecked": []
       }
     },
     {
@@ -3632,6 +3222,16 @@
         }
       ],
       "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-VIS-001",
+      "status": "SKIP",
+      "detail": "DSP-ADAU1452: no visual review on record (run `kicadverify vision-review`)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [],
+      "outcome": "NOT_VERIFIABLE"
     }
   ],
   "status": "dev",
@@ -3749,7 +3349,7 @@
         "limits": "Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored",
         "status": "FAILED",
         "severity": "error",
-        "reason": "DSP-ADAU1452: 124 schematic/PCB differences",
+        "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
         "coverage": {
           "scope": "schematic components",
           "total": 371,
@@ -3761,7 +3361,7 @@
             "check": "PCB-PARITY-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "DSP-ADAU1452: 124 schematic/PCB differences",
+            "detail": "DSP-ADAU1452: 101 schematic/PCB differences",
             "artifacts": []
           }
         ],
@@ -3775,36 +3375,6 @@
             "check": "PCB-PARITY-001",
             "key": "223b5eb6c0",
             "text": "P202.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "8033685de5",
-            "text": "R209.1: net /ADAU1452/I2C_SDA on PCB vs /I2C_SDA in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "e69e980a92",
-            "text": "R210.1: net /ADAU1452/I2C_SCL on PCB vs /I2C_SCL in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "2d455ef08e",
-            "text": "R211.1: net /ADAU1452/SPI_MISO on PCB vs /SPI_MISO in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "5842a86458",
-            "text": "R212.1: net /ADAU1452/SPI_SCLK on PCB vs /SPI_SCLK in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "2914795ec9",
-            "text": "R213.1: net /ADAU1452/SPI_MOSI on PCB vs /SPI_MOSI in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "72d359b568",
-            "text": "R214.1: net /ADAU1452/SPI_SS on PCB vs /SPI_SS in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -3828,21 +3398,6 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "0fa3602b3d",
-            "text": "R231.1: net /ADAU1452/GLB_RESET on PCB vs /GLB_RESET in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "9c137e6319",
-            "text": "R234.1: net /ADAU1452/MCLK2 on PCB vs /MCLK2 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "be371ecec1",
-            "text": "R235.1: net /ADAU1452/MCLK on PCB vs /MCLK in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
             "key": "77e7cdffad",
             "text": "R236.2: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
           },
@@ -3858,18 +3413,33 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "d44533cb69",
-            "text": "TP206.1: net /ADAU1452/GLB_RESET on PCB vs /GLB_RESET in schematic"
+            "key": "4baec2b4aa",
+            "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "d602339db2",
-            "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
+            "key": "9a074b9aaa",
+            "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "cd0e73792e",
-            "text": "U201.65: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
+            "key": "3221896d9d",
+            "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "6e171bee47",
+            "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d50a2f6146",
+            "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d5b27da992",
+            "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -3878,18 +3448,48 @@
           },
           {
             "check": "PCB-PARITY-001",
+            "key": "33ec029011",
+            "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d602339db2",
+            "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "b3b2b76380",
+            "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "456cbae0af",
+            "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
             "key": "34ac7ce136",
             "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "20f98d56da",
-            "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
+            "key": "a6bde94816",
+            "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "445365b3bc",
-            "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
+            "key": "35786d1070",
+            "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "6571e64649",
+            "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "080e1be389",
+            "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
           }
         ],
         "deviations": []
@@ -4753,6 +4353,348 @@
         "deviations": []
       },
       {
+        "id": "PCB-DIFF-001",
+        "text": "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"
+        },
+        "verified_by": [
+          "PCB-DIFF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+        "coverage": {
+          "scope": "nets on the board",
+          "total": 189,
+          "checked": 189,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DIFF-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DEC-001",
+        "text": "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"
+        },
+        "verified_by": [
+          "PCB-DEC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+        "coverage": {
+          "scope": "bypass capacitors",
+          "total": 15,
+          "checked": 15,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DEC-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-DEC-001",
+            "key": "acc6d55029",
+            "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "9da0bcd5e8",
+            "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "3d9d5a6dd0",
+            "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "3baf960b8c",
+            "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "a15f3c838f",
+            "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "ba1ba622ea",
+            "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "d3edcfba2b",
+            "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "d71196fe23",
+            "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "5a448920ea",
+            "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "efe78f2fbe",
+            "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "5b30de46fb",
+            "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "0465ee5bba",
+            "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 5 mm, params.pcb.dec_max_mm)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-GNDREF-001",
+        "text": "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"
+        },
+        "verified_by": [
+          "PCB-GNDREF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
+        "coverage": {
+          "scope": "signal nets",
+          "total": 97,
+          "checked": 97,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-GNDREF-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "35acd74b3a",
+            "text": "/ADAU1452/ADCIN_LRCLK0: 59% of its 12.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "98bcf2293d",
+            "text": "/ADAU1452/ADCIN_LRCLK3: 75% of its 37.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a76393194c",
+            "text": "/ADAU1452/ADCIN_LRCLK3: 7.3 mm of its route without ground on an adjacent layer around (186.3, 95.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ef624c1da9",
+            "text": "/ADAU1452/AVDD: 21% of its 19.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "14ce4182ef",
+            "text": "/ADAU1452/AVDD: 6.9 mm of its route without ground on an adjacent layer around (169.0, 98.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "4a1266dcf8",
+            "text": "/ADAU1452/DSP_RESET: 21% of its 23.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "f6f879a4ec",
+            "text": "/ADAU1452/DSP_RESET: 15.8 mm of its route without ground on an adjacent layer around (150.4, 79.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "0c45b88517",
+            "text": "/ADAU1452/DVDD: 56% of its 61.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "9aa5da9760",
+            "text": "/ADAU1452/DVDD: 7.1 mm of its route without ground on an adjacent layer around (157.8, 75.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6e4c48846d",
+            "text": "/ADAU1452/GLB_RESET: 40% of its 30.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "58630f58e1",
+            "text": "/ADAU1452/GLB_RESET: 10.2 mm of its route without ground on an adjacent layer around (141.5, 69.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "291c752eda",
+            "text": "/ADAU1452/IOVDD: 52% of its 58.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ab943b3349",
+            "text": "/ADAU1452/MCLK: 6% of its 29.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "2eeb3cdd1a",
+            "text": "/ADAU1452/MCLK: 13.7 mm of its route without ground on an adjacent layer around (178.6, 113.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ed830cd7da",
+            "text": "/ADAU1452/MCLK_ADAU: 6% of its 14.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "fc29e45006",
+            "text": "/ADAU1452/MCLK_ADAU: 8.6 mm of its route without ground on an adjacent layer around (154.1, 104.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "608381b691",
+            "text": "/ADAU1452/PVDD: 18% of its 34.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "62239c84b2",
+            "text": "/ADAU1452/PVDD: 6.1 mm of its route without ground on an adjacent layer around (165.4, 91.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ad848d8452",
+            "text": "/ADAU1452/SPI_SS: 71% of its 17.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "4b76bc9b39",
+            "text": "/Connectors/I2C_RST: 57% of its 33.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d8968e51a0",
+            "text": "/Connectors/I2C_RST: 9.7 mm of its route without ground on an adjacent layer around (138.4, 85.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "350f9eb7f2",
+            "text": "/Connectors/MCLKA1: 10% of its 21.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "8870c2897f",
+            "text": "/Connectors/MCLKA1: 11.5 mm of its route without ground on an adjacent layer around (166.4, 115.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "310b5e99a8",
+            "text": "/Connectors/MCLKA4: 26% of its 22.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a2be4217bd",
+            "text": "/Connectors/MCLKA4: 8.0 mm of its route without ground on an adjacent layer around (183.8, 97.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-VIS-001",
+        "text": "A vision pass over the board renders finds no visible defect: silkscreen over pads, broken or unconnected copper, copper where it should not be",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "A visual pass over the layer renders catches what geometry checks miss: ink on pads, broken traces, exposed copper"
+        },
+        "verified_by": [
+          "PCB-VIS-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Only what is visible in the renders; the geometry checks decide everything they can decide; no review on record is NOT_VERIFIABLE, never a failure",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "DSP-ADAU1452: no visual review on record (run `kicadverify vision-review`)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-VIS-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "DSP-ADAU1452: no visual review on record (run `kicadverify vision-review`)",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
         "id": "PCB-DRILL-001",
         "text": "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad",
         "method": "auto",
@@ -4806,21 +4748,21 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "DSP-ADAU1452: 159 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "DSP-ADAU1452: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
         "coverage": {
           "scope": "copper zones and fills",
-          "total": 311,
-          "checked": 311,
+          "total": 309,
+          "checked": 309,
           "unchecked": []
         },
         "evidence": [
           {
             "check": "PCB-ZONE-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "DSP-ADAU1452: 159 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "DSP-ADAU1452: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
             "artifacts": [
               {
                 "path": "DSP-ADAU1452.kicad_pcb",
@@ -4829,133 +4771,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-ZONE-001",
-            "key": "ae941a9c93",
-            "text": "zone on F.Mask has no net assigned"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "13abc9ee34",
-            "text": "zone on B.Mask has no net assigned"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "68d24681b9",
-            "text": "zone fill for GNDD on F.Cu near (121.79, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "85ae197651",
-            "text": "zone fill for GNDD on F.Cu near (124.33, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "3529ce8c92",
-            "text": "zone fill for GNDD on F.Cu near (126.87, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "9c6c3496a1",
-            "text": "zone fill for GNDD on F.Cu near (130.15, 128.58) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "3d9604c71e",
-            "text": "zone fill for GNDD on F.Cu near (142.75, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "444ea82658",
-            "text": "zone fill for GNDD on F.Cu near (145.29, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "e080d578d7",
-            "text": "zone fill for GNDD on F.Cu near (147.83, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "9545db18c3",
-            "text": "zone fill for GNDD on F.Cu near (151.10, 128.58) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "4a8b808e32",
-            "text": "zone fill for GNDD on F.Cu near (163.70, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "f15a05e7ab",
-            "text": "zone fill for GNDD on F.Cu near (166.24, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "966be095aa",
-            "text": "zone fill for GNDD on F.Cu near (168.78, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "161f0189dd",
-            "text": "zone fill for GNDD on F.Cu near (172.06, 128.58) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "d91cf1e597",
-            "text": "zone fill for GNDD on F.Cu near (184.66, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "910b9463c7",
-            "text": "zone fill for GNDD on F.Cu near (187.20, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "ba9e14f5bf",
-            "text": "zone fill for GNDD on F.Cu near (189.74, 128.87) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "62f40bd220",
-            "text": "zone fill for GNDD on F.Cu near (193.01, 128.58) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "0f52101e8e",
-            "text": "zone fill for GNDD on F.Cu near (128.97, 96.85) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "3d937fbc26",
-            "text": "zone fill for GNDD on F.Cu near (115.67, 74.99) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "01f64aec61",
-            "text": "zone fill for GNDD on F.Cu near (118.21, 74.99) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "fe62503e5a",
-            "text": "zone fill for GNDD on F.Cu near (120.75, 74.99) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "3888b1a016",
-            "text": "zone fill for GNDD on F.Cu near (123.29, 74.99) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "58376137e3",
-            "text": "zone fill for GNDD on F.Cu near (125.83, 74.99) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "fcd4b63ce3",
-            "text": "zone fill for GNDD on F.Cu near (111.35, 116.89) touches no pad, track or via of its net - unconnected island"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -5923,18 +5739,18 @@
       }
     ],
     "summary": {
-      "total": 44,
+      "total": 48,
       "by_status": {
-        "VERIFIED": 8,
-        "FAILED": 6,
-        "NOT_VERIFIABLE": 14,
+        "VERIFIED": 10,
+        "FAILED": 7,
+        "NOT_VERIFIABLE": 15,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 8,
-          "FAILED": 6,
-          "NOT_VERIFIABLE": 14,
+          "VERIFIED": 10,
+          "FAILED": 7,
+          "NOT_VERIFIABLE": 15,
           "NOT_RUN": 6
         },
         "model": {
@@ -5950,12 +5766,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 18.2,
-      "with_source": 44,
+      "verified_pct": 20.8,
+      "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 5419,
-        "checked": 5372
+        "total": 5718,
+        "checked": 5671
       },
       "deviations": 0,
       "excluded": 1
@@ -5967,19 +5783,13 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 124 schematic/PCB differences",
+            "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
             "reason": "DSP-ADAU1452: 13 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-ZONE-001",
-            "status": "FAILED",
-            "reason": "DSP-ADAU1452: 159 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6017,7 +5827,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 124 schematic/PCB differences",
+            "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6063,9 +5873,9 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-ZONE-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 159 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6165,7 +5975,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 124 schematic/PCB differences",
+            "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6217,9 +6027,9 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-ZONE-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 159 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "DSP-ADAU1452: 12 bypass capacitors beyond 5 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -6368,22 +6178,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:e0bfd60ff08db073033bb7d0389b666892983b9a55d93fe113b2f2676e614b6d",
+      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
       "components": {
-        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
+        "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
+        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
+          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -6391,7 +6201,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
+          "sha256": "2e0fbf06361eb3e67858d6e99ad2f2501dc064f23bd62877cc9852dbc11b69e6"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -6410,17 +6220,17 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 44,
+      "requirements": 48,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.7.1",
-        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
+        "version": "0.8.0",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },
@@ -6437,10 +6247,7 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
     },
     "intent": {
       "file": {

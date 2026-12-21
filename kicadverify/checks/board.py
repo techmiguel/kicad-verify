@@ -787,15 +787,13 @@ def zone_planes(board, label, refilled=None):
     for z in zones:
         if z.get("keepout"):
             continue
-        net, layers = z.get("net"), [lay for lay in (z.get("layers") or [])
-                                     if str(lay).endswith(".Cu")]
+        layers = [lay for lay in (z.get("layers") or []) if str(lay).endswith(".Cu")]
+        if not layers:
+            continue  # a zone that only cuts mask or paste layers is not a copper concern
+        net = z.get("net")
         if not net:
             issues.append(f"zone on {', '.join(z.get('layers') or ['?'])} has no net assigned")
             keys.append(f"nonet@{'+'.join(z.get('layers') or ['?'])}")
-            continue
-        if not layers:
-            gaps.append({"key": vkey("zonegap", (net or "?")[:12]),
-                         "text": f"zone for {net or '?'}: no copper layer recognised"})
             continue
         total += len(layers)
         for lay in layers:
@@ -806,7 +804,7 @@ def zone_planes(board, label, refilled=None):
 
     for f in fills:
         pts = f.get("pts") or []
-        if not pts:
+        if not pts or not str(f.get("layer") or "").endswith(".Cu"):
             continue
         total += 1
         if not _touches_net(f["net"], pts, pads, track_segs, via_pts):
@@ -991,7 +989,15 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
                       "params.pcb.silk_pads_ok)",
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
+    # a lazy import: spatial reads this module's helpers, so the cycle stays at call time
+    from .spatial import decoupling, diff_skew, gnd_return
     res.append(usb_skew(board, label, params))
+    res.append(diff_skew(board, label, params))
+    res.append(decoupling(board, label, params))
+    res.append(gnd_return(board, label, params))
+    # the vision pass: what the eye sees in the renders, recorded by vision-review
+    from .vision import visual_review
+    res.extend(visual_review(board, label, proj, pcb))
     res.append(drill_vs_pads(board, label))
     rf = refill_src.load_refilled(Path(pcb)) if refill and pcb else None
     res.append(zone_planes(board, label, rf))

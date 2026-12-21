@@ -104,12 +104,14 @@ def detect_outside(root):
     def ours(name):
         return any(s in name.lower() for s in stems)
 
-    counts, boms, cpls = Counter(), [], []
+    counts, raw, pro_dirs = Counter(), {"bom": [], "cpl": []}, set()
     for f in walk(repo, 6):
         if own in f.parents:
             continue
         s, n = f.suffix.lower(), f.name.lower()
-        if _fab_member(f.name):
+        if s == ".kicad_pro":
+            pro_dirs.add(f.parent.resolve())
+        elif _fab_member(f.name):
             if ours(f.name):
                 counts[f.parent] += 1
         elif s == ".zip":
@@ -120,9 +122,21 @@ def detect_outside(root):
             except (zipfile.BadZipFile, OSError):
                 pass
         elif s == ".csv" and "bom" in n:
-            boms.append(f)
+            raw["bom"].append(f)
         elif s == ".csv" and any(k in n for k in ("cpl", "pos", "placement", "pnp")):
-            cpls.append(f)
+            raw["cpl"].append(f)
+    # a BOM or CPL kept outside the project must be this board's own: name-match first, and a
+    # lone generically named file only when it is not inside another board's project folder
+    # (an omi-bom.csv in a sibling board's jlcpcb/ directory is not this board's placement file)
+    boms, cpls = [], []
+    for key, found in raw.items():
+        stem_hits = [f for f in found if ours(f.name)]
+        if not stem_hits:
+            # no file named after this board: keep the rest for the distance ranking below, but
+            # never a file inside another board's project folder (an omi-bom.csv under a sibling
+            # board's jlcpcb/ directory is not this board's placement file)
+            stem_hits = [f for f in found if not any(p.resolve() in pro_dirs for p in f.parents)]
+        (boms if key == "bom" else cpls).extend(stem_hits)
     out = {}
     if counts:
         best = max(counts, key=lambda d: (counts[d], -len(d.parts)))

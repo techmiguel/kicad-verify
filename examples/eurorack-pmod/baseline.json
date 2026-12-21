@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "apfaudio",
   "mode": "fast",
-  "time": "2026-12-20T03:53:18+00:00",
+  "time": "2026-12-21T03:35:37+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -11,118 +11,6 @@
     "kicad-verify": "0.7.1"
   },
   "results": [
-    {
-      "check": "PCB-DRILL-001",
-      "status": "FAIL",
-      "detail": "eurorack-pmod-pcb: 24 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "884ffa6ef2",
-          "text": "J10.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "e28fcb24e4",
-          "text": "J10.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "7b4142cfd9",
-          "text": "J10.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "44ad0ff014",
-          "text": "J5.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "7498b18d94",
-          "text": "J5.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "00d2d4b36d",
-          "text": "J5.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "aa3e12f9c4",
-          "text": "J9.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "463ebee93d",
-          "text": "J9.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "3be1b90c7a",
-          "text": "J9.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "bbab276d8d",
-          "text": "J11.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "1ca10b8665",
-          "text": "J11.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "644ac45f7a",
-          "text": "J11.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "7be8d7e594",
-          "text": "J7.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "8b92c31681",
-          "text": "J7.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "f2aa9ff9ef",
-          "text": "J7.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "d675ad2461",
-          "text": "J4.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "0e8307e5cd",
-          "text": "J4.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "bedf6dae69",
-          "text": "J4.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "15daafb2f3",
-          "text": "J6.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "403a290932",
-          "text": "J6.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "08e5ed9c0d",
-          "text": "J6.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "eb617a50ee",
-          "text": "J8.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        },
-        {
-          "key": "8b8ad94524",
-          "text": "J8.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-        },
-        {
-          "key": "d564193ece",
-          "text": "J8.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-        }
-      ],
-      "coverage": {
-        "scope": "drilled holes",
-        "total": 420,
-        "checked": 420,
-        "unchecked": []
-      }
-    },
     {
       "check": "PCB-SILK-001",
       "status": "FAIL",
@@ -295,15 +183,11 @@
     {
       "check": "PCB-ZONE-001",
       "status": "FAIL",
-      "detail": "eurorack-pmod-pcb: 2 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "detail": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
       "evidence": [
         "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
       ],
       "violations": [
-        {
-          "key": "652130ae5e",
-          "text": "zone fill for GND on In2.Cu near (-7.37, 48.94) touches no pad, track or via of its net - unconnected island"
-        },
         {
           "key": "189aa21ec0",
           "text": "zone fill for GND on In2.Cu near (-6.83, 39.25) touches no pad, track or via of its net - unconnected island"
@@ -725,6 +609,30 @@
       ]
     },
     {
+      "check": "PCB-DEC-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "b36307b83c",
+          "text": "C8: 8.5 mm from its nearest supply pin (U3.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "da772707f2",
+          "text": "C15: 7.0 mm from its nearest supply pin (U2.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "bypass capacitors",
+        "total": 7,
+        "checked": 7,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-FOOT-001",
       "status": "WARN",
       "detail": "eurorack-pmod-pcb: no project approved-footprint list; 3 footprints beyond the built-in KiCad-library defaults awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
@@ -765,6 +673,238 @@
         ]
       },
       "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-GNDREF-001",
+      "status": "WARN",
+      "detail": "eurorack-pmod-pcb: 54 signal nets short of ground return over 59 signal nets routed",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "a55899eba7",
+          "text": "-12V: 72% of its 143.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "94998532d8",
+          "text": "-12V: 6.7 mm of its route without ground on an adjacent layer around (11.0, 47.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d968d1582b",
+          "text": "/-VCOM: 79% of its 113.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "092e13b215",
+          "text": "/-VCOM: 7.1 mm of its route without ground on an adjacent layer around (1.8, 83.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b203bb4e5d",
+          "text": "/OUT_MUTE1: 22% of its 25.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1d68f0457b",
+          "text": "/OUT_MUTE1: 7.5 mm of its route without ground on an adjacent layer around (-0.1, 85.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "522ce310e2",
+          "text": "/SCL: 78% of its 113.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "da5e03d011",
+          "text": "/SCL: 9.6 mm of its route without ground on an adjacent layer around (2.3, 56.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9ba30ef38d",
+          "text": "/SDA: 75% of its 124.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7ae8c7b176",
+          "text": "/SDA: 9.8 mm of its route without ground on an adjacent layer around (2.5, 55.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "740f164153",
+          "text": "/UNMUTE: 1% of its 69.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3829179ddc",
+          "text": "/UNMUTE: 18.8 mm of its route without ground on an adjacent layer around (-1.6, 18.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "8a196f8ff0",
+          "text": "/dual_mono_inputs1/IN1_3V: 74% of its 23.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "069425867b",
+          "text": "/dual_mono_inputs1/IN2_3V: 59% of its 21.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8151ce72c7",
+          "text": "/dual_mono_inputs2/IN1_3V: 68% of its 28.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "49ecc04c1b",
+          "text": "/dual_mono_inputs2/IN1_3V: 6.6 mm of its route without ground on an adjacent layer around (10.7, 41.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5cc85699e3",
+          "text": "/dual_mono_inputs2/IN2_3V: 68% of its 26.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ce746add85",
+          "text": "/dual_mono_inputs2/IN2_3V: 7.1 mm of its route without ground on an adjacent layer around (11.1, 41.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f2b542645b",
+          "text": "/dual_mono_outputs1/OUT1: 76% of its 31.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5df83cb92e",
+          "text": "/dual_mono_outputs1/OUT2: 64% of its 33.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6996d8069b",
+          "text": "/dual_mono_outputs2/OUT1: 56% of its 45.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ee5fab8ca0",
+          "text": "/dual_mono_outputs2/OUT1: 8.0 mm of its route without ground on an adjacent layer around (0.8, 53.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "7e8c5664c6",
+          "text": "Net-(D10-K): 12% of its 26.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b55de6a55e",
+          "text": "Net-(D10-K): 8.1 mm of its route without ground on an adjacent layer around (-9.4, 58.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5d7e53a0c9",
+          "text": "Net-(D12-K): 78% of its 18.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "699eb7aade",
+          "text": "Net-(D13-A): 62% of its 18.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3fe81d575f",
+          "text": "Net-(D13-A): 6.3 mm of its route without ground on an adjacent layer around (-15.8, 69.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "81d9dc2550",
+          "text": "Net-(D13-K): 79% of its 21.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a860d05737",
+          "text": "Net-(D14-A): 59% of its 22.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c978451de9",
+          "text": "Net-(D14-K): 78% of its 24.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "946f10f259",
+          "text": "Net-(D18-A): 43% of its 20.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "18510a8fe9",
+          "text": "Net-(D18-A): 5.0 mm of its route without ground on an adjacent layer around (-13.5, 97.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ba6b9e9b7a",
+          "text": "Net-(D3-K): 69% of its 79.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b1af4a98f2",
+          "text": "Net-(D3-K): 6.7 mm of its route without ground on an adjacent layer around (-17.3, 15.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3961505d27",
+          "text": "Net-(D5-A): 62% of its 17.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b1b8848f9b",
+          "text": "Net-(D6-A): 69% of its 20.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fd520e7aaa",
+          "text": "Net-(D6-K): 5.6 mm of its route without ground on an adjacent layer around (-15.5, 65.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "7179c39ffd",
+          "text": "Net-(D7-K): 77% of its 43.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e80675c31f",
+          "text": "Net-(D8-K): 61% of its 41.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7b64cd30b7",
+          "text": "Net-(D8-K): 6.6 mm of its route without ground on an adjacent layer around (-10.2, 67.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6f8f4b6d83",
+          "text": "Net-(D9-K): 31% of its 30.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fcafd9bb59",
+          "text": "Net-(D9-K): 8.6 mm of its route without ground on an adjacent layer around (-9.1, 58.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a50a7dd34a",
+          "text": "Net-(J10-PadT): 17% of its 13.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6c67d3121a",
+          "text": "Net-(J10-PadT): 6.9 mm of its route without ground on an adjacent layer around (-9.7, 90.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4f7539d72f",
+          "text": "Net-(J11-PadT): 76% of its 30.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c66ce050a9",
+          "text": "Net-(J4-PadT): 61% of its 34.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7cb114a86b",
+          "text": "Net-(J5-PadT): 65% of its 24.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "af84e7aa32",
+          "text": "Net-(J6-PadT): 35% of its 33.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c1ca666f49",
+          "text": "Net-(J6-PadT): 9.5 mm of its route without ground on an adjacent layer around (-10.2, 23.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "044cce48b1",
+          "text": "Net-(J7-PadT): 56% of its 45.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f1bd403ead",
+          "text": "Net-(J7-PadT): 7.4 mm of its route without ground on an adjacent layer around (-13.3, 28.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d5e7a35faf",
+          "text": "Net-(J8-PadT): 58% of its 28.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "39de94c67b",
+          "text": "Net-(J9-PadT): 39% of its 13.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "03b63b61bc",
+          "text": "Net-(J9-PadT): 6.9 mm of its route without ground on an adjacent layer around (-3.8, 77.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "signal nets",
+        "total": 59,
+        "checked": 59,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-MODEL-001",
@@ -1184,6 +1324,36 @@
       "violations": []
     },
     {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 133,
+        "checked": 133,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-DRILL-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "drilled holes",
+        "total": 420,
+        "checked": 420,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-KEEPOUT-001",
       "status": "PASS",
       "detail": "eurorack-pmod-pcb: 0 items inside the mounting-hole keep-out (washer/screw head)",
@@ -1375,6 +1545,16 @@
           "text": "copy the critical pins of each IC/connector from its datasheet into pins.yaml"
         }
       ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-VIS-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no visual review on record (run `kicadverify vision-review`)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
       "outcome": "NOT_VERIFIABLE"
     }
   ],
@@ -2183,6 +2363,298 @@
         "deviations": []
       },
       {
+        "id": "PCB-DIFF-001",
+        "text": "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"
+        },
+        "verified_by": [
+          "PCB-DIFF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+        "coverage": {
+          "scope": "nets on the board",
+          "total": 133,
+          "checked": 133,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DIFF-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DEC-001",
+        "text": "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"
+        },
+        "verified_by": [
+          "PCB-DEC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
+        "coverage": {
+          "scope": "bypass capacitors",
+          "total": 7,
+          "checked": 7,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DEC-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-DEC-001",
+            "key": "b36307b83c",
+            "text": "C8: 8.5 mm from its nearest supply pin (U3.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "da772707f2",
+            "text": "C15: 7.0 mm from its nearest supply pin (U2.4 on +12V; limit 5 mm, params.pcb.dec_max_mm)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-GNDREF-001",
+        "text": "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"
+        },
+        "verified_by": [
+          "PCB-GNDREF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "eurorack-pmod-pcb: 54 signal nets short of ground return over 59 signal nets routed",
+        "coverage": {
+          "scope": "signal nets",
+          "total": 59,
+          "checked": 59,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-GNDREF-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "eurorack-pmod-pcb: 54 signal nets short of ground return over 59 signal nets routed",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a55899eba7",
+            "text": "-12V: 72% of its 143.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "94998532d8",
+            "text": "-12V: 6.7 mm of its route without ground on an adjacent layer around (11.0, 47.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d968d1582b",
+            "text": "/-VCOM: 79% of its 113.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "092e13b215",
+            "text": "/-VCOM: 7.1 mm of its route without ground on an adjacent layer around (1.8, 83.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "b203bb4e5d",
+            "text": "/OUT_MUTE1: 22% of its 25.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "1d68f0457b",
+            "text": "/OUT_MUTE1: 7.5 mm of its route without ground on an adjacent layer around (-0.1, 85.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "522ce310e2",
+            "text": "/SCL: 78% of its 113.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "da5e03d011",
+            "text": "/SCL: 9.6 mm of its route without ground on an adjacent layer around (2.3, 56.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "9ba30ef38d",
+            "text": "/SDA: 75% of its 124.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "7ae8c7b176",
+            "text": "/SDA: 9.8 mm of its route without ground on an adjacent layer around (2.5, 55.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "740f164153",
+            "text": "/UNMUTE: 1% of its 69.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3829179ddc",
+            "text": "/UNMUTE: 18.8 mm of its route without ground on an adjacent layer around (-1.6, 18.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "8a196f8ff0",
+            "text": "/dual_mono_inputs1/IN1_3V: 74% of its 23.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "069425867b",
+            "text": "/dual_mono_inputs1/IN2_3V: 59% of its 21.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "8151ce72c7",
+            "text": "/dual_mono_inputs2/IN1_3V: 68% of its 28.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "49ecc04c1b",
+            "text": "/dual_mono_inputs2/IN1_3V: 6.6 mm of its route without ground on an adjacent layer around (10.7, 41.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "5cc85699e3",
+            "text": "/dual_mono_inputs2/IN2_3V: 68% of its 26.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ce746add85",
+            "text": "/dual_mono_inputs2/IN2_3V: 7.1 mm of its route without ground on an adjacent layer around (11.1, 41.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "f2b542645b",
+            "text": "/dual_mono_outputs1/OUT1: 76% of its 31.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "5df83cb92e",
+            "text": "/dual_mono_outputs1/OUT2: 64% of its 33.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6996d8069b",
+            "text": "/dual_mono_outputs2/OUT1: 56% of its 45.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ee5fab8ca0",
+            "text": "/dual_mono_outputs2/OUT1: 8.0 mm of its route without ground on an adjacent layer around (0.8, 53.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "7e8c5664c6",
+            "text": "Net-(D10-K): 12% of its 26.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "b55de6a55e",
+            "text": "Net-(D10-K): 8.1 mm of its route without ground on an adjacent layer around (-9.4, 58.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "5d7e53a0c9",
+            "text": "Net-(D12-K): 78% of its 18.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-VIS-001",
+        "text": "A vision pass over the board renders finds no visible defect: silkscreen over pads, broken or unconnected copper, copper where it should not be",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "A visual pass over the layer renders catches what geometry checks miss: ink on pads, broken traces, exposed copper"
+        },
+        "verified_by": [
+          "PCB-VIS-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Only what is visible in the renders; the geometry checks decide everything they can decide; no review on record is NOT_VERIFIABLE, never a failure",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no visual review on record (run `kicadverify vision-review`)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-VIS-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no visual review on record (run `kicadverify vision-review`)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
         "id": "PCB-DRILL-001",
         "text": "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad",
         "method": "auto",
@@ -2197,8 +2669,8 @@
         "gate": "fab",
         "limits": "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory",
         "status": "VERIFIED",
-        "severity": "error",
-        "reason": "eurorack-pmod-pcb: 24 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
         "coverage": {
           "scope": "drilled holes",
           "total": 420,
@@ -2208,9 +2680,9 @@
         "evidence": [
           {
             "check": "PCB-DRILL-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "eurorack-pmod-pcb: 24 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
             "artifacts": [
               {
                 "path": "eurorack-pmod-pcb.kicad_pcb",
@@ -2219,128 +2691,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-DRILL-001",
-            "key": "884ffa6ef2",
-            "text": "J10.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "e28fcb24e4",
-            "text": "J10.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "7b4142cfd9",
-            "text": "J10.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "44ad0ff014",
-            "text": "J5.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "7498b18d94",
-            "text": "J5.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "00d2d4b36d",
-            "text": "J5.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "aa3e12f9c4",
-            "text": "J9.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "463ebee93d",
-            "text": "J9.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "3be1b90c7a",
-            "text": "J9.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "bbab276d8d",
-            "text": "J11.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "1ca10b8665",
-            "text": "J11.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "644ac45f7a",
-            "text": "J11.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "7be8d7e594",
-            "text": "J7.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "8b92c31681",
-            "text": "J7.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "f2aa9ff9ef",
-            "text": "J7.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "d675ad2461",
-            "text": "J4.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "0e8307e5cd",
-            "text": "J4.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "bedf6dae69",
-            "text": "J4.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "15daafb2f3",
-            "text": "J6.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "403a290932",
-            "text": "J6.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "08e5ed9c0d",
-            "text": "J6.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "eb617a50ee",
-            "text": "J8.S (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "8b8ad94524",
-            "text": "J8.SN (AudioJacksFixed:pj324m): slot 0.8 x 1.5 mm fills the 1.308 x 2.616 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "d564193ece",
-            "text": "J8.T (AudioJacksFixed:pj324m): slot 0.5 x 1.5 mm fills the 1.008 x 2.016 mm pad, no annular ring left"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -2359,7 +2710,7 @@
         "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
         "status": "FAILED",
         "severity": "error",
-        "reason": "eurorack-pmod-pcb: 2 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
         "coverage": {
           "scope": "copper zones and fills",
           "total": 29,
@@ -2371,7 +2722,7 @@
             "check": "PCB-ZONE-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "eurorack-pmod-pcb: 2 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "detail": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "artifacts": [
               {
                 "path": "eurorack-pmod-pcb.kicad_pcb",
@@ -2381,11 +2732,6 @@
           }
         ],
         "findings": [
-          {
-            "check": "PCB-ZONE-001",
-            "key": "652130ae5e",
-            "text": "zone fill for GND on In2.Cu near (-7.37, 48.94) touches no pad, track or via of its net - unconnected island"
-          },
           {
             "check": "PCB-ZONE-001",
             "key": "189aa21ec0",
@@ -3526,18 +3872,18 @@
       }
     ],
     "summary": {
-      "total": 44,
+      "total": 48,
       "by_status": {
-        "VERIFIED": 10,
-        "FAILED": 5,
-        "NOT_VERIFIABLE": 13,
+        "VERIFIED": 12,
+        "FAILED": 6,
+        "NOT_VERIFIABLE": 14,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 10,
-          "FAILED": 5,
-          "NOT_VERIFIABLE": 13,
+          "VERIFIED": 12,
+          "FAILED": 6,
+          "NOT_VERIFIABLE": 14,
           "NOT_RUN": 6
         },
         "model": {
@@ -3553,12 +3899,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 22.7,
-      "with_source": 44,
+      "verified_pct": 25.0,
+      "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 2622,
-        "checked": 2545
+        "total": 2821,
+        "checked": 2744
       },
       "deviations": 0,
       "excluded": 1
@@ -3580,15 +3926,9 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-DRILL-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 24 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 2 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           }
         ],
@@ -3654,15 +3994,15 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-DRILL-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 24 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 2 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3796,15 +4136,15 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-DRILL-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 24 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 2 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3947,22 +4287,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:e0bfd60ff08db073033bb7d0389b666892983b9a55d93fe113b2f2676e614b6d",
+      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
       "components": {
-        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
+        "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
+        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
+          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3970,7 +4310,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
+          "sha256": "2e0fbf06361eb3e67858d6e99ad2f2501dc064f23bd62877cc9852dbc11b69e6"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -3989,17 +4329,17 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 44,
+      "requirements": 48,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.7.1",
-        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
+        "version": "0.8.0",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },
@@ -4016,10 +4356,7 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
     },
     "intent": {
       "file": {

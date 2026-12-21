@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ohmyomi",
   "mode": "fast",
-  "time": "2026-12-20T03:53:30+00:00",
+  "time": "2026-12-21T03:35:54+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -30,38 +30,6 @@
           "text": "Track width 0.09mm below advanced minimum (0.1mm) (deterministic)"
         }
       ]
-    },
-    {
-      "check": "PCB-DRILL-001",
-      "status": "FAIL",
-      "detail": "omi: 4 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "5b0214faeb",
-          "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.7 mm fills the 1.0 x 2.1 mm pad, no annular ring left"
-        },
-        {
-          "key": "5b0214faeb",
-          "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.2 mm fills the 1.0 x 1.6 mm pad, no annular ring left"
-        },
-        {
-          "key": "5b0214faeb",
-          "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.7 mm fills the 1.0 x 2.1 mm pad, no annular ring left"
-        },
-        {
-          "key": "5b0214faeb",
-          "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.2 mm fills the 1.0 x 1.6 mm pad, no annular ring left"
-        }
-      ],
-      "coverage": {
-        "scope": "drilled holes",
-        "total": 190,
-        "checked": 190,
-        "unchecked": []
-      }
     },
     {
       "check": "PCB-USB-001",
@@ -520,6 +488,30 @@
       ]
     },
     {
+      "check": "PCB-DEC-001",
+      "status": "WARN",
+      "detail": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "84c902411c",
+          "text": "C11: 15.3 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "a04c2192d6",
+          "text": "C9: 11.6 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "bypass capacitors",
+        "total": 7,
+        "checked": 7,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-FOOT-001",
       "status": "WARN",
       "detail": "omi: no project approved-footprint list; 6 footprints beyond the built-in KiCad-library defaults awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
@@ -584,6 +576,70 @@
         ]
       },
       "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-GNDREF-001",
+      "status": "WARN",
+      "detail": "omi: 12 signal nets short of ground return over 19 signal nets routed",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "5021c71bde",
+          "text": "I2C_SCL: 75% of its 15.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b6340d071e",
+          "text": "I2C_SDA: 79% of its 11.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ea5a26c56f",
+          "text": "LED_G: 51% of its 10.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6e299c127b",
+          "text": "LED_R: 79% of its 12.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "480df76dac",
+          "text": "LED_RK: 71% of its 10.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e83e21577c",
+          "text": "MOTOR_GATE: 80% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "17cb0ed286",
+          "text": "SD_CS: 76% of its 26.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e82fe3bfa1",
+          "text": "SD_SCK: 60% of its 10.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "650ffea169",
+          "text": "SWDCLK: 74% of its 12.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d17836d56b",
+          "text": "SWDIO: 71% of its 11.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f80fc57360",
+          "text": "USB_DN: 70% of its 18.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3ce15956a0",
+          "text": "USB_DP: 77% of its 22.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        }
+      ],
+      "coverage": {
+        "scope": "signal nets",
+        "total": 19,
+        "checked": 19,
+        "unchecked": []
+      }
     },
     {
       "check": "CIR-BJT-001",
@@ -801,6 +857,36 @@
       "detail": "omi: kicad-happy v2.3.1 ran (schematic, pcb, cross), 147 findings (90 gated)",
       "evidence": [],
       "violations": []
+    },
+    {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "omi: 0 differential pairs out of match over 0 differential pairs (2 lines without its partner on the board: MOTOR_N, SD_EN_N; declare unusual names in params.pcb.diff_pairs)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "differential pairs",
+        "total": 2,
+        "checked": 2,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-DRILL-001",
+      "status": "PASS",
+      "detail": "omi: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "drilled holes",
+        "total": 190,
+        "checked": 190,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-MODEL-001",
@@ -1059,6 +1145,16 @@
           "text": "copy the critical pins of each IC/connector from its datasheet into pins.yaml"
         }
       ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-VIS-001",
+      "status": "SKIP",
+      "detail": "omi: no visual review on record (run `kicadverify vision-review`)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [],
       "outcome": "NOT_VERIFIABLE"
     }
   ],
@@ -1741,6 +1837,233 @@
         "deviations": []
       },
       {
+        "id": "PCB-DIFF-001",
+        "text": "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"
+        },
+        "verified_by": [
+          "PCB-DIFF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "omi: 0 differential pairs out of match over 0 differential pairs (2 lines without its partner on the board: MOTOR_N, SD_EN_N; declare unusual names in params.pcb.diff_pairs)",
+        "coverage": {
+          "scope": "differential pairs",
+          "total": 2,
+          "checked": 2,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DIFF-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "omi: 0 differential pairs out of match over 0 differential pairs (2 lines without its partner on the board: MOTOR_N, SD_EN_N; declare unusual names in params.pcb.diff_pairs)",
+            "artifacts": [
+              {
+                "path": "omi.kicad_pcb",
+                "sha256": "c3a9b0139771f4499756588fb57402a9fe9d10bc09966ede0cac57ccefd3f389"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DEC-001",
+        "text": "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"
+        },
+        "verified_by": [
+          "PCB-DEC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
+        "coverage": {
+          "scope": "bypass capacitors",
+          "total": 7,
+          "checked": 7,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DEC-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
+            "artifacts": [
+              {
+                "path": "omi.kicad_pcb",
+                "sha256": "c3a9b0139771f4499756588fb57402a9fe9d10bc09966ede0cac57ccefd3f389"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-DEC-001",
+            "key": "84c902411c",
+            "text": "C11: 15.3 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "a04c2192d6",
+            "text": "C9: 11.6 mm from its nearest supply pin (U5.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-GNDREF-001",
+        "text": "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"
+        },
+        "verified_by": [
+          "PCB-GNDREF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "omi: 12 signal nets short of ground return over 19 signal nets routed",
+        "coverage": {
+          "scope": "signal nets",
+          "total": 19,
+          "checked": 19,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-GNDREF-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "omi: 12 signal nets short of ground return over 19 signal nets routed",
+            "artifacts": [
+              {
+                "path": "omi.kicad_pcb",
+                "sha256": "c3a9b0139771f4499756588fb57402a9fe9d10bc09966ede0cac57ccefd3f389"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "5021c71bde",
+            "text": "I2C_SCL: 75% of its 15.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "b6340d071e",
+            "text": "I2C_SDA: 79% of its 11.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ea5a26c56f",
+            "text": "LED_G: 51% of its 10.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6e299c127b",
+            "text": "LED_R: 79% of its 12.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "480df76dac",
+            "text": "LED_RK: 71% of its 10.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "e83e21577c",
+            "text": "MOTOR_GATE: 80% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "17cb0ed286",
+            "text": "SD_CS: 76% of its 26.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "e82fe3bfa1",
+            "text": "SD_SCK: 60% of its 10.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "650ffea169",
+            "text": "SWDCLK: 74% of its 12.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d17836d56b",
+            "text": "SWDIO: 71% of its 11.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "f80fc57360",
+            "text": "USB_DN: 70% of its 18.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3ce15956a0",
+            "text": "USB_DP: 77% of its 22.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-VIS-001",
+        "text": "A vision pass over the board renders finds no visible defect: silkscreen over pads, broken or unconnected copper, copper where it should not be",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "A visual pass over the layer renders catches what geometry checks miss: ink on pads, broken traces, exposed copper"
+        },
+        "verified_by": [
+          "PCB-VIS-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Only what is visible in the renders; the geometry checks decide everything they can decide; no review on record is NOT_VERIFIABLE, never a failure",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "omi: no visual review on record (run `kicadverify vision-review`)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-VIS-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "omi: no visual review on record (run `kicadverify vision-review`)",
+            "artifacts": [
+              {
+                "path": "omi.kicad_pcb",
+                "sha256": "c3a9b0139771f4499756588fb57402a9fe9d10bc09966ede0cac57ccefd3f389"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
         "id": "PCB-DRILL-001",
         "text": "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad",
         "method": "auto",
@@ -1755,8 +2078,8 @@
         "gate": "fab",
         "limits": "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory",
         "status": "VERIFIED",
-        "severity": "error",
-        "reason": "omi: 4 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+        "severity": null,
+        "reason": "omi: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
         "coverage": {
           "scope": "drilled holes",
           "total": 190,
@@ -1766,9 +2089,9 @@
         "evidence": [
           {
             "check": "PCB-DRILL-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "omi: 4 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "omi: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
             "artifacts": [
               {
                 "path": "omi.kicad_pcb",
@@ -1777,28 +2100,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-DRILL-001",
-            "key": "5b0214faeb",
-            "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.7 mm fills the 1.0 x 2.1 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "5b0214faeb",
-            "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.2 mm fills the 1.0 x 1.6 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "5b0214faeb",
-            "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.7 mm fills the 1.0 x 2.1 mm pad, no annular ring left"
-          },
-          {
-            "check": "PCB-DRILL-001",
-            "key": "5b0214faeb",
-            "text": "J1.S1 (Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12): slot 0.6 x 1.2 mm fills the 1.0 x 1.6 mm pad, no annular ring left"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -2823,18 +3125,18 @@
       }
     ],
     "summary": {
-      "total": 44,
+      "total": 48,
       "by_status": {
-        "VERIFIED": 13,
-        "FAILED": 3,
-        "NOT_VERIFIABLE": 12,
+        "VERIFIED": 15,
+        "FAILED": 4,
+        "NOT_VERIFIABLE": 13,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 13,
-          "FAILED": 3,
-          "NOT_VERIFIABLE": 12,
+          "VERIFIED": 15,
+          "FAILED": 4,
+          "NOT_VERIFIABLE": 13,
           "NOT_RUN": 6
         },
         "model": {
@@ -2850,12 +3152,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 29.5,
-      "with_source": 44,
+      "verified_pct": 31.2,
+      "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 1190,
-        "checked": 1152
+        "total": 1218,
+        "checked": 1180
       },
       "deviations": 0,
       "excluded": 1
@@ -2868,12 +3170,6 @@
             "id": "PCB-USB-001",
             "status": "FAILED",
             "reason": "omi: 1 USB data pair out of match over 1 USB data pair (0 lines without its partner; declare unusual names in params.pcb.usb_pairs)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-DRILL-001",
-            "status": "FAILED",
-            "reason": "omi: 4 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -2951,9 +3247,9 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-DRILL-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "omi: 4 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "reason": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3075,9 +3371,9 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-DRILL-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "omi: 4 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
+            "reason": "omi: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3208,22 +3504,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:e0bfd60ff08db073033bb7d0389b666892983b9a55d93fe113b2f2676e614b6d",
+      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
       "components": {
-        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
+        "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
+        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
+          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3231,7 +3527,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
+          "sha256": "2e0fbf06361eb3e67858d6e99ad2f2501dc064f23bd62877cc9852dbc11b69e6"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -3250,17 +3546,17 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 44,
+      "requirements": 48,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.7.1",
-        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
+        "version": "0.8.0",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },
@@ -3277,10 +3573,7 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
     },
     "intent": {
       "file": {

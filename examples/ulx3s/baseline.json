@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ulx3s",
   "mode": "fast",
-  "time": "2026-12-20T03:54:51+00:00",
+  "time": "2026-12-21T03:38:10+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -545,142 +545,14 @@
     {
       "check": "PCB-ZONE-001",
       "status": "FAIL",
-      "detail": "ulx3s: 33 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "detail": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
       "evidence": [
         "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
       ],
       "violations": [
         {
-          "key": "6e8ac3e1bc",
-          "text": "zone fill for GND on F.Cu near (178.69, 104.65) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "844af8aff8",
-          "text": "zone fill for GND on F.Cu near (97.44, 108.20) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "5c6e6038d4",
-          "text": "zone fill for GND on F.Cu near (186.34, 108.20) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "fad05a0a9d",
-          "text": "zone fill for GND on F.Cu near (97.44, 87.88) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ee972c4c9b",
-          "text": "zone fill for GND on F.Cu near (186.34, 85.34) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "9c3ef87757",
-          "text": "zone fill for GND on F.Cu near (155.46, 82.80) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "cb0ea30fa6",
-          "text": "zone fill for GND on F.Cu near (140.11, 67.81) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "490fb6193f",
-          "text": "zone fill for GND on F.Cu near (97.44, 65.02) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "1a32233778",
-          "text": "zone fill for GND on F.Cu near (186.34, 65.02) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "60454c6f5e",
-          "text": "zone fill for +3V3 on In1.Cu near (186.34, 110.74) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "40cf3f07d0",
-          "text": "zone fill for +3V3 on In1.Cu near (186.34, 87.88) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "bcf077de73",
-          "text": "zone fill for 2V5_3V3 on In1.Cu near (97.44, 110.74) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "dd8437e40c",
-          "text": "zone fill for 2V5_3V3 on In1.Cu near (99.28, 85.99) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "978a24d30b",
-          "text": "zone fill for 2V5_3V3 on In1.Cu near (97.44, 85.34) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "037684be19",
-          "text": "zone fill for 2V5_3V3 on In1.Cu near (97.44, 62.48) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d265d69f14",
-          "text": "zone fill for GND on In2.Cu near (95.62, 89.46) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d55a5a84fb",
-          "text": "zone fill for GND on In2.Cu near (108.20, 102.12) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d94bcfc5a4",
-          "text": "zone fill for GND on In2.Cu near (97.44, 108.20) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "126eee4909",
-          "text": "zone fill for GND on In2.Cu near (186.34, 108.20) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "9ade9aa876",
-          "text": "zone fill for GND on In2.Cu near (111.40, 94.17) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "197664de85",
-          "text": "zone fill for GND on In2.Cu near (97.44, 87.88) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d3a5c3d4e4",
-          "text": "zone fill for GND on In2.Cu near (186.34, 85.34) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "8fb723aa42",
-          "text": "zone fill for GND on In2.Cu near (97.44, 65.02) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "ba85ee5f92",
-          "text": "zone fill for GND on In2.Cu near (186.34, 65.02) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "635624e8b9",
-          "text": "zone fill for GND on B.Cu near (97.44, 108.20) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "b0ffc193e7",
-          "text": "zone fill for GND on B.Cu near (186.34, 108.20) touches no pad, track or via of its net - unconnected island"
-        },
-        {
           "key": "dfeaff2a76",
           "text": "zone fill for GND on B.Cu near (127.90, 103.66) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "62cc736fe2",
-          "text": "zone fill for GND on B.Cu near (97.44, 87.88) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "70cdf0adf3",
-          "text": "zone fill for GND on B.Cu near (186.34, 85.34) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "968dc61d53",
-          "text": "zone fill for GND on B.Cu near (152.58, 81.44) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "c38236c23e",
-          "text": "zone fill for GND on B.Cu near (154.38, 65.29) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "d12504de1e",
-          "text": "zone fill for GND on B.Cu near (97.44, 65.02) touches no pad, track or via of its net - unconnected island"
-        },
-        {
-          "key": "77c5a45949",
-          "text": "zone fill for GND on B.Cu near (186.34, 65.02) touches no pad, track or via of its net - unconnected island"
         }
       ],
       "coverage": {
@@ -1381,6 +1253,1578 @@
       "outcome": "NOT_VERIFIABLE"
     },
     {
+      "check": "PCB-GNDREF-001",
+      "status": "WARN",
+      "detail": "ulx3s: 389 signal nets short of ground return over 202 signal nets routed",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "e9d9b1f20a",
+          "text": "/analog/ADC3V3: 29% of its 21.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "708791591f",
+          "text": "/analog/ADC3V3: 7.0 mm of its route without ground on an adjacent layer around (168.4, 97.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6c78bc0574",
+          "text": "/analog/ADCD3V3: 35% of its 24.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "72fccd2cca",
+          "text": "/analog/ADCD3V3: 7.8 mm of its route without ground on an adjacent layer around (168.5, 99.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "278a314e8e",
+          "text": "/analog/AUDIO_R: 0% of its 15.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0ccdd013d0",
+          "text": "/analog/AUDIO_R: 6.3 mm of its route without ground on an adjacent layer around (128.5, 69.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c197f41f7b",
+          "text": "/blinkey/BTNPUL: 1% of its 37.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a5208ba07a",
+          "text": "/blinkey/BTNPUL: 8.3 mm of its route without ground on an adjacent layer around (114.7, 87.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "15d21970b7",
+          "text": "/blinkey/BTNPUR: 1% of its 76.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "767e71c5f8",
+          "text": "/blinkey/BTNPUR: 10.6 mm of its route without ground on an adjacent layer around (169.7, 104.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "94244fe6ef",
+          "text": "/blinkey/SWPU: 2% of its 21.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "125018bf65",
+          "text": "/blinkey/SWPU: 5.1 mm of its route without ground on an adjacent layer around (163.9, 76.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "74c93f1cef",
+          "text": "/flash/FLASH_MISO: 26% of its 28.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a0f25c2ee0",
+          "text": "/flash/FLASH_MISO: 8.3 mm of its route without ground on an adjacent layer around (126.6, 86.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "30808ce382",
+          "text": "/flash/FLASH_MOSI: 25% of its 22.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "551f0c7294",
+          "text": "/flash/FLASH_MOSI: 12.4 mm of its route without ground on an adjacent layer around (128.0, 91.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "0a9cba4092",
+          "text": "/flash/FLASH_SCK: 45% of its 32.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ef1d7654e1",
+          "text": "/flash/FLASH_SCK: 11.1 mm of its route without ground on an adjacent layer around (119.8, 80.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c79da1b3e4",
+          "text": "/flash/FLASH_nCS: 29% of its 29.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fb9da108e1",
+          "text": "/flash/FLASH_nCS: 9.3 mm of its route without ground on an adjacent layer around (126.3, 86.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "e20232ca2c",
+          "text": "/flash/FLASH_nHOLD: 29% of its 26.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3b40c3acfb",
+          "text": "/flash/FLASH_nHOLD: 10.2 mm of its route without ground on an adjacent layer around (127.7, 91.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b781c0a4f8",
+          "text": "/flash/FLASH_nWP: 21% of its 27.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6d26b54593",
+          "text": "/flash/FLASH_nWP: 11.1 mm of its route without ground on an adjacent layer around (126.8, 85.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "416056eca4",
+          "text": "/flash/FPGA_PROGRAMN: 45% of its 38.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "43f332361c",
+          "text": "/flash/FPGA_PROGRAMN: 8.5 mm of its route without ground on an adjacent layer around (145.1, 97.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f3e940dfeb",
+          "text": "/power/FTDI_nSUSPEND: 68% of its 41.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "067ec5d541",
+          "text": "/power/P1V1: 32% of its 20.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5004531d5f",
+          "text": "/power/P2V5: 52% of its 15.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "16329059d0",
+          "text": "/power/P3V3: 29% of its 16.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b188df65fa",
+          "text": "/power/PWREN: 43% of its 114.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b6df623cc7",
+          "text": "/power/PWREN: 8.2 mm of its route without ground on an adjacent layer around (164.7, 78.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b0f6c8ad82",
+          "text": "/power/WAKEUPn: 29% of its 29.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a585820d1a",
+          "text": "/power/WAKEUPn: 7.9 mm of its route without ground on an adjacent layer around (180.9, 73.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "59c2df1138",
+          "text": "/usb/ANT_433MHz: 6% of its 112.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0507aea846",
+          "text": "/usb/ANT_433MHz: 73.3 mm of its route without ground on an adjacent layer around (110.6, 111.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "1a15814a37",
+          "text": "/usb/US2VBUS: 0% of its 10.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fa312bd869",
+          "text": "/usb/US2VBUS: 5.1 mm of its route without ground on an adjacent layer around (169.5, 69.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ea84b49fe1",
+          "text": "/wifi/SD3V3: 11% of its 19.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1dc1c658ea",
+          "text": "/wifi/SD3V3: 8.6 mm of its route without ground on an adjacent layer around (108.4, 106.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ed3c75b03f",
+          "text": "/wifi/WIFIEN: 21% of its 20.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "25dc0187e8",
+          "text": "/wifi/WIFIEN: 6.6 mm of its route without ground on an adjacent layer around (100.5, 96.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3aa12f0524",
+          "text": "2V5_3V3: 43% of its 126.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7a086cf453",
+          "text": "2V5_3V3: 6.0 mm of its route without ground on an adjacent layer around (120.3, 70.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "e60dc75fc9",
+          "text": "ADC_CSn: 26% of its 36.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "28808e4401",
+          "text": "ADC_CSn: 8.9 mm of its route without ground on an adjacent layer around (151.3, 93.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "91fe165fa4",
+          "text": "ADC_MISO: 23% of its 40.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e6bdf26864",
+          "text": "ADC_MISO: 19.5 mm of its route without ground on an adjacent layer around (176.0, 104.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "52a76451eb",
+          "text": "ADC_MOSI: 27% of its 37.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c516f7ebba",
+          "text": "ADC_MOSI: 7.5 mm of its route without ground on an adjacent layer around (171.1, 101.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "178e6e5fa1",
+          "text": "ADC_SCLK: 34% of its 35.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f9d7f97be7",
+          "text": "ADC_SCLK: 11.6 mm of its route without ground on an adjacent layer around (149.1, 90.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9b69ca4a72",
+          "text": "AUDIO_L3: 9% of its 11.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1c4e5f5c82",
+          "text": "AUDIO_L3: 6.3 mm of its route without ground on an adjacent layer around (127.7, 80.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "75b7486d7b",
+          "text": "AUDIO_V0: 14% of its 29.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6065c83d6c",
+          "text": "AUDIO_V0: 9.0 mm of its route without ground on an adjacent layer around (128.0, 74.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4ca4f9fc91",
+          "text": "AUDIO_V1: 12% of its 21.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0927a61092",
+          "text": "AUDIO_V1: 8.5 mm of its route without ground on an adjacent layer around (128.3, 73.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "94a131e515",
+          "text": "AUDIO_V2: 0% of its 20.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f45fddb89c",
+          "text": "AUDIO_V2: 8.2 mm of its route without ground on an adjacent layer around (128.6, 73.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c58245dce4",
+          "text": "AUDIO_V3: 0% of its 18.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ae6b18a642",
+          "text": "AUDIO_V3: 8.1 mm of its route without ground on an adjacent layer around (129.0, 73.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "03a0034879",
+          "text": "BTN_D: 0% of its 44.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3daa7cebf3",
+          "text": "BTN_D: 12.0 mm of its route without ground on an adjacent layer around (148.7, 98.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ee3dc31829",
+          "text": "BTN_F1: 0% of its 35.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4d11763734",
+          "text": "BTN_F1: 12.7 mm of its route without ground on an adjacent layer around (122.6, 90.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "1343b3a5b0",
+          "text": "BTN_F2: 0% of its 24.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d25d8b797e",
+          "text": "BTN_F2: 9.0 mm of its route without ground on an adjacent layer around (123.6, 92.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "67ccdddb1d",
+          "text": "BTN_L: 0% of its 44.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "27cff83cfb",
+          "text": "BTN_L: 10.7 mm of its route without ground on an adjacent layer around (138.7, 97.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "91f078b9af",
+          "text": "BTN_PWRn: 39% of its 38.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9e9cba11af",
+          "text": "BTN_PWRn: 9.2 mm of its route without ground on an adjacent layer around (163.6, 71.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "266088f30d",
+          "text": "BTN_R: 43% of its 70.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ec7956cd54",
+          "text": "BTN_R: 7.3 mm of its route without ground on an adjacent layer around (173.9, 106.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c2a3724e5c",
+          "text": "BTN_U: 0% of its 30.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a5ef605bae",
+          "text": "BTN_U: 8.6 mm of its route without ground on an adjacent layer around (150.3, 97.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9dcf98171e",
+          "text": "CLK_25MHz: 0% of its 43.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8d85811c58",
+          "text": "CLK_25MHz: 15.2 mm of its route without ground on an adjacent layer around (103.4, 85.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5593a88a63",
+          "text": "FPDI_CEC: 6% of its 13.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3beb5b7d5a",
+          "text": "FPDI_CEC: 7.5 mm of its route without ground on an adjacent layer around (147.4, 74.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "af919d0613",
+          "text": "FPDI_HPD: 0% of its 16.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8311522cc1",
+          "text": "FPDI_HPD: 7.8 mm of its route without ground on an adjacent layer around (152.5, 73.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "cdd6972c28",
+          "text": "FPDI_SCL: 25% of its 89.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c597d8ca6b",
+          "text": "FPDI_SCL: 12.2 mm of its route without ground on an adjacent layer around (165.5, 77.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4fa4a4fe79",
+          "text": "FPDI_SDA: 7% of its 92.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2514da0634",
+          "text": "FPDI_SDA: 12.0 mm of its route without ground on an adjacent layer around (165.2, 77.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "cec35522ab",
+          "text": "FT2V5: 5% of its 17.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9156d5b55b",
+          "text": "FT2V5: 7.7 mm of its route without ground on an adjacent layer around (131.9, 110.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9db1210ced",
+          "text": "FTDI_RXD: 12% of its 32.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "dca52803ec",
+          "text": "FTDI_RXD: 12.4 mm of its route without ground on an adjacent layer around (126.4, 92.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "43fbebd2aa",
+          "text": "FTDI_TXD: 12% of its 22.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ac62030689",
+          "text": "FTDI_TXD: 11.4 mm of its route without ground on an adjacent layer around (127.0, 101.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a279d3587e",
+          "text": "FTDI_TXDEN: 20% of its 23.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "010a1298c0",
+          "text": "FTDI_TXDEN: 11.8 mm of its route without ground on an adjacent layer around (126.7, 92.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "540a428b56",
+          "text": "FTDI_nDTR: 5% of its 21.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a346c663e9",
+          "text": "FTDI_nDTR: 10.8 mm of its route without ground on an adjacent layer around (127.5, 101.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4fd163f345",
+          "text": "FTDI_nRTS: 4% of its 24.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "12647c790f",
+          "text": "FTDI_nRTS: 11.1 mm of its route without ground on an adjacent layer around (127.2, 92.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "628172e56b",
+          "text": "FTDI_nRXLED: 8% of its 29.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7feecd0c14",
+          "text": "FTDI_nRXLED: 6.8 mm of its route without ground on an adjacent layer around (128.6, 88.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9647e73fe5",
+          "text": "FTDI_nSLEEP: 9% of its 26.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8aaea68255",
+          "text": "FTDI_nSLEEP: 14.9 mm of its route without ground on an adjacent layer around (133.9, 103.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5a4ce14513",
+          "text": "GN0: 51% of its 53.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "cff31ff611",
+          "text": "GN0: 7.5 mm of its route without ground on an adjacent layer around (140.1, 76.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9b310f2e51",
+          "text": "GN1: 64% of its 50.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8339469a9f",
+          "text": "GN1: 6.3 mm of its route without ground on an adjacent layer around (119.7, 69.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "66876a6ccd",
+          "text": "GN10: 25% of its 44.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c9287427dd",
+          "text": "GN10: 8.8 mm of its route without ground on an adjacent layer around (123.1, 83.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "2783659586",
+          "text": "GN11: 30% of its 42.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1b19d87b4f",
+          "text": "GN11: 8.4 mm of its route without ground on an adjacent layer around (118.9, 88.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "02c6e647b8",
+          "text": "GN12: 34% of its 45.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "390106eb5d",
+          "text": "GN12: 8.6 mm of its route without ground on an adjacent layer around (111.5, 96.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6a34d9e861",
+          "text": "GN13: 31% of its 49.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "274275b426",
+          "text": "GN13: 14.1 mm of its route without ground on an adjacent layer around (105.6, 103.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d5b0263504",
+          "text": "GN14: 26% of its 54.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5f925d1b99",
+          "text": "GN14: 18.1 mm of its route without ground on an adjacent layer around (158.9, 104.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d576f9867a",
+          "text": "GN15: 37% of its 55.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7a96ce623d",
+          "text": "GN15: 7.9 mm of its route without ground on an adjacent layer around (182.9, 103.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "79d310d3d8",
+          "text": "GN16: 27% of its 50.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3a128c19c6",
+          "text": "GN16: 17.0 mm of its route without ground on an adjacent layer around (147.5, 90.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9bd2d84fbc",
+          "text": "GN17: 46% of its 50.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "503672a029",
+          "text": "GN17: 8.6 mm of its route without ground on an adjacent layer around (155.3, 88.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5c0fd31810",
+          "text": "GN18: 39% of its 45.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b558db0097",
+          "text": "GN18: 8.4 mm of its route without ground on an adjacent layer around (178.1, 91.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a8585bab56",
+          "text": "GN19: 50% of its 44.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c2e52b07d7",
+          "text": "GN19: 10.0 mm of its route without ground on an adjacent layer around (150.2, 84.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "06871cd114",
+          "text": "GN2: 50% of its 49.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c75da1b548",
+          "text": "GN2: 6.0 mm of its route without ground on an adjacent layer around (126.5, 71.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "0829587e85",
+          "text": "GN20: 46% of its 45.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fc8b29f426",
+          "text": "GN20: 6.9 mm of its route without ground on an adjacent layer around (179.0, 86.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "747047993e",
+          "text": "GN21: 37% of its 43.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5f4f6ffb27",
+          "text": "GN21: 10.5 mm of its route without ground on an adjacent layer around (179.4, 80.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "642399caea",
+          "text": "GN22: 42% of its 46.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7e207fd3e5",
+          "text": "GN22: 13.5 mm of its route without ground on an adjacent layer around (161.1, 77.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "0084441487",
+          "text": "GN23: 39% of its 45.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2adade7643",
+          "text": "GN23: 10.2 mm of its route without ground on an adjacent layer around (155.6, 77.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "cd2c1c6235",
+          "text": "GN24: 29% of its 47.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "50c89b6c36",
+          "text": "GN24: 14.4 mm of its route without ground on an adjacent layer around (146.9, 76.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "e95fa13c42",
+          "text": "GN25: 23% of its 51.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "bee6cbf146",
+          "text": "GN25: 17.5 mm of its route without ground on an adjacent layer around (164.8, 73.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "78e27533b4",
+          "text": "GN26: 35% of its 52.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "db401c9b3f",
+          "text": "GN26: 10.2 mm of its route without ground on an adjacent layer around (157.0, 74.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "1e342c2544",
+          "text": "GN27: 43% of its 56.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ab06e93aa5",
+          "text": "GN27: 9.1 mm of its route without ground on an adjacent layer around (162.8, 73.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "1716ac07c8",
+          "text": "GN3: 46% of its 47.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "851f0a3c02",
+          "text": "GN3: 6.8 mm of its route without ground on an adjacent layer around (135.5, 73.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "7cf981c15c",
+          "text": "GN4: 41% of its 46.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b4e66a4732",
+          "text": "GN4: 8.3 mm of its route without ground on an adjacent layer around (135.0, 74.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "899abd2995",
+          "text": "GN5: 31% of its 46.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8bf4cc3789",
+          "text": "GN5: 19.4 mm of its route without ground on an adjacent layer around (121.0, 80.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5a33f9027f",
+          "text": "GN6: 35% of its 47.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c7eb1b8060",
+          "text": "GN6: 8.5 mm of its route without ground on an adjacent layer around (133.8, 75.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3a0b6c45fb",
+          "text": "GN7: 41% of its 45.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "12bc815d94",
+          "text": "GN7: 9.5 mm of its route without ground on an adjacent layer around (122.3, 81.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f92f846c83",
+          "text": "GN8: 33% of its 44.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "00a95b5661",
+          "text": "GN8: 9.1 mm of its route without ground on an adjacent layer around (128.0, 77.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "56c6fd0c17",
+          "text": "GN9: 29% of its 43.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5f035d4438",
+          "text": "GN9: 9.1 mm of its route without ground on an adjacent layer around (122.8, 82.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "55287ccf21",
+          "text": "GP0: 66% of its 54.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2c6c110811",
+          "text": "GP0: 6.2 mm of its route without ground on an adjacent layer around (120.2, 68.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "dd1e55cee0",
+          "text": "GP1: 64% of its 53.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2995611e78",
+          "text": "GP1: 6.1 mm of its route without ground on an adjacent layer around (124.1, 69.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "cc48fbe617",
+          "text": "GP10: 32% of its 48.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3d48d9f377",
+          "text": "GP10: 8.7 mm of its route without ground on an adjacent layer around (123.0, 83.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "af30d300d8",
+          "text": "GP11: 42% of its 45.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7c3b1c91dc",
+          "text": "GP11: 8.1 mm of its route without ground on an adjacent layer around (113.2, 93.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6733e5ea90",
+          "text": "GP12: 26% of its 48.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "902d93ec96",
+          "text": "GP12: 8.1 mm of its route without ground on an adjacent layer around (112.0, 95.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "28c33afd37",
+          "text": "GP13: 36% of its 51.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "50452170e2",
+          "text": "GP13: 8.5 mm of its route without ground on an adjacent layer around (119.7, 90.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c23964f77e",
+          "text": "GP14: 33% of its 58.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fb2eb987fb",
+          "text": "GP14: 8.2 mm of its route without ground on an adjacent layer around (161.1, 103.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a3cc66da56",
+          "text": "GP15: 39% of its 58.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8d90fc4b09",
+          "text": "GP15: 7.2 mm of its route without ground on an adjacent layer around (152.2, 95.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6be5e25735",
+          "text": "GP16: 27% of its 56.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "94ed6a12de",
+          "text": "GP16: 14.8 mm of its route without ground on an adjacent layer around (160.5, 89.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "38624d7be1",
+          "text": "GP17: 48% of its 58.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f363d37fbf",
+          "text": "GP17: 8.5 mm of its route without ground on an adjacent layer around (155.6, 88.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "68e4a76006",
+          "text": "GP18: 51% of its 47.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b177dd81ed",
+          "text": "GP18: 9.2 mm of its route without ground on an adjacent layer around (173.8, 86.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "2d94a85609",
+          "text": "GP19: 38% of its 47.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c4ce8f3e3b",
+          "text": "GP19: 8.0 mm of its route without ground on an adjacent layer around (162.4, 83.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b9d4396a8b",
+          "text": "GP2: 49% of its 50.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "282ba4c935",
+          "text": "GP2: 5.9 mm of its route without ground on an adjacent layer around (138.0, 75.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "60a8e31d16",
+          "text": "GP20: 49% of its 46.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e761bfc62e",
+          "text": "GP20: 6.5 mm of its route without ground on an adjacent layer around (167.2, 82.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "86db5241d5",
+          "text": "GP21: 49% of its 45.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fd641974ab",
+          "text": "GP21: 12.6 mm of its route without ground on an adjacent layer around (179.1, 80.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "95a6f5d467",
+          "text": "GP22: 43% of its 48.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3757d3d717",
+          "text": "GP22: 6.6 mm of its route without ground on an adjacent layer around (156.6, 78.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6b9caba2b0",
+          "text": "GP23: 39% of its 47.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "59664883c0",
+          "text": "GP23: 12.2 mm of its route without ground on an adjacent layer around (149.8, 77.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d5dbd71d99",
+          "text": "GP24: 28% of its 52.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fa41b65840",
+          "text": "GP24: 19.2 mm of its route without ground on an adjacent layer around (146.4, 76.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "59ddb3b44e",
+          "text": "GP25: 28% of its 53.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a59a10289d",
+          "text": "GP25: 17.7 mm of its route without ground on an adjacent layer around (180.3, 73.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "50c17e2e5a",
+          "text": "GP26: 32% of its 53.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0a6780e309",
+          "text": "GP26: 16.8 mm of its route without ground on an adjacent layer around (148.5, 74.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "88696b8354",
+          "text": "GP27: 33% of its 57.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0275d42288",
+          "text": "GP27: 11.3 mm of its route without ground on an adjacent layer around (169.1, 72.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c47a5ac9bd",
+          "text": "GP3: 43% of its 50.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a603316890",
+          "text": "GP3: 8.7 mm of its route without ground on an adjacent layer around (135.3, 73.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "12791f85ae",
+          "text": "GP4: 51% of its 49.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1bc9529ed2",
+          "text": "GP4: 8.0 mm of its route without ground on an adjacent layer around (134.8, 74.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "04b146f262",
+          "text": "GP5: 42% of its 49.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "89cd32c749",
+          "text": "GP5: 12.5 mm of its route without ground on an adjacent layer around (121.1, 80.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "db5ba8a8bc",
+          "text": "GP6: 41% of its 48.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "520a1f3166",
+          "text": "GP6: 8.9 mm of its route without ground on an adjacent layer around (133.5, 75.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "900d9f861d",
+          "text": "GP7: 46% of its 48.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "adc0f5aab4",
+          "text": "GP7: 9.5 mm of its route without ground on an adjacent layer around (122.2, 81.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3269a82fd6",
+          "text": "GP8: 31% of its 47.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "da4f338c30",
+          "text": "GP8: 9.3 mm of its route without ground on an adjacent layer around (127.9, 76.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "0615ca50ac",
+          "text": "GP9: 25% of its 46.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "78fab70d9c",
+          "text": "GP9: 11.3 mm of its route without ground on an adjacent layer around (111.5, 93.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "2cc0bf370c",
+          "text": "GPDI_SCL: 56% of its 10.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "50323e9c2f",
+          "text": "JTAG_TCK: 34% of its 29.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "630befda94",
+          "text": "JTAG_TCK: 7.9 mm of its route without ground on an adjacent layer around (133.9, 102.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "443c4c494c",
+          "text": "JTAG_TDI: 19% of its 38.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "dda40bc117",
+          "text": "JTAG_TDI: 9.2 mm of its route without ground on an adjacent layer around (128.6, 111.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "7f2fdc6db2",
+          "text": "JTAG_TDO: 19% of its 51.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "57c9add8b7",
+          "text": "JTAG_TDO: 6.7 mm of its route without ground on an adjacent layer around (132.0, 96.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "373c809825",
+          "text": "JTAG_TMS: 39% of its 39.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3df532e582",
+          "text": "JTAG_TMS: 6.1 mm of its route without ground on an adjacent layer around (133.6, 105.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "66dce85cd4",
+          "text": "LED0: 0% of its 12.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3bf2c3eec7",
+          "text": "LED0: 7.8 mm of its route without ground on an adjacent layer around (130.2, 80.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5408b335de",
+          "text": "LED1: 0% of its 15.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e762c49d8e",
+          "text": "LED1: 6.9 mm of its route without ground on an adjacent layer around (126.4, 81.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6e728fe1ed",
+          "text": "LED2: 0% of its 17.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a92b922806",
+          "text": "LED2: 6.7 mm of its route without ground on an adjacent layer around (123.7, 84.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "bfa972cf55",
+          "text": "LED3: 0% of its 20.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5a4bd1c0d8",
+          "text": "LED3: 6.7 mm of its route without ground on an adjacent layer around (119.3, 84.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "137614aaaf",
+          "text": "LED4: 0% of its 22.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "276e92bebe",
+          "text": "LED4: 8.0 mm of its route without ground on an adjacent layer around (111.6, 84.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "8470ea6b40",
+          "text": "LED5: 0% of its 26.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0db29b8a4d",
+          "text": "LED5: 9.9 mm of its route without ground on an adjacent layer around (109.4, 84.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "63489e4987",
+          "text": "LED6: 0% of its 27.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "c181b1abdf",
+          "text": "LED6: 11.9 mm of its route without ground on an adjacent layer around (116.7, 85.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "456eab5169",
+          "text": "LED7: 0% of its 31.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4955df36c2",
+          "text": "LED7: 14.0 mm of its route without ground on an adjacent layer around (116.6, 85.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "87d5fec299",
+          "text": "OLED_BL: 4% of its 30.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "08d8f82b5a",
+          "text": "OLED_BL: 8.3 mm of its route without ground on an adjacent layer around (125.6, 91.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9a427d15fb",
+          "text": "OLED_CLK: 16% of its 28.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "acdd95d645",
+          "text": "OLED_CLK: 10.4 mm of its route without ground on an adjacent layer around (130.1, 97.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ac45c61463",
+          "text": "OLED_CS: 0% of its 18.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1659839c0e",
+          "text": "OLED_CS: 6.8 mm of its route without ground on an adjacent layer around (127.9, 97.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b5e1fef5f7",
+          "text": "OLED_DC: 0% of its 19.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "244e7c55c0",
+          "text": "OLED_DC: 7.0 mm of its route without ground on an adjacent layer around (133.3, 98.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4a4c5025a4",
+          "text": "OLED_MOSI: 8% of its 25.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9380f48bf9",
+          "text": "OLED_MOSI: 10.4 mm of its route without ground on an adjacent layer around (130.0, 98.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c7cdba786b",
+          "text": "OLED_RES: 7% of its 22.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2170c6080c",
+          "text": "OLED_RES: 8.6 mm of its route without ground on an adjacent layer around (135.6, 98.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3d9132959a",
+          "text": "PWRBTn: 21% of its 51.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "728006e18e",
+          "text": "PWRBTn: 7.6 mm of its route without ground on an adjacent layer around (169.0, 76.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "aa11d2b73f",
+          "text": "SDRAM_A0: 0% of its 29.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ea23d387d1",
+          "text": "SDRAM_A0: 20.5 mm of its route without ground on an adjacent layer around (169.0, 88.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "8010f4106f",
+          "text": "SDRAM_A1: 0% of its 30.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "788f17bf62",
+          "text": "SDRAM_A1: 21.2 mm of its route without ground on an adjacent layer around (169.4, 88.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3e6b0a8a0e",
+          "text": "SDRAM_A10: 0% of its 29.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "20354428b7",
+          "text": "SDRAM_A10: 20.1 mm of its route without ground on an adjacent layer around (150.6, 89.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3b588be983",
+          "text": "SDRAM_A11: 0% of its 26.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e693f21867",
+          "text": "SDRAM_A11: 20.7 mm of its route without ground on an adjacent layer around (167.3, 85.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "bbc76fae85",
+          "text": "SDRAM_A12: 0% of its 26.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3f2f1f7a75",
+          "text": "SDRAM_A12: 20.3 mm of its route without ground on an adjacent layer around (167.0, 85.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3e67e69783",
+          "text": "SDRAM_A2: 0% of its 30.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "25685c65e9",
+          "text": "SDRAM_A2: 21.9 mm of its route without ground on an adjacent layer around (150.2, 88.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "92cca07e56",
+          "text": "SDRAM_A3: 0% of its 32.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0507e8fb70",
+          "text": "SDRAM_A3: 22.1 mm of its route without ground on an adjacent layer around (170.5, 88.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f14718dd6b",
+          "text": "SDRAM_A4: 0% of its 31.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6e09e30e14",
+          "text": "SDRAM_A4: 22.3 mm of its route without ground on an adjacent layer around (170.5, 87.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "2070c68d0a",
+          "text": "SDRAM_A5: 0% of its 31.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2980d34164",
+          "text": "SDRAM_A5: 22.2 mm of its route without ground on an adjacent layer around (170.0, 87.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d2795080b2",
+          "text": "SDRAM_A6: 20% of its 31.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fa28ded9a3",
+          "text": "SDRAM_A6: 22.1 mm of its route without ground on an adjacent layer around (149.8, 86.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "31e1054e02",
+          "text": "SDRAM_A7: 0% of its 28.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "81a633da79",
+          "text": "SDRAM_A7: 22.8 mm of its route without ground on an adjacent layer around (147.6, 86.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "e27af4395c",
+          "text": "SDRAM_A8: 0% of its 28.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e7d598a21c",
+          "text": "SDRAM_A8: 22.8 mm of its route without ground on an adjacent layer around (168.2, 86.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "83d9a933b2",
+          "text": "SDRAM_A9: 0% of its 26.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "096fbbbee1",
+          "text": "SDRAM_A9: 22.1 mm of its route without ground on an adjacent layer around (167.7, 85.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f19fc8cebb",
+          "text": "SDRAM_BA0: 0% of its 27.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "07992ca340",
+          "text": "SDRAM_BA0: 18.8 mm of its route without ground on an adjacent layer around (150.9, 89.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "9088fbfa55",
+          "text": "SDRAM_BA1: 0% of its 27.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8bca404ed8",
+          "text": "SDRAM_BA1: 19.5 mm of its route without ground on an adjacent layer around (168.1, 89.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "90670eafda",
+          "text": "SDRAM_CKE: 0% of its 24.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "edb7b844f5",
+          "text": "SDRAM_CKE: 20.0 mm of its route without ground on an adjacent layer around (166.7, 85.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d59eb0d73b",
+          "text": "SDRAM_CLK: 0% of its 24.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "565d91a2f9",
+          "text": "SDRAM_CLK: 19.2 mm of its route without ground on an adjacent layer around (166.1, 84.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "570174dbac",
+          "text": "SDRAM_D0: 59% of its 20.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7cc91bd293",
+          "text": "SDRAM_D0: 5.8 mm of its route without ground on an adjacent layer around (152.1, 95.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "64903fdc9e",
+          "text": "SDRAM_D1: 15% of its 18.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a6fbcfc98d",
+          "text": "SDRAM_D1: 6.6 mm of its route without ground on an adjacent layer around (151.8, 95.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f61e55955d",
+          "text": "SDRAM_D10: 0% of its 18.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "334bdda578",
+          "text": "SDRAM_D10: 12.5 mm of its route without ground on an adjacent layer around (161.7, 83.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b4ab467a91",
+          "text": "SDRAM_D11: 0% of its 16.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3e1f1aad58",
+          "text": "SDRAM_D11: 13.0 mm of its route without ground on an adjacent layer around (159.4, 79.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4349f60454",
+          "text": "SDRAM_D12: 0% of its 18.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f08f7907c7",
+          "text": "SDRAM_D12: 11.1 mm of its route without ground on an adjacent layer around (149.9, 80.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "5d8c554efe",
+          "text": "SDRAM_D13: 18% of its 17.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "af8070d7a7",
+          "text": "SDRAM_D13: 9.2 mm of its route without ground on an adjacent layer around (150.2, 80.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d43205300d",
+          "text": "SDRAM_D14: 38% of its 18.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7d8ab2f684",
+          "text": "SDRAM_D14: 8.1 mm of its route without ground on an adjacent layer around (150.5, 80.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "842739730f",
+          "text": "SDRAM_D15: 0% of its 16.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7d1a84c7f3",
+          "text": "SDRAM_D15: 8.0 mm of its route without ground on an adjacent layer around (148.5, 85.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "35230f2dc8",
+          "text": "SDRAM_D2: 17% of its 19.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4296dce46b",
+          "text": "SDRAM_D2: 7.5 mm of its route without ground on an adjacent layer around (151.5, 95.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "b2aea70025",
+          "text": "SDRAM_D3: 12% of its 21.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fa5d2c687e",
+          "text": "SDRAM_D3: 9.7 mm of its route without ground on an adjacent layer around (151.1, 96.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a40d5d1921",
+          "text": "SDRAM_D4: 29% of its 22.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "41185f61ff",
+          "text": "SDRAM_D4: 11.2 mm of its route without ground on an adjacent layer around (149.6, 96.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "de09bde395",
+          "text": "SDRAM_D5: 11% of its 19.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f3be19c710",
+          "text": "SDRAM_D5: 12.1 mm of its route without ground on an adjacent layer around (151.9, 92.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "45716d4285",
+          "text": "SDRAM_D6: 0% of its 21.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "702e16fdf1",
+          "text": "SDRAM_D6: 12.5 mm of its route without ground on an adjacent layer around (151.8, 92.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "842621b74d",
+          "text": "SDRAM_D7: 0% of its 19.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7cc1d39950",
+          "text": "SDRAM_D7: 14.0 mm of its route without ground on an adjacent layer around (151.7, 91.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3de39e8b7c",
+          "text": "SDRAM_D8: 0% of its 20.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "df2948121e",
+          "text": "SDRAM_D8: 14.6 mm of its route without ground on an adjacent layer around (163.4, 84.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "581d7bdde2",
+          "text": "SDRAM_D9: 0% of its 18.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9abd407acf",
+          "text": "SDRAM_D9: 13.2 mm of its route without ground on an adjacent layer around (162.1, 83.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "56e078971b",
+          "text": "SDRAM_DQM0: 0% of its 22.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f84cede91b",
+          "text": "SDRAM_DQM0: 15.2 mm of its route without ground on an adjacent layer around (164.5, 91.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "972db07ba1",
+          "text": "SDRAM_DQM1: 0% of its 22.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b0e32439ee",
+          "text": "SDRAM_DQM1: 18.4 mm of its route without ground on an adjacent layer around (165.6, 84.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "2712d2bfd1",
+          "text": "SDRAM_nCAS: 0% of its 24.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0854194902",
+          "text": "SDRAM_nCAS: 16.0 mm of its route without ground on an adjacent layer around (165.3, 90.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d817585f15",
+          "text": "SDRAM_nCS: 0% of its 25.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8ffdb99d05",
+          "text": "SDRAM_nCS: 17.4 mm of its route without ground on an adjacent layer around (166.3, 90.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "c2e12e37e1",
+          "text": "SDRAM_nRAS: 0% of its 23.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f4e0db647f",
+          "text": "SDRAM_nRAS: 16.7 mm of its route without ground on an adjacent layer around (165.8, 90.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "031dccda40",
+          "text": "SDRAM_nWE: 0% of its 22.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "84919da806",
+          "text": "SDRAM_nWE: 15.7 mm of its route without ground on an adjacent layer around (164.8, 91.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "39e81db617",
+          "text": "SD_CLK: 4% of its 42.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "cbd445f375",
+          "text": "SD_CLK: 7.4 mm of its route without ground on an adjacent layer around (114.4, 98.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "2ae3713a5b",
+          "text": "SD_CMD: 19% of its 39.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "be5ecfef4e",
+          "text": "SD_CMD: 5.8 mm of its route without ground on an adjacent layer around (124.1, 91.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "47a76342a1",
+          "text": "SD_D0: 7% of its 40.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7ad64b7a7e",
+          "text": "SD_D0: 7.8 mm of its route without ground on an adjacent layer around (127.4, 87.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "45fa81cf6b",
+          "text": "SD_D1: 3% of its 39.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "01d73a87e2",
+          "text": "SD_D1: 7.4 mm of its route without ground on an adjacent layer around (114.1, 99.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a04e6aff46",
+          "text": "SD_D2: 8% of its 39.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "86c13e2506",
+          "text": "SD_D2: 7.1 mm of its route without ground on an adjacent layer around (118.3, 102.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a806598b54",
+          "text": "SD_D3: 11% of its 44.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1eb0309f69",
+          "text": "SD_D3: 7.3 mm of its route without ground on an adjacent layer around (118.9, 96.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "1742b7cc34",
+          "text": "SHUTDOWN: 33% of its 42.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "af403203c5",
+          "text": "SHUTDOWN: 6.4 mm of its route without ground on an adjacent layer around (149.3, 83.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4e3191acc0",
+          "text": "SW1: 5% of its 37.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e9e37889be",
+          "text": "SW1: 15.1 mm of its route without ground on an adjacent layer around (142.0, 66.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "7c367fcf7b",
+          "text": "SW2: 0% of its 39.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7005968430",
+          "text": "SW2: 15.5 mm of its route without ground on an adjacent layer around (141.9, 66.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "bd896111fd",
+          "text": "SW3: 0% of its 43.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "dab138dc3c",
+          "text": "SW3: 16.2 mm of its route without ground on an adjacent layer around (141.6, 66.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "8d89a8faaa",
+          "text": "SW4: 7% of its 47.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "815ebdfbfd",
+          "text": "SW4: 13.1 mm of its route without ground on an adjacent layer around (152.4, 65.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "40a86f867b",
+          "text": "USB5V: 70% of its 53.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4d35352023",
+          "text": "USB5V: 6.6 mm of its route without ground on an adjacent layer around (113.9, 70.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "e128c4d80e",
+          "text": "USB_FPGA_D+: 31% of its 48.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8e55c35a62",
+          "text": "USB_FPGA_D+: 7.4 mm of its route without ground on an adjacent layer around (165.0, 74.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f584d91bb9",
+          "text": "USB_FPGA_D-: 46% of its 51.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "78c38da06d",
+          "text": "USB_FPGA_D-: 11.2 mm of its route without ground on an adjacent layer around (154.6, 75.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "50db52b37e",
+          "text": "USB_FPGA_PULL_D+: 25% of its 35.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "daf2ea981a",
+          "text": "USB_FPGA_PULL_D+: 7.8 mm of its route without ground on an adjacent layer around (158.6, 70.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ab1010034b",
+          "text": "USB_FPGA_PULL_D-: 31% of its 50.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a03c190457",
+          "text": "USB_FPGA_PULL_D-: 8.2 mm of its route without ground on an adjacent layer around (169.9, 70.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "662d8b931a",
+          "text": "USB_FTDI_D+: 76% of its 53.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "917e2f36e1",
+          "text": "USB_FTDI_D+: 7.2 mm of its route without ground on an adjacent layer around (132.4, 110.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d60286bb25",
+          "text": "USB_FTDI_D-: 73% of its 50.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "08f042f33b",
+          "text": "USB_FTDI_D-: 7.5 mm of its route without ground on an adjacent layer around (132.3, 109.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a1fc1554cc",
+          "text": "USER_PROGRAMN: 42% of its 37.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6c98867320",
+          "text": "USER_PROGRAMN: 7.6 mm of its route without ground on an adjacent layer around (139.6, 97.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "aef17ea913",
+          "text": "WIFI_GPIO0: 19% of its 34.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "eac3775b5f",
+          "text": "WIFI_GPIO0: 8.2 mm of its route without ground on an adjacent layer around (120.0, 88.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "77ec8ef014",
+          "text": "WIFI_GPIO19: 45% of its 29.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9f74e224a2",
+          "text": "WIFI_GPIO19: 7.8 mm of its route without ground on an adjacent layer around (125.7, 90.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "8b4e6e7391",
+          "text": "WIFI_GPIO21: 35% of its 28.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1169486ab0",
+          "text": "WIFI_GPIO21: 9.4 mm of its route without ground on an adjacent layer around (126.6, 87.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4fc6d594b9",
+          "text": "WIFI_GPIO22: 3% of its 25.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ff1c2b568b",
+          "text": "WIFI_GPIO22: 10.1 mm of its route without ground on an adjacent layer around (124.6, 108.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "07575a25ad",
+          "text": "WIFI_GPIO25: 17% of its 37.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e328ddb982",
+          "text": "WIFI_GPIO25: 6.2 mm of its route without ground on an adjacent layer around (119.8, 91.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "cd797f6a73",
+          "text": "WIFI_GPIO26: 15% of its 28.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7cbea3f3a7",
+          "text": "WIFI_GPIO26: 6.7 mm of its route without ground on an adjacent layer around (122.8, 89.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "958cf7d73b",
+          "text": "WIFI_GPIO27: 8% of its 29.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5e923e3db7",
+          "text": "WIFI_GPIO27: 8.0 mm of its route without ground on an adjacent layer around (112.3, 97.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "7aa9fef2d2",
+          "text": "WIFI_GPIO35: 15% of its 42.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7ca4c5ad7a",
+          "text": "WIFI_GPIO35: 7.5 mm of its route without ground on an adjacent layer around (130.1, 85.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "52c95482ce",
+          "text": "WIFI_RXD: 4% of its 28.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "889c027da5",
+          "text": "WIFI_RXD: 6.4 mm of its route without ground on an adjacent layer around (123.8, 102.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "89fbb7a77f",
+          "text": "WIFI_TXD: 0% of its 27.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d26dab8dde",
+          "text": "WIFI_TXD: 8.4 mm of its route without ground on an adjacent layer around (124.3, 101.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "signal nets",
+        "total": 202,
+        "checked": 202,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-PADNET-001",
       "status": "WARN",
       "detail": "ulx3s: 11 pads without a net (fine only if the pin is NC; declare known NC pads in params.pcb.nc_pads to clear them)",
@@ -1490,6 +2934,36 @@
       "detail": "ulx3s: kicad-happy v2.3.1 ran (pcb), 175 findings (138 gated)",
       "evidence": [],
       "violations": []
+    },
+    {
+      "check": "PCB-DEC-001",
+      "status": "PASS",
+      "detail": "ulx3s: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "capacitors",
+        "total": 0,
+        "checked": 0,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "ulx3s: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 287,
+        "checked": 287,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-DRILL-001",
@@ -1739,6 +3213,16 @@
           "text": "copy the critical pins of each IC/connector from its datasheet into pins.yaml"
         }
       ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-VIS-001",
+      "status": "SKIP",
+      "detail": "ulx3s: no visual review on record (run `kicadverify vision-review`)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [],
       "outcome": "NOT_VERIFIABLE"
     }
   ],
@@ -2640,6 +4124,287 @@
         "deviations": []
       },
       {
+        "id": "PCB-DIFF-001",
+        "text": "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"
+        },
+        "verified_by": [
+          "PCB-DIFF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "ulx3s: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+        "coverage": {
+          "scope": "nets on the board",
+          "total": 287,
+          "checked": 287,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DIFF-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "ulx3s: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "ulx3s.kicad_pcb",
+                "sha256": "1172f7b0fc262422bab01c62fb4dc84f16d9f1ea8902dc6fe2da859bba9035fc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DEC-001",
+        "text": "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"
+        },
+        "verified_by": [
+          "PCB-DEC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "ulx3s: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+        "coverage": {
+          "scope": "capacitors",
+          "total": 0,
+          "checked": 0,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DEC-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "ulx3s: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+            "artifacts": [
+              {
+                "path": "ulx3s.kicad_pcb",
+                "sha256": "1172f7b0fc262422bab01c62fb4dc84f16d9f1ea8902dc6fe2da859bba9035fc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-GNDREF-001",
+        "text": "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"
+        },
+        "verified_by": [
+          "PCB-GNDREF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "ulx3s: 389 signal nets short of ground return over 202 signal nets routed",
+        "coverage": {
+          "scope": "signal nets",
+          "total": 202,
+          "checked": 202,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-GNDREF-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "ulx3s: 389 signal nets short of ground return over 202 signal nets routed",
+            "artifacts": [
+              {
+                "path": "ulx3s.kicad_pcb",
+                "sha256": "1172f7b0fc262422bab01c62fb4dc84f16d9f1ea8902dc6fe2da859bba9035fc"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "e9d9b1f20a",
+            "text": "/analog/ADC3V3: 29% of its 21.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "708791591f",
+            "text": "/analog/ADC3V3: 7.0 mm of its route without ground on an adjacent layer around (168.4, 97.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6c78bc0574",
+            "text": "/analog/ADCD3V3: 35% of its 24.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "72fccd2cca",
+            "text": "/analog/ADCD3V3: 7.8 mm of its route without ground on an adjacent layer around (168.5, 99.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "278a314e8e",
+            "text": "/analog/AUDIO_R: 0% of its 15.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "0ccdd013d0",
+            "text": "/analog/AUDIO_R: 6.3 mm of its route without ground on an adjacent layer around (128.5, 69.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "c197f41f7b",
+            "text": "/blinkey/BTNPUL: 1% of its 37.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a5208ba07a",
+            "text": "/blinkey/BTNPUL: 8.3 mm of its route without ground on an adjacent layer around (114.7, 87.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "15d21970b7",
+            "text": "/blinkey/BTNPUR: 1% of its 76.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "767e71c5f8",
+            "text": "/blinkey/BTNPUR: 10.6 mm of its route without ground on an adjacent layer around (169.7, 104.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "94244fe6ef",
+            "text": "/blinkey/SWPU: 2% of its 21.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "125018bf65",
+            "text": "/blinkey/SWPU: 5.1 mm of its route without ground on an adjacent layer around (163.9, 76.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "74c93f1cef",
+            "text": "/flash/FLASH_MISO: 26% of its 28.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a0f25c2ee0",
+            "text": "/flash/FLASH_MISO: 8.3 mm of its route without ground on an adjacent layer around (126.6, 86.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "30808ce382",
+            "text": "/flash/FLASH_MOSI: 25% of its 22.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "551f0c7294",
+            "text": "/flash/FLASH_MOSI: 12.4 mm of its route without ground on an adjacent layer around (128.0, 91.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "0a9cba4092",
+            "text": "/flash/FLASH_SCK: 45% of its 32.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ef1d7654e1",
+            "text": "/flash/FLASH_SCK: 11.1 mm of its route without ground on an adjacent layer around (119.8, 80.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "c79da1b3e4",
+            "text": "/flash/FLASH_nCS: 29% of its 29.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "fb9da108e1",
+            "text": "/flash/FLASH_nCS: 9.3 mm of its route without ground on an adjacent layer around (126.3, 86.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "e20232ca2c",
+            "text": "/flash/FLASH_nHOLD: 29% of its 26.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3b40c3acfb",
+            "text": "/flash/FLASH_nHOLD: 10.2 mm of its route without ground on an adjacent layer around (127.7, 91.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "b781c0a4f8",
+            "text": "/flash/FLASH_nWP: 21% of its 27.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6d26b54593",
+            "text": "/flash/FLASH_nWP: 11.1 mm of its route without ground on an adjacent layer around (126.8, 85.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "416056eca4",
+            "text": "/flash/FPGA_PROGRAMN: 45% of its 38.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-VIS-001",
+        "text": "A vision pass over the board renders finds no visible defect: silkscreen over pads, broken or unconnected copper, copper where it should not be",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "A visual pass over the layer renders catches what geometry checks miss: ink on pads, broken traces, exposed copper"
+        },
+        "verified_by": [
+          "PCB-VIS-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Only what is visible in the renders; the geometry checks decide everything they can decide; no review on record is NOT_VERIFIABLE, never a failure",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "ulx3s: no visual review on record (run `kicadverify vision-review`)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-VIS-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "ulx3s: no visual review on record (run `kicadverify vision-review`)",
+            "artifacts": [
+              {
+                "path": "ulx3s.kicad_pcb",
+                "sha256": "1172f7b0fc262422bab01c62fb4dc84f16d9f1ea8902dc6fe2da859bba9035fc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
         "id": "PCB-DRILL-001",
         "text": "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad",
         "method": "auto",
@@ -2695,7 +4460,7 @@
         "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
         "status": "FAILED",
         "severity": "error",
-        "reason": "ulx3s: 33 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
         "coverage": {
           "scope": "copper zones and fills",
           "total": 119,
@@ -2707,7 +4472,7 @@
             "check": "PCB-ZONE-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "ulx3s: 33 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "detail": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "artifacts": [
               {
                 "path": "ulx3s.kicad_pcb",
@@ -2719,128 +4484,8 @@
         "findings": [
           {
             "check": "PCB-ZONE-001",
-            "key": "6e8ac3e1bc",
-            "text": "zone fill for GND on F.Cu near (178.69, 104.65) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "844af8aff8",
-            "text": "zone fill for GND on F.Cu near (97.44, 108.20) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "5c6e6038d4",
-            "text": "zone fill for GND on F.Cu near (186.34, 108.20) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "fad05a0a9d",
-            "text": "zone fill for GND on F.Cu near (97.44, 87.88) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "ee972c4c9b",
-            "text": "zone fill for GND on F.Cu near (186.34, 85.34) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "9c3ef87757",
-            "text": "zone fill for GND on F.Cu near (155.46, 82.80) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "cb0ea30fa6",
-            "text": "zone fill for GND on F.Cu near (140.11, 67.81) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "490fb6193f",
-            "text": "zone fill for GND on F.Cu near (97.44, 65.02) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "1a32233778",
-            "text": "zone fill for GND on F.Cu near (186.34, 65.02) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "60454c6f5e",
-            "text": "zone fill for +3V3 on In1.Cu near (186.34, 110.74) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "40cf3f07d0",
-            "text": "zone fill for +3V3 on In1.Cu near (186.34, 87.88) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "bcf077de73",
-            "text": "zone fill for 2V5_3V3 on In1.Cu near (97.44, 110.74) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "dd8437e40c",
-            "text": "zone fill for 2V5_3V3 on In1.Cu near (99.28, 85.99) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "978a24d30b",
-            "text": "zone fill for 2V5_3V3 on In1.Cu near (97.44, 85.34) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "037684be19",
-            "text": "zone fill for 2V5_3V3 on In1.Cu near (97.44, 62.48) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "d265d69f14",
-            "text": "zone fill for GND on In2.Cu near (95.62, 89.46) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "d55a5a84fb",
-            "text": "zone fill for GND on In2.Cu near (108.20, 102.12) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "d94bcfc5a4",
-            "text": "zone fill for GND on In2.Cu near (97.44, 108.20) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "126eee4909",
-            "text": "zone fill for GND on In2.Cu near (186.34, 108.20) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "9ade9aa876",
-            "text": "zone fill for GND on In2.Cu near (111.40, 94.17) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "197664de85",
-            "text": "zone fill for GND on In2.Cu near (97.44, 87.88) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "d3a5c3d4e4",
-            "text": "zone fill for GND on In2.Cu near (186.34, 85.34) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "8fb723aa42",
-            "text": "zone fill for GND on In2.Cu near (97.44, 65.02) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "ba85ee5f92",
-            "text": "zone fill for GND on In2.Cu near (186.34, 65.02) touches no pad, track or via of its net - unconnected island"
-          },
-          {
-            "check": "PCB-ZONE-001",
-            "key": "635624e8b9",
-            "text": "zone fill for GND on B.Cu near (97.44, 108.20) touches no pad, track or via of its net - unconnected island"
+            "key": "dfeaff2a76",
+            "text": "zone fill for GND on B.Cu near (127.90, 103.66) touches no pad, track or via of its net - unconnected island"
           }
         ],
         "deviations": []
@@ -3998,18 +5643,18 @@
       }
     ],
     "summary": {
-      "total": 44,
+      "total": 48,
       "by_status": {
-        "VERIFIED": 5,
-        "FAILED": 6,
-        "NOT_VERIFIABLE": 17,
+        "VERIFIED": 7,
+        "FAILED": 7,
+        "NOT_VERIFIABLE": 18,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 5,
-          "FAILED": 6,
-          "NOT_VERIFIABLE": 17,
+          "VERIFIED": 7,
+          "FAILED": 7,
+          "NOT_VERIFIABLE": 18,
           "NOT_RUN": 6
         },
         "model": {
@@ -4025,12 +5670,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 11.4,
-      "with_source": 44,
+      "verified_pct": 14.6,
+      "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 5286,
-        "checked": 5243
+        "total": 5775,
+        "checked": 5732
       },
       "deviations": 0,
       "excluded": 1
@@ -4048,7 +5693,7 @@
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "ulx3s: 33 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4146,7 +5791,7 @@
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "ulx3s: 33 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4318,7 +5963,7 @@
           {
             "id": "PCB-ZONE-001",
             "status": "FAILED",
-            "reason": "ulx3s: 33 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4491,22 +6136,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:e0bfd60ff08db073033bb7d0389b666892983b9a55d93fe113b2f2676e614b6d",
+      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
       "components": {
-        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
+        "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
+        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
+          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -4514,7 +6159,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
+          "sha256": "2e0fbf06361eb3e67858d6e99ad2f2501dc064f23bd62877cc9852dbc11b69e6"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -4533,17 +6178,17 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 44,
+      "requirements": 48,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.7.1",
-        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
+        "version": "0.8.0",
+        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
         "git": {
-          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
+          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
           "dirty": true
         }
       },
@@ -4560,10 +6205,7 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
     },
     "intent": {
       "file": {
