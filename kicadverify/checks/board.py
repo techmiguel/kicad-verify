@@ -237,17 +237,22 @@ def load(pcb):
             pat = sexp.child(p, "at") or ["at", "0", "0"]
             px, py = sexp.num(pat[1]), sexp.num(pat[2])
             d = _drill(p)
+            # a .kicad_pcb stores a pad's angle already including the footprint rotation:
+            # the absolute orientation is the stored angle itself (the footprint's only
+            # when the pad omits the angle); adding rot again turns non-square pads of
+            # a footprint at 90 or 270 by a further 90
+            pa = sexp.num(pat[3]) if len(pat) > 3 else rot
             pads.append({
                 "number": p[1] if len(p) > 1 else "", "type": p[2] if len(p) > 2 else "",
                 "shape": p[3] if len(p) > 3 and isinstance(p[3], str) else "",
-                "angle": sexp.num(pat[3]) if len(pat) > 3 else rot,
+                "angle": pa,
                 "net": _net(p),
                 "x": fx + px * math.cos(a) + py * math.sin(a),
                 "y": fy - px * math.sin(a) + py * math.cos(a),
                 "drill": d[0] if d else None, "drill2": d[1] if d else None,
                 "size": _xy(p, "size") or (0.0, 0.0),
                 "layers": list((sexp.child(p, "layers") or [])[1:]),
-                "board_angle": rot + (sexp.num(pat[3]) if len(pat) > 3 else 0.0),
+                "board_angle": pa,
                 "rratio": sexp.num((sexp.child(p, "roundrect_rratio") or [None, None])[1]),
             })
         attr = [x for x in (sexp.child(fp, "attr") or [])[1:]]

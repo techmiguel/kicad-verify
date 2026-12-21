@@ -3,203 +3,14 @@
   "tool": "kicad-verify",
   "project": "apfaudio",
   "mode": "fast",
-  "time": "2026-12-21T03:35:37+00:00",
-  "overall": "FAIL",
+  "time": "2026-12-21T11:53:36+00:00",
+  "overall": "WARN",
   "tools": {
     "python": "3.11.14",
-    "kicad-cli": "9.0.2",
-    "kicad-verify": "0.7.1"
+    "kicad-cli": "unavailable",
+    "kicad-verify": "0.8.0"
   },
   "results": [
-    {
-      "check": "PCB-SILK-001",
-      "status": "FAIL",
-      "detail": "eurorack-pmod-pcb: 25 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "d82fc1a196",
-          "text": "J10: F.SilkS line covers J10.TN"
-        },
-        {
-          "key": "a37abf4afd",
-          "text": "J5: F.SilkS line covers J5.TN"
-        },
-        {
-          "key": "8c2c993bb8",
-          "text": "U1: F.SilkS line covers U1.25"
-        },
-        {
-          "key": "08a2bef3a5",
-          "text": "U1: F.SilkS line covers U1.17"
-        },
-        {
-          "key": "12721f4647",
-          "text": "U1: F.SilkS line covers U1.9"
-        },
-        {
-          "key": "0aa5f91abd",
-          "text": "J9: F.SilkS line covers J9.TN"
-        },
-        {
-          "key": "564e70fe56",
-          "text": "J11: F.SilkS line covers J11.TN"
-        },
-        {
-          "key": "b37acb61df",
-          "text": "J7: F.SilkS line covers J7.TN"
-        },
-        {
-          "key": "954720e59c",
-          "text": "U7: F.SilkS line covers U7.18"
-        },
-        {
-          "key": "cffe94eacc",
-          "text": "U7: F.SilkS line covers U7.19"
-        },
-        {
-          "key": "331e195cf6",
-          "text": "U7: F.SilkS line covers U7.24"
-        },
-        {
-          "key": "2546ce83b2",
-          "text": "U7: F.SilkS line covers U7.1"
-        },
-        {
-          "key": "ac27d0e2c1",
-          "text": "U7: F.SilkS line covers U7.13"
-        },
-        {
-          "key": "6c930ac6e6",
-          "text": "U7: F.SilkS line covers U7.12"
-        },
-        {
-          "key": "9c931f1f84",
-          "text": "U7: F.SilkS line covers U7.7"
-        },
-        {
-          "key": "06458a5197",
-          "text": "U7: F.SilkS line covers U7.6"
-        },
-        {
-          "key": "3f48a64ff6",
-          "text": "J4: F.SilkS line covers J4.TN"
-        },
-        {
-          "key": "3d16fee72a",
-          "text": "J6: F.SilkS line covers J6.TN"
-        },
-        {
-          "key": "a459e60bd1",
-          "text": "J8: F.SilkS line covers J8.TN"
-        },
-        {
-          "key": "47df73e318",
-          "text": "U11: F.SilkS poly covers U11.1"
-        },
-        {
-          "key": "49bb7ea9f5",
-          "text": "U5: F.SilkS line covers U5.6"
-        },
-        {
-          "key": "e5c7fa63aa",
-          "text": "U5: F.SilkS line covers U5.1"
-        },
-        {
-          "key": "8d179a4141",
-          "text": "U5: F.SilkS line covers U5.4"
-        },
-        {
-          "key": "aa623dc12b",
-          "text": "U5: F.SilkS line covers U5.3"
-        },
-        {
-          "key": "2ec2ee1b37",
-          "text": "B.SilkS line at (-5.8, 25.7) covers J4.TN, J5.TN"
-        }
-      ],
-      "coverage": {
-        "scope": "silkscreen items",
-        "total": 476,
-        "checked": 463,
-        "unchecked": [
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "eb9251a639",
-            "text": "U1: pad shape not parsed (not checked)"
-          },
-          {
-            "key": "e86d6a3929",
-            "text": "U8.2: pad shape not parsed (not checked)"
-          }
-        ]
-      }
-    },
-    {
-      "check": "PCB-ZONE-001",
-      "status": "FAIL",
-      "detail": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "189aa21ec0",
-          "text": "zone fill for GND on In2.Cu near (-6.83, 39.25) touches no pad, track or via of its net - unconnected island"
-        }
-      ],
-      "coverage": {
-        "scope": "copper zones and fills",
-        "total": 29,
-        "checked": 29,
-        "unchecked": []
-      }
-    },
     {
       "check": "KH-DFM-001",
       "status": "WARN",
@@ -1397,6 +1208,74 @@
       }
     },
     {
+      "check": "PCB-SILK-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "silkscreen items",
+        "total": 476,
+        "checked": 463,
+        "unchecked": [
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "eb9251a639",
+            "text": "U1: pad shape not parsed (not checked)"
+          },
+          {
+            "key": "e86d6a3929",
+            "text": "U8.2: pad shape not parsed (not checked)"
+          }
+        ]
+      }
+    },
+    {
       "check": "PCB-USB-001",
       "status": "PASS",
       "detail": "eurorack-pmod-pcb: no USB data pair found (declare one in params.pcb.usb_pairs to check it)",
@@ -1437,6 +1316,21 @@
             "text": "VDD: tracks down to 0.152 mm (thin tracks reach C29.1, C3.1, R11.2, R29.2, R3.2, R5.2, R8.2, RN9.1 and 7 more); declare the net's current in params.net_currents to check them against IPC-2221"
           }
         ]
+      }
+    },
+    {
+      "check": "PCB-ZONE-001",
+      "status": "PASS",
+      "detail": "eurorack-pmod-pcb: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "copper zones and fills",
+        "total": 29,
+        "checked": 29,
+        "unchecked": []
       }
     },
     {
@@ -2117,9 +2011,9 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "eurorack-pmod-pcb: 25 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "partial coverage: 463/476 silkscreen items verified, 13 not checkable",
         "coverage": {
           "scope": "silkscreen items",
           "total": 476,
@@ -2182,9 +2076,9 @@
         "evidence": [
           {
             "check": "PCB-SILK-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "eurorack-pmod-pcb: 25 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "status": "PASS",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: 0 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "artifacts": [
               {
                 "path": "eurorack-pmod-pcb.kicad_pcb",
@@ -2193,133 +2087,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-SILK-001",
-            "key": "d82fc1a196",
-            "text": "J10: F.SilkS line covers J10.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "a37abf4afd",
-            "text": "J5: F.SilkS line covers J5.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "8c2c993bb8",
-            "text": "U1: F.SilkS line covers U1.25"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "08a2bef3a5",
-            "text": "U1: F.SilkS line covers U1.17"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "12721f4647",
-            "text": "U1: F.SilkS line covers U1.9"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "0aa5f91abd",
-            "text": "J9: F.SilkS line covers J9.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "564e70fe56",
-            "text": "J11: F.SilkS line covers J11.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b37acb61df",
-            "text": "J7: F.SilkS line covers J7.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "954720e59c",
-            "text": "U7: F.SilkS line covers U7.18"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "cffe94eacc",
-            "text": "U7: F.SilkS line covers U7.19"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "331e195cf6",
-            "text": "U7: F.SilkS line covers U7.24"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "2546ce83b2",
-            "text": "U7: F.SilkS line covers U7.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "ac27d0e2c1",
-            "text": "U7: F.SilkS line covers U7.13"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "6c930ac6e6",
-            "text": "U7: F.SilkS line covers U7.12"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "9c931f1f84",
-            "text": "U7: F.SilkS line covers U7.7"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "06458a5197",
-            "text": "U7: F.SilkS line covers U7.6"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "3f48a64ff6",
-            "text": "J4: F.SilkS line covers J4.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "3d16fee72a",
-            "text": "J6: F.SilkS line covers J6.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "a459e60bd1",
-            "text": "J8: F.SilkS line covers J8.TN"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "47df73e318",
-            "text": "U11: F.SilkS poly covers U11.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "49bb7ea9f5",
-            "text": "U5: F.SilkS line covers U5.6"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "e5c7fa63aa",
-            "text": "U5: F.SilkS line covers U5.1"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "8d179a4141",
-            "text": "U5: F.SilkS line covers U5.4"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "aa623dc12b",
-            "text": "U5: F.SilkS line covers U5.3"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "2ec2ee1b37",
-            "text": "B.SilkS line at (-5.8, 25.7) covers J4.TN, J5.TN"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -2708,9 +2476,9 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
         "coverage": {
           "scope": "copper zones and fills",
           "total": 29,
@@ -2720,9 +2488,9 @@
         "evidence": [
           {
             "check": "PCB-ZONE-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "eurorack-pmod-pcb: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
             "artifacts": [
               {
                 "path": "eurorack-pmod-pcb.kicad_pcb",
@@ -2731,13 +2499,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-ZONE-001",
-            "key": "189aa21ec0",
-            "text": "zone fill for GND on In2.Cu near (-6.83, 39.25) touches no pad, track or via of its net - unconnected island"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -3874,16 +3636,16 @@
     "summary": {
       "total": 48,
       "by_status": {
-        "VERIFIED": 12,
-        "FAILED": 6,
-        "NOT_VERIFIABLE": 14,
+        "VERIFIED": 13,
+        "FAILED": 4,
+        "NOT_VERIFIABLE": 15,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 12,
-          "FAILED": 6,
-          "NOT_VERIFIABLE": 14,
+          "VERIFIED": 13,
+          "FAILED": 4,
+          "NOT_VERIFIABLE": 15,
           "NOT_RUN": 6
         },
         "model": {
@@ -3899,7 +3661,7 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 25.0,
+      "verified_pct": 27.1,
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
@@ -3917,18 +3679,6 @@
             "id": "PCB-PINMAP-001",
             "status": "FAILED",
             "reason": "eurorack-pmod-pcb: 1 symbol-pin/footprint-pad mismatch",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-SILK-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 25 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-ZONE-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           }
         ],
@@ -3989,20 +3739,14 @@
           },
           {
             "id": "PCB-SILK-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 25 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 463/476 silkscreen items verified, 13 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
           },
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
             "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-ZONE-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4131,20 +3875,14 @@
           },
           {
             "id": "PCB-SILK-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 25 silkscreen items over exposed pads (476 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "partial coverage: 463/476 silkscreen items verified, 13 not checkable",
+            "action": "check the unchecked items by hand and waive each one, or extend the inputs"
           },
           {
             "id": "PCB-DEC-001",
             "status": "FAILED",
             "reason": "eurorack-pmod-pcb: 2 bypass capacitors beyond 5 mm of every IC pin it could feed, over 7 rail-side capacitors checked",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-ZONE-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4337,14 +4075,14 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
+        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
         "git": {
-          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
+          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
           "dirty": true
         }
       },
       "kicad-cli": {
-        "version": "9.0.2",
+        "version": null,
         "path": "/workspace/kicad9/usr/bin/kicad-cli"
       },
       "kicad-happy": {
@@ -4356,7 +4094,10 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "environment": {
+        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
+      }
     },
     "intent": {
       "file": {

@@ -3,12 +3,12 @@
   "tool": "kicad-verify",
   "project": "blaustahl",
   "mode": "fast",
-  "time": "2026-12-21T03:34:05+00:00",
+  "time": "2026-12-21T11:52:38+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
-    "kicad-cli": "9.0.2",
-    "kicad-verify": "0.7.1"
+    "kicad-cli": "unavailable",
+    "kicad-verify": "0.8.0"
   },
   "results": [
     {
@@ -432,22 +432,18 @@
     {
       "check": "PCB-SILK-001",
       "status": "FAIL",
-      "detail": "blaustahl: 3 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "detail": "blaustahl: 2 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
       "evidence": [
         "/workspace/kicad-verify/examples/blaustahl/blaustahl.kicad_pcb"
       ],
       "violations": [
         {
-          "key": "fd247e0afd",
-          "text": "C16: F.SilkS line covers U3.8"
+          "key": "6f47aaa25a",
+          "text": "SW1: F.SilkS line covers SW1.1"
         },
         {
-          "key": "c58796f3a9",
-          "text": "JP1: B.SilkS line covers JP1.2"
-        },
-        {
-          "key": "b845eb1fff",
-          "text": "JP1: B.SilkS line covers JP1.1"
+          "key": "cbd91dc9f9",
+          "text": "SW1: F.SilkS line covers SW1.2"
         }
       ],
       "coverage": {
@@ -1909,7 +1905,7 @@
         "limits": "Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)",
         "status": "FAILED",
         "severity": "error",
-        "reason": "blaustahl: 3 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+        "reason": "blaustahl: 2 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
         "coverage": {
           "scope": "silkscreen items",
           "total": 92,
@@ -1921,7 +1917,7 @@
             "check": "PCB-SILK-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "blaustahl: 3 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "detail": "blaustahl: 2 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "artifacts": [
               {
                 "path": "blaustahl.kicad_pcb",
@@ -1933,18 +1929,13 @@
         "findings": [
           {
             "check": "PCB-SILK-001",
-            "key": "fd247e0afd",
-            "text": "C16: F.SilkS line covers U3.8"
+            "key": "6f47aaa25a",
+            "text": "SW1: F.SilkS line covers SW1.1"
           },
           {
             "check": "PCB-SILK-001",
-            "key": "c58796f3a9",
-            "text": "JP1: B.SilkS line covers JP1.2"
-          },
-          {
-            "check": "PCB-SILK-001",
-            "key": "b845eb1fff",
-            "text": "JP1: B.SilkS line covers JP1.1"
+            "key": "cbd91dc9f9",
+            "text": "SW1: F.SilkS line covers SW1.2"
           }
         ],
         "deviations": []
@@ -3593,7 +3584,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "blaustahl: 3 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "blaustahl: 2 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3679,7 +3670,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "blaustahl: 3 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "blaustahl: 2 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3803,7 +3794,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "blaustahl: 3 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "blaustahl: 2 silkscreen items over exposed pads (92 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -3990,14 +3981,14 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:f300c7c71080fe4719b405264dcba1acccc28de2340de02858308b3aab3d9044",
+        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
         "git": {
-          "commit": "3857fe816d566f416dbf2a9bc78278ffaadd24f8",
+          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
           "dirty": true
         }
       },
       "kicad-cli": {
-        "version": "9.0.2",
+        "version": null,
         "path": "/workspace/kicad9/usr/bin/kicad-cli"
       },
       "kicad-happy": {
@@ -4009,7 +4000,10 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+      "environment": {
+        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
+      }
     },
     "intent": {
       "file": {

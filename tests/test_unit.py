@@ -600,6 +600,31 @@ SILK_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_vers
  (gr_line (start 55.8 19) (end 55.8 19.5) (stroke (width 0.15)) (layer "F.SilkS")))"""
 
 
+ROTATED_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "F.SilkS" user))
+ (net 0 "")
+ (net 1 "GND")
+ (footprint "SOIC:SOIC-8" (layer "F.Cu") (at 20 30 90) (property "Reference" "U1")
+  (pad "1" smd rect (at -2.7 0 90) (size 1.95 0.6) (layers "F.Cu") (net 1 "GND"))
+  (pad "2" smd rect (at -2.7 0) (size 1.2 0.8) (layers "F.Cu") (net 1 "GND")))
+"""
+
+
+def test_pad_angle_keeps_the_orientation_the_file_stores(tmp_path):
+    # a .kicad_pcb stores a pad's angle already including the footprint rotation:
+    # the loader must not add the footprint rotation again (it used to turn every
+    # non-square pad of a footprint at 90/270 by a further 90)
+    from kicadverify.checks import board
+    f = tmp_path / "r.kicad_pcb"
+    f.write_text(ROTATED_PCB, encoding="utf-8")
+    b = board.load(f)
+    pads = b["footprints"][0]["pads"]
+    assert pads[0]["board_angle"] == 90.0, pads[0]
+    assert pads[0]["angle"] == 90.0
+    assert pads[1]["board_angle"] == 90.0, pads[1]  # no angle stored: the footprint's
+
+
 def test_silk_over_pads_flags_ink_on_exposed_copper(tmp_path):
     from kicadverify.checks import board
     f = tmp_path / "s.kicad_pcb"
