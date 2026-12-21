@@ -172,6 +172,12 @@ def _extract_datasheets(root, bdir, ds, max_pages=80):
 # ------------------------------------------------------------------ evidence validation
 def _norm(s):
     s = (s or "").lower().replace(" ", " ")
+    # a quote copied out of a terminal, a PDF or the findings JSON may carry an en/em dash or a
+    # typographic apostrophe where the file has the plain ASCII form: normalise both sides so
+    # verbatim evidence matching does not hinge on which dash the text uses
+    s = re.sub(r"[\u2010\u2011\u2012\u2013\u2014\u2015\u2212\u00ad]", "-", s)
+    s = re.sub(r"[\u2018\u2019\u02bc]", "'", s)
+    s = re.sub(r"[\u201c\u201d]", '"', s)
     s = re.sub(r"[\"'{}\[\],`]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 

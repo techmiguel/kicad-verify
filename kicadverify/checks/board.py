@@ -787,15 +787,13 @@ def zone_planes(board, label, refilled=None):
     for z in zones:
         if z.get("keepout"):
             continue
-        net, layers = z.get("net"), [lay for lay in (z.get("layers") or [])
-                                     if str(lay).endswith(".Cu")]
+        layers = [lay for lay in (z.get("layers") or []) if str(lay).endswith(".Cu")]
+        if not layers:
+            continue  # a zone that only cuts mask or paste layers is not a copper concern
+        net = z.get("net")
         if not net:
             issues.append(f"zone on {', '.join(z.get('layers') or ['?'])} has no net assigned")
             keys.append(f"nonet@{'+'.join(z.get('layers') or ['?'])}")
-            continue
-        if not layers:
-            gaps.append({"key": vkey("zonegap", (net or "?")[:12]),
-                         "text": f"zone for {net or '?'}: no copper layer recognised"})
             continue
         total += len(layers)
         for lay in layers:
@@ -806,7 +804,7 @@ def zone_planes(board, label, refilled=None):
 
     for f in fills:
         pts = f.get("pts") or []
-        if not pts:
+        if not pts or not str(f.get("layer") or "").endswith(".Cu"):
             continue
         total += 1
         if not _touches_net(f["net"], pts, pads, track_segs, via_pts):

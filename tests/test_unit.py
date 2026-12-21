@@ -885,3 +885,53 @@ def test_yaml_int_pin_keys_stringified(tmp_path):
     assert pins["13"] == "~/?L_IN" and pins["A1"] == "~/?COIL_N"
     assert all(isinstance(k, str) for k in pins)
     provenance.policy(proj)   # the policy digest must not crash on mixed key types
+
+
+def test_same_net_name_variants():
+    assert netlist.same_net_name("ACNIN", "/ACNIN")
+    assert netlist.same_net_name("/Board/I2C_SDA", "/I2C_SDA")
+    assert netlist.same_net_name("/I2C_SDA", "/Board/I2C_SDA")
+    assert not netlist.same_net_name("MAN_RESET", "MAN_RST_IN")
+    assert not netlist.same_net_name("/SheetA/GND", "/SheetB/GND")
+
+
+def test_parity_leading_slash_imports_match():
+    # Eagle / KiCad 5 imports carry a leading slash on the PCB side that the schematic lacks
+    pins = {"1": {"name": "ACN", "type": "passive"}}
+    nl = {"components": {"JP2": {"value": "HDR", "footprint": "C:HDR", "pins": pins}},
+          "pin_net": {("JP2", "1"): "ACNIN"}}
+    pads = [("1", "/ACNIN", "thru_hole")]
+    r = parity.run({"footprints": [_fp("JP2", "C:HDR", pads, value="HDR")]}, nl, "t")[0]
+    assert r.status == PASS, r.violations
+    # a genuinely different net is still a finding
+    pads = [("1", "/ACNIN2", "thru_hole")]
+    r = parity.run({"footprints": [_fp("JP2", "C:HDR", pads, value="HDR")]}, nl, "t")[0]
+    assert r.status == FAIL
+
+
+def test_zone_skips_mask_only_zones():
+    from kicadverify.checks import board
+    r = board.zone_planes(_mini_board(
+        zones=[{"net": "", "layers": ["F.Mask", "B.Mask"], "keepout": False}],
+        fills=[{"net": "GND", "layer": "F.Mask", "pts": [(0, 0), (10, 0), (10, 10), (0, 10)]}]), "t")
+    assert r.status == PASS and not r.violations
+
+
+def test_evidence_norm_matches_dash_variants():
+    assert review._norm("rail \u2014 3V3") == review._norm("rail - 3V3")
+    assert review._norm("en \u2013 dash") == review._norm("en - dash")
+
+
+def test_fab_outside_ignores_sibling_board_outputs(tmp_path):
+    (tmp_path / ".git").mkdir()
+    board = tmp_path / "floptini"
+    board.mkdir()
+    (board / "floptini.kicad_pro").write_text("{}", encoding="utf-8")
+    (board / "floptini.kicad_pcb").write_text("(kicad_pcb)", encoding="utf-8")
+    sibling = tmp_path / "ohmyomi" / "jlcpcb"
+    sibling.mkdir(parents=True)
+    (sibling / "ohmyomi.kicad_pro").write_text("{}", encoding="utf-8")
+    (sibling / "omi-bom.csv").write_text("a,b\n1,2", encoding="utf-8")
+    (sibling / "omi-cpl.csv").write_text("a,b\n1,2", encoding="utf-8")
+    params = fab.detect_outside(board)
+    assert "bom" not in params and "cpl" not in params
