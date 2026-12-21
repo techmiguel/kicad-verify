@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "apfaudio",
   "mode": "fast",
-  "time": "2026-12-21T02:14:34+00:00",
+  "time": "2026-12-21T02:54:35+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -1562,6 +1562,16 @@
         }
       ],
       "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-VIS-001",
+      "status": "SKIP",
+      "detail": "eurorack-pmod-pcb: no visual review on record (run `kicadverify vision-review`)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/eurorack-pmod/eurorack-pmod-pcb.kicad_pcb"
+      ],
+      "violations": [],
+      "outcome": "NOT_VERIFIABLE"
     }
   ],
   "status": "dev",
@@ -2491,7 +2501,7 @@
           "PCB-GNDREF-001"
         ],
         "acceptance": "no_findings",
-        "gate": "fab",
+        "gate": "none",
         "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
         "status": "FAILED",
         "severity": "warning",
@@ -2643,6 +2653,41 @@
             "text": "Net-(D12-K): 78% of its 18.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
           }
         ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-VIS-001",
+        "text": "A vision pass over the board renders finds no visible defect: silkscreen over pads, broken or unconnected copper, copper where it should not be",
+        "method": "auto",
+        "source": {
+          "kind": "best_practice",
+          "ref": "A visual pass over the layer renders catches what geometry checks miss: ink on pads, broken traces, exposed copper"
+        },
+        "verified_by": [
+          "PCB-VIS-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "none",
+        "limits": "Only what is visible in the renders; the geometry checks decide everything they can decide; no review on record is NOT_VERIFIABLE, never a failure",
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "eurorack-pmod-pcb: no visual review on record (run `kicadverify vision-review`)",
+        "coverage": null,
+        "evidence": [
+          {
+            "check": "PCB-VIS-001",
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "eurorack-pmod-pcb: no visual review on record (run `kicadverify vision-review`)",
+            "artifacts": [
+              {
+                "path": "eurorack-pmod-pcb.kicad_pcb",
+                "sha256": "05ea68bc27b8fc58aec40ef08cee1337cd35908cc34796aa1871faf79a5012bc"
+              }
+            ]
+          }
+        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -3863,18 +3908,18 @@
       }
     ],
     "summary": {
-      "total": 47,
+      "total": 48,
       "by_status": {
         "VERIFIED": 12,
         "FAILED": 6,
-        "NOT_VERIFIABLE": 13,
+        "NOT_VERIFIABLE": 14,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
           "VERIFIED": 12,
           "FAILED": 6,
-          "NOT_VERIFIABLE": 13,
+          "NOT_VERIFIABLE": 14,
           "NOT_RUN": 6
         },
         "model": {
@@ -3890,8 +3935,8 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 25.5,
-      "with_source": 47,
+      "verified_pct": 25.0,
+      "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
         "total": 2827,
@@ -3988,12 +4033,6 @@
             "id": "PCB-DEC-001",
             "status": "FAILED",
             "reason": "eurorack-pmod-pcb: 6 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-GNDREF-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 54 signal nets short of ground return over 59 signal nets routed",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4136,12 +4175,6 @@
             "id": "PCB-DEC-001",
             "status": "FAILED",
             "reason": "eurorack-pmod-pcb: 6 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-GNDREF-001",
-            "status": "FAILED",
-            "reason": "eurorack-pmod-pcb: 54 signal nets short of ground return over 59 signal nets routed",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4290,22 +4323,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:17a7a2be800f8675eee4fa4a504b19e88129c89517b106337e499ae51ccf8dae",
+      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
       "components": {
-        "requirements": "sha256:709c07428956a09cb95428b0a7d3444340810a9a149393279b923078fb94a3eb",
+        "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:90441ef7957b7d639da96ac14fa9320ca29b85ad528b1271f892bb25290e84da",
+        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "3000818dd4fbc9f1132d60d630a2897c9f1df53670db79873b7ad2672db05a60"
+          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -4313,7 +4346,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "f27300af73da61eb98e18909f8bbd3dc1421878e88b5b4e6afdb4cac7be3c348"
+          "sha256": "2e0fbf06361eb3e67858d6e99ad2f2501dc064f23bd62877cc9852dbc11b69e6"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -4332,7 +4365,7 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 47,
+      "requirements": 48,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
@@ -4340,10 +4373,10 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:5c39b1efacf031a403e08249045bdc2d93496b74990cb9e02ed1acb52b488fda",
+        "code_digest": "sha256:04087b69d03b0dbee0c7deb08a3e8199d728447fe66de009614c1a4645e252ec",
         "git": {
-          "commit": "708b886a97c8d67103f4528ed5cd1f41b85c5925",
-          "dirty": false
+          "commit": "e16770be92d5be00e9267c2f14afd88b8aa3f4a0",
+          "dirty": true
         }
       },
       "kicad-cli": {

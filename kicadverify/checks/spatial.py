@@ -226,7 +226,7 @@ def gnd_return(board, label, params=None):
         if total < min_len:
             continue
         checked += 1
-        hit, tot, gap_best, gap_len = 0.0, 0.0, 0.0, 0.0
+        hit, tot, gap_best = 0.0, 0.0, 0.0
         where = None
         for s, e, lay in segs:
             d = math.dist(s, e)
@@ -243,7 +243,7 @@ def gnd_return(board, label, params=None):
                 else:
                     run += seg
                     if run > gap_best:
-                        gap_best, gap_len = run, run
+                        gap_best = run
                         where = (x, y)
         pct = 100.0 * hit / tot if tot else 100.0
         if pct < min_pct:

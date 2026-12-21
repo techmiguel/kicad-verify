@@ -1043,3 +1043,65 @@ def test_gnd_return_skips_short_nets_and_single_layer():
                     fills=[{"net": "GND", "layer": "In1.Cu", "pts": rect}],
                     layers=("F.Cu",))
     assert spatial.gnd_return(one, "T", {}).status == PASS
+
+
+# --- vision: renders and the recorded review (PCB-VIS-001) --------------------
+def _vision_board():
+    return {
+        "copper_layers": ["F.Cu", "B.Cu"],
+        "outline_bbox": [0, 0, 50, 40],
+        "edge_segments": [[[0, 0], [50, 0]], [[50, 0], [50, 40]], [[50, 40], [0, 40]], [[0, 40], [0, 0]]],
+        "tracks": [{"net": "/A", "width": 0.3, "layer": "F.Cu", "start": [5, 5], "end": [20, 5]},
+                   {"net": "/B", "width": 0.3, "layer": "B.Cu", "start": [5, 20], "end": [20, 20]}],
+        "vias": [{"net": "/A", "pos": [10, 10], "drill": 0.3, "size": 0.6}],
+        "footprints": [{"ref": "U1", "name": "pkg", "value": "", "layer": "F.Cu", "x": 8, "y": 8,
+                        "rot": 0.0, "attr": [], "dnp": False, "models": [], "edges": [], "silk": [],
+                        "pads": [{"number": "1", "type": "smd", "shape": "roundrect", "angle": 0,
+                                  "net": "/A", "x": 8, "y": 8, "drill": None, "drill2": None,
+                                  "size": [1.0, 0.6], "layers": ["F.Cu"], "board_angle": 0.0,
+                                  "rratio": 0.25}]}],
+        "zone_fills": [{"net": "/A", "layer": "F.Cu", "pts": [[1, 1], [10, 1], [10, 10], [1, 10]]}],
+        "pours": [],
+        "silk": [{"layer": "F.SilkS", "kind": "line", "w": 0.15, "segs": [[[7.9, 7.9], [8.1, 8.1]]]}],
+    }
+
+
+def test_render_writes_wellformed_layer_svgs(tmp_path):
+    import xml.dom.minidom as md
+
+    from kicadverify.checks import render
+
+    files = render.render(_vision_board(), tmp_path / "renders", name="t")
+    assert [f.name for f in files] == ["t-top.svg", "t-bottom.svg"]
+    for f in files:
+        md.parseString(f.read_text(encoding="utf-8"))
+    top = (tmp_path / "renders" / "t-top.svg").read_text(encoding="utf-8")
+    assert "<line" in top and "<circle" in top and "<polygon" in top
+    assert "F.SilkS" not in top  # silk renders as ink, never as a layer name
+
+
+def test_visual_review_states(tmp_path):
+    import json as _json
+
+    from kicadverify.checks.vision import visual_review
+
+    pcb = tmp_path / "demo.kicad_pcb"
+    pcb.write_text("(kicad_pcb)", encoding="utf-8")
+    assert visual_review({}, "demo", {}, pcb)[0].outcome == "NOT_VERIFIABLE"
+    bdir = tmp_path / "vision_bundle"
+    bdir.mkdir()
+    (bdir / "findings.json").write_text("[]", encoding="utf-8")
+    assert visual_review({}, "demo", {}, pcb)[0].status == "PASS"
+    (bdir / "findings.json").write_text(_json.dumps(
+        [{"layer": "t-top.svg", "where": "near U1", "what": "silk over pad", "severity": "quality"}]),
+        encoding="utf-8")
+    r = visual_review({}, "demo", {}, pcb)[0]
+    assert r.status == "FAIL" and len(r.violations) == 1 and "silk over pad" in r.violations[0]["text"]
+
+
+def test_vision_validate_normalizes():
+    from kicadverify.checks.vision import validate
+
+    fs, notes = validate({"findings": [{"layer": "t-top.svg", "where": "C3", "what": "x",
+                                        "severity": "Bogus"}], "notes": "n"})
+    assert fs[0]["severity"] == "advisory" and notes == "n"

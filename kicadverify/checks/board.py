@@ -995,6 +995,9 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
     res.append(diff_skew(board, label, params))
     res.append(decoupling(board, label, params))
     res.append(gnd_return(board, label, params))
+    # the vision pass: what the eye sees in the renders, recorded by vision-review
+    from .vision import visual_review
+    res.extend(visual_review(board, label, proj, pcb))
     res.append(drill_vs_pads(board, label))
     rf = refill_src.load_refilled(Path(pcb)) if refill and pcb else None
     res.append(zone_planes(board, label, rf))

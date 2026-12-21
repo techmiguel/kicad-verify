@@ -29,6 +29,8 @@ PROJECT_COMMANDS = (
     ("tokens", "token usage of the AI sessions driving this project: initial estimate vs running consumption"),
     ("agent-review", "verify, then an agent pass that classifies every finding with citations "
                      "from the design and the datasheets"),
+    ("vision-review", "verify, then a vision pass over the board renders: what the eye catches "
+                      "that geometry misses (claude, any shell backend, or manual)"),
 )
 
 
@@ -293,6 +295,12 @@ def build_parser():
             p.add_argument("--fix", action="store_true",
                            help="apply validated real_defect fixes to a copy of the project and "
                                 "re-run the full verifier on it as the gate")
+        if name == "vision-review":
+            p.add_argument("--model", help="reviewer model (default: project reviewer_model)")
+            p.add_argument("--runner",
+                           help="reviewer backend: a shell command that reads the review prompt on stdin "
+                                "and answers claude-style JSON on stdout, or `manual` to prepare the "
+                                "vision workspace for a reviewer you run yourself")
         if name in ("verify", "review", "release", "attest"):
             p.add_argument("--attest", action="store_true", default=name in ("release", "attest"),
                            help="write an in-toto attestation of this verification to verification/pcb/attestations/")
@@ -528,6 +536,8 @@ def main(argv=None):
         return 0
     if a.cmd == "agent-review":
         return _agent_review(root, a)
+    if a.cmd == "vision-review":
+        return _vision_review(root, a)
 
     if a.cmd in ("datasheets", "interface") and len(config.discover(root)) > 1:
         print(_ambiguous(root), file=sys.stderr)
@@ -602,6 +612,48 @@ def main(argv=None):
               "Run `kicadverify audit` before uploading the files to the fab.")
         return 0
     return 0
+
+
+def _vision_review(root, a):
+    """The vision pass: renders the board layers, runs the reviewer or prepares the
+    manual workspace, and records the findings PCB-VIS-001 verifies."""
+    import shutil
+    from .checks import vision as vmod
+    root = Path(root)
+    proj = config.load_project(root)
+    kicads = config.discover(root)
+    if len(kicads) != 1:
+        print(_ambiguous(root), file=sys.stderr)
+        return EXIT_CONFIG
+    k = kicads[0]
+    bdir = vmod.build_bundle(root, k)
+    raw_path = bdir / "vision_raw.json"
+    model = a.model or proj["project"].get("reviewer_model") or \
+        (proj["params"].get("review") or {}).get("model", "opus")
+    if raw_path.exists():
+        raw = json.loads(raw_path.read_text(encoding="utf-8"))
+        meta = {"model": model or "manual", "duration_s": None, "runner": "manual"}
+    elif a.runner == "manual" or (a.runner is None and not shutil.which("claude")):
+        print(f"vision workspace ready: {bdir}")
+        print(f"prompt written: {bdir / 'prompt.md'}")
+        print("run your reviewer on that prompt (it may only read the workspace), have it write "
+              "vision_raw.json beside it (schema: kicadverify/checks/vision.py SCHEMA), then rerun "
+              "this command to validate and record the findings")
+        return EXIT_CONFIG
+    else:
+        raw, meta = vmod.run_vision(root, bdir, model, runner=a.runner)
+    findings, notes = vmod.validate(raw)
+    (bdir / "findings.json").write_text(json.dumps(findings, indent=1, ensure_ascii=False), encoding="utf-8")
+    (bdir / "vision_raw.json").write_text(json.dumps(raw, indent=1, ensure_ascii=False), encoding="utf-8")
+    (bdir / "review_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    sev = {}
+    for f in findings:
+        sev[f["severity"]] = sev.get(f["severity"], 0) + 1
+    parts = [f"{s2} {sev[s2]}" for s2 in ("critical", "functional", "quality", "advisory") if sev.get(s2)]
+    summary = ", ".join(parts) if parts else "clean"
+    print("vision review ({}): {}; findings.json written, PCB-VIS-001 verifies it".format(
+          meta.get("model"), summary))
+    return EXIT_OK
 
 
 def _agent_review(root, a):
