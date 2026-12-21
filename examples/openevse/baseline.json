@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "openevse",
   "mode": "fast",
-  "time": "2026-12-20T03:53:35+00:00",
+  "time": "2026-12-21T02:15:00+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -14,64 +14,12 @@
     {
       "check": "PCB-PARITY-001",
       "status": "FAIL",
-      "detail": "v6_6layer: 119 schematic/PCB differences",
+      "detail": "v6_6layer: 33 schematic/PCB differences",
       "evidence": [],
       "violations": [
         {
-          "key": "09e302095b",
-          "text": "AC0.P$6: net ACTEST1 on PCB vs /ACTEST1 in schematic"
-        },
-        {
-          "key": "42a4eeba13",
-          "text": "AC0.P$1: net ACLIN on PCB vs /ACLIN in schematic"
-        },
-        {
-          "key": "9d3683678e",
-          "text": "AC0.P$2: net ACNIN on PCB vs /ACNIN in schematic"
-        },
-        {
-          "key": "359be42a0e",
-          "text": "AC0.P$3: net ACNIN on PCB vs /ACNIN in schematic"
-        },
-        {
-          "key": "e146378949",
-          "text": "AC0.P$5: net ACTEST2 on PCB vs /ACTEST2 in schematic"
-        },
-        {
-          "key": "1c7db92d91",
-          "text": "AC0.P$4: net ACRELAY on PCB vs /ACRELAY in schematic"
-        },
-        {
-          "key": "29be6e309a",
-          "text": "AMP_CT0.2: net AMP_READ on PCB vs /AMP_READ in schematic"
-        },
-        {
           "key": "1de90c7e87",
           "text": "C9: in the schematic, missing on the PCB"
-        },
-        {
-          "key": "91f5ecce57",
-          "text": "C12.1: net AREF on PCB vs /AREF in schematic"
-        },
-        {
-          "key": "b3c6d1a01c",
-          "text": "C17.+: net VCC on PCB vs /VCC in schematic"
-        },
-        {
-          "key": "8106484605",
-          "text": "C18.2: net VCC on PCB vs /VCC in schematic"
-        },
-        {
-          "key": "24a3362485",
-          "text": "C19.2: net VCC on PCB vs /VCC in schematic"
-        },
-        {
-          "key": "fd7e35a932",
-          "text": "C20.1: net AREF on PCB vs /AREF in schematic"
-        },
-        {
-          "key": "f383ff5434",
-          "text": "C27.2: net RESET on PCB vs /RESET in schematic"
         },
         {
           "key": "af01999493",
@@ -94,32 +42,12 @@
           "text": "D2.A: net DC_RELAY_2_O on PCB vs Net-(Q3-C) in schematic"
         },
         {
-          "key": "895ec654ce",
-          "text": "D4.C: net GFCI_INT on PCB vs /GFCI_INT in schematic"
-        },
-        {
           "key": "0c2ae4d860",
           "text": "D5.A: net DC_RELAY_1_O on PCB vs Net-(Q2-C) in schematic"
         },
         {
-          "key": "f6c04db35a",
-          "text": "D6.C: net PP_READ on PCB vs /PP_READ in schematic"
-        },
-        {
-          "key": "e22fbf38c8",
-          "text": "D11.2: net AMP_READ on PCB vs /AMP_READ in schematic"
-        },
-        {
-          "key": "4cabb6d4c1",
-          "text": "D12.C: net ADC3 on PCB vs /ADC3 in schematic"
-        },
-        {
           "key": "3db8114384",
           "text": "DC_RELAY0: in the schematic, missing on the PCB"
-        },
-        {
-          "key": "3537212a1a",
-          "text": "F1.OUT: net ACLIN on PCB vs /ACLIN in schematic"
         },
         {
           "key": "0fe6509972",
@@ -138,110 +66,6 @@
           "text": "IC1: footprint OpenEVSE_PLUS_v6.5RC2:SO08_520 on PCB vs OpenEVSE_PLUS_v6.5RC2:SO08 in schematic"
         },
         {
-          "key": "00cf8d17c1",
-          "text": "IC1.3: net PWM on PCB vs /PWM in schematic"
-        },
-        {
-          "key": "8f5048843a",
-          "text": "IC2.27: net SDA on PCB vs /SDA in schematic"
-        },
-        {
-          "key": "326ca89ec5",
-          "text": "IC2.1: net WELD_DETECT on PCB vs /WELD_DETECT in schematic"
-        },
-        {
-          "key": "9177f8b0a1",
-          "text": "IC2.30: net RX-I on PCB vs /RX-I in schematic"
-        },
-        {
-          "key": "52f1ce77ef",
-          "text": "IC2.23: net AMP_READ on PCB vs /AMP_READ in schematic"
-        },
-        {
-          "key": "5781cab6be",
-          "text": "IC2.16: net MISO on PCB vs /MISO in schematic"
-        },
-        {
-          "key": "c0c474cf42",
-          "text": "IC2.32: net GFCI_INT on PCB vs /GFCI_INT in schematic"
-        },
-        {
-          "key": "062ccdd6ce",
-          "text": "IC2.14: net PWM on PCB vs /PWM in schematic"
-        },
-        {
-          "key": "74dc2e531a",
-          "text": "IC2.19: net ADC6 on PCB vs /ADC6 in schematic"
-        },
-        {
-          "key": "339f989c34",
-          "text": "IC2.6: net VCC on PCB vs /VCC in schematic"
-        },
-        {
-          "key": "bfb0fd18d1",
-          "text": "IC2.10: net DC_RELAY_2 on PCB vs /DC_RELAY_2 in schematic"
-        },
-        {
-          "key": "7ede1a4ab4",
-          "text": "IC2.31: net TX on PCB vs /TX in schematic"
-        },
-        {
-          "key": "a1237a590e",
-          "text": "IC2.28: net SCL on PCB vs /SCL in schematic"
-        },
-        {
-          "key": "3fbfa22811",
-          "text": "IC2.4: net VCC on PCB vs /VCC in schematic"
-        },
-        {
-          "key": "0a31fb2706",
-          "text": "IC2.20: net AREF on PCB vs /AREF in schematic"
-        },
-        {
-          "key": "32f1f8f44f",
-          "text": "IC2.29: net RESET on PCB vs /RESET in schematic"
-        },
-        {
-          "key": "79c1bd7f2f",
-          "text": "IC2.2: net GMI_LINE on PCB vs /GMI_LINE in schematic"
-        },
-        {
-          "key": "ea39e5e8d1",
-          "text": "IC2.15: net MOSI on PCB vs /MOSI in schematic"
-        },
-        {
-          "key": "8342156008",
-          "text": "IC2.12: net GFCI_TEST on PCB vs /GFCI_TEST in schematic"
-        },
-        {
-          "key": "5df45fb7e2",
-          "text": "IC2.22: net ADC7 on PCB vs /ADC7 in schematic"
-        },
-        {
-          "key": "e4464f9014",
-          "text": "IC2.13: net AC_RELAY_1 on PCB vs /AC_RELAY_1 in schematic"
-        },
-        {
-          "key": "9d797fe35c",
-          "text": "IC2.17: net SCK on PCB vs /SCK in schematic"
-        },
-        {
-          "key": "db39dd34a1",
-          "text": "IC2.9: net DC_RELAY_1 on PCB vs /DC_RELAY_1 in schematic"
-        },
-        {
-          "key": "738af2f849",
-          "text": "IC2.26: net ADC3 on PCB vs /ADC3 in schematic"
-        },
-        {
-          "key": "7093803af2",
-          "text": "IC2.25: net PP_READ on PCB vs /PP_READ in schematic"
-        },
-        {
-          "key": "074fe68c3b",
-          "text": "IC2.24: net PILOTREAD on PCB vs /PILOTREAD in schematic"
-        },
-        {
           "key": "2964534f0f",
           "text": "IC3: footprint OpenEVSE_PLUS_v6.5RC2:SO08_520 on PCB vs OpenEVSE_PLUS_v6.5RC2:SO08 in schematic"
         },
@@ -250,88 +74,16 @@
           "text": "IC4: footprint OpenEVSE_PLUS_v6.5RC2:SO08_520 on PCB vs OpenEVSE_PLUS_v6.5RC2:SO-8 in schematic"
         },
         {
-          "key": "9e47dd540a",
-          "text": "IC7.P$6: net ACRELAY on PCB vs /ACRELAY in schematic"
-        },
-        {
-          "key": "a9a25e43da",
-          "text": "IC7.P$8: net ACLIN on PCB vs /ACLIN in schematic"
-        },
-        {
-          "key": "8d4b9aabaa",
-          "text": "IC8.P$6: net WELD_DETECT on PCB vs /WELD_DETECT in schematic"
-        },
-        {
-          "key": "d4a34272b1",
-          "text": "IC8.P$7: net GMI_LINE on PCB vs /GMI_LINE in schematic"
-        },
-        {
-          "key": "5fc9d12201",
-          "text": "ISP1.4: net MOSI on PCB vs /MOSI in schematic"
-        },
-        {
-          "key": "b854a54a06",
-          "text": "ISP1.5: net RESET on PCB vs /RESET in schematic"
-        },
-        {
-          "key": "c6cffdc395",
-          "text": "ISP1.3: net SCK on PCB vs /SCK in schematic"
-        },
-        {
-          "key": "ee034b3202",
-          "text": "ISP1.1: net MISO on PCB vs /MISO in schematic"
-        },
-        {
           "key": "f8d33538b3",
           "text": "JP2: value (empty) on PCB vs M06POLAR_LOCK in schematic"
-        },
-        {
-          "key": "2f06289818",
-          "text": "JP2.5: net PP2 on PCB vs /PP2 in schematic"
-        },
-        {
-          "key": "49f946a62d",
-          "text": "JP2.3: net PP on PCB vs /PP in schematic"
-        },
-        {
-          "key": "56aefb7ff8",
-          "text": "JP2.1: net PILOT on PCB vs /PILOT in schematic"
         },
         {
           "key": "52729b3b6e",
           "text": "JP2.2: pad has no net on the PCB (schematic: /Prox)"
         },
         {
-          "key": "62a06b1b2b",
-          "text": "M1.P$2: net ACRELAY on PCB vs /ACRELAY in schematic"
-        },
-        {
-          "key": "0ee405bec4",
-          "text": "M1.P$1: net ACNIN on PCB vs /ACNIN in schematic"
-        },
-        {
-          "key": "3334780fc6",
-          "text": "M2.P$2: net ACLIN on PCB vs /ACLIN in schematic"
-        },
-        {
-          "key": "811c4bb8c8",
-          "text": "M2.P$1: net ACNIN on PCB vs /ACNIN in schematic"
-        },
-        {
-          "key": "d64b15296e",
-          "text": "M3.P$2: net ACLIN on PCB vs /ACLIN in schematic"
-        },
-        {
-          "key": "64808ce5c9",
-          "text": "M4.P$2: net ACNIN on PCB vs /ACNIN in schematic"
-        },
-        {
           "key": "26934b399b",
           "text": "PILOT0: in the schematic, missing on the PCB"
-        },
-        {
-          "key": "5138d68d9e",
-          "text": "PS1.AC/L: net ACNIN on PCB vs /ACNIN in schematic"
         },
         {
           "key": "967bcafd60",
@@ -342,58 +94,6 @@
           "text": "Q3.3: net DC_RELAY_2_O on PCB vs Net-(Q3-C) in schematic"
         },
         {
-          "key": "cb218efcd6",
-          "text": "R1.1: net PILOT on PCB vs /PILOT in schematic"
-        },
-        {
-          "key": "15f9203cb2",
-          "text": "R2.2: net PP_READ on PCB vs /PP_READ in schematic"
-        },
-        {
-          "key": "91744bc8e0",
-          "text": "R2.1: net PP on PCB vs /PP in schematic"
-        },
-        {
-          "key": "7ba6489b27",
-          "text": "R3.2: net PP on PCB vs /PP in schematic"
-        },
-        {
-          "key": "9d0990b1cf",
-          "text": "R4.2: net ADC3 on PCB vs /ADC3 in schematic"
-        },
-        {
-          "key": "8bf0e2bc33",
-          "text": "R4.1: net PP2 on PCB vs /PP2 in schematic"
-        },
-        {
-          "key": "a841027a27",
-          "text": "R5.1: net PILOTREAD on PCB vs /PILOTREAD in schematic"
-        },
-        {
-          "key": "a7b8d17ad5",
-          "text": "R6.1: net PILOTREAD on PCB vs /PILOTREAD in schematic"
-        },
-        {
-          "key": "0f16f835c2",
-          "text": "R7.2: net PILOT on PCB vs /PILOT in schematic"
-        },
-        {
-          "key": "ccd5a661b8",
-          "text": "R7.1: net PILOTREAD on PCB vs /PILOTREAD in schematic"
-        },
-        {
-          "key": "f8c46026a4",
-          "text": "R10.1: net RESET on PCB vs /RESET in schematic"
-        },
-        {
-          "key": "691995342a",
-          "text": "R11.2: net DC_RELAY_2 on PCB vs /DC_RELAY_2 in schematic"
-        },
-        {
-          "key": "c8714eb4cb",
-          "text": "R12.2: net PP2 on PCB vs /PP2 in schematic"
-        },
-        {
           "key": "d7e5149adc",
           "text": "R17: footprint OpenEVSE_PLUS_v6.5RC2:R1206 on PCB vs OpenEVSE_PLUS_v6.5RC2:0805 in schematic"
         },
@@ -402,56 +102,12 @@
           "text": "R17.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
         },
         {
-          "key": "061c163d58",
-          "text": "R19.1: net GFCI_INT on PCB vs /GFCI_INT in schematic"
-        },
-        {
           "key": "da4a93c053",
           "text": "R20.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
         },
         {
-          "key": "c4ccf0ef77",
-          "text": "R22.1: net ADC6 on PCB vs /ADC6 in schematic"
-        },
-        {
           "key": "1066ed75ee",
           "text": "R23.2: net GFI_TEST_O on PCB vs Net-(GFCI_CT0-Pad3) in schematic"
-        },
-        {
-          "key": "b3382fe180",
-          "text": "R23.1: net GFCI_TEST on PCB vs /GFCI_TEST in schematic"
-        },
-        {
-          "key": "8bb828f4c9",
-          "text": "R24.2: net DC_RELAY_1 on PCB vs /DC_RELAY_1 in schematic"
-        },
-        {
-          "key": "45498b2cd3",
-          "text": "R26.2: net AMP_READ on PCB vs /AMP_READ in schematic"
-        },
-        {
-          "key": "1faa715bf6",
-          "text": "R27.1: net VCC on PCB vs /VCC in schematic"
-        },
-        {
-          "key": "7c67f12e19",
-          "text": "R29.2: net AC_RELAY_1 on PCB vs /AC_RELAY_1 in schematic"
-        },
-        {
-          "key": "669b98bbcb",
-          "text": "R33.2: net ACLIN on PCB vs /ACLIN in schematic"
-        },
-        {
-          "key": "e156a2fb5c",
-          "text": "R35.2: net ACNIN on PCB vs /ACNIN in schematic"
-        },
-        {
-          "key": "9d7e4aba6f",
-          "text": "R37.2: net ACTEST1 on PCB vs /ACTEST1 in schematic"
-        },
-        {
-          "key": "38a06fcee6",
-          "text": "R39.2: net ACTEST2 on PCB vs /ACTEST2 in schematic"
         },
         {
           "key": "08903f7c21",
@@ -688,6 +344,58 @@
           "text": "7 component(s) in schematic but not PCB [C9, DC_RELAY0, FTDI0, GFCI_CT0, I2C0, PILOT0] (deterministic)"
         }
       ]
+    },
+    {
+      "check": "PCB-DEC-001",
+      "status": "WARN",
+      "detail": "v6_6layer: 9 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "d7cf851af9",
+          "text": "C4: 14.7 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "40c5727b88",
+          "text": "C22: 5.0 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "c5ae69f76a",
+          "text": "C33: 17.8 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "a145ff5d67",
+          "text": "C21: 20.9 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "b36307b83c",
+          "text": "C8: 5.9 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "04ff469c6c",
+          "text": "C23: 7.0 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "2fd09f580a",
+          "text": "C6: 16.0 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "532dc213f4",
+          "text": "C10: 13.9 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "5d72176af1",
+          "text": "C3: 19.0 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "bypass capacitors",
+        "total": 13,
+        "checked": 13,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-FOOT-001",
@@ -978,6 +686,142 @@
         ]
       },
       "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-GNDREF-001",
+      "status": "WARN",
+      "detail": "v6_6layer: 30 signal nets short of ground return over 32 signal nets routed",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "4f1ca17557",
+          "text": "ACLIN: 0% of its 72.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4a84ad5239",
+          "text": "ACLIN: 12.5 mm of its route without ground on an adjacent layer around (156.3, 108.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6ea5e1ea21",
+          "text": "ACNIN: 0% of its 74.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d366f7244b",
+          "text": "ACNIN: 12.0 mm of its route without ground on an adjacent layer around (159.3, 122.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "97d9cd5299",
+          "text": "ACRELAY: 0% of its 28.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "7157fe1d88",
+          "text": "ACRELAY: 17.1 mm of its route without ground on an adjacent layer around (176.8, 99.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "1e130314fe",
+          "text": "ADC3: 64% of its 18.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0a4c1c3890",
+          "text": "AMP_READ: 5.5 mm of its route without ground on an adjacent layer around (113.2, 124.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "3e55fc5876",
+          "text": "GFCI_INT: 78% of its 29.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "eec58dace0",
+          "text": "N$18: 68% of its 13.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "52823c6a52",
+          "text": "N$2: 0% of its 17.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2627911ef1",
+          "text": "N$2: 9.1 mm of its route without ground on an adjacent layer around (180.1, 97.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "96c1d11056",
+          "text": "N$20: 75% of its 34.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3c075e7dbb",
+          "text": "N$23: 0% of its 11.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "551cb8f534",
+          "text": "N$23: 6.9 mm of its route without ground on an adjacent layer around (139.5, 126.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "0887d62ca2",
+          "text": "N$24: 31% of its 10.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "b9c4c70c45",
+          "text": "N$24: 5.9 mm of its route without ground on an adjacent layer around (127.8, 119.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "d7d6ee68cc",
+          "text": "N$25: 73% of its 12.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "17cfb253d4",
+          "text": "N$7: 77% of its 11.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "51ac05426f",
+          "text": "N$8: 43% of its 12.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6116713390",
+          "text": "PE: 0% of its 101.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "dc530f090d",
+          "text": "PE: 19.6 mm of its route without ground on an adjacent layer around (176.2, 129.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "e8e73c5b81",
+          "text": "PILOT: 63% of its 48.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "623a1c4676",
+          "text": "PILOT: 7.8 mm of its route without ground on an adjacent layer around (111.3, 94.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "90476534f8",
+          "text": "PILOTREAD: 32% of its 11.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8c2c5a4168",
+          "text": "PILOTREAD: 5.2 mm of its route without ground on an adjacent layer around (138.1, 92.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a28722f2b8",
+          "text": "PP: 23% of its 13.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "67308e3816",
+          "text": "PP_READ: 60% of its 15.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5a72274284",
+          "text": "RESET: 76% of its 45.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d3aa4611f8",
+          "text": "SDA: 76% of its 14.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        }
+      ],
+      "coverage": {
+        "scope": "signal nets",
+        "total": 32,
+        "checked": 32,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-MODEL-001",
@@ -1694,6 +1538,21 @@
       "violations": []
     },
     {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "v6_6layer: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 72,
+        "checked": 72,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-DRILL-001",
       "status": "PASS",
       "detail": "v6_6layer: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
@@ -1992,7 +1851,7 @@
         "limits": "Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored",
         "status": "FAILED",
         "severity": "error",
-        "reason": "v6_6layer: 119 schematic/PCB differences",
+        "reason": "v6_6layer: 33 schematic/PCB differences",
         "coverage": {
           "scope": "schematic components",
           "total": 108,
@@ -2004,80 +1863,15 @@
             "check": "PCB-PARITY-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "v6_6layer: 119 schematic/PCB differences",
+            "detail": "v6_6layer: 33 schematic/PCB differences",
             "artifacts": []
           }
         ],
         "findings": [
           {
             "check": "PCB-PARITY-001",
-            "key": "09e302095b",
-            "text": "AC0.P$6: net ACTEST1 on PCB vs /ACTEST1 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "42a4eeba13",
-            "text": "AC0.P$1: net ACLIN on PCB vs /ACLIN in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "9d3683678e",
-            "text": "AC0.P$2: net ACNIN on PCB vs /ACNIN in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "359be42a0e",
-            "text": "AC0.P$3: net ACNIN on PCB vs /ACNIN in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "e146378949",
-            "text": "AC0.P$5: net ACTEST2 on PCB vs /ACTEST2 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "1c7db92d91",
-            "text": "AC0.P$4: net ACRELAY on PCB vs /ACRELAY in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "29be6e309a",
-            "text": "AMP_CT0.2: net AMP_READ on PCB vs /AMP_READ in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
             "key": "1de90c7e87",
             "text": "C9: in the schematic, missing on the PCB"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "91f5ecce57",
-            "text": "C12.1: net AREF on PCB vs /AREF in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "b3c6d1a01c",
-            "text": "C17.+: net VCC on PCB vs /VCC in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "8106484605",
-            "text": "C18.2: net VCC on PCB vs /VCC in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "24a3362485",
-            "text": "C19.2: net VCC on PCB vs /VCC in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "fd7e35a932",
-            "text": "C20.1: net AREF on PCB vs /AREF in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "f383ff5434",
-            "text": "C27.2: net RESET on PCB vs /RESET in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -2106,33 +1900,98 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "895ec654ce",
-            "text": "D4.C: net GFCI_INT on PCB vs /GFCI_INT in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
             "key": "0c2ae4d860",
             "text": "D5.A: net DC_RELAY_1_O on PCB vs Net-(Q2-C) in schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "f6c04db35a",
-            "text": "D6.C: net PP_READ on PCB vs /PP_READ in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "e22fbf38c8",
-            "text": "D11.2: net AMP_READ on PCB vs /AMP_READ in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "4cabb6d4c1",
-            "text": "D12.C: net ADC3 on PCB vs /ADC3 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
             "key": "3db8114384",
             "text": "DC_RELAY0: in the schematic, missing on the PCB"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "0fe6509972",
+            "text": "FTDI0: in the schematic, missing on the PCB"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "f9bc9c9d9d",
+            "text": "GFCI_CT0: in the schematic, missing on the PCB"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "35180de1af",
+            "text": "I2C0: in the schematic, missing on the PCB"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "22da72b7d5",
+            "text": "IC1: footprint OpenEVSE_PLUS_v6.5RC2:SO08_520 on PCB vs OpenEVSE_PLUS_v6.5RC2:SO08 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "2964534f0f",
+            "text": "IC3: footprint OpenEVSE_PLUS_v6.5RC2:SO08_520 on PCB vs OpenEVSE_PLUS_v6.5RC2:SO08 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "3fb2ff77ce",
+            "text": "IC4: footprint OpenEVSE_PLUS_v6.5RC2:SO08_520 on PCB vs OpenEVSE_PLUS_v6.5RC2:SO-8 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "f8d33538b3",
+            "text": "JP2: value (empty) on PCB vs M06POLAR_LOCK in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "52729b3b6e",
+            "text": "JP2.2: pad has no net on the PCB (schematic: /Prox)"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "26934b399b",
+            "text": "PILOT0: in the schematic, missing on the PCB"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "967bcafd60",
+            "text": "Q2.3: net DC_RELAY_1_O on PCB vs Net-(Q2-C) in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "0295859e88",
+            "text": "Q3.3: net DC_RELAY_2_O on PCB vs Net-(Q3-C) in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d7e5149adc",
+            "text": "R17: footprint OpenEVSE_PLUS_v6.5RC2:R1206 on PCB vs OpenEVSE_PLUS_v6.5RC2:0805 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "15ff02fad5",
+            "text": "R17.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "da4a93c053",
+            "text": "R20.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "1066ed75ee",
+            "text": "R23.2: net GFI_TEST_O on PCB vs Net-(GFCI_CT0-Pad3) in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "08903f7c21",
+            "text": "TVS0: in the schematic, missing on the PCB"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "a5d303687b",
+            "text": "U1.1: net +5V on PCB vs unconnected-(U1-FB-Pad1) in schematic"
           }
         ],
         "deviations": []
@@ -2933,6 +2792,298 @@
           }
         ],
         "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DIFF-001",
+        "text": "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"
+        },
+        "verified_by": [
+          "PCB-DIFF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "v6_6layer: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+        "coverage": {
+          "scope": "nets on the board",
+          "total": 72,
+          "checked": 72,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DIFF-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "v6_6layer: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_pcb",
+                "sha256": "261b53af9a3a347804de0d8848b4987f98c3a6b4336516ddfaa07f709aa607f7"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DEC-001",
+        "text": "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"
+        },
+        "verified_by": [
+          "PCB-DEC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "v6_6layer: 9 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+        "coverage": {
+          "scope": "bypass capacitors",
+          "total": 13,
+          "checked": 13,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DEC-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "v6_6layer: 9 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_pcb",
+                "sha256": "261b53af9a3a347804de0d8848b4987f98c3a6b4336516ddfaa07f709aa607f7"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-DEC-001",
+            "key": "d7cf851af9",
+            "text": "C4: 14.7 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "40c5727b88",
+            "text": "C22: 5.0 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "c5ae69f76a",
+            "text": "C33: 17.8 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "a145ff5d67",
+            "text": "C21: 20.9 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "b36307b83c",
+            "text": "C8: 5.9 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "04ff469c6c",
+            "text": "C23: 7.0 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "2fd09f580a",
+            "text": "C6: 16.0 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "532dc213f4",
+            "text": "C10: 13.9 mm from its nearest supply pin (U1.3 on +12V; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "5d72176af1",
+            "text": "C3: 19.0 mm from its nearest supply pin (U1.1 on +5V; limit 3 mm, params.pcb.dec_max_mm)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-GNDREF-001",
+        "text": "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"
+        },
+        "verified_by": [
+          "PCB-GNDREF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "v6_6layer: 30 signal nets short of ground return over 32 signal nets routed",
+        "coverage": {
+          "scope": "signal nets",
+          "total": 32,
+          "checked": 32,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-GNDREF-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "v6_6layer: 30 signal nets short of ground return over 32 signal nets routed",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_pcb",
+                "sha256": "261b53af9a3a347804de0d8848b4987f98c3a6b4336516ddfaa07f709aa607f7"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "4f1ca17557",
+            "text": "ACLIN: 0% of its 72.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "4a84ad5239",
+            "text": "ACLIN: 12.5 mm of its route without ground on an adjacent layer around (156.3, 108.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6ea5e1ea21",
+            "text": "ACNIN: 0% of its 74.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d366f7244b",
+            "text": "ACNIN: 12.0 mm of its route without ground on an adjacent layer around (159.3, 122.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "97d9cd5299",
+            "text": "ACRELAY: 0% of its 28.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "7157fe1d88",
+            "text": "ACRELAY: 17.1 mm of its route without ground on an adjacent layer around (176.8, 99.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "1e130314fe",
+            "text": "ADC3: 64% of its 18.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "0a4c1c3890",
+            "text": "AMP_READ: 5.5 mm of its route without ground on an adjacent layer around (113.2, 124.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3e55fc5876",
+            "text": "GFCI_INT: 78% of its 29.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "eec58dace0",
+            "text": "N$18: 68% of its 13.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "52823c6a52",
+            "text": "N$2: 0% of its 17.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "2627911ef1",
+            "text": "N$2: 9.1 mm of its route without ground on an adjacent layer around (180.1, 97.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "96c1d11056",
+            "text": "N$20: 75% of its 34.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "3c075e7dbb",
+            "text": "N$23: 0% of its 11.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "551cb8f534",
+            "text": "N$23: 6.9 mm of its route without ground on an adjacent layer around (139.5, 126.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "0887d62ca2",
+            "text": "N$24: 31% of its 10.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "b9c4c70c45",
+            "text": "N$24: 5.9 mm of its route without ground on an adjacent layer around (127.8, 119.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d7d6ee68cc",
+            "text": "N$25: 73% of its 12.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "17cfb253d4",
+            "text": "N$7: 77% of its 11.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "51ac05426f",
+            "text": "N$8: 43% of its 12.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6116713390",
+            "text": "PE: 0% of its 101.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "dc530f090d",
+            "text": "PE: 19.6 mm of its route without ground on an adjacent layer around (176.2, 129.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "e8e73c5b81",
+            "text": "PILOT: 63% of its 48.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "623a1c4676",
+            "text": "PILOT: 7.8 mm of its route without ground on an adjacent layer around (111.3, 94.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "90476534f8",
+            "text": "PILOTREAD: 32% of its 11.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          }
+        ],
         "deviations": []
       },
       {
@@ -4007,17 +4158,17 @@
       }
     ],
     "summary": {
-      "total": 44,
+      "total": 47,
       "by_status": {
-        "VERIFIED": 13,
-        "FAILED": 4,
+        "VERIFIED": 14,
+        "FAILED": 6,
         "NOT_VERIFIABLE": 11,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 13,
-          "FAILED": 4,
+          "VERIFIED": 14,
+          "FAILED": 6,
           "NOT_VERIFIABLE": 11,
           "NOT_RUN": 6
         },
@@ -4034,12 +4185,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 29.5,
-      "with_source": 44,
+      "verified_pct": 29.8,
+      "with_source": 47,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 1777,
-        "checked": 1722
+        "total": 1894,
+        "checked": 1839
       },
       "deviations": 0,
       "excluded": 1
@@ -4051,7 +4202,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "v6_6layer: 119 schematic/PCB differences",
+            "reason": "v6_6layer: 33 schematic/PCB differences",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4089,7 +4240,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "v6_6layer: 119 schematic/PCB differences",
+            "reason": "v6_6layer: 33 schematic/PCB differences",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4126,6 +4277,18 @@
             "id": "PCB-SILK-001",
             "status": "FAILED",
             "reason": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-DEC-001",
+            "status": "FAILED",
+            "reason": "v6_6layer: 9 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-GNDREF-001",
+            "status": "FAILED",
+            "reason": "v6_6layer: 30 signal nets short of ground return over 32 signal nets routed",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4207,7 +4370,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "v6_6layer: 119 schematic/PCB differences",
+            "reason": "v6_6layer: 33 schematic/PCB differences",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4250,6 +4413,18 @@
             "id": "PCB-SILK-001",
             "status": "FAILED",
             "reason": "v6_6layer: 1 silkscreen item over exposed pads (359 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-DEC-001",
+            "status": "FAILED",
+            "reason": "v6_6layer: 9 bypass capacitors beyond 3 mm of every IC pin it could feed, over 13 rail-side capacitors checked",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-GNDREF-001",
+            "status": "FAILED",
+            "reason": "v6_6layer: 30 signal nets short of ground return over 32 signal nets routed",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4380,22 +4555,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:e0bfd60ff08db073033bb7d0389b666892983b9a55d93fe113b2f2676e614b6d",
+      "digest": "sha256:17a7a2be800f8675eee4fa4a504b19e88129c89517b106337e499ae51ccf8dae",
       "components": {
-        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
+        "requirements": "sha256:709c07428956a09cb95428b0a7d3444340810a9a149393279b923078fb94a3eb",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
+        "verifier_registry": "sha256:90441ef7957b7d639da96ac14fa9320ca29b85ad528b1271f892bb25290e84da",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
+          "sha256": "3000818dd4fbc9f1132d60d630a2897c9f1df53670db79873b7ad2672db05a60"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -4403,7 +4578,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
+          "sha256": "f27300af73da61eb98e18909f8bbd3dc1421878e88b5b4e6afdb4cac7be3c348"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -4422,18 +4597,18 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 44,
+      "requirements": 47,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.7.1",
-        "code_digest": "sha256:80c2b08a64c05e3f9009c087125e95ff2f0ec85483b9e9b33c49dc7296180c5a",
+        "version": "0.8.0",
+        "code_digest": "sha256:5c39b1efacf031a403e08249045bdc2d93496b74990cb9e02ed1acb52b488fda",
         "git": {
-          "commit": "ef351bb73fdcc532fc0bc2df718b62820454a942",
-          "dirty": true
+          "commit": "708b886a97c8d67103f4528ed5cd1f41b85c5925",
+          "dirty": false
         }
       },
       "kicad-cli": {
@@ -4449,10 +4624,7 @@
         ]
       },
       "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41"
     },
     "intent": {
       "file": {

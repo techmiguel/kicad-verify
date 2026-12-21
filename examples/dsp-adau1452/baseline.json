@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "ohdsp",
   "mode": "fast",
-  "time": "2026-12-21T01:40:44+00:00",
+  "time": "2026-12-21T02:13:52+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.11.14",
@@ -74,92 +74,64 @@
           "text": "SW201.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
         },
         {
-          "key": "d5b27da992",
-          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-        },
-        {
-          "key": "6571e64649",
-          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
-        },
-        {
-          "key": "3221896d9d",
-          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
-        },
-        {
-          "key": "9a074b9aaa",
-          "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
-        },
-        {
-          "key": "00f8f01392",
-          "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
-        },
-        {
-          "key": "65070b9d72",
-          "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
-        },
-        {
-          "key": "765904363b",
-          "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
-        },
-        {
-          "key": "6e171bee47",
-          "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
-        },
-        {
-          "key": "b119b4d70d",
-          "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
-        },
-        {
-          "key": "6995158324",
-          "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
-        },
-        {
-          "key": "34ac7ce136",
-          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
-        },
-        {
-          "key": "2b1811bcfa",
-          "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
-        },
-        {
-          "key": "a6bde94816",
-          "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
+          "key": "445365b3bc",
+          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
         },
         {
           "key": "5639d3415f",
           "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
         },
         {
-          "key": "01871db4fe",
-          "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
-        },
-        {
-          "key": "35786d1070",
-          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
-        },
-        {
-          "key": "20f98d56da",
-          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
-        },
-        {
-          "key": "4baec2b4aa",
-          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
-        },
-        {
-          "key": "3a8c2f7a81",
-          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
-        },
-        {
-          "key": "80853b1dd4",
-          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
+          "key": "b3b2b76380",
+          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
         },
         {
           "key": "16b3c962a4",
           "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
         },
         {
-          "key": "080e1be389",
-          "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
+          "key": "6571e64649",
+          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+        },
+        {
+          "key": "3a8c2f7a81",
+          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
+        },
+        {
+          "key": "b1e7d20371",
+          "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
+        },
+        {
+          "key": "33ec029011",
+          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
+        },
+        {
+          "key": "b119b4d70d",
+          "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
+        },
+        {
+          "key": "f574f79a43",
+          "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
+        },
+        {
+          "key": "20f98d56da",
+          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
+        },
+        {
+          "key": "a6bde94816",
+          "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
+        },
+        {
+          "key": "4baec2b4aa",
+          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
+        },
+        {
+          "key": "34ac7ce136",
+          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
+        },
+        {
+          "key": "456cbae0af",
+          "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
         },
         {
           "key": "d50a2f6146",
@@ -170,40 +142,68 @@
           "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
         },
         {
-          "key": "445365b3bc",
-          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
+          "key": "d5b27da992",
+          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
+        },
+        {
+          "key": "6995158324",
+          "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
+        },
+        {
+          "key": "3221896d9d",
+          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
+        },
+        {
+          "key": "6e171bee47",
+          "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
         },
         {
           "key": "78a27618c7",
           "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
         },
         {
-          "key": "6ffc3dc23a",
-          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
+          "key": "80853b1dd4",
+          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
         },
         {
-          "key": "f574f79a43",
-          "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
+          "key": "00f8f01392",
+          "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
         },
         {
-          "key": "33ec029011",
-          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "b1e7d20371",
-          "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
-        },
-        {
-          "key": "456cbae0af",
-          "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
+          "key": "01871db4fe",
+          "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
         },
         {
           "key": "cd0e73792e",
           "text": "U201.65: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
         },
         {
-          "key": "b3b2b76380",
-          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
+          "key": "6ffc3dc23a",
+          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
+        },
+        {
+          "key": "9a074b9aaa",
+          "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
+        },
+        {
+          "key": "35786d1070",
+          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+        },
+        {
+          "key": "080e1be389",
+          "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
+        },
+        {
+          "key": "2b1811bcfa",
+          "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
+        },
+        {
+          "key": "765904363b",
+          "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
+        },
+        {
+          "key": "65070b9d72",
+          "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
         },
         {
           "key": "2453c41541",
@@ -266,16 +266,16 @@
           "text": "P511.10: pad has no net on the PCB (schematic: /Connectors/GPIO)"
         },
         {
-          "key": "e2dc67832f",
-          "text": "P512.8: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
-        },
-        {
           "key": "08e8c2e947",
           "text": "P512.4: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
         },
         {
           "key": "bfe5b81e00",
           "text": "P512.6: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
+        },
+        {
+          "key": "e2dc67832f",
+          "text": "P512.8: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
         },
         {
           "key": "c4369278b7",
@@ -730,6 +730,78 @@
       ]
     },
     {
+      "check": "PCB-DEC-001",
+      "status": "WARN",
+      "detail": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "ce0a41ec45",
+          "text": "C301: 4.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "acc6d55029",
+          "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "9da0bcd5e8",
+          "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "3d9d5a6dd0",
+          "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "3baf960b8c",
+          "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "a15f3c838f",
+          "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "ba1ba622ea",
+          "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "d3edcfba2b",
+          "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "d71196fe23",
+          "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "bf83ae5cf7",
+          "text": "C307: 3.2 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "5a448920ea",
+          "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "efe78f2fbe",
+          "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "5b30de46fb",
+          "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "0465ee5bba",
+          "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "bypass capacitors",
+        "total": 15,
+        "checked": 15,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-FOOT-001",
       "status": "WARN",
       "detail": "DSP-ADAU1452: no project approved-footprint list; 28 footprints beyond the built-in KiCad-library defaults awaiting approval (add them to verification/pcb/approved_footprints.txt once checked against the datasheet)",
@@ -970,6 +1042,246 @@
         ]
       },
       "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "PCB-GNDREF-001",
+      "status": "WARN",
+      "detail": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "35acd74b3a",
+          "text": "/ADAU1452/ADCIN_LRCLK0: 59% of its 12.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "98bcf2293d",
+          "text": "/ADAU1452/ADCIN_LRCLK3: 75% of its 37.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a76393194c",
+          "text": "/ADAU1452/ADCIN_LRCLK3: 7.3 mm of its route without ground on an adjacent layer around (186.3, 95.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ef624c1da9",
+          "text": "/ADAU1452/AVDD: 21% of its 19.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "14ce4182ef",
+          "text": "/ADAU1452/AVDD: 6.9 mm of its route without ground on an adjacent layer around (169.0, 98.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "4a1266dcf8",
+          "text": "/ADAU1452/DSP_RESET: 21% of its 23.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "f6f879a4ec",
+          "text": "/ADAU1452/DSP_RESET: 15.8 mm of its route without ground on an adjacent layer around (150.4, 79.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "0c45b88517",
+          "text": "/ADAU1452/DVDD: 56% of its 61.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "9aa5da9760",
+          "text": "/ADAU1452/DVDD: 7.1 mm of its route without ground on an adjacent layer around (157.8, 75.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "6e4c48846d",
+          "text": "/ADAU1452/GLB_RESET: 40% of its 30.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "58630f58e1",
+          "text": "/ADAU1452/GLB_RESET: 10.2 mm of its route without ground on an adjacent layer around (141.5, 69.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "291c752eda",
+          "text": "/ADAU1452/IOVDD: 52% of its 58.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "ab943b3349",
+          "text": "/ADAU1452/MCLK: 6% of its 29.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2eeb3cdd1a",
+          "text": "/ADAU1452/MCLK: 13.7 mm of its route without ground on an adjacent layer around (178.6, 113.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ed830cd7da",
+          "text": "/ADAU1452/MCLK_ADAU: 6% of its 14.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fc29e45006",
+          "text": "/ADAU1452/MCLK_ADAU: 8.6 mm of its route without ground on an adjacent layer around (154.1, 104.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "608381b691",
+          "text": "/ADAU1452/PVDD: 18% of its 34.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "62239c84b2",
+          "text": "/ADAU1452/PVDD: 6.1 mm of its route without ground on an adjacent layer around (165.4, 91.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ad848d8452",
+          "text": "/ADAU1452/SPI_SS: 71% of its 17.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4b76bc9b39",
+          "text": "/Connectors/I2C_RST: 57% of its 33.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d8968e51a0",
+          "text": "/Connectors/I2C_RST: 9.7 mm of its route without ground on an adjacent layer around (138.4, 85.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "350f9eb7f2",
+          "text": "/Connectors/MCLKA1: 10% of its 21.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "8870c2897f",
+          "text": "/Connectors/MCLKA1: 11.5 mm of its route without ground on an adjacent layer around (166.4, 115.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "310b5e99a8",
+          "text": "/Connectors/MCLKA4: 26% of its 22.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "a2be4217bd",
+          "text": "/Connectors/MCLKA4: 8.0 mm of its route without ground on an adjacent layer around (183.8, 97.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ef6ba3a4e9",
+          "text": "/Connectors/M_MUTE: 66% of its 58.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "6d06554fde",
+          "text": "/Connectors/M_MUTE: 7.6 mm of its route without ground on an adjacent layer around (132.1, 96.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "751d82dc47",
+          "text": "/Connectors/M_SPI_SCLK: 73% of its 51.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "2fca80af61",
+          "text": "/Connectors/M_SPI_SS: 75% of its 66.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "364a4d75e0",
+          "text": "/Connectors/M_SPI_SS: 7.0 mm of its route without ground on an adjacent layer around (130.6, 97.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a0fdd98abe",
+          "text": "Net-(C233-Pad1): 0% of its 13.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "0df7b05566",
+          "text": "Net-(C233-Pad1): 10.0 mm of its route without ground on an adjacent layer around (144.0, 62.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f74872e846",
+          "text": "Net-(C236-Pad1): 52% of its 15.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fc1240397c",
+          "text": "Net-(C261-Pad1): 75% of its 10.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "4e3df79a39",
+          "text": "Net-(C329-Pad1): 71% of its 13.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "87ca7c121b",
+          "text": "Net-(C402-Pad1): 50% of its 51.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "101fc5ce82",
+          "text": "Net-(C402-Pad1): 6.2 mm of its route without ground on an adjacent layer around (194.8, 48.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "42a6031b4d",
+          "text": "Net-(P507-Pad8): 79% of its 34.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "3fd212eae2",
+          "text": "Net-(P508-Pad4): 75% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fffdeacedf",
+          "text": "Net-(P508-Pad6): 78% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "fb72324569",
+          "text": "Net-(P508-Pad8): 74% of its 25.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "60326d706b",
+          "text": "Net-(P509-Pad4): 77% of its 24.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "5c7de54a03",
+          "text": "Net-(P509-Pad6): 70% of its 19.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "cf58f6c173",
+          "text": "Net-(P509-Pad8): 79% of its 21.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "301f08000a",
+          "text": "Net-(R216-Pad2): 0% of its 11.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "e70b70d6ff",
+          "text": "Net-(R216-Pad2): 6.4 mm of its route without ground on an adjacent layer around (160.4, 59.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a4f85b8ce7",
+          "text": "Net-(R217-Pad2): 0% of its 10.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "40be849395",
+          "text": "Net-(R217-Pad2): 6.6 mm of its route without ground on an adjacent layer around (160.5, 62.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "f66c2cf9d3",
+          "text": "Net-(R230-Pad1): 50% of its 31.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "1bd2efa030",
+          "text": "Net-(R230-Pad1): 6.9 mm of its route without ground on an adjacent layer around (146.3, 95.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "491aab3051",
+          "text": "Net-(R236-Pad1): 32% of its 12.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "dcf9ebfca2",
+          "text": "Net-(R236-Pad1): 5.4 mm of its route without ground on an adjacent layer around (150.1, 108.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "a89ba5fca2",
+          "text": "Net-(R248-Pad1): 18% of its 14.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "d8133422f1",
+          "text": "Net-(R248-Pad1): 6.1 mm of its route without ground on an adjacent layer around (150.7, 101.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        },
+        {
+          "key": "ae7bee4fae",
+          "text": "VAA: 42% of its 128.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+        },
+        {
+          "key": "123c4bbafa",
+          "text": "VAA: 6.9 mm of its route without ground on an adjacent layer around (134.2, 64.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "signal nets",
+        "total": 97,
+        "checked": 97,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-MODEL-001",
@@ -2704,6 +3016,21 @@
       "violations": []
     },
     {
+      "check": "PCB-DIFF-001",
+      "status": "PASS",
+      "detail": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 189,
+        "checked": 189,
+        "unchecked": []
+      }
+    },
+    {
       "check": "PCB-DRILL-001",
       "status": "PASS",
       "detail": "DSP-ADAU1452: 0 holes with no annular ring left (drill fills its pad; the fab either rejects it or etches the copper away)",
@@ -3084,68 +3411,8 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "d5b27da992",
-            "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "6571e64649",
-            "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "3221896d9d",
-            "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "9a074b9aaa",
-            "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "00f8f01392",
-            "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "65070b9d72",
-            "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "765904363b",
-            "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "6e171bee47",
-            "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "b119b4d70d",
-            "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "6995158324",
-            "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "34ac7ce136",
-            "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "2b1811bcfa",
-            "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "a6bde94816",
-            "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
+            "key": "445365b3bc",
+            "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -3154,13 +3421,73 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "01871db4fe",
-            "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
+            "key": "b3b2b76380",
+            "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "35786d1070",
-            "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+            "key": "16b3c962a4",
+            "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "6571e64649",
+            "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "3a8c2f7a81",
+            "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "b1e7d20371",
+            "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "33ec029011",
+            "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "b119b4d70d",
+            "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "f574f79a43",
+            "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "20f98d56da",
+            "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "a6bde94816",
+            "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "4baec2b4aa",
+            "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "34ac7ce136",
+            "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "456cbae0af",
+            "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d50a2f6146",
+            "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
           }
         ],
         "deviations": []
@@ -4021,6 +4348,323 @@
           }
         ],
         "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DIFF-001",
+        "text": "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"
+        },
+        "verified_by": [
+          "PCB-DIFF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+        "coverage": {
+          "scope": "nets on the board",
+          "total": 189,
+          "checked": 189,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DIFF-001",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [],
+        "deviations": []
+      },
+      {
+        "id": "PCB-DEC-001",
+        "text": "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail",
+        "method": "auto",
+        "source": {
+          "kind": "datasheet",
+          "ref": "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"
+        },
+        "verified_by": [
+          "PCB-DEC-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+        "coverage": {
+          "scope": "bypass capacitors",
+          "total": 15,
+          "checked": 15,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-DEC-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-DEC-001",
+            "key": "ce0a41ec45",
+            "text": "C301: 4.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "acc6d55029",
+            "text": "C306: 11.2 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "9da0bcd5e8",
+            "text": "C334: 7.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "3d9d5a6dd0",
+            "text": "C303: 5.7 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "3baf960b8c",
+            "text": "C336: 6.8 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "a15f3c838f",
+            "text": "C338: 21.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "ba1ba622ea",
+            "text": "C339: 19.4 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "d3edcfba2b",
+            "text": "C333: 5.3 mm from its nearest supply pin (U303.2 on VDD; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "d71196fe23",
+            "text": "C305: 8.4 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "bf83ae5cf7",
+            "text": "C307: 3.2 mm from its nearest supply pin (U302.3 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "5a448920ea",
+            "text": "C310: 13.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "efe78f2fbe",
+            "text": "C309: 9.8 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "5b30de46fb",
+            "text": "C311: 18.3 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "0465ee5bba",
+            "text": "C312: 15.9 mm from its nearest supply pin (U301.5 on VCC; limit 3 mm, params.pcb.dec_max_mm)"
+          }
+        ],
+        "deviations": []
+      },
+      {
+        "id": "PCB-GNDREF-001",
+        "text": "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way",
+        "method": "auto",
+        "source": {
+          "kind": "lesson_learned",
+          "ref": "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"
+        },
+        "verified_by": [
+          "PCB-GNDREF-001"
+        ],
+        "acceptance": "no_findings",
+        "gate": "fab",
+        "limits": "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
+        "coverage": {
+          "scope": "signal nets",
+          "total": 97,
+          "checked": 97,
+          "unchecked": []
+        },
+        "evidence": [
+          {
+            "check": "PCB-GNDREF-001",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "35acd74b3a",
+            "text": "/ADAU1452/ADCIN_LRCLK0: 59% of its 12.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "98bcf2293d",
+            "text": "/ADAU1452/ADCIN_LRCLK3: 75% of its 37.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a76393194c",
+            "text": "/ADAU1452/ADCIN_LRCLK3: 7.3 mm of its route without ground on an adjacent layer around (186.3, 95.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ef624c1da9",
+            "text": "/ADAU1452/AVDD: 21% of its 19.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "14ce4182ef",
+            "text": "/ADAU1452/AVDD: 6.9 mm of its route without ground on an adjacent layer around (169.0, 98.4) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "4a1266dcf8",
+            "text": "/ADAU1452/DSP_RESET: 21% of its 23.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "f6f879a4ec",
+            "text": "/ADAU1452/DSP_RESET: 15.8 mm of its route without ground on an adjacent layer around (150.4, 79.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "0c45b88517",
+            "text": "/ADAU1452/DVDD: 56% of its 61.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "9aa5da9760",
+            "text": "/ADAU1452/DVDD: 7.1 mm of its route without ground on an adjacent layer around (157.8, 75.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "6e4c48846d",
+            "text": "/ADAU1452/GLB_RESET: 40% of its 30.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "58630f58e1",
+            "text": "/ADAU1452/GLB_RESET: 10.2 mm of its route without ground on an adjacent layer around (141.5, 69.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "291c752eda",
+            "text": "/ADAU1452/IOVDD: 52% of its 58.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ab943b3349",
+            "text": "/ADAU1452/MCLK: 6% of its 29.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "2eeb3cdd1a",
+            "text": "/ADAU1452/MCLK: 13.7 mm of its route without ground on an adjacent layer around (178.6, 113.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ed830cd7da",
+            "text": "/ADAU1452/MCLK_ADAU: 6% of its 14.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "fc29e45006",
+            "text": "/ADAU1452/MCLK_ADAU: 8.6 mm of its route without ground on an adjacent layer around (154.1, 104.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "608381b691",
+            "text": "/ADAU1452/PVDD: 18% of its 34.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "62239c84b2",
+            "text": "/ADAU1452/PVDD: 6.1 mm of its route without ground on an adjacent layer around (165.4, 91.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "ad848d8452",
+            "text": "/ADAU1452/SPI_SS: 71% of its 17.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "4b76bc9b39",
+            "text": "/Connectors/I2C_RST: 57% of its 33.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "d8968e51a0",
+            "text": "/Connectors/I2C_RST: 9.7 mm of its route without ground on an adjacent layer around (138.4, 85.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "350f9eb7f2",
+            "text": "/Connectors/MCLKA1: 10% of its 21.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "8870c2897f",
+            "text": "/Connectors/MCLKA1: 11.5 mm of its route without ground on an adjacent layer around (166.4, 115.9) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "310b5e99a8",
+            "text": "/Connectors/MCLKA4: 26% of its 22.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+          },
+          {
+            "check": "PCB-GNDREF-001",
+            "key": "a2be4217bd",
+            "text": "/Connectors/MCLKA4: 8.0 mm of its route without ground on an adjacent layer around (183.8, 97.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+          }
+        ],
         "deviations": []
       },
       {
@@ -5068,17 +5712,17 @@
       }
     ],
     "summary": {
-      "total": 44,
+      "total": 47,
       "by_status": {
-        "VERIFIED": 9,
-        "FAILED": 5,
+        "VERIFIED": 10,
+        "FAILED": 7,
         "NOT_VERIFIABLE": 14,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 9,
-          "FAILED": 5,
+          "VERIFIED": 10,
+          "FAILED": 7,
           "NOT_VERIFIABLE": 14,
           "NOT_RUN": 6
         },
@@ -5095,12 +5739,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 20.5,
-      "with_source": 44,
+      "verified_pct": 21.3,
+      "with_source": 47,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 5417,
-        "checked": 5370
+        "total": 5718,
+        "checked": 5671
       },
       "deviations": 0,
       "excluded": 1
@@ -5199,6 +5843,18 @@
             "id": "PCB-SILK-001",
             "status": "FAILED",
             "reason": "DSP-ADAU1452: 13 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-DEC-001",
+            "status": "FAILED",
+            "reason": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-GNDREF-001",
+            "status": "FAILED",
+            "reason": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5350,6 +6006,18 @@
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
+            "id": "PCB-DEC-001",
+            "status": "FAILED",
+            "reason": "DSP-ADAU1452: 14 bypass capacitors beyond 3 mm of every IC pin it could feed, over 15 rail-side capacitors checked",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
+            "id": "PCB-GNDREF-001",
+            "status": "FAILED",
+            "reason": "DSP-ADAU1452: 56 signal nets short of ground return over 97 signal nets routed",
+            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+          },
+          {
             "id": "CIR-POL-001",
             "status": "NOT_VERIFIABLE",
             "reason": "partial coverage: 9/19 polarized parts verified, 10 not checkable",
@@ -5495,22 +6163,22 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:e0bfd60ff08db073033bb7d0389b666892983b9a55d93fe113b2f2676e614b6d",
+      "digest": "sha256:17a7a2be800f8675eee4fa4a504b19e88129c89517b106337e499ae51ccf8dae",
       "components": {
-        "requirements": "sha256:d837a84de686dce476634a354f709aebeb1ed31755bdd3fadd1dcd37b159379d",
+        "requirements": "sha256:709c07428956a09cb95428b0a7d3444340810a9a149393279b923078fb94a3eb",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:a0a232c414fb373cf8b54c3f166a3380f153f074de7d9a642a79fd00d448b59e",
+        "verifier_registry": "sha256:90441ef7957b7d639da96ac14fa9320ca29b85ad528b1271f892bb25290e84da",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "0ea4d46a385c0ba26a089080ccf6d338bd38fca12a1a4cfd9ae1062825b6df36"
+          "sha256": "3000818dd4fbc9f1132d60d630a2897c9f1df53670db79873b7ad2672db05a60"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -5518,7 +6186,7 @@
         },
         {
           "path": "../../kicadverify/data/requirements_base.yaml",
-          "sha256": "7749d007897e5bb4600f2d0bf4055f6759a2d30a6c51daa42a3bb58d797b4dc0"
+          "sha256": "f27300af73da61eb98e18909f8bbd3dc1421878e88b5b4e6afdb4cac7be3c348"
         },
         {
           "path": "../../kicadverify/data/reviewer_prompt.md",
@@ -5537,7 +6205,7 @@
           "sha256": "da3aad3ca9287820a6527a2b277af3c03b7a0e58bef201af9ddec2eb9da1d4bb"
         }
       ],
-      "requirements": 44,
+      "requirements": 47,
       "waivers": 0,
       "excluded": 1,
       "fab_profile": null
@@ -5545,9 +6213,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:e6dd454035fd84aae33c5c35ccdfdf8bded34b66f2f51b4d6d7876abfea72e86",
+        "code_digest": "sha256:5c39b1efacf031a403e08249045bdc2d93496b74990cb9e02ed1acb52b488fda",
         "git": {
-          "commit": "aa09dafcacf93ccbbd05f6da5c31fa75012fbb46",
+          "commit": "708b886a97c8d67103f4528ed5cd1f41b85c5925",
           "dirty": false
         }
       },
