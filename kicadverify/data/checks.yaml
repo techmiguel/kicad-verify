@@ -33,6 +33,27 @@ checks:
     inputs: [.kicad_pcb]
     covers: "Round drills at or wider than their pad's narrowest side, slots wider or longer than their pad, and vias whose drill fills their annulus: no copper ring left, the fab rejects the board or etches the pad away"
     limits: "Drill position is not modelled (KiCad centres the hole in the pad); annulus width below the fab minimum is FAB-RULES-001/DRC territory"
+  PCB-DIFF-001:
+    title: Differential pair skew (routed length, layer changes, layers)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "Routed length within the pair's skew budget, matched layer changes and layers, both lines present and paired by name (or declared in params.pcb.diff_pairs); fast interfaces default to a 0.5 mm budget, the rest to 3 mm"
+    limits: "Lengths are chord sums (arc runs are their polyline); impedance and intra-pair coupling are stackup and DRC territory; USB data pairs keep their own budget under PCB-USB-001"
+  PCB-DEC-001:
+    title: Bypass capacitor placement (distance to the pin it feeds)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "Each ground-referenced capacitor on a supply rail sits within params.pcb.dec_max_mm (default 3 mm) of the nearest IC pin on that rail, pad centre to pad centre"
+    limits: "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*"
+  PCB-GNDREF-001:
+    title: Ground return under the route (adjacent-plane coverage)
+    layer: board
+    modes: [fast, full]
+    inputs: [.kicad_pcb]
+    covers: "The share of each signal net's routed length with ground copper on an adjacent layer, and the longest run without one (params.pcb.gnd_return_min_pct 80%, gnd_gap_max_mm 5 mm; nets under 10 mm are left alone)"
+    limits: "Zone fills carry the ground copper: pour polygons and stitching vias are not modelled; the check reads the stackup order from the board file"
   PCB-ZONE-001:
     title: Copper zones and plane fills
     layer: board

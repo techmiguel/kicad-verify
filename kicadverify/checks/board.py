@@ -989,7 +989,12 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
                       "params.pcb.silk_pads_ok)",
                       violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
+    # a lazy import: spatial reads this module's helpers, so the cycle stays at call time
+    from .spatial import decoupling, diff_skew, gnd_return
     res.append(usb_skew(board, label, params))
+    res.append(diff_skew(board, label, params))
+    res.append(decoupling(board, label, params))
+    res.append(gnd_return(board, label, params))
     res.append(drill_vs_pads(board, label))
     rf = refill_src.load_refilled(Path(pcb)) if refill and pcb else None
     res.append(zone_planes(board, label, rf))

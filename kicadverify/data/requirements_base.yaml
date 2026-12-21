@@ -107,6 +107,18 @@ requirements:
     text: "Each USB data pair is routed as a matched set: routed length within params.pcb.usb_skew_mm, the same layer changes and the same layers"
     acceptance: no_findings
     source: {kind: lesson_learned, ref: "USB D+ and D- routed with different lengths or unmatched layer changes fail enumeration or fail at speed"}
+  - id: PCB-DIFF-001
+    text: "Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed"}
+  - id: PCB-DEC-001
+    text: "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail"
+    acceptance: no_findings
+    source: {kind: datasheet, ref: "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"}
+  - id: PCB-GNDREF-001
+    text: "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop"}
   - id: PCB-DRILL-001
     text: "Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad"
     acceptance: no_findings

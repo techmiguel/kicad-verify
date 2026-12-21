@@ -935,3 +935,111 @@ def test_fab_outside_ignores_sibling_board_outputs(tmp_path):
     (sibling / "omi-cpl.csv").write_text("a,b\n1,2", encoding="utf-8")
     params = fab.detect_outside(board)
     assert "bom" not in params and "cpl" not in params
+# --- spatial: differential pair skew, bypass placement, ground return ------------------------
+
+def _sp_board(tracks=(), vias=(), fps=(), fills=(), layers=("F.Cu", "In1.Cu", "B.Cu")):
+    return {"footprints": list(fps), "tracks": list(tracks), "vias": list(vias),
+            "zones": [], "zone_fills": list(fills), "silk": [], "pours": [],
+            "edge_segments": [], "aux_origin": (0.0, 0.0), "grid_origin": (0.0, 0.0),
+            "plot_aux_origin": False, "copper_layers": list(layers),
+            "thickness": 1.6, "copper_mm": {}, "outline_bbox": None}
+
+
+def _sp_pad(net, x, y, number="1"):
+    return {"number": number, "type": "smd", "shape": "rect", "net": net, "x": x, "y": y,
+            "drill": None, "drill2": None, "size": (0.6, 0.6), "layers": ["F.Cu"],
+            "angle": 0.0, "rratio": 0.0}
+
+
+def _sp_fp(ref, pads, dnp=False):
+    return {"edges": [], "name": "Test:Pad", "ref": ref, "value": "", "layer": "F.Cu",
+            "x": 0.0, "y": 0.0, "rot": 0.0, "attr": ["dnp"] if dnp else [], "dnp": dnp,
+            "models": [], "pads": pads, "silk": []}
+
+
+def _sp_track(net, start, end, layer="F.Cu"):
+    return {"net": net, "width": 0.2, "layer": layer, "start": start, "end": end}
+
+
+def test_diff_skew_flags_pair_and_leaves_usb_to_its_own_check():
+    from kicadverify.checks import spatial
+    b = _sp_board(tracks=[_sp_track("ETH_TX_P", (0, 0), (10, 0)),
+                          _sp_track("ETH_TX_N", (0, 1), (30, 1)),
+                          _sp_track("USB_DP", (0, 5), (20, 5)),
+                          _sp_track("USB_DM", (0, 6), (20, 6))])
+    r = spatial.diff_skew(b, "T", {})
+    assert r.status == FAIL
+    text = " ".join(v["text"] for v in r.violations)
+    assert "ETH_TX_P and ETH_TX_N" in text and "20.00 mm" in text
+    assert "USB" not in text  # PCB-USB-001 owns the USB data pairs
+
+
+def test_diff_skew_fast_budget_and_lone_partner():
+    from kicadverify.checks import spatial
+    b = _sp_board(tracks=[_sp_track("MIPI_DSI_D0_P", (0, 0), (10, 0)),
+                          _sp_track("MIPI_DSI_D0_N", (0, 1), (11, 1)),
+                          _sp_track("FOO_P", (0, 3), (10, 3)),
+                          _sp_track("FOO_N", (0, 4), (11, 4)),
+                          _sp_track("CLK_N", (0, 6), (5, 6))])
+    r = spatial.diff_skew(b, "T", {})
+    text = " ".join(v["text"] for v in r.violations)
+    assert "diff_skew_fast_mm" in text and "CLK_N" in text
+    assert "FOO_P and FOO_N" not in text  # 1 mm is inside the 3 mm slow-pair budget
+
+
+def test_diff_skew_declared_pair_with_missing_side():
+    from kicadverify.checks import spatial
+    b = _sp_board(tracks=[_sp_track("A_PLUS", (0, 0), (5, 0))])
+    r = spatial.diff_skew(b, "T", {"pcb": {"diff_pairs": [["A_PLUS", "A_MINUS"]]}})
+    assert r.status == FAIL
+    assert "A_MINUS not routed" in " ".join(v["text"] for v in r.violations)
+
+
+def test_decoupling_distance_warns_only_when_far():
+    from kicadverify.checks import spatial
+    u1 = _sp_fp("U1", [_sp_pad("+3V3", 0, 0, "4"), _sp_pad("GND", 0, 2, "5")])
+    near = _sp_fp("C1", [_sp_pad("+3V3", 1.5, 0, "1"), _sp_pad("GND", 2.5, 0, "2")])
+    far = _sp_fp("C2", [_sp_pad("+3V3", 10, 0, "1"), _sp_pad("GND", 11, 0, "2")])
+    r = spatial.decoupling(_sp_board(fps=[u1, near]), "T", {})
+    assert r.status == PASS
+    r2 = spatial.decoupling(_sp_board(fps=[u1, near, far]), "T", {})
+    assert r2.status == WARN
+    text = " ".join(v["text"] for v in r2.violations)
+    assert "C2" in text and "U1.4 on +3V3" in text and "C1" not in text
+
+
+def test_decoupling_skips_dnp_and_non_bypass():
+    from kicadverify.checks import spatial
+    u1 = _sp_fp("U1", [_sp_pad("+3V3", 0, 0, "4")])
+    dnp = _sp_fp("C4", [_sp_pad("+3V3", 50, 0, "1"), _sp_pad("GND", 51, 0, "2")], dnp=True)
+    series = _sp_fp("C5", [_sp_pad("+3V3", 50, 0, "1"), _sp_pad("+5V", 51, 0, "2")])
+    r = spatial.decoupling(_sp_board(fps=[u1, dnp, series]), "T", {})
+    assert r.status == PASS and "C4" not in " ".join(v["text"] for v in r.violations)
+
+
+def test_gnd_return_full_coverage_passes_and_gap_warns():
+    from kicadverify.checks import spatial
+    rect = [(0, 0), (20, 0), (20, 20), (0, 20)]
+    fills = [{"net": "GND", "layer": "In1.Cu", "pts": rect}]
+    b = _sp_board(tracks=[_sp_track("SENSOR_OUT", (2, 2), (18, 2)),
+                          _sp_track("GND", (0, 40), (40, 40))], fills=fills)
+    assert spatial.gnd_return(b, "T", {}).status == PASS
+    b2 = _sp_board(tracks=[_sp_track("SENSOR_OUT", (2, 2), (30, 2)),
+                           _sp_track("GND", (0, 40), (40, 40))], fills=fills)
+    r2 = spatial.gnd_return(b2, "T", {})
+    assert r2.status == WARN
+    text = " ".join(v["text"] for v in r2.violations)
+    assert "SENSOR_OUT" in text and "%" in text and "mm" in text
+    assert "GND" not in text  # ground nets carry their own return
+
+
+def test_gnd_return_skips_short_nets_and_single_layer():
+    from kicadverify.checks import spatial
+    rect = [(0, 0), (20, 0), (20, 20), (0, 20)]
+    b = _sp_board(tracks=[_sp_track("SENSOR_OUT", (30, 2), (36, 2))],
+                  fills=[{"net": "GND", "layer": "In1.Cu", "pts": rect}])
+    assert spatial.gnd_return(b, "T", {}).status == PASS
+    one = _sp_board(tracks=[_sp_track("SENSOR_OUT", (2, 2), (30, 2))],
+                    fills=[{"net": "GND", "layer": "In1.Cu", "pts": rect}],
+                    layers=("F.Cu",))
+    assert spatial.gnd_return(one, "T", {}).status == PASS
