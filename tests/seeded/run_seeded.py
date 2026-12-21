@@ -151,6 +151,122 @@ def gnd_near_mains(t):
     return t[:i] + seg + t[i:]
 
 
+
+# ------------------------------------------------------------------ RGB LED seeded circuit
+def _span(t, start):
+    """End index of the balanced s-expression that opens at `start` (parens inside quoted
+    strings, backslash-escaped quotes included, do not count)."""
+    depth, j, inq = 0, start, False
+    while j < len(t):
+        c = t[j]
+        if inq:
+            if c == "\\" and j + 1 < len(t) and t[j + 1] == '"':
+                j += 1
+            elif c == '"':
+                inq = False
+        elif c == '"':
+            inq = True
+        elif c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0:
+                return j + 1
+        j += 1
+    raise ValueError("unbalanced")
+
+
+_PIN = ('\t\t\t\t(pin {ty} line\n\t\t\t\t\t(at {x} {y} {a})\n\t\t\t\t\t(length 2.54)\n'
+        '\t\t\t\t\t(name "{nm}"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font\n'
+        '\t\t\t\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t\t\t)\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n'
+        '\t\t\t\t\t(number "{num}"\n\t\t\t\t\t\t(effects\n\t\t\t\t\t\t\t(font\n'
+        '\t\t\t\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t\t\t)\n\t\t\t\t\t\t)\n\t\t\t\t\t)\n'
+        '\t\t\t\t)\n')
+
+
+def _clone_libpart(t, part, new_name, pins):
+    """Copy an embedded libpart and give it `pins`: [(type, x, y, angle, name, number)]."""
+    i = t.find(f'\t\t(symbol "{part}"')
+    e = _span(t, i)
+    blk = t[i:e]
+    import re as _re
+    short, nshort = part.split(":")[1], new_name.split(":")[1]
+    blk = blk.replace(f'"{part}"', f'"{new_name}"', 1)
+    blk = _re.sub(r'\(symbol "' + _re.escape(short) + r'_(\d+_\d+)"', f'(symbol "{nshort}_\\1"', blk)
+    a = blk.find(f'(symbol "{nshort}_1_1"')
+    a = blk.find('(', a + 1)  # first child of the unit symbol: the first pin
+    # find the end of the last pin: the closing of the unit symbol block
+    unit_close = blk.rfind('\t\t\t)\n')
+    pins_txt = ''.join(_PIN.format(ty=ty, x=x, y=y, a=a, nm=nm, num=num) for ty, x, y, a, nm, num in pins)
+    return blk[:a] + pins_txt + blk[unit_close:], e
+
+
+def _inst(lib_id, ref, value, fp, x, y, pins):
+    import uuid as _u
+    root = "/2bc7fdd5-e0b8-5177-947a-0cf10754cfba"
+    puids = ''.join(f'\t\t(pin "{n}"\n\t\t\t(uuid "{_u.uuid4()}")\n\t\t)\n' for n in pins)
+    props = ''
+    for name, val, hide in (("Reference", ref, False), ("Value", value, False),
+                            ("Footprint", fp, True), ("Datasheet", "", True), ("Description", "", True)):
+        props += (f'\t\t(property "{name}" "{val}"\n\t\t\t(at {x} {y if hide else y - 2.54} 0)\n'
+                  + ('\t\t\t(hide yes)\n' if hide else '')
+                  + '\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no)\n\t\t\t(effects\n'
+                    '\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n')
+    return (f'\t(symbol\n\t\t(lib_id "{lib_id}")\n\t\t(at {x} {y} 0)\n\t\t(unit 1)\n'
+            f'\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n'
+            f'\t\t(uuid "{_u.uuid4()}")\n{props}\t\t(body_style 1)\n\t\t(in_pos_files yes)\n'
+            f'{puids}\t\t(instances\n\t\t\t(project "rele-esp12f"\n\t\t\t\t(path "{root}"\n'
+            f'\t\t\t\t\t(reference "{ref}")\n\t\t\t\t\t(unit 1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n')
+
+
+def _wire(x1, y1, x2, y2):
+    import uuid as _u
+    return (f'\t(wire\n\t\t(pts\n\t\t\t(xy {x1} {y1})\n\t\t\t(xy {x2} {y2})\n\t\t)\n'
+            f'\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n'
+            f'\t\t(uuid "{_u.uuid4()}")\n\t)\n')
+
+
+def _label(text, x, y):
+    import uuid as _u
+    return (f'\t(label "{text}"\n\t\t(at {x} {y} 0)\n\t\t(effects\n\t\t\t(font\n'
+            f'\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify left)\n\t\t)\n'
+            f'\t\t(uuid "{_u.uuid4()}")\n\t)\n')
+
+
+def sch_add_rgb_led(missing_channel=False):
+    """A common-anode RGB LED (D100) with one series resistor per colour channel, each channel
+    driven from a one-pin output driver (U100-U102), wired into a free corner of the sheet.
+    Schematic only: PCB-PARITY findings on the new refs are expected noise, the row only reads
+    the LR check. With missing_channel the blue channel has no resistor: a real defect."""
+    def sch(t):
+        led_part, after_led = _clone_libpart(t, "Device:LED", "Device:LED_ARGB", [
+            ("passive", -3.81, 2.54, 0, "RK", "1"), ("passive", -3.81, 0, 0, "GK", "2"),
+            ("passive", -3.81, -2.54, 0, "BK", "3"), ("passive", 3.81, 0, 180, "A", "4")])
+        drv_part, _ = _clone_libpart(t, "Device:R", "Device:DRV_OUT", [("output", 0, 0, 0, "OUT", "1")])
+        t = t[:after_led] + led_part + drv_part + t[after_led:]
+        DX, DY = 196.0, 55.0
+        blocks = [_inst("Device:LED_ARGB", "D100", "RGB", "LED_SMD:LED_0603_1608Metric", DX, DY, "1234")]
+        blocks.append(_wire(DX + 3.81, DY, DX + 7.0, DY))
+        blocks.append(_label("+3V3", DX + 7.0, DY))
+        for k, (dx, colour) in enumerate(((0.0, "R"), (-7.19, "G"), (-14.38, "B"))):
+            cx = DX - 3.81 + dx  # cathode pin x
+            cy = DY + (2.54 - 2.54 * k)  # RK +2.54, GK 0, BK -2.54
+            rx = cx
+            if dx:
+                blocks.append(_wire(DX - 3.81, cy, cx, cy))
+            ry = cy + 6.19  # resistor centre: pin2 at cy, pin1 at cy + 7.62
+            ux = rx
+            if not missing_channel or colour != "B":
+                blocks.append(_inst("Device:R", f"R10{k + 1}", "1k", "Resistor_SMD:R_0603_1608Metric", rx, ry, "12"))
+                blocks.append(_wire(rx, cy, rx, ry - 3.81))
+                blocks.append(_inst("Device:DRV_OUT", f"U10{k + 1}", "DRV", "", ux, ry + 7.62, "1"))
+                blocks.append(_wire(rx, ry + 3.81, ux, ry + 7.62))
+        anchor = t.find('\t(symbol\n\t\t(lib_id "Device:LED")')
+        start = t.rfind('\n\t(symbol\n', 0, anchor) + 1
+        end = _span(t, start)
+        return t[:end] + '\n' + ''.join(blocks) + t[end:]
+    return {SCH: sch}
+
 PRO = "rele-esp12f.kicad_pro"
 # (files to edit, expected check, layer group)
 MUTATIONS = {
@@ -185,6 +301,13 @@ MUTATIONS = {
     "cap_C1_rated_4V": (sch_value("C1", "470uF 10V", "470uF 4V"), "KH-VD-001", "circuit"),
     "en_pullup_R1_10M": (sch_value("R1", "10k", "10M"), "MOD-VALUE-001", "circuit"),
     "fuse_F1_50A": (sch_value("F1", "T500mA 250V", "T50A 250V"), "MOD-PROT-001", "circuit"),
+    "rgb_led_channel_resistor_missing": (sch_add_rgb_led(missing_channel=True), "KH-LR-001", "circuit"),
+}
+
+# variants that add a CORRECT circuit: the check must stay quiet (the adapter cross-checks
+# kicad-happy's LR-001 against the netlist before believing it)
+CLEAN_VARIANTS = {
+    "rgb_led_per_channel_resistors": (sch_add_rgb_led(), "KH-LR-001", "circuit"),
 }
 
 
@@ -340,14 +463,38 @@ def main():
             print(f"  {name:<24} {expect:<15} det={'Y' if row['deterministic'] else 'n'} "
                   f"fab={'BLOCKED' if row['fab_gate_blocked'] else 'pass'} {row['requirements_failed']} {found}"
                   + "".join(f" | {m}: {row[f'reviewer_{m}']}" for m in a.reviewer), flush=True)
+        for name, (edits, expect, group) in CLEAN_VARIANTS.items():
+            if (a.only and group != a.only) or (a.mutations and name not in a.mutations):
+                continue
+            d = fixtures.copy_of(base, Path(td) / name)
+            configure(d)
+            if not apply(d, edits):
+                rows.append({"mutation": name, "group": group, "clean_variant": True, "applied": False})
+                continue
+            rep, ctx = analyse(d, "full")
+            quiet = expect not in {c for c, _ in keys(rep["results"]) - k0}
+            row = {"mutation": name, "group": group, "clean_variant": True, "applied": True,
+                   "quiet": quiet, "fab_gate_blocked": not rep["verification"]["gates"]["fab"]["pass"]}
+            for m in a.reviewer:
+                res, rr, _ = do_review(d, m, rep=rep, ctx=ctx)
+                (rev_dir / f"{name}_{m}.json").write_text(json.dumps(rr, indent=1, ensure_ascii=False),
+                                                          encoding="utf-8")
+                row[f"reviewer_{m}"] = reviewer_hit(name, review_texts(res), rbase[m])
+                row[f"reviewer_{m}_cost"] = (rr or {}).get("reviewer", {}).get("cost_usd")
+            rows.append(row)
+            print(f"  {name:<34} clean={'quiet' if quiet else 'FLAGGED'}"
+                  + "".join(f" | {m}: {row[f'reviewer_{m}']}" for m in a.reviewer), flush=True)
+
     merged = {r["mutation"]: r for r in prev.get("rows", [])} if isinstance(prev, dict) else {}
     for r in rows:
         merged[r["mutation"]] = {**merged.get(r["mutation"], {}), **r}
     out.write_text(json.dumps({"fixture": f"smartRele@{fixtures.COMMIT[:8]}", "baseline_fab_gate": fab0,
                                "baseline_failed": sorted(f0), "rows": list(merged.values())},
                               indent=2, ensure_ascii=False), encoding="utf-8")
-    applied = [r for r in rows if r.get("applied")]
-    print(f"deterministic: {sum(r['deterministic'] for r in applied)}/{len(applied)}")
+    applied = [r for r in rows if r.get("applied") and not r.get("clean_variant")]
+    cleans = [r for r in rows if r.get("clean_variant") and r.get("applied")]
+    print(f"deterministic: {sum(r['deterministic'] for r in applied)}/{len(applied)}"
+          + (f" | clean quiet: {sum(r['quiet'] for r in cleans)}/{len(cleans)}" if cleans else ""))
 
 
 if __name__ == "__main__":

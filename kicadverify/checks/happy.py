@@ -99,29 +99,68 @@ def findings(data):
             yield name, f
 
 
-def to_results(data, label, params, dnp=()):
+def _lr001_led_ok(cir, ref):
+    """Cross-check for LR-001: is every colour channel of LED `ref` current-limited?
+
+    kicad-happy's LR-001 assumes a two-pin LED and looks for its series resistor on the power-rail
+    side. It misses a multi-colour LED (it only sees two of the four nets of A + RK/GK/BK) and any
+    resistor whose far end is not a rail, like a per-cathode resistor that switches the colour from
+    an MCU GPIO. kicad-verify's own netlist (the one CIR-LED-001 computes LED currents from) already
+    knows both, so a flagged LED is suppressed only when every channel has a series resistor whose
+    far end is driven (rail, logic output or transistor switch) and whose other side closes the loop.
+    Anything that cannot be confirmed this way keeps the finding: no silence without evidence.
+    """
+    try:
+        chans = cir.led_channels(ref)
+    except Exception:
+        return False
+    if not chans:
+        return False
+
+    def driven(net, excl):
+        _v, how = cir.drive_level(net, excl)
+        return how is not None or cir.v.get(net) is not None
+
+    for _colour, anet, knet in chans:
+        if not any(ohms and driven(far, rref) and driven(other, ref)
+                   for side, other in ((anet, knet), (knet, anet))
+                   for rref, ohms, far in cir.through_resistor(side, ref)):
+            return False
+    return True
+
+
+def to_results(data, label, params, dnp=(), cir=None):
     if data is None:
         return [Result("KH-ENGINE", WARN, "kicad-happy not installed: circuit/DFM detectors skipped "
                        "(run `kicadverify setup`)", outcome=NOT_VERIFIABLE)]
     cfg = params.get("kicad_happy") or {}
     overrides = {**DEFAULT_OVERRIDES, **(cfg.get("severity") or {})}
     groups, seen = {}, set()
+    suppressed = []
     for _source, f in findings(data):
         rule = f.get("rule_id") or f.get("detector") or "UNKNOWN"
+        refs = f.get("components") or []
+        if rule == "LR-001" and cir is not None and refs:
+            try:
+                if all(_lr001_led_ok(cir, r) for r in refs):
+                    suppressed.append((refs, f.get("summary") or f.get("description") or rule))
+                    continue
+            except Exception:
+                pass  # a cross-check that cannot run keeps the finding
         sev = (f.get("severity") or "info").lower()
         mapped = overrides.get(rule) or {"error": "fail", "warning": "warn"}.get(sev, "info")
         if mapped in ("info", "off"):
             continue
-        dnp_refs = sorted(set(f.get("components") or []) & set(dnp)) if rule in DNP_PLACEMENT_RULES else []
+        dnp_refs = sorted(set(refs) & set(dnp)) if rule in DNP_PLACEMENT_RULES else []
         if dnp_refs and mapped == "fail":
             mapped = "warn"
         g = groups.setdefault(rule, {"status": WARN, "items": []})
         if SEV[mapped] == FAIL:
             g["status"] = FAIL
-        refs = ", ".join((f.get("components") or [])[:6])
+        refs_txt = ", ".join(refs[:6])
         text = f.get("summary") or f.get("description") or rule
-        if refs and refs not in (f.get("summary") or ""):
-            text += f" [{refs}]"
+        if refs_txt and refs_txt not in text:
+            text += f" [{refs_txt}]"
         if dnp_refs:
             text += f" [DNP: {', '.join(dnp_refs)}]"
         if (rule, text) in seen:  # the same finding repeated (one per pad of a thermal via array)
@@ -131,6 +170,20 @@ def to_results(data, label, params, dnp=()):
                            "text": f"{text} ({f.get('confidence', '?')})"})
     res = [Result(f"KH-{rule}", g["status"], f"{label}: kicad-happy {rule}: {count(len(g['items']), 'finding')}",
                   violations=g["items"]) for rule, g in sorted(groups.items())]
+    if suppressed:
+        note = (f"{len(suppressed)} suppressed: every colour channel of "
+                f"{', '.join(sorted({r for refs, _ in suppressed for r in refs}))} has a series resistor to a "
+                "driven net, cross-checked against the netlist CIR-LED-001 uses (kicad-happy looks for the "
+                "resistor only on the rail side of a two-pin LED)")
+        item = [{"key": "LR-001-suppressed", "text": note}]
+        if "LR-001" in groups:
+            for r in res:
+                if r.check_id == "KH-LR-001":
+                    r.detail += f" ({note})"
+                    break
+        else:
+            res.append(Result("KH-LR-001", PASS, f"{label}: kicad-happy LR-001: {note}",
+                              violations=item))
     n = sum(1 for _ in findings(data))
     ran = [k for k in ("schematic", "pcb", "cross", "gerbers") if data.get(k)]
     res.append(Result("KH-ENGINE", PASS, f"{label}: kicad-happy {data.get('_version')} ran "

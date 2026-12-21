@@ -9,7 +9,7 @@ import yaml
 
 import kicadverify
 from kicadverify import cli, config, manifest, outputs, report, requirements as rq, review, signoff, waivers
-from kicadverify.checks import assertions, board, dfm, fab, happy, kicad_cli
+from kicadverify.checks import assertions, board, circuit, dfm, fab, happy, kicad_cli
 from kicadverify.report import (FAIL, FAILED, NOT_RUN, NOT_VERIFIABLE, PASS, SKIP, VERIFIED, WARN, Result,
                                 coverage, not_verifiable)
 
@@ -500,6 +500,74 @@ def test_dnp_alternative_placement_is_a_warning():
     r = next(x for x in happy.to_results({"pcb": {"findings": kh["pcb"]["findings"][:1]}, "_version": "t"},
                                          "t", {}, dnp) if x.check_id == "KH-PM-001")
     assert r.status == WARN
+
+
+
+# ------------------------------------------------------------------ KH-LR-001 cross-check
+def _rgb_netlist(missing_channel=False, driven=True):
+    """Common-anode RGB LED via net labels: anode on +3V3, each cathode through its own resistor
+    to an MCU pin (bidirectional -> logic drive when driven). missing_channel drops the blue R."""
+    pin = {"name": "", "type": "passive"}
+    def comp(ref, part, value, pins):
+        return {"ref": ref, "value": value, "part": part, "lib": "Device", "footprint": "",
+                "description": "", "fields": {}, "dnp": False, "exclude_from_board": False,
+                "datasheet": "", "pins": pins}
+    comps = {
+        "D1": comp("D1", "LED_RGBA", "RGB",
+                   {n: {"name": nm, "type": "passive"} for n, nm in (("1", "RK"), ("2", "GK"), ("3", "BK"),
+                                                                     ("4", "A"))}),
+        "R1": comp("R1", "R", "1k", {"1": dict(pin), "2": dict(pin)}),
+        "R2": comp("R2", "R", "1k", {"1": dict(pin), "2": dict(pin)}),
+        "U1": comp("U1", "ESP32", "ESP32", {n: {"name": f"IO{n}", "type": "bidirectional" if driven
+                                                else "passive"} for n in "123"}),
+    }
+    if not missing_channel:
+        comps["R3"] = comp("R3", "R", "1k", {"1": dict(pin), "2": dict(pin)})
+    nets = {"+3V3": [{"ref": "D1", "pin": "4", "name": "A", "type": "passive"}]}
+    for colour, r in (("R", "1"), ("G", "2"), ("B", "3")):
+        nets[f"LED_{colour}K"] = [{"ref": "D1", "pin": r, "name": f"{colour}K", "type": "passive"},
+                                  {"ref": f"R{r}", "pin": "2", "name": "", "type": "passive"}]
+        if f"R{r}" in comps:
+            nets[f"LED_{colour}"] = [{"ref": f"R{r}", "pin": "1", "name": "", "type": "passive"},
+                                     {"ref": "U1", "pin": r, "name": f"IO{r}", "type": "bidirectional" if driven
+                                      else "passive"}]
+        else:
+            nets[f"LED_{colour}"] = [{"ref": "U1", "pin": r, "name": f"IO{r}", "type": "bidirectional" if driven
+                                      else "passive"}]
+    pin_net = {(n["ref"], n["pin"]): name for name, nodes in nets.items() for n in nodes}
+    return {"components": comps, "nets": nets, "pin_net": pin_net}
+
+
+def _lr001_finding(ref="D1"):
+    return {"_version": "t", "schematic": {"findings": [
+        {"rule_id": "LR-001", "severity": "error", "summary": f"LED {ref}: no current-limiting resistor found",
+         "components": [ref], "finding_id": "f1", "confidence": "high"}]}}
+
+
+def test_kh_lr001_rgb_led_with_per_channel_resistors_is_suppressed():
+    cir = circuit.Circuit(_rgb_netlist(), {})
+    res = happy.to_results(_lr001_finding(), "t", {}, cir=cir)
+    lr = [r for r in res if r.check_id == "KH-LR-001"]
+    assert len(lr) == 1 and lr[0].status == PASS
+    assert "suppressed" in lr[0].detail and "CIR-LED-001" in lr[0].detail and "D1" in lr[0].detail
+
+
+def test_kh_lr001_keeps_the_finding_when_a_channel_lacks_its_resistor():
+    cir = circuit.Circuit(_rgb_netlist(missing_channel=True), {})
+    lr = [r for r in happy.to_results(_lr001_finding(), "t", {}, cir=cir) if r.check_id == "KH-LR-001"]
+    assert len(lr) == 1 and lr[0].status == WARN
+    assert any("D1" in v["text"] for v in lr[0].violations)
+
+
+def test_kh_lr001_keeps_the_finding_when_the_resistor_ends_on_an_undriven_net():
+    cir = circuit.Circuit(_rgb_netlist(driven=False), {})
+    lr = [r for r in happy.to_results(_lr001_finding(), "t", {}, cir=cir) if r.check_id == "KH-LR-001"]
+    assert len(lr) == 1 and lr[0].status == WARN
+
+
+def test_kh_lr001_keeps_the_finding_without_a_netlist():
+    lr = [r for r in happy.to_results(_lr001_finding(), "t", {}) if r.check_id == "KH-LR-001"]
+    assert len(lr) == 1 and lr[0].status == WARN
 
 
 def test_drill_positions_match_within_tolerance(tmp_path):

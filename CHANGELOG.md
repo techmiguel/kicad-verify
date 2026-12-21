@@ -60,6 +60,14 @@
   kicad-cli; they run wherever the engine is available and skip otherwise.
 
 **Fixed**
+- kicad-happy's LR-001 flagged a multi-colour LED with per-channel resistors (common anode or
+  cathode, e.g. an RGB LED whose each cathode goes through its own resistor to an MCU pin) as
+  "no current-limiting resistor": the rule assumes a two-pin LED and looks for the resistor on
+  the power-rail side. A flagged LED is now cross-checked against the circuit netlist CIR-LED-001
+  computes from: when every colour channel has a series resistor whose far end is driven (rail,
+  logic output or switch), the finding is dropped with the reason in the report detail; a channel
+  with no series resistor, or one ending on an undriven net, keeps the finding. Other rules'
+  default severities are unchanged, and without a netlist the finding is kept.
 - Gerbers exported without X2 attributes (KiCad's "Use extended X2 format" off, as JLCPCB asks)
   were read as empty: FAB-GERBER-001 failed and FAB-STALE-001 could not compare. Attributes written
   as `G04 #@!` comments are now read like the X2 form.
