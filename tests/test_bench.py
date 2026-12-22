@@ -137,3 +137,96 @@ def test_labels_for_one_mode_only(tmp_path):
     for mode in ("fast", "full"):
         s = bench.run(str(m), mode=mode, run_board=lambda e, md: packs[md])
         assert s["failed"] == [] and s["recall"] == ([0, 0] if mode == "fast" else [1, 1])
+
+
+def test_wilson_and_family():
+    lo, hi = bench.wilson(6, 6)
+    assert 0.6 < lo < 0.62 and hi == pytest.approx(1.0)
+    assert bench.wilson(0, 0) == (0.0, 1.0)
+    assert bench.family("PCB-USB-001") == "PCB-USB" and bench.family("KH-PM-002") == "KH-PM"
+
+
+def test_include_evidence_and_rates(tmp_path):
+    (tmp_path / "sub.yaml").write_text(
+        "schema: kicad-verify/bench@1\nstrict: true\nboards:\n  - name: ex\n    path: ex\n"
+        "    expect:\n      defects:\n        - {check: PCB-USB-001, match: skew}\n", encoding="utf-8")
+    main = tmp_path / "main.yaml"
+    main.write_text(
+        "schema: kicad-verify/bench@1\nrequire_evidence: true\ninclude: [sub.yaml]\nboards:\n"
+        "  - name: nc\n    path: nc\n    role: negative_control\n    verdict_source: sold\n"
+        "    source: https://github.com/a/b\n    kicad: 9\n", encoding="utf-8")
+    with pytest.raises(bench.BoardError):  # the included label has no evidence
+        bench.load(main)
+    main.write_text(main.read_text().replace("require_evidence: true\n", ""), encoding="utf-8")
+    m = bench.load(main)
+    assert [b["name"] for b in m["boards"]] == ["nc", "ex"] and m["boards"][1]["strict"]
+    fnd = {"nc": [F("PCB-SILK-001:a")], "ex": [F("PCB-USB-001:b", text="skew 3 mm")]}
+    s = bench.run(m, mode="fast", run_board=lambda e, md: fnd[e["name"]])
+    assert s["recall"] == [1, 1] and s["families"] == {"PCB-USB": [1, 1]}
+    assert s["controls"]["boards"] == 1 and s["controls"]["with_false_fail"] == 1 and s["repos"] == 1
+    out = bench.write_results(tmp_path / "R.md", bench.results_markdown(s, "fast", commit="abc"))
+    out.write_text(out.read_text() + "tail\n", encoding="utf-8")
+    bench.write_results(out, bench.results_markdown(s, "fast", commit="def"))
+    t = out.read_text()
+    assert t.count(bench.START) == 1 and "`def`" in t and "tail" in t and "PCB-USB" in t
+
+
+def test_negative_control_needs_its_source(tmp_path):
+    f = tmp_path / "m.yaml"
+    f.write_text("schema: kicad-verify/bench@1\nrequire_evidence: true\nboards:\n"
+                 "  - name: nc\n    path: nc\n    role: negative_control\n", encoding="utf-8")
+    with pytest.raises(bench.BoardError):
+        bench.load(f)
+
+
+def test_fetch_sparse_checks_out_only_the_listed_folders(tmp_path):
+    import subprocess
+    up = tmp_path / "up"
+    (up / "board").mkdir(parents=True)
+    (up / "photos").mkdir()
+    (up / "board" / "b.kicad_pcb").write_text("(kicad_pcb)", encoding="utf-8")
+    (up / "photos" / "big.jpg").write_text("x" * 1000, encoding="utf-8")
+    g = ["git", "-C", str(up)]
+    subprocess.run(["git", "init", "-q", str(up)], check=True)
+    subprocess.run(g + ["-c", "user.name=t", "-c", "user.email=t@t", "add", "."], check=True)
+    subprocess.run(g + ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"], check=True)
+    subprocess.run(g + ["config", "uploadpack.allowReachableSHA1InWant", "true"], check=True)
+    subprocess.run(g + ["config", "uploadpack.allowFilter", "true"], check=True)
+    sha = subprocess.run(g + ["rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    m = tmp_path / "m.yaml"
+    m.write_text(f"schema: kicad-verify/bench@1\nroot: pool\nboards:\n  - name: a\n    path: a\n"
+                 f"    source: file://{up}\n    commit: {sha}\n    sparse: [board]\n", encoding="utf-8")
+    assert bench.fetch(m) == (["a"], [])
+    assert (tmp_path / "pool" / "a" / "board" / "b.kicad_pcb").exists()
+    assert not (tmp_path / "pool" / "a" / "photos").exists()
+
+
+def test_full_run_without_kicad_is_an_error_not_a_clean_board(tmp_path):
+    m = {"boards": [{"name": "a", "path": "/x", "expect": {}}]}
+    dead = [F("PCB-DRC-001:z", status="WARN", text="a: DRC produced no report")]
+    s = bench.run(m, mode="full", run_board=lambda e, md: dead, cache_dir=tmp_path)
+    assert s["failed"] == ["a"] and "kicad-cli did not run" in s["results"][0]["error"]
+    assert not (tmp_path / "a.json").exists()
+    assert bench.run(m, mode="fast", run_board=lambda e, md: dead)["failed"] == []
+
+
+def test_negative_control_false_fails_count_per_finding():
+    # a defect label on one parity difference does not hide the other; a leaked noise label counts
+    fnd = [F("PCB-PARITY-001:a", text="Q3: value BSS138 on PCB vs 2N7002"),
+           F("PCB-PARITY-001:b", text="R8: in the schematic, missing"), F("PCB-ERC-001:c", text="EN not driven")]
+    e = entry(role="negative_control", tolerated={"fast": 0, "full": 2},
+              expect={"defects": [{"check": "PCB-PARITY-001", "match": "BSS138"}],
+                      "noise": [{"check": "PCB-ERC-001", "match": "EN"}]})
+    s = bench.score_board({**e, "_mode": "full"}, fnd)
+    assert s["false_fails"] == 2 and s["leak"] == [1, 1] and not s["passed"]  # a leak fails the bench
+    e["expect"].pop("noise")
+    assert bench.score_board({**e, "_mode": "full"}, fnd)["passed"]  # 2 false FAILs, 2 tolerated in full
+    assert not bench.score_board({**e, "_mode": "fast"}, fnd)["passed"]
+
+
+def test_negative_control_takes_no_intended_label(tmp_path):
+    f = tmp_path / "m.yaml"
+    f.write_text("schema: kicad-verify/bench@1\nboards:\n  - name: nc\n    path: nc\n    role: negative_control\n"
+                 "    expect:\n      intended:\n        - {check: KH-PM-001}\n", encoding="utf-8")
+    with pytest.raises(bench.BoardError):
+        bench.load(f)

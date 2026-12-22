@@ -1,0 +1,36 @@
+name: bench
+
+# The public bench in fast mode: every pull request that changes a checker must keep each labelled
+# defect caught and each noise label clean. The boards are cloned at their pinned commits (cached).
+on:
+  pull_request:
+    paths: ["kicadverify/checks/**", "kicadverify/bench.py", "bench/**", ".github/workflows/bench.yml"]
+  push:
+    branches: [main]
+    paths: ["kicadverify/checks/**", "kicadverify/bench.py", "bench/**", ".github/workflows/bench.yml"]
+  workflow_dispatch:
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install kicad-verify
+        run: pip install .
+      - name: Install kicad-happy
+        run: python -c "from kicadverify.checks.happy import install; install()"
+      - name: Board sources, cached by the manifest that pins them
+        uses: actions/cache@v4
+        with:
+          path: .bench-pool
+          key: bench-pool-${{ hashFiles('bench/boards.yaml') }}
+          restore-keys: bench-pool-
+      - name: Public bench (fast mode)
+        run: kicadverify bench bench/boards.yaml --mode fast --fetch --init --out "$RUNNER_TEMP/bench"
+      - name: Bench report
+        if: always()
+        run: cat "$RUNNER_TEMP/bench/bench-report.md" >> "$GITHUB_STEP_SUMMARY"

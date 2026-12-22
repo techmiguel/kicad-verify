@@ -124,7 +124,8 @@ def checks(root, proj, mode):
             try:
                 kh = happy.analyze(k, gerber_dir if mode == "full" else None, cache / "kicad_happy" / label, params)
                 results += happy.to_results(kh, label, params, dnp,
-                                            circuit.Circuit(nl, params) if nl else None)
+                                            circuit.Circuit(nl, params) if nl else None,
+                                            happy.project_severities(k.get("pro")))
                 kh_summaries[label] = happy.summary_for_review(kh)
             except Exception as e:
                 results.append(Result("KH-ENGINE", WARN, f"{label}: kicad-happy failed: {e}",
@@ -428,6 +429,9 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="print the JSON summary")
     p.add_argument("--fetch", action="store_true",
                    help="first clone each board's source at its pinned commit under the manifest's root")
+    p.add_argument("--results", metavar="FILE",
+                   help="write the rates (Wilson 95%% intervals, per family) into FILE between its "
+                        "<!-- bench:start --> and <!-- bench:end --> markers (docs/RESULTS.md)")
     p = sub.add_parser("profiles", help="list the built-in fab capability profiles, or make one from a fab's "
                                         "KiCad rules (--from)")
     p.add_argument("--from", dest="from_file", metavar="FILE",
@@ -527,6 +531,15 @@ def main(argv=None):
             print(str(e), file=sys.stderr)
             return EXIT_CONFIG
         md = bench.write_report(a.out, s)
+        if a.results:
+            import datetime
+            import subprocess
+            head = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short",
+                                   "HEAD"], capture_output=True, text=True).stdout.strip() or None
+            kv = provenance._kicad_cli_version(config.KICAD_CLI) if a.mode == "full" else None
+            bench.write_results(a.results, bench.results_markdown(
+                s, a.mode, commit=head, date=datetime.date.today().isoformat(), kicad_version=kv))
+            print(f"rates written to {a.results}")
         if a.json:
             print(json.dumps({"recall": s["recall"], "leak": s["leak"], "extras": s["extras"],
                               "failed": s["failed"]}, ensure_ascii=False))
