@@ -34,6 +34,7 @@ def run(board, nl, label):
     pcb = {fp["ref"]: fp for fp in board["footprints"]}
     sch_members, pcb_members = _members(pin_net, pcb)
     diffs, pinmap, n_comp, n_pins = [], [], 0, 0
+    renamed = set()
     for ref, c in comps.items():
         if ref.startswith("#") or c.get("exclude_from_board"):
             continue
@@ -81,8 +82,15 @@ def run(board, nl, label):
                 # a name KiCad derived from a pin is not design intent: the same pins on both sides
                 # are the same net (an 'unconnected-(J3-VBUS-PadA4)' of four stacked pins in the
                 # schematic becomes 'Net-(J3-VBUS-PadA4)' once a track joins them on the PCB)
-                if (got.startswith(AUTO_NET) or want.startswith(AUTO_NET)) and \
-                        sch_members.get(norm_net(want)) == pcb_members.get(norm_net(got)):
+                same_pins = sch_members.get(norm_net(want)) == pcb_members.get(norm_net(got))
+                if (got.startswith(AUTO_NET) or want.startswith(AUTO_NET)) and same_pins:
+                    continue
+                # a net renamed in the schematic and not yet updated on the PCB: the same pins on both
+                # sides, so the copper is right and only the name is stale. Reported once per net as
+                # a warning, not as a difference per pin (a renamed bus of 38 nets read as 94 FAILs).
+                # A single-pin net carries no connectivity to compare and stays a difference
+                if same_pins and len(sch_members.get(norm_net(want)) or ()) > 1:
+                    renamed.add((got, want))
                     continue
                 diffs.append(f"{ref}.{pin}: net {got} on PCB vs {want} in schematic")
         extra = sorted({p["number"] for p in fp["pads"] if p["type"] != "np_thru_hole"} - sym_pins - NON_ELECTRICAL_PAD)
@@ -97,9 +105,14 @@ def run(board, nl, label):
                     or (no_nets and (mech_only or "exclude_from_bom" in fp["attr"])))
         if ref not in comps and not ref.startswith("#") and not pcb_only:
             diffs.append(f"{ref}: on the PCB, not in the schematic")
+    renames = [f"net {got} on PCB is {want} in the schematic, same pins (rename not applied to the PCB)"
+               for got, want in sorted(renamed)]
+    detail = f"{label}: {count(len(diffs), 'schematic/PCB difference')}"
+    if renames:
+        detail += f", {count(len(renames), 'renamed net')} with the same pins"
     return [
-        Result("PCB-PARITY-001", FAIL if diffs else PASS, f"{label}: {count(len(diffs), 'schematic/PCB difference')}",
-               violations=[{"key": vkey("parity", d), "text": d} for d in diffs],
+        Result("PCB-PARITY-001", FAIL if diffs else WARN if renames else PASS, detail,
+               violations=[{"key": vkey("parity", d), "text": d} for d in diffs + renames],
                coverage=coverage("schematic components", n_comp)),
         Result("PCB-PINMAP-001", FAIL if any("has no pad" in p and "unconnected in the schematic" not in p
                                              for p in pinmap) else WARN if pinmap else PASS,

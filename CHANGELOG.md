@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 — 2026-12-22
 **New**
 - `kicadverify diff REV_A REV_B`: runs the verifiers on two revisions of the
   project and reports what the change introduced, resolved or moved (each
@@ -38,13 +38,6 @@
   names what it compared (`kept`, `removed`), the refilled copy is cached next to the
   report, and `verify.refill: off` disables the pass.
 
-**Changed**
-- PCB-USB-001 routed-length metric: each distinct segment of a differential
-  pair counts once instead of once per route entry, while real detours still
-  count, so the skew number no longer inflates when the pair is drawn as
-  repeated route entries.
-
-**New**
 - Second-source verification: findings the engine also reports are tagged `[confirmed by kicad-cli
   DRC]` in the report, so agreement between the two independent readers is visible. The pass reuses
   the engine JSON the full run already keeps next to the report; `verify.second_source: off`
@@ -72,6 +65,12 @@
 - `verify.embedded_symbols()` reads symbol pins from the schematic's own `lib_symbols` block, for
   checks that need pin names or counts straight from the copy the schematic was drawn against.
 
+**Changed**
+- PCB-USB-001 routed-length metric: each distinct segment of a differential
+  pair counts once instead of once per route entry, while real detours still
+  count, so the skew number no longer inflates when the pair is drawn as
+  repeated route entries.
+
 **Tests**
 - `tests/test_verify.py` locks out the false-positive classes behind each change: pour-only power
   nets, unwired versus wired sheet pins (probed on the reference fixture), symbol pin counts from
@@ -79,6 +78,20 @@
   kicad-cli; they run wherever the engine is available and skip otherwise.
 
 **Fixed**
+- CIR-XTAL-001 read a ferrite bead as a crystal when its value quoted an impedance at a
+  frequency (600R@100MHz): DSP-ADAU1452's five beads were "crystals" and one failed for want
+  of load capacitors. Values with an `@` or `ohm`, ferrite and inductor footprints, and L, FB
+  and FL references are no longer crystals.
+- PCB-PARITY-001 reported a net renamed in the schematic but not on the PCB as one difference
+  per pin. When both names hold the same pins (two or more), it is now one warning per net
+  ("same pins, rename not applied to the PCB"); DSP-ADAU1452 goes from 101 differences to 7
+  real ones and 38 renamed nets. A rename with any pin moved is still a difference.
+- Five example configs (blaustahl, einszeit, floptini, sergei, werkzeug) had been initialised
+  with a sibling board's BOM and CPL, so their baselines locked in false FAB-BOM-001 and
+  FAB-CPL-001 failures. The configs no longer name them and the baselines were regenerated.
+- CI ran only two of the seven unit test files; it now runs every test file except the
+  kicad-cli integration tests, which run in the integration job together with
+  `tests/test_verify.py`.
 - kicad-happy's LR-001 flagged a multi-colour LED with per-channel resistors (common anode or
   cathode, e.g. an RGB LED whose each cathode goes through its own resistor to an MCU pin) as
   "no current-limiting resistor": the rule assumes a two-pin LED and looks for the resistor on

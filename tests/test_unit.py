@@ -304,6 +304,25 @@ def test_parity_compares_kicad_derived_net_names_by_members():
     assert r.status == FAIL and len(r.violations) == 4
 
 
+def test_parity_renamed_net_with_the_same_pins_is_one_warning():
+    # DSP-ADAU1452: labels renamed in the schematic (/MAN_RESET) and the PCB never updated
+    # (/ADAU1452/MAN_RST_IN). Same pins on both sides: one warning per net, not a FAIL per pin
+    pins = {"1": {"name": "A", "type": "passive"}, "2": {"name": "B", "type": "passive"}}
+    nl = {"components": {"R1": {"value": "10k", "footprint": "R:R_0603", "pins": pins},
+                         "C1": {"value": "100n", "footprint": "C:C_0603", "pins": pins}},
+          "pin_net": {("R1", "1"): "/MAN_RESET", ("C1", "1"): "/MAN_RESET",
+                      ("R1", "2"): "GND", ("C1", "2"): "GND"}}
+    fps = [_fp("R1", "R:R_0603", [("1", "/ADAU1452/MAN_RST_IN", "smd"), ("2", "GND", "smd")], value="10k"),
+           _fp("C1", "C:C_0603", [("1", "/ADAU1452/MAN_RST_IN", "smd"), ("2", "GND", "smd")], value="100n")]
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert r.status == WARN and len(r.violations) == 1, r.violations
+    assert "same pins" in r.violations[0]["text"] and "renamed net" in r.detail
+    # the same rename with one pin moved to another net is a real difference
+    fps[1]["pads"][0]["net"] = "GND"
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert r.status == FAIL, r.violations
+
+
 def test_model_and_padnet_skip_bodyless_and_mounting_footprints():
     from kicadverify.checks import board
     fps = [_fp("LOGO2", "LibreSolar:LIBRESOLAR_LOGO", [], ["through_hole"]),
@@ -794,6 +813,25 @@ def test_crystal_short_and_four_pad_and_escapes():
     res, _ = circuit.run(_xtal_board(c2_present=False)[0], "t", {"xtal_no_caps": ["Y1"]})
     assert _status(res, "CIR-XTAL-001") == PASS
 
+
+
+def test_ferrite_bead_rated_at_a_frequency_is_not_a_crystal():
+    # DSP-ADAU1452's L301 "600R@100MHz" on an 0805: an impedance quoted at a frequency, not a crystal
+    nl, _ = _xtal_board()
+    pas = {"name": "", "type": "passive"}
+    beads = {"L301": {"value": "600R@100MHz", "part": "FerriteBead", "footprint": "Lib:SMD-0805",
+                      "pins": {"1": dict(pas), "2": dict(pas)}},
+             "FB1": {"value": "120 ohm 100MHz", "part": "FB", "footprint": "Lib:0603",
+                     "pins": {"1": dict(pas), "2": dict(pas)}}}
+    nets = {"/VIN": [{"ref": r, "pin": "1", **pas} for r in beads],
+            "/VOUT": [{"ref": r, "pin": "2", **pas} for r in beads]}
+    extra = _nl(beads, nets)
+    nl["components"].update(extra["components"])
+    nl["nets"].update(nets)
+    nl["pin_net"].update(extra["pin_net"])
+    res, _ = circuit.run(nl, "t", {})
+    x = next(r for r in res if r.check_id == "CIR-XTAL-001")
+    assert x.status == PASS and x.coverage["total"] == 1, x.violations
 
 
 def _mini_board(fp_pads=None, vias=None, zones=None, fills=None, tracks=None):

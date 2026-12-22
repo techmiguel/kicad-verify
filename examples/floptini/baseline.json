@@ -3,498 +3,18 @@
   "tool": "kicad-verify",
   "project": "floptini",
   "mode": "fast",
-  "time": "2026-12-21T11:53:42+00:00",
+  "time": "2026-12-22T11:18:21+00:00",
   "overall": "FAIL",
   "tools": {
-    "python": "3.11.14",
+    "python": "3.13.18",
     "kicad-cli": "unavailable",
     "kicad-verify": "0.8.0"
   },
   "results": [
     {
-      "check": "FAB-BOM-001",
-      "status": "FAIL",
-      "detail": "floptini: 56 BOM/PCB mismatches, 0 warnings",
-      "evidence": [
-        "/workspace/kicad-verify/examples/floptini/../ohmyomi/jlcpcb/omi-bom.csv"
-      ],
-      "violations": [
-        {
-          "key": "0283e3cda4",
-          "text": "U1: footprint ISP1807 in BOM vs TO-220-3_Vertical on PCB"
-        },
-        {
-          "key": "c05e079da3",
-          "text": "J1: footprint USB_C_Receptacle_HRO_TYPE-C-31-M-12 in BOM vs BarrelJack_Wuerth_6941xx301002 on PCB"
-        },
-        {
-          "key": "72338316a8",
-          "text": "R1: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "5bf2e11429",
-          "text": "R2: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "8ee54cef13",
-          "text": "U6: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "63abc488b1",
-          "text": "U4: footprint SOT-23-5 in BOM vs DIP-20_W7.62mm on PCB"
-        },
-        {
-          "key": "1b4e481379",
-          "text": "R17: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "784e367ef6",
-          "text": "R18: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "b9855e491a",
-          "text": "R13: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "f045eabf04",
-          "text": "R3: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "54c61d278a",
-          "text": "C1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "85b86aba57",
-          "text": "C2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "f86f0b065d",
-          "text": "U5: footprint Texas_X2SON-4_1x1mm_P0.65mm in BOM vs DIP-14_W7.62mm on PCB"
-        },
-        {
-          "key": "f90805a777",
-          "text": "C3: footprint C_0402_1005Metric in BOM vs CP_Radial_D5.0mm_P2.50mm on PCB"
-        },
-        {
-          "key": "22759f5baa",
-          "text": "C4: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-        },
-        {
-          "key": "940d19318d",
-          "text": "C9: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-        },
-        {
-          "key": "3e67ae9b31",
-          "text": "C11: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-        },
-        {
-          "key": "9cbd6cb0f5",
-          "text": "C5: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-        },
-        {
-          "key": "5ad9d15c83",
-          "text": "R4: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "8b27607d69",
-          "text": "R5: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "08b0f9265f",
-          "text": "C10: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-        },
-        {
-          "key": "b0ae1fc7eb",
-          "text": "C7: footprint C_0402_1005Metric in BOM vs CP_Radial_D5.0mm_P2.50mm on PCB"
-        },
-        {
-          "key": "796c0afe0b",
-          "text": "C8: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "e4524cf25d",
-          "text": "U2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "e809ab1b42",
-          "text": "Q2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "ae0e9819f2",
-          "text": "C6: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-        },
-        {
-          "key": "f8c08bce01",
-          "text": "R6: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "581a6cbdd5",
-          "text": "R7: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "a5e2f88ef2",
-          "text": "R8: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "09c417694f",
-          "text": "R9: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "bbf04f485a",
-          "text": "R10: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "752d95bc5b",
-          "text": "U3: footprint LGA-12_2x2mm_P0.5mm in BOM vs DIP-20_W7.62mm on PCB"
-        },
-        {
-          "key": "272b0cd15d",
-          "text": "R11: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-        },
-        {
-          "key": "418fff5bd7",
-          "text": "R12: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "3ecbc0730e",
-          "text": "MK1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "e013c26d05",
-          "text": "MK2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "407159f3e3",
-          "text": "Q1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "b707edab71",
-          "text": "D1: footprint D_SOD-523 in BOM vs D_DO-41_SOD81_P10.16mm_Horizontal on PCB"
-        },
-        {
-          "key": "ae4ef850d4",
-          "text": "LED1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "da812a7a1b",
-          "text": "R14: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "218e914687",
-          "text": "R15: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "0a5aadde6c",
-          "text": "R16: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "8eae68a9ef",
-          "text": "J2: on the PCB but not in the BOM"
-        },
-        {
-          "key": "3170b31ec6",
-          "text": "J4: on the PCB but not in the BOM"
-        },
-        {
-          "key": "84a2d07d76",
-          "text": "JP1: on the PCB but not in the BOM"
-        },
-        {
-          "key": "7ea3336554",
-          "text": "RN1: on the PCB but not in the BOM"
-        },
-        {
-          "key": "7ac2cc13f3",
-          "text": "RN2: on the PCB but not in the BOM"
-        },
-        {
-          "key": "9ccbedab65",
-          "text": "D7: on the PCB but not in the BOM"
-        },
-        {
-          "key": "d4d6bcca85",
-          "text": "D8: on the PCB but not in the BOM"
-        },
-        {
-          "key": "ed63bd3a25",
-          "text": "D3: on the PCB but not in the BOM"
-        },
-        {
-          "key": "7578af98ec",
-          "text": "D2: on the PCB but not in the BOM"
-        },
-        {
-          "key": "b3420e5268",
-          "text": "D5: on the PCB but not in the BOM"
-        },
-        {
-          "key": "25112e9c1c",
-          "text": "D6: on the PCB but not in the BOM"
-        },
-        {
-          "key": "1a8c0c29b7",
-          "text": "D9: on the PCB but not in the BOM"
-        },
-        {
-          "key": "f665537a1a",
-          "text": "D4: on the PCB but not in the BOM"
-        },
-        {
-          "key": "87904e2854",
-          "text": "J3: on the PCB but not in the BOM"
-        }
-      ],
-      "coverage": {
-        "scope": "assembled parts",
-        "total": 38,
-        "checked": 38,
-        "unchecked": []
-      }
-    },
-    {
-      "check": "FAB-CPL-001",
-      "status": "FAIL",
-      "detail": "floptini: 56 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/floptini/../ohmyomi/jlcpcb/omi-cpl.csv"
-      ],
-      "violations": [
-        {
-          "key": "2c49e6fadf",
-          "text": "J2: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "62f7f678ea",
-          "text": "J4: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "a768767d38",
-          "text": "JP1: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "ca4e790066",
-          "text": "RN1: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "9fce4e634d",
-          "text": "RN2: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "f9f66c37b6",
-          "text": "D7: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "b618dfd153",
-          "text": "D8: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "3ebbb37993",
-          "text": "D3: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "41b549689a",
-          "text": "D2: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "9d00bd30a2",
-          "text": "D5: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "b34fcdeeb1",
-          "text": "D6: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "2c565c22e2",
-          "text": "D9: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "48047ba281",
-          "text": "D4: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "65ad7440e9",
-          "text": "J3: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-        },
-        {
-          "key": "e7e7ca908b",
-          "text": "C1: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "73286528ff",
-          "text": "C2: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "cc5515b84e",
-          "text": "C8: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "446b43923e",
-          "text": "LED1: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "ffa2e425a2",
-          "text": "MK1: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "669d588ba1",
-          "text": "MK2: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "49c42cf2df",
-          "text": "Q1: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "04692092d1",
-          "text": "Q2: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "00e7c1e3a8",
-          "text": "R9: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "4929a80db7",
-          "text": "R12: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "cc0d3a63cc",
-          "text": "R13: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "11f5dc4a91",
-          "text": "R14: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "da80f9e406",
-          "text": "R15: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "7071e76c2f",
-          "text": "R16: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "7485bac6eb",
-          "text": "R17: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "e102e86624",
-          "text": "R18: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "f4f8c29810",
-          "text": "U2: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "c8d5508e71",
-          "text": "U6: in the CPL but not assembled according to the PCB"
-        },
-        {
-          "key": "b21af4fcbb",
-          "text": "C3: CPL position 61.23 mm off (pad centre 61.23 mm, footprint origin 62.32 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "785e25feb4",
-          "text": "C4: CPL position 10.18 mm off (pad centre 12.49 mm, footprint origin 10.18 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "7798a66866",
-          "text": "C5: CPL position 5.16 mm off (pad centre 5.16 mm, footprint origin 7.37 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "13d3064bda",
-          "text": "C6: CPL position 59.05 mm off (pad centre 59.05 mm, footprint origin 61.46 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "5100b656de",
-          "text": "C7: CPL position 53.60 mm off (pad centre 54.26 mm, footprint origin 53.60 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "096eafa032",
-          "text": "C9: CPL position 51.36 mm off (pad centre 51.36 mm, footprint origin 53.56 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "36d3e6a19b",
-          "text": "C10: CPL position 40.09 mm off (pad centre 40.09 mm, footprint origin 42.54 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "6e6173019e",
-          "text": "C11: CPL position 79.98 mm off (pad centre 79.98 mm, footprint origin 81.41 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "86b7e217f9",
-          "text": "D1: CPL position 56.06 mm off (pad centre 56.06 mm, footprint origin 60.86 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "415edf7e85",
-          "text": "J1: CPL position 45.77 mm off (pad centre 45.77 mm, footprint origin 47.43 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "98543661d9",
-          "text": "R1: CPL position 37.06 mm off (pad centre 39.35 mm, footprint origin 37.06 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "39e9b24f68",
-          "text": "R2: CPL position 19.25 mm off (pad centre 23.02 mm, footprint origin 19.25 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "49bda9017b",
-          "text": "R3: CPL position 14.58 mm off (pad centre 17.92 mm, footprint origin 14.58 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "e704cde4b5",
-          "text": "R4: CPL position 89.99 mm off (pad centre 89.99 mm, footprint origin 92.63 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "f5a8af3df7",
-          "text": "R5: CPL position 17.12 mm off (pad centre 20.04 mm, footprint origin 17.12 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "99b2dc80c5",
-          "text": "R6: CPL position 80.82 mm off (pad centre 80.82 mm, footprint origin 83.53 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "eaf04aa913",
-          "text": "R7: CPL position 23.97 mm off (pad centre 26.82 mm, footprint origin 23.97 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "d1e9db29ce",
-          "text": "R8: CPL position 57.77 mm off (pad centre 57.77 mm, footprint origin 59.97 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "19d7f964cd",
-          "text": "R10: CPL position 37.54 mm off (pad centre 40.80 mm, footprint origin 37.54 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "a3cec91ca4",
-          "text": "R11: CPL position 50.66 mm off (pad centre 53.18 mm, footprint origin 50.66 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "c3f0161584",
-          "text": "U1: CPL position 63.69 mm off (pad centre 63.69 mm, footprint origin 66.12 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "ca4cc51466",
-          "text": "U3: CPL position 31.21 mm off (pad centre 31.21 mm, footprint origin 33.84 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "8089681d60",
-          "text": "U4: CPL position 30.90 mm off (pad centre 35.97 mm, footprint origin 30.90 mm; tolerance 0.5 mm)"
-        },
-        {
-          "key": "3ce9fb877e",
-          "text": "U5: CPL position 54.53 mm off (pad centre 54.53 mm, footprint origin 58.73 mm; tolerance 0.5 mm)"
-        }
-      ],
-      "coverage": {
-        "scope": "assembled parts",
-        "total": 38,
-        "checked": 38,
-        "unchecked": []
-      }
-    },
-    {
       "check": "PCB-NETLIST",
       "status": "FAIL",
-      "detail": "floptini: netlist export failed: kicad-cli did not produce a netlist",
+      "detail": "floptini: netlist export failed: [Errno 2] No such file or directory: 'kicad-cli'",
       "evidence": [],
       "violations": []
     },
@@ -1161,6 +681,39 @@
       }
     },
     {
+      "check": "PCB-SILK-002",
+      "status": "WARN",
+      "detail": "floptini: 1 silkscreen text over exposed pads, printed cut at the mask opening (12 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/floptini/floptini.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "84e3f1e535",
+          "text": "'FDC nACTIVITY' (F.SilkS) covers D4.2"
+        }
+      ],
+      "coverage": {
+        "scope": "silkscreen text items",
+        "total": 12,
+        "checked": 12,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "CIR-ERCSET-001",
+      "status": "PASS",
+      "detail": "floptini: 47 ERC rules and 62 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: ERC: footprint_filter, four_way_junction, simulation_model_issue, single_global_label; DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries",
+      "evidence": [],
+      "violations": [],
+      "coverage": {
+        "scope": "ERC and DRC severities and exclusions",
+        "total": 109,
+        "checked": 109,
+        "unchecked": []
+      }
+    },
+    {
       "check": "GEN-INTENT-001",
       "status": "PASS",
       "detail": "0/7 intent fields declared (intent baefc7b0c18d)",
@@ -1239,6 +792,26 @@
         "total": 238,
         "checked": 238,
         "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-IMP-001",
+      "status": "PASS",
+      "detail": "floptini: 1 controlled line checked for impedance geometry (width symmetry measured; the impedance estimate is advisory)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/floptini/floptini.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "differential and controlled lines",
+        "total": 1,
+        "checked": 0,
+        "unchecked": [
+          {
+            "key": "548b7da8db",
+            "text": "/USB_DP//USB_DM: the board declares no stackup, impedance not estimated (width symmetry still checked)"
+          }
+        ]
       }
     },
     {
@@ -1374,6 +947,32 @@
         "/workspace/kicad-verify/examples/floptini/floptini.kicad_sch"
       ],
       "violations": [],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "FAB-BOM-001",
+      "status": "SKIP",
+      "detail": "floptini: no BOM",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "export the BOM (or set params.fab.bom)"
+        }
+      ],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "FAB-CPL-001",
+      "status": "SKIP",
+      "detail": "floptini: no CPL",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "export the placement file (or set params.fab.cpl)"
+        }
+      ],
       "outcome": "NOT_VERIFIABLE"
     },
     {
@@ -2933,154 +2532,24 @@
         "acceptance": "no_fail",
         "gate": "fab",
         "limits": "Whether the supplier code is the right part (value, voltage, tolerance); stock",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "floptini: 56 BOM/PCB mismatches, 0 warnings",
-        "coverage": {
-          "scope": "assembled parts",
-          "total": 38,
-          "checked": 38,
-          "unchecked": []
-        },
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "floptini: no BOM",
+        "coverage": null,
         "evidence": [
           {
             "check": "FAB-BOM-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "floptini: 56 BOM/PCB mismatches, 0 warnings",
-            "artifacts": [
-              {
-                "path": "../ohmyomi/jlcpcb/omi-bom.csv",
-                "sha256": "70394c842b8847568cf5284415d792c1be831e3dc701025bf52d31ba372dfb4c"
-              }
-            ]
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "floptini: no BOM",
+            "artifacts": []
           }
         ],
         "findings": [
           {
             "check": "FAB-BOM-001",
-            "key": "0283e3cda4",
-            "text": "U1: footprint ISP1807 in BOM vs TO-220-3_Vertical on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "c05e079da3",
-            "text": "J1: footprint USB_C_Receptacle_HRO_TYPE-C-31-M-12 in BOM vs BarrelJack_Wuerth_6941xx301002 on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "72338316a8",
-            "text": "R1: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "5bf2e11429",
-            "text": "R2: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "8ee54cef13",
-            "text": "U6: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "63abc488b1",
-            "text": "U4: footprint SOT-23-5 in BOM vs DIP-20_W7.62mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "1b4e481379",
-            "text": "R17: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "784e367ef6",
-            "text": "R18: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "b9855e491a",
-            "text": "R13: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "f045eabf04",
-            "text": "R3: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "54c61d278a",
-            "text": "C1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "85b86aba57",
-            "text": "C2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "f86f0b065d",
-            "text": "U5: footprint Texas_X2SON-4_1x1mm_P0.65mm in BOM vs DIP-14_W7.62mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "f90805a777",
-            "text": "C3: footprint C_0402_1005Metric in BOM vs CP_Radial_D5.0mm_P2.50mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "22759f5baa",
-            "text": "C4: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "940d19318d",
-            "text": "C9: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "3e67ae9b31",
-            "text": "C11: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "9cbd6cb0f5",
-            "text": "C5: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "5ad9d15c83",
-            "text": "R4: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "8b27607d69",
-            "text": "R5: footprint R_0402_1005Metric in BOM vs R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "08b0f9265f",
-            "text": "C10: footprint C_0402_1005Metric in BOM vs C_Disc_D5.0mm_W2.5mm_P5.00mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "b0ae1fc7eb",
-            "text": "C7: footprint C_0402_1005Metric in BOM vs CP_Radial_D5.0mm_P2.50mm on PCB"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "796c0afe0b",
-            "text": "C8: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "e4524cf25d",
-            "text": "U2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "e809ab1b42",
-            "text": "Q2: in the BOM but not assembled on the PCB (or excluded from BOM)"
+            "key": "missing-input",
+            "text": "export the BOM (or set params.fab.bom)"
           }
         ],
         "deviations": []
@@ -3099,154 +2568,24 @@
         "acceptance": "no_fail",
         "gate": "fab",
         "limits": "Rotations - every fab house applies its own offsets (HUM-CPL-001)",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "floptini: 56 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
-        "coverage": {
-          "scope": "assembled parts",
-          "total": 38,
-          "checked": 38,
-          "unchecked": []
-        },
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "floptini: no CPL",
+        "coverage": null,
         "evidence": [
           {
             "check": "FAB-CPL-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "floptini: 56 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
-            "artifacts": [
-              {
-                "path": "../ohmyomi/jlcpcb/omi-cpl.csv",
-                "sha256": "9422cd238c8f64b47d39c2c67d6605d336034be9d8339d579f15ae1868ceb08a"
-              }
-            ]
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "floptini: no CPL",
+            "artifacts": []
           }
         ],
         "findings": [
           {
             "check": "FAB-CPL-001",
-            "key": "2c49e6fadf",
-            "text": "J2: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "62f7f678ea",
-            "text": "J4: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "a768767d38",
-            "text": "JP1: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "ca4e790066",
-            "text": "RN1: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "9fce4e634d",
-            "text": "RN2: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "f9f66c37b6",
-            "text": "D7: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "b618dfd153",
-            "text": "D8: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "3ebbb37993",
-            "text": "D3: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "41b549689a",
-            "text": "D2: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "9d00bd30a2",
-            "text": "D5: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "b34fcdeeb1",
-            "text": "D6: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "2c565c22e2",
-            "text": "D9: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "48047ba281",
-            "text": "D4: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "65ad7440e9",
-            "text": "J3: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "e7e7ca908b",
-            "text": "C1: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "73286528ff",
-            "text": "C2: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "cc5515b84e",
-            "text": "C8: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "446b43923e",
-            "text": "LED1: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "ffa2e425a2",
-            "text": "MK1: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "669d588ba1",
-            "text": "MK2: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "49c42cf2df",
-            "text": "Q1: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "04692092d1",
-            "text": "Q2: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "00e7c1e3a8",
-            "text": "R9: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "4929a80db7",
-            "text": "R12: in the CPL but not assembled according to the PCB"
-          },
-          {
-            "check": "FAB-CPL-001",
-            "key": "cc0d3a63cc",
-            "text": "R13: in the CPL but not assembled according to the PCB"
+            "key": "missing-input",
+            "text": "export the placement file (or set params.fab.cpl)"
           }
         ],
         "deviations": []
@@ -3563,7 +2902,38 @@
             "check": "PCB-NETLIST",
             "status": "FAIL",
             "outcome": null,
-            "detail": "floptini: netlist export failed: kicad-cli did not produce a netlist",
+            "detail": "floptini: netlist export failed: [Errno 2] No such file or directory: 'kicad-cli'",
+            "artifacts": []
+          },
+          {
+            "check": "PCB-SILK-002",
+            "status": "WARN",
+            "outcome": null,
+            "detail": "floptini: 1 silkscreen text over exposed pads, printed cut at the mask opening (12 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "artifacts": [
+              {
+                "path": "floptini.kicad_pcb",
+                "sha256": "d4b9690577e27a216f18c97450137ad1238ea5882859b22c000e06f8228f630a"
+              }
+            ]
+          },
+          {
+            "check": "PCB-IMP-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "floptini: 1 controlled line checked for impedance geometry (width symmetry measured; the impedance estimate is advisory)",
+            "artifacts": [
+              {
+                "path": "floptini.kicad_pcb",
+                "sha256": "d4b9690577e27a216f18c97450137ad1238ea5882859b22c000e06f8228f630a"
+              }
+            ]
+          },
+          {
+            "check": "CIR-ERCSET-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "floptini: 47 ERC rules and 62 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: ERC: footprint_filter, four_way_junction, simulation_model_issue, single_global_label; DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries",
             "artifacts": []
           }
         ],
@@ -3571,7 +2941,7 @@
           {
             "check": "PCB-NETLIST",
             "key": "-",
-            "text": "floptini: netlist export failed: kicad-cli did not produce a netlist"
+            "text": "floptini: netlist export failed: [Errno 2] No such file or directory: 'kicad-cli'"
           }
         ],
         "reason": "1 verifier result outside every requirement reporting defects: PCB-NETLIST"
@@ -3581,15 +2951,15 @@
       "total": 48,
       "by_status": {
         "VERIFIED": 8,
-        "FAILED": 7,
-        "NOT_VERIFIABLE": 17,
+        "FAILED": 5,
+        "NOT_VERIFIABLE": 19,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
           "VERIFIED": 8,
-          "FAILED": 7,
-          "NOT_VERIFIABLE": 17,
+          "FAILED": 5,
+          "NOT_VERIFIABLE": 19,
           "NOT_RUN": 6
         },
         "model": {
@@ -3609,8 +2979,8 @@
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 1461,
-        "checked": 1453
+        "total": 1385,
+        "checked": 1377
       },
       "deviations": 0,
       "excluded": 1
@@ -3619,18 +2989,6 @@
       "dev": {
         "pass": false,
         "blockers": [
-          {
-            "id": "FAB-BOM-001",
-            "status": "FAILED",
-            "reason": "floptini: 56 BOM/PCB mismatches, 0 warnings",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "FAB-CPL-001",
-            "status": "FAILED",
-            "reason": "floptini: 56 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
           {
             "id": "GEN-TRACE-001",
             "status": "FAILED",
@@ -3779,15 +3137,15 @@
           },
           {
             "id": "FAB-BOM-001",
-            "status": "FAILED",
-            "reason": "floptini: 56 BOM/PCB mismatches, 0 warnings",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "floptini: no BOM",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
           },
           {
             "id": "FAB-CPL-001",
-            "status": "FAILED",
-            "reason": "floptini: 56 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "floptini: no CPL",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
           },
           {
             "id": "GEN-TRACE-001",
@@ -3945,15 +3303,15 @@
           },
           {
             "id": "FAB-BOM-001",
-            "status": "FAILED",
-            "reason": "floptini: 56 BOM/PCB mismatches, 0 warnings",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "floptini: no BOM",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
           },
           {
             "id": "FAB-CPL-001",
-            "status": "FAILED",
-            "reason": "floptini: 56 CPL/PCB mismatches, 0 warnings (rotations NOT verified)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "floptini: no CPL",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
           },
           {
             "id": "GEN-INTENT-001",
@@ -4037,28 +3395,31 @@
       }
     ],
     "orphan_checks": [
-      "PCB-NETLIST"
+      "CIR-ERCSET-001",
+      "PCB-IMP-001",
+      "PCB-NETLIST",
+      "PCB-SILK-002"
     ],
     "lint": []
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:302cda5382e9c780acfdeecf03921df6a74697aa4af8b849b48cafa1f1de1fe6",
+      "digest": "sha256:80bba95e6e35457a17dbef75d3bb7ee2e116c1b416b68bb67b5afe5079e2c478",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
-        "params": "sha256:05926a0c06af23ebf509762ee573dd017381548d9c8003fbb96575e0e63cf57c",
+        "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
         "gates": "sha256:df3ae10bbcc9311108dd26a97474ea0de26d8b983f006216e3c968fcbce697d1",
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
+        "verifier_registry": "sha256:d0446490c7047fd8a619aceee21f0352cdbb2a0e1ee5345aabd43b78d60d4785",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
+          "sha256": "549abd8b321a9e9569049848a28138ea2f20ee0f04043cc645d2b3991a48b436"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -4078,7 +3439,7 @@
         },
         {
           "path": "verification/pcb/requirements.yaml",
-          "sha256": "41564218ed814dfe634869fab20029a2ebc206557b3fe93e837b0dc2a8a2bc07"
+          "sha256": "7dd84fe1364e0c7c45be6a73a573cf2517fdd2743be226174552caaf1ae94b61"
         },
         {
           "path": "verification/pcb/waivers.yaml",
@@ -4093,29 +3454,26 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
+        "code_digest": "sha256:f022619646929a3a8c8f568cfeab343fa91b62368e1385d6d0be43d5e8d34198",
         "git": {
-          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
+          "commit": "82e148008a3d295ca5a825e8b3d073804ddbb077",
           "dirty": true
         }
       },
       "kicad-cli": {
         "version": null,
-        "path": "/workspace/kicad9/usr/bin/kicad-cli"
+        "path": "kicad-cli"
       },
       "kicad-happy": {
         "pinned": "v2.3.1",
-        "installed": "/workspace/.cache/kicad-verify/kicad-happy-v2.3.1",
+        "installed": "/root/.cache/kicad-verify/kicad-happy-v2.3.1",
         "commit": "06840467ad0f5d76af45f64449b1f5ecb10f052f",
         "ran": [
           "floptini"
         ]
       },
-      "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39"
     },
     "intent": {
       "file": {
@@ -4162,16 +3520,7 @@
             "sha256": "573f09ca633e2e071814c0a597538564392fcafd5bbc6565879a67899f7c5e83"
           }
         ],
-        "fabrication": [
-          {
-            "path": "../ohmyomi/jlcpcb/omi-bom.csv",
-            "sha256": "70394c842b8847568cf5284415d792c1be831e3dc701025bf52d31ba372dfb4c"
-          },
-          {
-            "path": "../ohmyomi/jlcpcb/omi-cpl.csv",
-            "sha256": "9422cd238c8f64b47d39c2c67d6605d336034be9d8339d579f15ae1868ceb08a"
-          }
-        ],
+        "fabrication": [],
         "datasheets": [],
         "config": [
           {
@@ -4184,7 +3533,7 @@
           },
           {
             "path": "verification/pcb/requirements.yaml",
-            "sha256": "41564218ed814dfe634869fab20029a2ebc206557b3fe93e837b0dc2a8a2bc07"
+            "sha256": "7dd84fe1364e0c7c45be6a73a573cf2517fdd2743be226174552caaf1ae94b61"
           },
           {
             "path": "verification/pcb/signoff.yaml",
@@ -4196,7 +3545,7 @@
           }
         ]
       },
-      "digest": "sha256:59e180f2663bd1660afdc720fe4ff540b25f4a61dc529af521a1ee716b937437"
+      "digest": "sha256:3a5d5ae8ca6052d9d77f81cfb457d2af2414f87720ea534ff0172214e14134cb"
     },
     "design_hash": "7b9075fa5fed44c951072d466d9ccaffe4959ddd8d627deeb87508ba140604ca"
   },
