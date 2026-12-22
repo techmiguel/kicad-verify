@@ -144,6 +144,16 @@ def _tool_failed(cid, label, what):
     return Result(cid, WARN, f"{label}: {what}", outcome=NOT_VERIFIABLE)
 
 
+SHEET_PIN_RE = re.compile(r"[Ss]heet [Pp]in '?([^'\s]+)'?")
+
+
+def _sheet_pin_name(v):
+    """The sheet pin a violation names, when its only item is a sheet pin."""
+    items = v.get("items", [])
+    m = len(items) == 1 and SHEET_PIN_RE.search(items[0].get("description", ""))
+    return m.group(1) if m else None
+
+
 def _sheet_pin_wired(sch, violation, cache):
     """A hier_label_mismatch only breaks the circuit when the parent side of the sheet pin is
     wired: a pin nobody connects is a leftover label (ERC hygiene), a wired pin whose label
@@ -151,7 +161,7 @@ def _sheet_pin_wired(sch, violation, cache):
     name, pos = None, None
     for it in violation.get("items", []):
         # KiCad 10.0.9 quotes the name ("Hierarchical Sheet Pin '+3V0_AREF'"); earlier releases did not
-        m = re.search(r"[Ss]heet [Pp]in '?([^'\s]+)'?", it.get("description", ""))
+        m = SHEET_PIN_RE.search(it.get("description", ""))
         if m and it.get("pos"):
             name, pos = m.group(1), it["pos"]
             break
@@ -181,11 +191,19 @@ def erc(sch, label, evidence_dir=None, params=None, nl=None):
     allv = [v for s in data.get("sheets", []) for v in s.get("violations", [])]
     extra_hyg = {str(t) for t in (params or {}).get("erc_hygiene_types") or []}
     wired_cache = {}
+    # a sheet pin with no label inside and no wire outside connects nothing on either side: the
+    # pin_not_connected ERC reports on it is the same orphan drawing, not an open signal
+    orphans = {_sheet_pin_name(v) for v in allv
+               if v.get("type") == "hier_label_mismatch" and not _sheet_pin_wired(sch, v, wired_cache)}
+    orphans.discard(None)
     raw, hyg_raw = [], []
     for v in allv:
         if v.get("type") == "hier_label_mismatch" and not _sheet_pin_wired(sch, v, wired_cache):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [the sheet pin is not "
                                                 "wired on the parent sheet: drawing hygiene]"})
+        elif v.get("type") == "pin_not_connected" and _sheet_pin_name(v) in orphans:
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [an orphan sheet pin: no "
+                                                "label inside the sheet, no wire outside: drawing hygiene]"})
         elif v.get("type") in HYGIENE_TYPES | extra_hyg:
             hyg_raw.append(v)
         elif v.get("severity") == "error" and (why := _erc_hygiene_reason(v, nl)):

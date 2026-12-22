@@ -1581,3 +1581,23 @@ def test_quoted_sheet_pin_name_is_found(tmp_path):
                    encoding="utf-8")
     v = {"items": [{"description": "Hierarchical Sheet Pin '+3V0_AREF'", "pos": {"x": 161.29, "y": 40.64}}]}
     assert kicad_cli._sheet_pin_wired(sch, v, {}) is False
+
+
+def test_orphan_sheet_pin_is_hygiene_but_a_labelled_one_is_not(tmp_path, monkeypatch):
+    # eurorack-pmod's +3V0_AREF: no hierarchical label inside the sheet, no wire outside. KiCad reports
+    # it twice (hier_label_mismatch and pin_not_connected); both are one orphan drawing. A sheet pin
+    # with a label inside but no wire outside is an open signal and stays an error
+    sch = tmp_path / "root.kicad_sch"
+    sch.write_text('(kicad_sch (sheet (at 140 35) (size 20 10) (pin "+3V0_AREF" output (at 161.29 40.64 0))'
+                   ' (pin "ADC_IN" input (at 161.29 43.18 0))))', encoding="utf-8")
+    orphan = {"description": "Hierarchical Sheet Pin '+3V0_AREF'", "pos": {"x": 161.29, "y": 40.64}}
+    labelled = {"description": "Hierarchical Sheet Pin 'ADC_IN'", "pos": {"x": 161.29, "y": 43.18}}
+    report = {"sheets": [{"violations": [
+        {"severity": "error", "type": "hier_label_mismatch", "description": "Sheet pin +3V0_AREF has no label",
+         "items": [orphan]},
+        {"severity": "error", "type": "pin_not_connected", "description": "Pin not connected", "items": [orphan]},
+        {"severity": "error", "type": "pin_not_connected", "description": "Pin not connected", "items": [labelled]}]}]}
+    kc = _fake_kicad(monkeypatch, report)
+    erc, hyg = kc.erc(sch, "t", params={}, nl={"pin_net": {}, "nets": {}})
+    assert len(erc.violations) == 1 and "ADC_IN" in erc.violations[0]["text"]
+    assert len(hyg.violations) == 2 and all("+3V0_AREF" in v["text"] for v in hyg.violations)
