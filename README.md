@@ -90,26 +90,31 @@ Defects seeded into a board that was fabricated and assembled ([smartRele](https
 `bench/boards.yaml` is a bench of real public boards whose verdicts were confirmed by hand:
 the defects the December 2026 review hunt confirmed in upstream projects, findings a human
 cleared that must not FAIL, and [smartRele](https://github.com/techmiguel/smartRele), a board
-that was fabricated and works, as a negative control. Every change to the checkers is judged
-against it:
+that was fabricated and works, as a negative control. Every board is pinned to the commit its
+labels were checked on, so the bench rebuilds from a fresh clone:
 
 ```bash
-kicadverify bench bench/boards.yaml        # full mode, about 10 min for the ten boards
+kicadverify bench bench/boards.yaml --fetch --init   # clones the pinned boards into .bench-pool/, full mode
 ```
 
-Full run on `main`, 2026-12-20: recall over labelled defects **7/7**, known noise still
-FAILing **0/2**, no board failed. The report lists, per board, each labelled verdict caught
-or missed, and the unlabelled findings left for future labels.
+Full run (KiCad 10.0.9), 2026-12-22: recall over labelled defects **6/6**, known noise still
+FAILing **0/2**, no FAIL on the negative control. The report lists, per board, each labelled
+verdict caught or missed, and the unlabelled findings left for future labels.
 
-Nine labels on ten boards are enough to catch a regression, not to quote a recall rate: four of
-the seven defects are USB pair checks, and the seeded-defect table above was measured on the
-author's own board. The bench grows before any rate is published.
+Eight labels on ten boards are enough to catch a regression, not to quote a recall rate: four of
+the six defects are USB pair checks, and the seeded-defect table above was measured on the
+author's own board. The bench grows before any rate is published (milestone M2 in
+[the roadmap](docs/ROADMAP.md)). Pinning the boards also removed a wrong label: smartRele's one
+"defect", silkscreen over U2's pad 8, came from a loader bug that turned the pads of rotated
+footprints twice, fixed on 2026-12-21; KiCad's own DRC finds nothing there.
 
 A second, strict bench guards the noise floor: [`bench/examples.yaml`](bench/examples.yaml) labels
-by hand every FAIL kicad-verify prints on the ten public boards in [`examples/`](examples), and CI
-fails when a FAIL appears that no label accounts for. Labelling them on 2026-12-22 turned up nine
-classes of false alarm, all fixed since (see the CHANGELOG). It measures false alarms, not
-recall: its labels started from the tool's own output.
+by hand every FAIL kicad-verify prints on the ten public boards in [`examples/`](examples), in
+fast mode (run in CI) and in full mode with KiCad's ERC and DRC (35 labelled defects, run by hand:
+`kicadverify bench bench/examples.yaml --mode full`). A FAIL that no label accounts for fails the
+bench. Labelling them on 2026-12-22 turned up nine classes of false alarm in fast mode and ten more
+in full mode, all fixed since (see the CHANGELOG). It measures false alarms, not recall: its
+labels started from the tool's own output.
 
 ## How it works
 
@@ -176,7 +181,7 @@ kicadverify requirements PATH [--lint]       # traceability table, or validate t
 kicadverify checks                           # what each verifier covers and does not
 kicadverify tokens PATH                      # token usage of the AI sessions driving this project
 kicadverify profiles [--from FAB.kicad_dru]  # built-in fab profiles, or one made from a fab's KiCad rules
-kicadverify bench bench/boards.yaml          # the labelled bench: recall and noise over hand-verified boards
+kicadverify bench bench/boards.yaml --fetch  # the labelled bench: recall and noise over hand-verified boards
 ```
 
 `kicadverify --help` lists every command. `verify` writes `verification/pcb/reports/verification_report.md` and `verify_report.json`; `--junit FILE` and `--markdown FILE` write copies for CI. Exit codes: 0 the gate passes, 1 blocked, 2 the requirement set has errors, 3 no KiCad project.
