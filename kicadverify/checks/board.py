@@ -223,6 +223,12 @@ def _reached_pads(board, net, points):
     return sorted(set(hit))
 
 
+# a part whose value says it is not fitted (koppar-lte-modem's four capacitors valued DNP, with no
+# DNP attribute): a BOM or CPL may leave it out (koppar) or list it with no part number for the fab
+# to skip (abn6502's NC lines); either is consistent
+DNP_VALUE_RE = re.compile(r"DNP|DNF|DNI|NF|NP|N/?C|NOPOP|NO ?POP|DO ?NOT ?(PLACE|POPULATE|FIT|MOUNT)", re.I)
+
+
 def load(pcb):
     tree = sexp.parse(Path(pcb).read_text(encoding="utf-8"))
     names = {n[1]: n[2] for n in sexp.children(tree, "net") if len(n) > 2}  # KiCad <= 9 net table
@@ -280,6 +286,7 @@ def load(pcb):
             "name": fp[1] if len(fp) > 1 else "", "ref": _fp_field(fp, "Reference") or "?",
             "value": _fp_field(fp, "Value") or "", "layer": (sexp.child(fp, "layer") or ["", "F.Cu"])[1],
             "x": fx, "y": fy, "rot": rot, "attr": attr, "dnp": "dnp" in attr,
+            "dnp_value": bool(DNP_VALUE_RE.fullmatch((_fp_field(fp, "Value") or "").strip())),
             "models": [m[1] for m in sexp.children(fp, "model") if len(m) > 1], "pads": pads,
             "silk": silk_fp, "silk_text": silk_text_fp,
         })
@@ -427,7 +434,10 @@ def mounting_holes(board, params):
     refs = set(params.get("mounting_refs") or [])
     out = []
     for fp in board["footprints"]:
-        if fp["ref"] in refs or "mountinghole" in fp["name"].lower():
+        # a tooling hole (MountingHole:ToolingHole_1.152mm) locates the panel on the assembly line:
+        # no screw, washer or standoff sits in it, so it has no keep-out
+        tooling = "toolinghole" in fp["name"].split(":")[-1].lower()
+        if fp["ref"] in refs or ("mountinghole" in fp["name"].lower() and not tooling):
             holes = [p for p in fp["pads"] if p["drill"]]
             if holes:
                 h = max(holes, key=lambda p: p["drill"])
@@ -833,8 +843,9 @@ USB_PASSIVE_RE = re.compile(r"USBLC|TPD\d|ESD|PRTR|SRV05|IP4220|RCLAMP|TVS|SP05|
 
 
 def _usb_speed(board, nets):
-    """'high', 'full' or None for the chips on a USB pair: high when any is a high-speed part, full
-    when every chip on it is full-speed only, None when a chip is not known either way."""
+    """'high', 'full', 'offboard' or None for the chips on a USB pair: high when any is a high-speed
+    part, full when every chip on it is full-speed only, offboard when no chip is on it, None when a
+    chip is not known either way."""
     chips = []
     for fp in board["footprints"]:
         if not any(p["net"] in nets for p in fp["pads"]):
@@ -846,7 +857,9 @@ def _usb_speed(board, nets):
         return "high"
     if chips and all(USB_FS_PART_RE.search(c) for c in chips):
         return "full"
-    return None
+    # no chip at all: the pair runs between connectors (a USB socket and a DevKit's header), and the
+    # device that sets its speed sits on another board
+    return "offboard" if not chips else None
 
 
 def usb_skew(board, label, params):
@@ -881,6 +894,11 @@ def usb_skew(board, label, params):
                              "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart on a full-speed "
                                      f"pair (guideline {fs_tol:g} mm, params.pcb.usb_fs_skew_mm; harmless at "
                                      "12 Mb/s, it would matter at high speed)"})
+        elif speed == "offboard" and skew > tol:
+            warn.append({"key": vkey("usb", plus, minus, "skew"),
+                         "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart; no chip on the pair "
+                                 "(it runs between connectors), so its speed is set on another board: within "
+                                 f"{tol:g} mm if that is high speed (params.pcb.usb_skew_mm)"})
         elif skew > tol:
             bad.append({"key": vkey("usb", plus, minus, "skew"),
                         "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart (limit {tol:g} mm, "
@@ -1352,11 +1370,21 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
         # unplated hole, ESP32S3 plant monitor's H1 to H4): at worst the screw is grounded, which is
         # usually wanted. A warning; any other net there is a short waiting for worn solder mask
         gnd = [b for b in bad if GROUND_NET_RE.search(_keepout_net(b, board))]
-        res.append(Result("PCB-KEEPOUT-001", FAIL if len(gnd) < len(bad) else WARN if bad else PASS,
+        # a track under the head is covered by solder mask: the short needs the mask worn through
+        # first (keyboards and drone boards that ship route under their M2 screws). A review note;
+        # exposed copper there (a pad, a via) is the short itself
+        masked = [b for b in bad if ": track " in b and b not in gnd]
+        soft = set(gnd) | set(masked)
+        for i, b in enumerate(bad):
+            if b in masked:
+                bad[i] = b + " [a track, under solder mask]"
+                soft.add(bad[i])
+        res.append(Result("PCB-KEEPOUT-001", FAIL if any(b not in soft for b in bad) else WARN if bad else PASS,
                           f"{label}: {count(len(bad), 'item')} inside the mounting-hole keep-out (washer/screw head)"
-                          + (f", {len(gnd)} of them ground" if gnd else ""),
-                          violations=[{"key": vkey("keepout", b), "text": b, **({"status": WARN} if b in gnd else {})}
-                                      for b in bad],
+                          + (f", {len(gnd)} of them ground" if gnd else "")
+                          + (f", {len(masked)} of them tracks under solder mask" if masked else ""),
+                          violations=[{"key": vkey("keepout", b.split(" [")[0]), "text": b,
+                                       **({"status": WARN} if b in soft else {})} for b in bad],
                           coverage=coverage("mounting holes", len(mhs))))
     bad, edge, n_silk, silk_gaps = silk_over_pads(board, params)
     edge_note = f", {len(edge)} more only grazing a pad edge" if edge else ""
