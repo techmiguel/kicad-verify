@@ -101,7 +101,59 @@ def _erc_hygiene_reason(v, nl):
         net = nl["pin_net"].get((ref, pin))
         if net is not None and len(nl["nets"].get(net) or []) <= 1:
             return "the pin is alone on its net: the unconnected pin ERC also reports as pin_not_connected"
+        # an MCU GPIO drawn as an unspecified or bidirectional pin drives the net (openfc-lite's
+        # regulator enable on GPIO11): ERC counts only output-typed pins as drivers. A passive pin
+        # alone (a capacitor) is not a driver, so an input held only by a capacitor stays an error
+        for node in nl["nets"].get(net) or []:
+            t = (node.get("type") or "").split("+")[0]
+            if (node.get("ref"), node.get("pin")) != (ref, pin) and t in DRIVER_PIN_TYPES:
+                return (f"the net is driven by {node['ref']} pin {node['pin']} ({t}), a pin type ERC "
+                        "does not count as a driver")
     return None
+
+
+DRIVER_PIN_TYPES = {"output", "bidirectional", "tri_state", "open_collector", "open_emitter", "unspecified",
+                    "power_out"}
+
+
+def _orphan_power_symbol(v, nl, pwr):
+    """For a power_pin_not_driven on a power symbol: True when the symbol's net reaches no
+    component pin at all (the netlist holds no such net), a leftover symbol that feeds nothing."""
+    if not nl or not pwr:
+        return False
+    names = []
+    for it in v.get("items", []):
+        m = PIN_ITEM_RE.search(it.get("description", ""))
+        if not m or not m.group(1).startswith("#") or not pwr.get(m.group(1)):
+            return False
+        names.append(pwr[m.group(1)])
+    return bool(names) and not any(n in nl["nets"] or "/" + n in nl["nets"] for n in names)
+
+
+HIER_LABEL_RE = re.compile(r"[Hh]ierarchical [Ll]abel '?([^'\s]+)'?")
+
+
+def _label_twinned(sch, v, cache):
+    """For a hier_label_mismatch on a hierarchical label: True when the label's name appears on
+    two or more hierarchical labels of one sheet file and on no sheet pin anywhere. The labels
+    join each other inside that sheet (azukar-fpga's 100MHz_CLK, from the oscillator to the FPGA
+    on one sheet): the missing parent pin exports nothing anyone wires."""
+    items = v.get("items", [])
+    m = len(items) == 1 and HIER_LABEL_RE.search(items[0].get("description", ""))
+    if not m:
+        return False
+    name = m.group(1)
+    if "files" not in cache:
+        cache["files"] = {}
+        for f in sorted(Path(sch).parent.glob("*.kicad_sch")):
+            try:
+                cache["files"][f] = f.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+    q = re.escape(name)
+    if any(re.search(r'\(pin "' + q + r'"', text) for text in cache["files"].values()):
+        return False
+    return any(len(re.findall(r'\(hierarchical_label "' + q + r'"', text)) >= 2 for text in cache["files"].values())
 
 
 def power_symbol_nets(sch):
@@ -213,7 +265,7 @@ def erc(sch, label, evidence_dir=None, params=None, nl=None):
         kept = _keep(out, evidence_dir, f"{label}.erc.json")
     allv = [v for s in data.get("sheets", []) for v in s.get("violations", [])]
     extra_hyg = {str(t) for t in (params or {}).get("erc_hygiene_types") or []}
-    wired_cache = {}
+    wired_cache, twin_cache = {}, {}
     pwr = power_symbol_nets(sch) if any(v.get("type") == "power_pin_not_driven" for v in allv) else {}
     # a sheet pin with no label inside and no wire outside connects nothing on either side: the
     # pin_not_connected ERC reports on it is the same orphan drawing, not an open signal
@@ -225,6 +277,10 @@ def erc(sch, label, evidence_dir=None, params=None, nl=None):
         if v.get("type") == "hier_label_mismatch" and not _sheet_pin_wired(sch, v, wired_cache):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [the sheet pin is not "
                                                 "wired on the parent sheet: drawing hygiene]"})
+        elif v.get("type") == "hier_label_mismatch" and _label_twinned(sch, v, twin_cache):
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [two labels of that name on "
+                                                "one sheet join each other; no sheet pin asks for it: "
+                                                "drawing hygiene]"})
         elif v.get("type") == "pin_not_connected" and _sheet_pin_name(v) in orphans:
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [an orphan sheet pin: no "
                                                 "label inside the sheet, no wire outside: drawing hygiene]"})
@@ -232,6 +288,9 @@ def erc(sch, label, evidence_dir=None, params=None, nl=None):
             hyg_raw.append(v)
         elif v.get("severity") == "error" and (why := _erc_hygiene_reason(v, nl)):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [{why}: drawing hygiene]"})
+        elif v.get("type") == "power_pin_not_driven" and _orphan_power_symbol(v, nl, pwr):
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [the power symbol's net "
+                                                "reaches no component pin: a leftover symbol, drawing hygiene]"})
         elif v.get("type") == "power_pin_not_driven" and (src := _power_source(v, nl, pwr)):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [the net is fed through "
                                                 f"{src}: a missing PWR_FLAG, drawing hygiene]"})
@@ -290,6 +349,26 @@ def _one_footprint(v):
     return refs[0] if len(refs) >= 2 and len(set(refs)) == 1 else None
 
 
+def _refs_with_smd_pads(pcb):
+    """References of the footprints that carry at least one SMD pad."""
+    try:
+        from .board import load
+        return {fp["ref"] for fp in load(pcb)["footprints"] if any(p["type"] == "smd" for p in fp["pads"])}
+    except Exception:
+        return set()
+
+
+NEAR_MISS_RE = re.compile(r"(?:clearance|width|diameter|annular width|drill) ([\d.]+) mm; actual ([\d.]+) mm")
+
+
+def _near_miss(v):
+    m = NEAR_MISS_RE.search(v.get("description", ""))
+    if not m:
+        return False
+    want, got = float(m.group(1)), float(m.group(2))
+    return 0 < want - got <= 0.005 and got > 0
+
+
 def drc(pcb, label, evidence_dir=None, dnp=()):
     """DRC (zones refilled in memory, file untouched) and unrouted connections. Parity lives in parity.py.
     `dnp`: references of DNP footprints, whose placement conflicts are reported as warnings."""
@@ -328,6 +407,30 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
              f"to {ref}: the footprint's own geometry]"}
             if v.get("severity") == "error" and v.get("type") in INTERNAL_TYPES and (ref := _one_footprint(v))
             else v for v in allv]
+    # a thermal relief with fewer spokes than its zone asks for still joins the pad to the pour:
+    # KiCad reports it as an error, but the copper connects; it is a soldering and current note
+    # (USB-C ground pads with one spoke on boards that ship and work). No spoke at all stays an error.
+    allv = [{**v, "severity": "warning", "description": v.get("description", "") + " [the pad still "
+             "reaches the pour: fewer spokes than the zone asks, a soldering and current note]"}
+            if v.get("type") == "starved_thermal" and v.get("severity") == "error"
+            and (m := re.search(r"actual (\d+)\)", v.get("description", ""))) and int(m.group(1)) >= 1
+            else v for v in allv]
+    # an SMD part with plated pegs, shell legs or thermal vias (a USB-C receptacle, a PowerPAD
+    # package): KiCad expects 'through hole' from the plated holes, but SMD is the attribute that keeps
+    # the part in the machine's placement file. The reverse (all-SMD pads marked through hole) drops an
+    # SMD part from the placement file and stays an error
+    smd_refs = _refs_with_smd_pads(pcb) if any(v.get("type") == "footprint_type_mismatch" for v in allv) else set()
+    allv = [{**v, "severity": "warning", "description": v.get("description", "") + " [an SMD part with plated "
+             "pegs or vias: SMD keeps it in the placement file]"}
+            if v.get("type") == "footprint_type_mismatch" and v.get("severity") == "error"
+            and "expected 'Through hole'; actual 'SMD'" in v.get("description", "")
+            and (m := re.search(r"Footprint (\S+)\)?", _items_text(v))) and m.group(1).rstrip(")") in smd_refs
+            else v for v in allv]
+    # a violation within a few micrometres of its rule (0.4738 mm against 0.475) is the arc
+    # approximation of the outline or the pour, below what any fab resolves: a note, not a gate
+    allv = [{**v, "severity": "warning", "description": v.get("description", "") + " [within 5 µm of "
+             "the rule: below any fab's resolution]"}
+            if v.get("severity") == "error" and _near_miss(v) else v for v in allv]
     no_rules = not _project_rules(pcb)
     if no_rules:
         allv = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}
