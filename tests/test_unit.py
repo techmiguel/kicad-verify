@@ -323,6 +323,41 @@ def test_parity_renamed_net_with_the_same_pins_is_one_warning():
     assert r.status == FAIL, r.violations
 
 
+
+
+def test_parity_project_library_fiducials_are_pcb_only():
+    # DSP-ADAU1452 (FID-1MM-3MM) and OpenEVSE (FIDUCIAL-1X2.5): netless fiducials placed on the PCB only
+    pins = {"1": {"name": "A", "type": "passive"}}
+    nl = {"components": {"R1": {"value": "1k", "footprint": "R:R_0603", "pins": pins}},
+          "pin_net": {("R1", "1"): "GND"}}
+    fps = [_fp("R1", "R:R_0603", [("1", "GND", "smd")], value="1k"),
+           _fp("FID1", "Lib:FID-1MM-3MM", [("1", None, "smd")]),
+           _fp("X1", "Lib:FIDUCIAL-1X2.5", [("1", None, "smd")]),
+           _fp("J9", "Lib:Header", [("1", None, "thru_hole")])]
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert [v["text"] for v in r.violations] == ["J9: on the PCB, not in the schematic"], r.violations
+
+def test_parity_part_annotated_differently_is_one_warning():
+    # OpenEVSE (an Eagle import): the schematic calls the relay DC_RELAY0, the PCB DC_RELAY. Same
+    # footprint and value: one warning, and the nets on its pins compare by members, not as
+    # differences on every pin it shares
+    pins = {"1": {"name": "A", "type": "passive"}, "2": {"name": "B", "type": "passive"}}
+    nl = {"components": {"K0": {"value": "RELAY", "footprint": "K:Relay", "pins": pins},
+                         "R1": {"value": "1k", "footprint": "R:R_0603", "pins": pins}},
+          "pin_net": {("K0", "1"): "Net-(K0-Pad1)", ("R1", "1"): "Net-(K0-Pad1)",
+                      ("K0", "2"): "GND", ("R1", "2"): "GND"}}
+    fps = [_fp("K", "K:Relay", [("1", "COIL", "thru_hole"), ("2", "GND", "thru_hole")], value="RELAY"),
+           _fp("R1", "R:R_0603", [("1", "COIL", "smd"), ("2", "GND", "smd")], value="1k")]
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert r.status == WARN, r.violations
+    assert [v["text"] for v in r.violations] == [
+        "K on the PCB is K0 in the schematic (same footprint; annotation not applied to the PCB)"]
+    assert r.violations[0]["status"] == WARN and "1 part annotated differently" in r.detail
+    # another footprint is another part: both stay differences
+    fps[0]["name"] = "K:Other"
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert r.status == FAIL and any("K0: in the schematic, missing on the PCB" in v["text"] for v in r.violations)
+
 def test_model_and_padnet_skip_bodyless_and_mounting_footprints():
     from kicadverify.checks import board
     fps = [_fp("LOGO2", "LibreSolar:LIBRESOLAR_LOGO", [], ["through_hole"]),
@@ -334,6 +369,30 @@ def test_model_and_padnet_skip_bodyless_and_mounting_footprints():
     res = {r.check_id: r for r in board.run(b, "t", {"root": ".", "params": {}, "pins": {}})}
     assert [v["text"] for v in res["PCB-MODEL-001"].violations] == ["R1 (R:R_0603)"]
     assert [v["text"] for v in res["PCB-PADNET-001"].violations] == ["R1.2"]
+
+
+KICAD7_PCB = """(kicad_pcb (version 20221018) (generator pcbnew)
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (37 "F.SilkS" user "F.Silkscreen") (44 "Edge.Cuts" user))
+ (net 0 "") (net 1 "GND")
+ (footprint "Resistor_SMD:R_0603_1608Metric" (layer "F.Cu") (at 10 10)
+  (fp_text reference "R7" (at 0 -1.4) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "4k7" (at 0 1.4) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (pad "1" smd roundrect (at -0.8 0) (size 0.8 0.95) (layers "F.Cu" "F.Paste" "F.Mask")
+   (roundrect_rratio 0.25) (net 1 "GND"))
+  (pad "2" smd roundrect (at 0.8 0) (size 0.8 0.95) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25)))
+)
+"""
+
+
+def test_kicad7_board_reads_reference_and_value_from_fp_text(tmp_path):
+    # ulx3s is saved by KiCad 7: its footprints carry (fp_text reference ...), not (property "Reference"),
+    # and every one of its 235 footprints was read as "?"
+    from kicadverify.checks import board
+    f = tmp_path / "k7.kicad_pcb"
+    f.write_text(KICAD7_PCB, encoding="utf-8")
+    fp = board.load(f)["footprints"][0]
+    assert (fp["ref"], fp["value"]) == ("R7", "4k7")
 
 
 KICAD9_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
@@ -667,6 +726,40 @@ def test_silk_over_pads_flags_ink_on_exposed_copper(tmp_path):
     ]
 
 
+
+SILK_EDGE_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "F.SilkS" user))
+ (net 0 "")
+ (net 1 "GND")
+ (footprint "SW:Button" (layer "F.Cu") (at 10 10) (property "Reference" "SW1")
+  (fp_line (start -2 -1.5) (end -2 1.5) (stroke (width 0.12)) (layer "F.SilkS"))
+  (pad "1" smd rect (at -2.5 0) (size 1 1.35) (layers "F.Cu") (net 1 "GND")))
+ (footprint "C:USB" (layer "F.Cu") (at 30 10) (property "Reference" "J1")
+  (fp_line (start -3 0) (end 3 0) (stroke (width 0.12)) (layer "F.SilkS"))
+  (fp_line (start -3 0.2) (end 3 0.2) (stroke (width 0.12)) (layer "F.SilkS"))
+  (fp_line (start -3 -0.2) (end 3 -0.2) (stroke (width 0.12)) (layer "F.SilkS"))
+  (pad "S1" smd rect (at 0 0) (size 4 2) (layers "F.Cu") (net 1 "GND"))))"""
+
+
+def test_silk_crossing_a_pad_between_its_corners_and_edge_grazes(tmp_path):
+    # J1: lines cross a 4 mm pad with both ends outside and far from its corners (comparing only the
+    # pad's corners with the line missed them); three such lines are one finding. SW1: a body line
+    # drawn on the pad edge (blaustahl, einszeit) only reaches the copper with half its stroke:
+    # the fab clips that at the mask opening, so it warns and does not gate
+    from kicadverify.checks import board
+    f = tmp_path / "e.kicad_pcb"
+    f.write_text(SILK_EDGE_PCB, encoding="utf-8")
+    b = board.load(f)
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    silk = res["PCB-SILK-001"]
+    texts = [v["text"] for v in silk.violations]
+    assert silk.status == FAIL and texts[0] == "J1: 3 F.SilkS lines cover J1.S1", texts
+    assert texts[1].startswith("SW1: F.SilkS line covers SW1.1 (ink edge only, 0.06 mm"), texts
+    b["footprints"] = [fp for fp in b["footprints"] if fp["ref"] == "SW1"]
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    assert res["PCB-SILK-001"].status == WARN and "only grazing a pad edge" in res["PCB-SILK-001"].detail
+
 USB_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
  (general (thickness 1.6))
  (layers (0 "F.Cu" signal) (1 "In1.Cu" signal) (2 "B.Cu" signal))
@@ -902,6 +995,29 @@ def test_zone_net_fill_and_islands():
     assert spoke.status == PASS   # thermal relief: centre outside the fill, its copper reaches it
 
 
+
+def test_zone_island_reached_by_a_via_ring_a_track_edge_or_a_sibling_fill():
+    # blaustahl: a small GND pour whose only GND copper is a via whose ring, not centre, reaches
+    # it; werkzeug and sergei: power pours split into fills of two zones meeting on a common edge.
+    # KiCad's refill keeps all of these: they are not islands
+    from kicadverify.checks import board
+    zones = [{"net": "GND", "layers": ["F.Cu"], "keepout": False}]
+    sq = {"net": "GND", "layer": "F.Cu", "pts": [(0, 0), (1, 0), (1, 1), (0, 1)]}
+    ring = board.zone_planes(_mini_board(zones=zones, fills=[sq],
+                                         vias=[{"net": "GND", "pos": (-0.15, 0.5), "drill": 0.2, "size": 0.45}]), "t")
+    assert ring.status == PASS, ring.violations
+    edge = board.zone_planes(_mini_board(zones=zones, fills=[sq], tracks=[
+        {"net": "GND", "start": (-0.1, -1), "end": (-0.1, 2), "width": 0.25, "layer": "F.Cu"}]), "t")
+    assert edge.status == PASS, edge.violations
+    other_layer = board.zone_planes(_mini_board(zones=zones, fills=[sq], tracks=[
+        {"net": "GND", "start": (0.5, -1), "end": (0.5, 2), "width": 0.25, "layer": "B.Cu"}]), "t")
+    assert other_layer.status == FAIL  # a track on another layer does not reach an F.Cu pour
+    sibling = {"net": "GND", "layer": "F.Cu", "pts": [(1, 0), (5, 0), (5, 1), (1, 1)]}
+    pad = [{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (0.5, 0.5),
+            "shape": "rect", "net": "GND", "x": 4, "y": 0.5, "layers": ["F.Cu"]}]
+    joined = board.zone_planes(_mini_board(fp_pads=pad, zones=zones, fills=[sq, sibling]), "t")
+    assert joined.status == PASS, joined.violations
+
 def test_zone_refill_verdicts():
     from kicadverify.checks import board
     isl = {"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}
@@ -1061,6 +1177,18 @@ def test_diff_skew_declared_pair_with_missing_side():
     assert r.status == FAIL
     assert "A_MINUS not routed" in " ".join(v["text"] for v in r.violations)
 
+
+
+def test_diff_pair_wired_to_one_pad_per_line_has_nothing_to_route():
+    # sergei: the FPGA's spare outputs DS0_P/DS0_N are labelled at U2 and wired nowhere
+    from kicadverify.checks import spatial
+    u2 = _sp_fp("U2", [_sp_pad("/DS0_P", 0, 0, "52"), _sp_pad("/DS0_N", 0, 1, "50")])
+    r = spatial.diff_skew(_sp_board(fps=[u2]), "T", {})
+    assert r.status == PASS and "1 pair wired to one pad per line skipped" in r.detail, r.violations
+    # with a second pad on a line there is a connection to make, and it is not routed
+    j1 = _sp_fp("J1", [_sp_pad("/DS0_P", 5, 0, "1"), _sp_pad("/DS0_N", 5, 1, "2")])
+    r = spatial.diff_skew(_sp_board(fps=[u2, j1]), "T", {})
+    assert r.status == FAIL and "not routed" in r.violations[0]["text"]
 
 def test_decoupling_distance_warns_only_when_far():
     from kicadverify.checks import spatial
@@ -1327,3 +1455,17 @@ def test_ercset_reads_the_project_file(tmp_path):
     res = ercset.run(p, "t")
     assert res.status == PASS and res.violations == []
     assert "defaults in use" in res.detail
+
+
+def test_bom_package_shorthand_and_retired_export_folders(tmp_path):
+    # ulx3s: a hand-made BOM writes the package as 603, SOD-323...; and the only BOMs in the
+    # repository sit under old/plot/, exports of an older revision that are not this board's
+    from kicadverify.checks import fab
+    assert fab._same_package("603", "R_0603_1608Metric") and fab._same_package("SOD-323", "D_SOD-323")
+    assert not fab._same_package("603", "C_0805_2012Metric") and not fab._same_package("SMD 2-pin", "Keystone_3000")
+    (tmp_path / "old" / "plot").mkdir(parents=True)
+    (tmp_path / "old" / "plot" / "board_bom.csv").write_text("Designator,Footprint\nR1,603\n", encoding="utf-8")
+    (tmp_path / "fab").mkdir()
+    (tmp_path / "fab" / "board_bom.csv").write_text("Designator,Footprint\nR1,603\n", encoding="utf-8")
+    _g, _d, boms, _c = fab.find_outputs(tmp_path, {})
+    assert [b.relative_to(tmp_path).as_posix() for b in boms] == ["fab/board_bom.csv"]

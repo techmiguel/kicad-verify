@@ -66,7 +66,7 @@ checks:
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb]
-    covers: "Every copper zone carries a net, is filled on each copper layer it claims, and every fill touches a pad, track or via of its net (an unconnected island in the file is copper the next DRC refill deletes from the Gerbers)"
+    covers: "Every copper zone carries a net, is filled on each copper layer it claims, and every fill reaches a pad, track or via of its net on its layer (tracks with their width, vias with their ring), directly or through other fills of its net it meets (an unconnected island in the file is copper the next DRC refill deletes from the Gerbers)"
     limits: "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped"
   BRD-LINK-001:
     title: Board-to-board connections (params.interconnects)
@@ -87,7 +87,7 @@ checks:
     layer: kicad
     modes: [fast, full]
     inputs: [.kicad_sch, .kicad_pcb]
-    covers: Same references, values, footprints and net per pin in schematic and PCB (values compared as numbers when both parse, so 4k7 = 4.7k = 4700 and 100n = 100nF; a net name KiCad derives from a pin, Net-(...) or unconnected-(...), is compared by the pins on it)
+    covers: Same references, values, footprints and net per pin in schematic and PCB (values compared as numbers when both parse, so 4k7 = 4.7k = 4700 and 100n = 100nF; a net name KiCad derives from a pin, Net-(...) or unconnected-(...), is compared by the pins on it; a named net renamed on one side only with the same pins, and a part annotated differently on each side with the same footprint, are warnings, not differences)
     limits: Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored
   PCB-PINMAP-001:
     title: Symbol pin to footprint pad mapping
@@ -122,7 +122,7 @@ checks:
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb]
-    covers: Silkscreen ink over exposed copper pads, from footprint art and board-level art on F.SilkS and B.SilkS; each finding names the item and every pad it touches
+    covers: Silkscreen ink over exposed copper pads, from footprint art and board-level art on F.SilkS and B.SilkS, the stroke sampled along its length so a line crossing a pad between its corners counts; each finding names the item and every pad it touches, identical strokes of one footprint grouped. A stroke whose centre line enters the copper fails; one that only reaches the pad edge with half its width warns (the fab clips it at the mask opening)
     limits: Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)
   PCB-USB-001:
     title: USB data pair match (direct .kicad_pcb parse)

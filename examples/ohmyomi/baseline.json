@@ -3,12 +3,12 @@
   "tool": "kicad-verify",
   "project": "ohmyomi",
   "mode": "fast",
-  "time": "2026-12-21T11:53:46+00:00",
+  "time": "2026-12-22T12:02:36+00:00",
   "overall": "FAIL",
   "tools": {
-    "python": "3.11.14",
+    "python": "3.13.18",
     "kicad-cli": "unavailable",
-    "kicad-verify": "0.8.0"
+    "kicad-verify": "0.9.0"
   },
   "results": [
     {
@@ -657,6 +657,19 @@
       }
     },
     {
+      "check": "CIR-ERCSET-001",
+      "status": "PASS",
+      "detail": "omi: 0 ERC rules and 57 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, npth_inside_courtyard, pth_inside_courtyard",
+      "evidence": [],
+      "violations": [],
+      "coverage": {
+        "scope": "ERC and DRC severities and exclusions",
+        "total": 57,
+        "checked": 57,
+        "unchecked": []
+      }
+    },
+    {
       "check": "CIR-FLOAT-001",
       "status": "PASS",
       "detail": "omi: 0 enable/reset pins floating",
@@ -889,6 +902,26 @@
       }
     },
     {
+      "check": "PCB-IMP-001",
+      "status": "PASS",
+      "detail": "omi: 1 controlled line checked for impedance geometry (width symmetry measured; the impedance estimate is advisory)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "differential and controlled lines",
+        "total": 1,
+        "checked": 0,
+        "unchecked": [
+          {
+            "key": "19524ab04e",
+            "text": "USB_DP/USB_DN: the board declares no stackup, impedance not estimated (width symmetry still checked)"
+          }
+        ]
+      }
+    },
+    {
       "check": "PCB-MODEL-001",
       "status": "PASS",
       "detail": "omi: 0 footprints without a 3D model (missing from the board STEP, so enclosure fit cannot be checked for them)",
@@ -1014,6 +1047,21 @@
             "text": "MK2.5: pad shape not parsed (not checked)"
           }
         ]
+      }
+    },
+    {
+      "check": "PCB-SILK-002",
+      "status": "PASS",
+      "detail": "omi: 0 silkscreen texts over exposed pads, printed cut at the mask opening (0 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ohmyomi/omi.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "silkscreen text items",
+        "total": 0,
+        "checked": 0,
+        "unchecked": []
       }
     },
     {
@@ -3119,9 +3167,41 @@
         "deviations": [],
         "status": "VERIFIED",
         "severity": null,
-        "evidence": [],
+        "evidence": [
+          {
+            "check": "PCB-SILK-002",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "omi: 0 silkscreen texts over exposed pads, printed cut at the mask opening (0 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "artifacts": [
+              {
+                "path": "omi.kicad_pcb",
+                "sha256": "c3a9b0139771f4499756588fb57402a9fe9d10bc09966ede0cac57ccefd3f389"
+              }
+            ]
+          },
+          {
+            "check": "PCB-IMP-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "omi: 1 controlled line checked for impedance geometry (width symmetry measured; the impedance estimate is advisory)",
+            "artifacts": [
+              {
+                "path": "omi.kicad_pcb",
+                "sha256": "c3a9b0139771f4499756588fb57402a9fe9d10bc09966ede0cac57ccefd3f389"
+              }
+            ]
+          },
+          {
+            "check": "CIR-ERCSET-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "omi: 0 ERC rules and 57 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, npth_inside_courtyard, pth_inside_courtyard",
+            "artifacts": []
+          }
+        ],
         "findings": [],
-        "reason": "0 untraced verifier results, none failing"
+        "reason": "3 untraced verifier results, none failing"
       }
     ],
     "summary": {
@@ -3499,12 +3579,16 @@
         "text": "Every declared board-to-board connection joins compatible pins: same voltage, no two outputs, no signal into an unconnected pin, matching pin counts"
       }
     ],
-    "orphan_checks": [],
+    "orphan_checks": [
+      "CIR-ERCSET-001",
+      "PCB-IMP-001",
+      "PCB-SILK-002"
+    ],
     "lint": []
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
+      "digest": "sha256:7f73190051b4b14538804642384579da713c25c35a0f977ff2f6546abf915f8f",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
@@ -3512,14 +3596,14 @@
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
+        "verifier_registry": "sha256:23ad9c2e4656f6252ef304734168698be29b4e0cf28c0ca245b8c3b301ac0f60",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
+          "sha256": "4d0159a3d84e2a1a6ba4fac4e8de36db8201751ee02e12957beb8ca4881197f2"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3553,30 +3637,27 @@
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.8.0",
-        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
+        "version": "0.9.0",
+        "code_digest": "sha256:ff35374739275049871b4cef9e54146ca7fdb5190a9b86c2c77b93e8878a4ebb",
         "git": {
-          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
-          "dirty": true
+          "commit": "c3f3f8b8320ce1b12e83a56db562df2003d67c0f",
+          "dirty": false
         }
       },
       "kicad-cli": {
         "version": null,
-        "path": "/workspace/kicad9/usr/bin/kicad-cli"
+        "path": "kicad-cli"
       },
       "kicad-happy": {
         "pinned": "v2.3.1",
-        "installed": "/workspace/.cache/kicad-verify/kicad-happy-v2.3.1",
+        "installed": "/root/.cache/kicad-verify/kicad-happy-v2.3.1",
         "commit": "06840467ad0f5d76af45f64449b1f5ecb10f052f",
         "ran": [
           "omi"
         ]
       },
-      "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39"
     },
     "intent": {
       "file": {

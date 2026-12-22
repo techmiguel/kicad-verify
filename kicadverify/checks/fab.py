@@ -48,6 +48,33 @@ def output_base(root, params):
     return root
 
 
+# folders whose name says their exports are not the current ones: ulx3s keeps the v3.0.3 BOMs under
+# old/plot/, and reading them as the BOM of the v3.1.7 board made 217 mismatches out of a stale file
+RETIRED_DIRS = {"old", "archive", "archived", "obsolete", "deprecated", "backup", "previous"}
+
+
+def _retired(f, base):
+    try:
+        parts = Path(f).relative_to(base).parts[:-1]
+    except ValueError:
+        parts = Path(f).parts[:-1]
+    return any(p.lower() in RETIRED_DIRS for p in parts)
+
+
+def _same_package(bom, short):
+    """A BOM's package column written as shorthand (603, 0805, SOD-323, SOT-23-5) names the PCB
+    footprint when its first word is in the footprint's name: 603 in R_0603_1608Metric, SOD-323 in
+    D_SOD-323. A size the footprint does not carry (603 against C_0805) is still a difference."""
+    words = bom.split()
+    if not words:
+        return False
+    w = words[0]
+    if re.fullmatch(r"\d{3,4}", w):
+        return re.search(rf"(?<!\d)0?{w.lstrip('0')}(?!\d)", short) is not None
+    nb, ns = re.sub(r"[^a-z0-9]", "", w.lower()), re.sub(r"[^a-z0-9]", "", short.lower())
+    return len(nb) >= 3 and nb in ns
+
+
 def archives(root, params):
     """Zip archives holding Gerber or drill files (what is uploaded to the fab)."""
     root = Path(root)
@@ -55,7 +82,7 @@ def archives(root, params):
     foreign = config.foreign_dirs(root)
     out = []
     for f in walk(base, 4):
-        if f.suffix.lower() == ".zip" and not config.is_foreign(f, foreign):
+        if f.suffix.lower() == ".zip" and not config.is_foreign(f, foreign) and not _retired(f, base):
             try:
                 with zipfile.ZipFile(f) as z:
                     if any(_fab_member(n) for n in z.namelist()):
@@ -106,7 +133,7 @@ def detect_outside(root):
 
     counts, raw, pro_dirs = Counter(), {"bom": [], "cpl": []}, set()
     for f in walk(repo, 6):
-        if own in f.parents:
+        if own in f.parents or _retired(f, repo):
             continue
         s, n = f.suffix.lower(), f.name.lower()
         if s == ".kicad_pro":
@@ -163,7 +190,7 @@ def find_outputs(root, params, unzip_to=None):
     gerbers, drills, boms, cpls = [], [], [], []
     base = output_base(root, params)
     foreign = config.foreign_dirs(root)  # another board's folder holds that board's outputs
-    files = [f for f in walk(base, 4) if not config.is_foreign(f, foreign)]
+    files = [f for f in walk(base, 4) if not config.is_foreign(f, foreign) and not _retired(f, base)]
     if unzip_to:
         for zf in archives(root, params):
             files += _unzip(zf, unzip_to, root)
@@ -544,7 +571,7 @@ def _bom_check(board, f):
                     diffs.append(f"{d}: in the BOM but not assembled on the PCB (or excluded from BOM)")
                 continue
             short = want[d]["name"].split(":")[-1]
-            if fpn and fpn != short and fpn != want[d]["name"]:
+            if fpn and fpn != short and fpn != want[d]["name"] and not _same_package(fpn, short):
                 diffs.append(f"{d}: footprint {fpn} in BOM vs {short} on PCB")
             if parts is not None and not any(x.strip() for x in parts):
                 warns.append(f"{d}: no supplier or manufacturer part number")

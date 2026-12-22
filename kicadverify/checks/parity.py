@@ -26,12 +26,43 @@ def _members(pin_net, pcb):
     return sch, brd
 
 
+def _base_ref(ref):
+    return ref.rstrip("0123456789").rstrip("_")
+
+
+def _match_renamed_refs(comps, pcb):
+    """[(schematic ref, PCB ref)] for parts annotated differently on each side: a schematic ref
+    missing on the PCB and a PCB ref missing from the schematic with the same base name and
+    footprint, the same value or none on the PCB (an Eagle import drops PCB values), and no other
+    candidate (an Eagle import that annotated DC_RELAY as DC_RELAY0 in the
+    schematic only). Without this, one renamed part read as two missing parts plus a net
+    difference on every pin it shares."""
+    sch_only = [r for r, c in comps.items() if r not in pcb and not r.startswith("#")
+                and not c.get("exclude_from_board")]
+    pcb_only = [r for r in pcb if r not in comps and not r.startswith("#")]
+    pairs = []
+    for s_ref in sch_only:
+        c = comps[s_ref]
+        cands = [p_ref for p_ref in pcb_only
+                 if _base_ref(p_ref) == _base_ref(s_ref) and _base_ref(s_ref)
+                 and (not c["footprint"] or c["footprint"] == pcb[p_ref]["name"])
+                 and (same_value(c["value"], pcb[p_ref]["value"]) or not pcb[p_ref]["value"])
+                 and len({p["number"] for p in pcb[p_ref]["pads"] if p["number"]}) >= len(c["pins"])]
+        if len(cands) == 1 and sum(1 for r in sch_only if _base_ref(r) == _base_ref(s_ref)) == 1:
+            pairs.append((s_ref, cands[0]))
+            pcb_only.remove(cands[0])
+    return pairs
+
+
 def run(board, nl, label):
     if nl is None or not nl.get("components"):
         return [not_verifiable("PCB-PARITY-001", f"{label}: no schematic netlist"),
                 not_verifiable("PCB-PINMAP-001", f"{label}: no schematic netlist")]
     comps, pin_net = nl["components"], nl["pin_net"]
     pcb = {fp["ref"]: fp for fp in board["footprints"]}
+    relabelled = _match_renamed_refs(comps, pcb)
+    for sch_ref, pcb_ref in relabelled:
+        pcb[sch_ref] = pcb.pop(pcb_ref)
     sch_members, pcb_members = _members(pin_net, pcb)
     diffs, pinmap, n_comp, n_pins = [], [], 0, 0
     renamed = set()
@@ -101,18 +132,26 @@ def run(board, nl, label):
     for ref, fp in pcb.items():
         no_nets = not any(p["net"] for p in fp["pads"])
         mech_only = all(p["type"] == "np_thru_hole" or p["number"] in NON_ELECTRICAL_PAD for p in fp["pads"])
+        # fiducials drawn in a project library (FID-1MM-3MM, Eagle's FIDUCIAL-1X2.5) carry a copper
+        # pad without a net: placed on the PCB only, like the standard library's Fiducial
+        fiducial = no_nets and ("fiducial" in fp["name"].lower() or ref.upper().startswith("FID"))
         pcb_only = ("board_only" in fp["attr"] or fp["name"].split(":")[-1].startswith(PCB_ONLY)
-                    or (no_nets and (mech_only or "exclude_from_bom" in fp["attr"])))
+                    or fiducial or (no_nets and (mech_only or "exclude_from_bom" in fp["attr"])))
         if ref not in comps and not ref.startswith("#") and not pcb_only:
             diffs.append(f"{ref}: on the PCB, not in the schematic")
     renames = [f"net {got} on PCB is {want} in the schematic, same pins (rename not applied to the PCB)"
                for got, want in sorted(renamed)]
+    renames += [f"{p_ref} on the PCB is {s_ref} in the schematic (same footprint; "
+                "annotation not applied to the PCB)" for s_ref, p_ref in relabelled]
     detail = f"{label}: {count(len(diffs), 'schematic/PCB difference')}"
-    if renames:
-        detail += f", {count(len(renames), 'renamed net')} with the same pins"
+    if renamed:
+        detail += f", {count(len(renamed), 'renamed net')} with the same pins"
+    if relabelled:
+        detail += f", {count(len(relabelled), 'part')} annotated differently"
     return [
         Result("PCB-PARITY-001", FAIL if diffs else WARN if renames else PASS, detail,
-               violations=[{"key": vkey("parity", d), "text": d} for d in diffs + renames],
+               violations=[{"key": vkey("parity", d), "text": d} for d in diffs]
+               + [{"key": vkey("parity", d), "text": d, "status": WARN} for d in renames],
                coverage=coverage("schematic components", n_comp)),
         Result("PCB-PINMAP-001", FAIL if any("has no pad" in p and "unconnected in the schematic" not in p
                                              for p in pinmap) else WARN if pinmap else PASS,

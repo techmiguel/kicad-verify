@@ -3,18 +3,18 @@
   "tool": "kicad-verify",
   "project": "openevse",
   "mode": "fast",
-  "time": "2026-12-21T11:53:51+00:00",
+  "time": "2026-12-22T12:02:40+00:00",
   "overall": "FAIL",
   "tools": {
-    "python": "3.11.14",
+    "python": "3.13.18",
     "kicad-cli": "unavailable",
-    "kicad-verify": "0.8.0"
+    "kicad-verify": "0.9.0"
   },
   "results": [
     {
       "check": "PCB-PARITY-001",
       "status": "FAIL",
-      "detail": "v6_6layer: 33 schematic/PCB differences",
+      "detail": "v6_6layer: 13 schematic/PCB differences, 6 parts annotated differently",
       "evidence": [],
       "violations": [
         {
@@ -34,32 +34,8 @@
           "text": "C33: footprint OpenEVSE_PLUS_v6.5RC2:0805_510 on PCB vs OpenEVSE_PLUS_v6.5RC2:0805 in schematic"
         },
         {
-          "key": "291ad2ebb4",
-          "text": "D1.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
-        },
-        {
-          "key": "a80bdcf599",
-          "text": "D2.A: net DC_RELAY_2_O on PCB vs Net-(Q3-C) in schematic"
-        },
-        {
-          "key": "0c2ae4d860",
-          "text": "D5.A: net DC_RELAY_1_O on PCB vs Net-(Q2-C) in schematic"
-        },
-        {
-          "key": "3db8114384",
-          "text": "DC_RELAY0: in the schematic, missing on the PCB"
-        },
-        {
-          "key": "0fe6509972",
-          "text": "FTDI0: in the schematic, missing on the PCB"
-        },
-        {
-          "key": "f9bc9c9d9d",
-          "text": "GFCI_CT0: in the schematic, missing on the PCB"
-        },
-        {
-          "key": "35180de1af",
-          "text": "I2C0: in the schematic, missing on the PCB"
+          "key": "f11fa93224",
+          "text": "I2C0: value (empty) on PCB vs M04JST-PTH-VERT in schematic"
         },
         {
           "key": "22da72b7d5",
@@ -82,72 +58,46 @@
           "text": "JP2.2: pad has no net on the PCB (schematic: /Prox)"
         },
         {
-          "key": "26934b399b",
-          "text": "PILOT0: in the schematic, missing on the PCB"
-        },
-        {
-          "key": "967bcafd60",
-          "text": "Q2.3: net DC_RELAY_1_O on PCB vs Net-(Q2-C) in schematic"
-        },
-        {
-          "key": "0295859e88",
-          "text": "Q3.3: net DC_RELAY_2_O on PCB vs Net-(Q3-C) in schematic"
+          "key": "eddcff82d7",
+          "text": "PILOT0: value (empty) on PCB vs M025MM in schematic"
         },
         {
           "key": "d7e5149adc",
           "text": "R17: footprint OpenEVSE_PLUS_v6.5RC2:R1206 on PCB vs OpenEVSE_PLUS_v6.5RC2:0805 in schematic"
         },
         {
-          "key": "15ff02fad5",
-          "text": "R17.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
-        },
-        {
-          "key": "da4a93c053",
-          "text": "R20.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
-        },
-        {
-          "key": "1066ed75ee",
-          "text": "R23.2: net GFI_TEST_O on PCB vs Net-(GFCI_CT0-Pad3) in schematic"
-        },
-        {
-          "key": "08903f7c21",
-          "text": "TVS0: in the schematic, missing on the PCB"
-        },
-        {
           "key": "a5d303687b",
           "text": "U1.1: net +5V on PCB vs unconnected-(U1-FB-Pad1) in schematic"
         },
         {
-          "key": "544aabd57b",
-          "text": "FID3: on the PCB, not in the schematic"
+          "key": "ea3e9a110f",
+          "text": "DC_RELAY on the PCB is DC_RELAY0 in the schematic (same footprint; annotation not applied to the PCB)",
+          "status": "WARN"
         },
         {
-          "key": "aa94a71b15",
-          "text": "FID1: on the PCB, not in the schematic"
+          "key": "e38dcbafd1",
+          "text": "FTDI on the PCB is FTDI0 in the schematic (same footprint; annotation not applied to the PCB)",
+          "status": "WARN"
         },
         {
-          "key": "b27bf6c252",
-          "text": "TVS: on the PCB, not in the schematic"
+          "key": "5bbe98f780",
+          "text": "GFCI_CT on the PCB is GFCI_CT0 in the schematic (same footprint; annotation not applied to the PCB)",
+          "status": "WARN"
         },
         {
-          "key": "6e3852dd38",
-          "text": "PILOT: on the PCB, not in the schematic"
+          "key": "75f8a021f3",
+          "text": "I2C on the PCB is I2C0 in the schematic (same footprint; annotation not applied to the PCB)",
+          "status": "WARN"
         },
         {
-          "key": "446059ede4",
-          "text": "DC_RELAY: on the PCB, not in the schematic"
+          "key": "225486f862",
+          "text": "PILOT on the PCB is PILOT0 in the schematic (same footprint; annotation not applied to the PCB)",
+          "status": "WARN"
         },
         {
-          "key": "0766c1f1ea",
-          "text": "I2C: on the PCB, not in the schematic"
-        },
-        {
-          "key": "f226e1ea7c",
-          "text": "GFCI_CT: on the PCB, not in the schematic"
-        },
-        {
-          "key": "5d897897f5",
-          "text": "FTDI: on the PCB, not in the schematic"
+          "key": "b74caee650",
+          "text": "TVS on the PCB is TVS0 in the schematic (same footprint; annotation not applied to the PCB)",
+          "status": "WARN"
         }
       ],
       "coverage": {
@@ -1296,6 +1246,42 @@
       }
     },
     {
+      "check": "PCB-SILK-002",
+      "status": "WARN",
+      "detail": "v6_6layer: 5 silkscreen texts over exposed pads, printed cut at the mask opening (16 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "166d2c89cd",
+          "text": "AC0: '1' (B.SilkS) covers AC0.P$1"
+        },
+        {
+          "key": "3230e3f790",
+          "text": "'+' (F.SilkS) covers C17.+"
+        },
+        {
+          "key": "f8e482aba7",
+          "text": "'_' (F.SilkS) covers D12.C"
+        },
+        {
+          "key": "212a2d1014",
+          "text": "'_' (F.SilkS) covers D6.C"
+        },
+        {
+          "key": "54783ef846",
+          "text": "'_' (F.SilkS) covers D4.C"
+        }
+      ],
+      "coverage": {
+        "scope": "silkscreen text items",
+        "total": 16,
+        "checked": 16,
+        "unchecked": []
+      }
+    },
+    {
       "check": "CIR-BJT-001",
       "status": "PASS",
       "detail": "v6_6layer: 0 transistor base-drive problems",
@@ -1307,6 +1293,19 @@
         "scope": "NPN transistors",
         "total": 0,
         "checked": 0,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "CIR-ERCSET-001",
+      "status": "PASS",
+      "detail": "v6_6layer: 33 ERC rules and 58 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: ERC: simulation_model_issue; DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, npth_inside_courtyard, pth_inside_courtyard",
+      "evidence": [],
+      "violations": [],
+      "coverage": {
+        "scope": "ERC and DRC severities and exclusions",
+        "total": 91,
+        "checked": 91,
         "unchecked": []
       }
     },
@@ -1536,6 +1535,21 @@
         "scope": "drilled holes",
         "total": 220,
         "checked": 220,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-IMP-001",
+      "status": "PASS",
+      "detail": "v6_6layer: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/openevse/v6_6layer.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 72,
+        "checked": 72,
         "unchecked": []
       }
     },
@@ -1848,7 +1862,7 @@
         "limits": "Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored",
         "status": "FAILED",
         "severity": "error",
-        "reason": "v6_6layer: 33 schematic/PCB differences",
+        "reason": "v6_6layer: 13 schematic/PCB differences, 6 parts annotated differently",
         "coverage": {
           "scope": "schematic components",
           "total": 108,
@@ -1860,7 +1874,7 @@
             "check": "PCB-PARITY-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "v6_6layer: 33 schematic/PCB differences",
+            "detail": "v6_6layer: 13 schematic/PCB differences, 6 parts annotated differently",
             "artifacts": []
           }
         ],
@@ -1887,38 +1901,8 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "291ad2ebb4",
-            "text": "D1.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "a80bdcf599",
-            "text": "D2.A: net DC_RELAY_2_O on PCB vs Net-(Q3-C) in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "0c2ae4d860",
-            "text": "D5.A: net DC_RELAY_1_O on PCB vs Net-(Q2-C) in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "3db8114384",
-            "text": "DC_RELAY0: in the schematic, missing on the PCB"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "0fe6509972",
-            "text": "FTDI0: in the schematic, missing on the PCB"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "f9bc9c9d9d",
-            "text": "GFCI_CT0: in the schematic, missing on the PCB"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "35180de1af",
-            "text": "I2C0: in the schematic, missing on the PCB"
+            "key": "f11fa93224",
+            "text": "I2C0: value (empty) on PCB vs M04JST-PTH-VERT in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -1947,18 +1931,8 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "26934b399b",
-            "text": "PILOT0: in the schematic, missing on the PCB"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "967bcafd60",
-            "text": "Q2.3: net DC_RELAY_1_O on PCB vs Net-(Q2-C) in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "0295859e88",
-            "text": "Q3.3: net DC_RELAY_2_O on PCB vs Net-(Q3-C) in schematic"
+            "key": "eddcff82d7",
+            "text": "PILOT0: value (empty) on PCB vs M025MM in schematic"
           },
           {
             "check": "PCB-PARITY-001",
@@ -1967,28 +1941,44 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "15ff02fad5",
-            "text": "R17.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "da4a93c053",
-            "text": "R20.2: net N$20 on PCB vs Net-(D1-K2) in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "1066ed75ee",
-            "text": "R23.2: net GFI_TEST_O on PCB vs Net-(GFCI_CT0-Pad3) in schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "08903f7c21",
-            "text": "TVS0: in the schematic, missing on the PCB"
-          },
-          {
-            "check": "PCB-PARITY-001",
             "key": "a5d303687b",
             "text": "U1.1: net +5V on PCB vs unconnected-(U1-FB-Pad1) in schematic"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "ea3e9a110f",
+            "text": "DC_RELAY on the PCB is DC_RELAY0 in the schematic (same footprint; annotation not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "e38dcbafd1",
+            "text": "FTDI on the PCB is FTDI0 in the schematic (same footprint; annotation not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "5bbe98f780",
+            "text": "GFCI_CT on the PCB is GFCI_CT0 in the schematic (same footprint; annotation not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "75f8a021f3",
+            "text": "I2C on the PCB is I2C0 in the schematic (same footprint; annotation not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "225486f862",
+            "text": "PILOT on the PCB is PILOT0 in the schematic (same footprint; annotation not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "b74caee650",
+            "text": "TVS on the PCB is TVS0 in the schematic (same footprint; annotation not applied to the PCB)",
+            "status": "WARN"
           }
         ],
         "deviations": []
@@ -4168,9 +4158,41 @@
         "deviations": [],
         "status": "VERIFIED",
         "severity": null,
-        "evidence": [],
+        "evidence": [
+          {
+            "check": "PCB-SILK-002",
+            "status": "WARN",
+            "outcome": null,
+            "detail": "v6_6layer: 5 silkscreen texts over exposed pads, printed cut at the mask opening (16 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_pcb",
+                "sha256": "261b53af9a3a347804de0d8848b4987f98c3a6b4336516ddfaa07f709aa607f7"
+              }
+            ]
+          },
+          {
+            "check": "PCB-IMP-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "v6_6layer: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "v6_6layer.kicad_pcb",
+                "sha256": "261b53af9a3a347804de0d8848b4987f98c3a6b4336516ddfaa07f709aa607f7"
+              }
+            ]
+          },
+          {
+            "check": "CIR-ERCSET-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "v6_6layer: 33 ERC rules and 58 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: ERC: simulation_model_issue; DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, npth_inside_courtyard, pth_inside_courtyard",
+            "artifacts": []
+          }
+        ],
         "findings": [],
-        "reason": "0 untraced verifier results, none failing"
+        "reason": "3 untraced verifier results, none failing"
       }
     ],
     "summary": {
@@ -4218,7 +4240,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "v6_6layer: 33 schematic/PCB differences",
+            "reason": "v6_6layer: 13 schematic/PCB differences, 6 parts annotated differently",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           }
         ],
@@ -4250,7 +4272,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "v6_6layer: 33 schematic/PCB differences",
+            "reason": "v6_6layer: 13 schematic/PCB differences, 6 parts annotated differently",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4368,7 +4390,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "v6_6layer: 33 schematic/PCB differences",
+            "reason": "v6_6layer: 13 schematic/PCB differences, 6 parts annotated differently",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -4536,12 +4558,16 @@
         "text": "Every declared board-to-board connection joins compatible pins: same voltage, no two outputs, no signal into an unconnected pin, matching pin counts"
       }
     ],
-    "orphan_checks": [],
+    "orphan_checks": [
+      "CIR-ERCSET-001",
+      "PCB-IMP-001",
+      "PCB-SILK-002"
+    ],
     "lint": []
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
+      "digest": "sha256:7f73190051b4b14538804642384579da713c25c35a0f977ff2f6546abf915f8f",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
@@ -4549,14 +4575,14 @@
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
+        "verifier_registry": "sha256:23ad9c2e4656f6252ef304734168698be29b4e0cf28c0ca245b8c3b301ac0f60",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
+          "sha256": "4d0159a3d84e2a1a6ba4fac4e8de36db8201751ee02e12957beb8ca4881197f2"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -4590,30 +4616,27 @@
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.8.0",
-        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
+        "version": "0.9.0",
+        "code_digest": "sha256:ff35374739275049871b4cef9e54146ca7fdb5190a9b86c2c77b93e8878a4ebb",
         "git": {
-          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
-          "dirty": true
+          "commit": "c3f3f8b8320ce1b12e83a56db562df2003d67c0f",
+          "dirty": false
         }
       },
       "kicad-cli": {
         "version": null,
-        "path": "/workspace/kicad9/usr/bin/kicad-cli"
+        "path": "kicad-cli"
       },
       "kicad-happy": {
         "pinned": "v2.3.1",
-        "installed": "/workspace/.cache/kicad-verify/kicad-happy-v2.3.1",
+        "installed": "/root/.cache/kicad-verify/kicad-happy-v2.3.1",
         "commit": "06840467ad0f5d76af45f64449b1f5ecb10f052f",
         "ran": [
           "v6_6layer"
         ]
       },
-      "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39"
     },
     "intent": {
       "file": {

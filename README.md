@@ -105,6 +105,12 @@ Nine labels on ten boards are enough to catch a regression, not to quote a recal
 the seven defects are USB pair checks, and the seeded-defect table above was measured on the
 author's own board. The bench grows before any rate is published.
 
+A second, strict bench guards the noise floor: [`bench/examples.yaml`](bench/examples.yaml) labels
+by hand every FAIL kicad-verify prints on the ten public boards in [`examples/`](examples), and CI
+fails when a FAIL appears that no label accounts for. Labelling them on 2026-12-22 turned up nine
+classes of false alarm, all fixed since (see the CHANGELOG). It measures false alarms, not
+recall: its labels started from the tool's own output.
+
 ## How it works
 
 ```
