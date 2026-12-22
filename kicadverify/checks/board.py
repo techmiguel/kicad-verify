@@ -1106,6 +1106,7 @@ def zone_planes(board, label, refilled=None):
     committed fill. Without a refill the findings stand as drawn."""
     zones, fills = board.get("zones") or [], board.get("zone_fills") or []
     issues, keys, total, gaps, islands = [], [], 0, [], []
+    unfilled, ukeys = [], []
     for z in zones:
         if z.get("keepout"):
             continue
@@ -1120,8 +1121,21 @@ def zone_planes(board, label, refilled=None):
         total += len(layers)
         for lay in layers:
             if not any(f["net"] == net and f["layer"] == lay for f in fills):
-                issues.append(f"zone for {net} on {lay} has no copper fill (refill the zones)")
-                keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+                # saved without its fill (megadesk, upsy-desky: boards that ship): the Gerbers
+                # KiCad plots refill it, so this is a warning; with the engine's refill at hand, a
+                # zone that still fills nothing is a FAIL
+                if refilled is not None:
+                    if any(f["net"] == net and f["layer"] == lay for f in refilled.get("zone_fills") or []):
+                        unfilled.append(f"zone for {net} on {lay} is saved without its fill; KiCad's "
+                                        "refill fills it (refill and save before exporting)")
+                        ukeys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+                        continue
+                    issues.append(f"zone for {net} on {lay} has no copper fill, even after KiCad's refill")
+                    keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+                    continue
+                unfilled.append(f"zone for {net} on {lay} is saved without its fill (refill and save "
+                                "before exporting; the full mode refills it to check)")
+                ukeys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
     floating = set(_floating_fills(board))
     for i, f in enumerate(fills):
         pts = f.get("pts") or []
@@ -1144,7 +1158,7 @@ def zone_planes(board, label, refilled=None):
             else:
                 stale += 1
         drawn = []
-    n_zone = len(issues) + len(drawn) + len(kept)  # islands are zone problems too
+    n_zone = len(issues) + len(drawn) + len(kept) + len(unfilled)  # islands are zone problems too
     detail = (f"{label}: {count(n_zone, 'zone problem')} (net assigned and filled on every layer "
               "it claims, no unconnected fill island)")
     if kept or stale:
@@ -1156,12 +1170,14 @@ def zone_planes(board, label, refilled=None):
             parts.append(f"{count(stale, 'stale fill finding')} a refill clears")
         detail += "; " + ", ".join(parts)
     violations = [{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)]
+    violations += [{"key": vkey("zone", k), "text": x, "status": WARN}
+                   for x, k in zip(unfilled, ukeys, strict=False)]
     violations += [{"key": vkey("zone", isl["key"]), "text": isl["text"]} for isl in drawn]
     violations += [{"key": vkey("zone", isl["key"]),
                     "text": isl["text"] + " [KiCad refill keeps it: island removal allows it]"}
                    for isl in kept]
     return Result("PCB-ZONE-001",
-                  FAIL if issues or drawn else (WARN if kept else PASS), detail,
+                  FAIL if issues or drawn else (WARN if kept or unfilled else PASS), detail,
                   violations=violations, coverage=coverage("copper zones and fills", total, gaps))
 
 

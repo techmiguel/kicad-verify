@@ -1626,3 +1626,22 @@ def test_usb_skew_on_a_full_speed_pair_is_judged_at_full_speed(tmp_path):
     # a design that sets its own budget gets it, whatever the chip
     res = _usb_run(tmp_path, _usb_chip(USB_PCB, "CH340C"), {"pcb": {"usb_skew_mm": 2}})
     assert res.status == FAIL
+
+
+def test_zone_saved_without_fill_warns_and_the_refill_decides():
+    # megadesk and upsy-desky ship with their GND zones saved unfilled: the plotted Gerbers are
+    # refilled. Fast mode warns; with the engine's refill, a zone that fills is a warning and one that
+    # still fills nothing is a FAIL
+    from kicadverify.checks import board
+    pad = [{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
+            "net": "GND", "x": 5, "y": 5}]
+    zones = [{"net": "GND", "layers": ["F.Cu"], "keepout": False}]
+    saved = _mini_board(fp_pads=pad, zones=zones, fills=[])
+    r = board.zone_planes(saved, "t")
+    assert r.status == WARN and "saved without its fill" in r.violations[0]["text"]
+    assert r.violations[0]["status"] == WARN
+    filled = _mini_board(fp_pads=pad, zones=zones,
+                         fills=[{"net": "GND", "layer": "F.Cu", "pts": [(0, 0), (10, 0), (10, 10), (0, 10)]}])
+    assert board.zone_planes(saved, "t", refilled=filled).status == WARN
+    r = board.zone_planes(saved, "t", refilled=saved)
+    assert r.status == FAIL and "even after KiCad's refill" in r.violations[0]["text"]
