@@ -427,11 +427,13 @@ def test_kicad9_track_nets_resolve_through_the_net_table(tmp_path):
     assert [v["text"] for v in res["PCB-WIDTH-001"].violations] == ["+5V: 0.15 mm (thin tracks reach R1.1)"]
     # the In1.Cu track under the screw head is not in the keep-out; the B.Cu track and the via are
     assert sorted(v["text"] for v in res["PCB-KEEPOUT-001"].violations) == [
-        "H1: track +5V (B.Cu) inside the Ø6.0 mm keep-out", "H1: via GND inside the Ø6.0 mm keep-out"]
-    # the GND via under the head of an unplated hole's screw warns; the +5V track fails
+        "H1: track +5V (B.Cu) inside the Ø6.0 mm keep-out [a track, under solder mask]",
+        "H1: via GND inside the Ø6.0 mm keep-out"]
+    # the GND via under the head of an unplated hole's screw warns; so does the +5V track, which the
+    # solder mask covers: a review note, not a short until the mask wears through
     assert {v["text"].split(": ")[1].split()[1]: v.get("status", FAIL)
-            for v in res["PCB-KEEPOUT-001"].violations} == {"+5V": FAIL, "GND": WARN}
-    assert res["PCB-KEEPOUT-001"].status == FAIL
+            for v in res["PCB-KEEPOUT-001"].violations} == {"+5V": WARN, "GND": WARN}
+    assert res["PCB-KEEPOUT-001"].status == WARN
 
 
 def test_padnet_leaves_pads_without_a_symbol_pin_to_pinmap():
@@ -796,10 +798,19 @@ def _usb_run(tmp_path, text, params=None):
                 if r.check_id == "PCB-USB-001")
 
 
+USB_CHIP = (' (footprint "P:QFN" (layer "F.Cu") (at 40 15) (property "Reference" "U1") (property "Value" "BRIDGE")\n'
+            '  (pad "1" smd rect (at 0 -5) (size 0.3 0.3) (layers "F.Cu") (net 1 "USB_DP"))\n'
+            '  (pad "2" smd rect (at 0 5) (size 0.3 0.3) (layers "F.Cu") (net 2 "USB_DM")))\n')
+
+
 def test_usb_pair_skew_is_flagged(tmp_path):
-    res = _usb_run(tmp_path, USB_PCB)
+    # a chip on the pair whose speed is not known: judged at high speed
+    res = _usb_run(tmp_path, USB_PCB.replace(" (segment", USB_CHIP + " (segment", 1))
     assert res.status == FAIL, res.violations
     assert any("6.00 mm apart (limit 1.5 mm" in v["text"] for v in res.violations), res.violations
+    # no chip at all (a socket to a DevKit's header): the speed is set on another board, a warning
+    res = _usb_run(tmp_path, USB_PCB)
+    assert res.status == WARN and any("no chip on the pair" in v["text"] for v in res.violations), res.violations
 
 
 def test_usb_pair_matched_passes(tmp_path):
