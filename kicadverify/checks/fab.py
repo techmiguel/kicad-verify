@@ -266,7 +266,7 @@ def _x2(text):
 
 
 def _gerber_sets(files):
-    """{FileFunction: {(x, y) mm}} of what is flashed/drawn with apertures that carry
+    """{FileFunction: {(x, y) mm}} of what is flashed/drawn (region contours left out) with apertures that carry
     %TA.AperFunction, plus every flashed opening on mask and paste layers (KiCad gives those no
     aperture attributes). Drill marks and other function-less apertures depend on plot settings, not
     on the design; so do legend layers and the board profile plotted on every layer, which is ignored
@@ -287,7 +287,19 @@ def _gerber_sets(files):
         pending = None
         cur = None
         coords = set()
+        region = False
         for line in t.splitlines():
+            # a region's contour (a filled zone) is the filler's output: its vertices move between
+            # KiCad releases and fills of the same copper (Open Ambient Sensor's pours, exported by
+            # 10.0.2, differ in thousands of vertices from 10.0.9's refill). Pads, tracks and vias decide
+            if line.startswith("G36"):
+                region = True
+                continue
+            if line.startswith("G37"):
+                region = False
+                continue
+            if region:
+                continue
             if line.startswith("%TA.AperFunction"):
                 pending = line
             elif line.startswith("%TD"):
@@ -417,7 +429,9 @@ def gerbers(pcb, board, files, label):
     per_set = {}
     for name, have in sets.items():
         total += len({f for f in set(have) | set(plots[0]) if have.get(f) or plots[0].get(f)})
-        d, g = min((compare(name, have, fresh) for fresh in plots), key=lambda r: len(r[0]))
+        # the re-plot closest to the export: fewest differing layers, then fewest differing items
+        d, g = min((compare(name, have, fresh) for fresh in plots),
+                   key=lambda r: (len(r[0]), sum(int(n) for s in r[0] for n in re.findall(r"(\d+) items", s))))
         per_set[name] = d
         diffs += d
         gap += g
@@ -651,7 +665,7 @@ def _col(row, *names):
 
 def _assembled(board):
     return {fp["ref"]: fp for fp in board["footprints"]
-            if not fp["dnp"] and "exclude_from_bom" not in fp["attr"]
+            if not fp["dnp"] and not fp.get("dnp_value") and "exclude_from_bom" not in fp["attr"]
             and "board_only" not in fp["attr"] and not fp["ref"].startswith(("#", "MH", "TP", "FID"))
             and fp["pads"]}
 
@@ -733,7 +747,14 @@ def _bom_check(board, f):
                     diffs.append(f"{d}: in the BOM but not assembled on the PCB (or excluded from BOM)")
                 continue
             short = want[d]["name"].split(":")[-1]
-            if fpn and fpn != short and fpn != want[d]["name"] and not _same_package(fpn, short):
+            # a grouped BOM line listing several library footprints ("Lib:A,Lib:B", mitayi-pico-d1's
+            # headers, jumpers and pads on one row): the PCB footprint has to be one of them
+            listed = [x.strip() for x in fpn.split(",")] if "," in fpn else []
+            if listed and all(":" in x for x in listed):
+                if want[d]["name"] not in listed and short not in {x.split(":")[-1] for x in listed}:
+                    diffs.append(f"{d}: footprint {short} on the PCB is not among the BOM line's "
+                                 f"{len(listed)} footprints")
+            elif fpn and fpn != short and fpn != want[d]["name"] and not _same_package(fpn, short):
                 if _kicad_footprint_name(fpn) or re.fullmatch(r"\d{3,4}", fpn.split()[0]):  # 603 vs C_0805: a size
                     diffs.append(f"{d}: footprint {fpn} in BOM vs {short} on PCB")
                 else:
