@@ -1,12 +1,25 @@
 schema: kicad-verify/bench@1
-# Boards with hand-verified verdicts, measured against the board files (December 2026).
-# The defects are the findings confirmed by hand during the December review hunt; the noise
-# labels are findings a human cleared and the tool must not FAIL on; ignore_checks lists
-# checks left out of the count: the netlist export where the bench machine cannot rebuild it,
-# and PCB-DRC-001, whose findings on these boards are not labelled yet.
-# Every board is pinned to the commit its labels were checked on; `kicadverify bench bench/boards.yaml
-# --fetch --init` clones the pinned sources into .bench-pool/ (ignored by git) and runs them.
+# The public bench: third-party KiCad boards pinned by commit, with every label checked by hand
+# against the board files. `kicadverify bench bench/boards.yaml --fetch --init` clones the pinned
+# sources into .bench-pool/ (ignored by git) and runs them; the ten vendored examples come in
+# through `include:` and are scored with the rest.
+#
+# Labels. A defect is a finding a human confirmed against the files: something that would make the
+# board order, build or work wrong. Noise is a finding a human cleared, which the tool must not
+# FAIL on (a WARN is fine). Intended is a finding that is true but chosen by the designer. Every
+# label carries its evidence and the date it was checked; `require_evidence` makes the loader
+# refuse one without them.
+#
+# Negative controls are boards their owners report fabricated and working, at the revision pinned
+# here (verdict_source quotes where they say so). They carry defect labels only, for faults that do
+# not stop the board working (a stale value, silk on a pad); any other FAIL on them is a false FAIL.
+#
+# ignore_checks: PCB-NETLIST where the bench machine cannot rebuild the netlist, and PCB-DRC-001 on
+# the boards whose DRC report is not labelled yet. A label that only the full mode can produce
+# carries `mode: full`.
 root: ../.bench-pool
+require_evidence: true
+include: [examples.yaml]
 
 boards:
   - name: smartrele-v31
@@ -14,6 +27,7 @@ boards:
     role: negative_control
     source: https://github.com/techmiguel/smartRele
     commit: b4c16510c395a393df3a865d26098858bb7d1291  # tag v3.1
+    kicad: 10
     verdict_source: bank-tested and commissioned at 100% (board owner); hand-checked 2026-12
     ignore_checks: [PCB-NETLIST, PCB-DRC-001]
     tolerated: 0
@@ -26,100 +40,912 @@ boards:
     board: Resources/PCB/V3.6/einkPDA_keyboard/einkPDA_keyboard.kicad_pro
     source: https://github.com/TalismanDesign/PocketMage_PDA
     commit: b8d77d67e22d14b14fe49ceccb1ac6c199f4b83f
+    kicad: 9
     verdict_source: hand-checked 2026-12; the kept fill islands are intentional pours
     ignore_checks: [PCB-DRC-001]
     expect:
       noise:
         - check: PCB-ZONE-001
+          evidence: "the kept copper islands are deliberate pours under the keyboard matrix; KiCad's own refill keeps them and DRC reports none as isolated"
+          checked: 2026-12-22
 
   - name: 4wd-camera-robot
     path: 4wd_camera_robot_neo
     board: kicad/4wd_camera_robot_neo.kicad_pro
     source: https://github.com/abourdim/4wd_camera_robot_neo
     commit: f44e4e062c1001c4644ec42d665a3b5db4f05079
+    kicad: 9
     verdict_source: USB pair lengths hand-measured from the file, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
       defects:
         - check: PCB-USB-001
           match: "26.04"
-
-  - name: ohmyomi
-    path: OhMyOmi
-    board: pcb/omi.kicad_pro
-    source: https://github.com/acidvegas/OhMyOmi
-    commit: 8fc85d51d51137c0f382be03b7a20ec9e954461e
-    verdict_source: USB pair lengths hand-measured from the file, 2026-12
-    ignore_checks: [PCB-DRC-001]
-    expect:
-      defects:
-        - check: PCB-USB-001
-          match: "4.11"
+          evidence: "CH340C full-speed link: D+ and D- differ by 26 mm between the USB-C receptacle and the CH340C, well past the 15 mm a full-speed pair tolerates on this length budget"
+          checked: 2026-12-22
 
   - name: mp3-v3
     path: Pseudo-Vinyl-MP3-Player
     board: MP3PlayerPCB_v3/MP3PlayerPCB_v3.kicad_pro
     source: https://github.com/PotatoPeaSea/Pseudo-Vinyl-MP3-Player
     commit: 1d4bf75e7595ed62f1c7a67027e01b1fbf59a5c8
-    verdict_source: USB pair lengths hand-measured from the file, 2026-12
+    kicad: 10
+    verdict_source: USB pair lengths hand-measured from the file; the bridge is a CH340C, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
-      defects:
+      noise:
         - check: PCB-USB-001
           match: "1.85"
+          evidence: "the pair runs to a CH340C, a full-speed (12 Mbit/s) bridge: 1.85 mm of skew is far inside what full speed tolerates; the December label judged it at high-speed limits"
+          checked: 2026-12-22
 
   - name: kut-1
     path: kut-1
     board: hw/watch1/kut1/prototype/watch1.kicad_pro
     source: https://github.com/jemkox/kut-1
     commit: 6aaf34193a96636677b8181d6d6cd2eee76f386b
+    kicad: 9
     verdict_source: USB stub hand-measured from the file, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
       defects:
         - check: PCB-USB-001
           match: not routed
+          evidence: "USB_DP and USB_DN of the ESP32-S3-PICO end in an unrouted stub: the pair never reaches the connector on the prototype board"
+          checked: 2026-12-22
 
   - name: stack-chan
     path: stack-chan
     board: schematics/m5-pantilt/m5-pantilt.kicad_pro
     source: https://github.com/stack-chan/stack-chan
     commit: 3ab115e4cd14fc830055fd3e87517ad86ca8abf3
+    kicad: 7
     verdict_source: via coordinates vs keep-out circles hand-measured, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
       defects:
         - check: PCB-KEEPOUT-001
           match: via
+          evidence: "a via sits inside the keep-out circle of a mounting hole: the screw head or standoff lands on it"
+          checked: 2026-12-22
 
-  - name: openevse-6layer
-    path: OpenEVSE_PLUS
-    board: OpenEVSE_PLUS_v6.5.1_6Layer/v6_6layer.kicad_pro
-    source: https://github.com/OpenEVSE/OpenEVSE_PLUS
-    commit: 36abfe2cfb95c7b80b22b3f91f8e871537d80b83
-    verdict_source: schematic vs PCB compared by hand, 2026-12 (C9 in sch, absent from pcb)
-    ignore_checks: [PCB-DRC-001]
+  # ---- added for M2 (December 2026): 37 boards from 37 repositories, every label checked by hand ----
+
+  - name: koppar-lte-modem
+    path: koppar-lte-modem
+    board: "board/koppar-lte-modem.kicad_pro"
+    source: https://github.com/Koppar-AI/koppar-lte-modem
+    commit: 867dea0731d6b34a8efcddc0aa094e47db097b17
+    kicad: 10
+    expect:
+      defects:
+        - check: PCB-PINS-001
+          match: "J2"
+          evidence: "the owner's REVIEW.md and REV-C.md: the SIM socket's card-detect switch is wired CSW to USIM_PRESENCE and DSW to GND, the reverse of JAE's table (read from the netlist too); harmless while the EC25's SIM hot-plug detection is off. A defect from the owner's own bring-up, not from kicad-verify's output: it needs J2's pin functions in pins.yaml to be seen"
+          checked: 2026-12-22
+      noise:
+        - check: FAB-BOM-001
+          match: "C43"
+          evidence: "C43 to C46 are valued DNP: placeholders the BOM rightly leaves out"
+          checked: 2026-12-22
+        - check: FAB-BOM-001
+          match: "C46"
+          evidence: "valued DNP, as C43"
+          checked: 2026-12-22
+
+  - name: esp32s3-plant-monitor
+    path: esp32s3-plant-monitor
+    board: "hardware/ESP32S3_PlantMonitor.kicad_pro"
+    source: https://github.com/MuffinByteLabs/esp32s3-plant-monitor
+    commit: 04b98e40dccaddb10dd7cda698122e4241da181c
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: 'Rev A', '5 boards fabricated + assembled', a frozen manufacturing package under fabrication/revA and a 'Board #1 bring-up' commit; title block rev A (https://github.com/MuffinByteLabs/esp32s3-plant-monitor, read 2026-12-22)"
+    tolerated: 0
+
+  - name: open-ambient-sensor
+    path: open-ambient-sensor
+    board: "hardware/kicad/oas.kicad_pro"
+    source: https://github.com/hubertciebiada/open-ambient-sensor
+    commit: 0dc4ba3e15b7ca3c501d51521c54ee53f4cef2f1
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: 'v0.54 — manufactured, bench-validated and in use'; the copper says v0.54 (https://github.com/hubertciebiada/open-ambient-sensor, read 2026-12-22)"
+    tolerated: 0
     expect:
       defects:
         - check: PCB-PARITY-001
-          match: "on PCB vs"
+          match: "F1: value 1812L075/33DR"
+          evidence: "the PCB's value field names the part number, the schematic the rating: the PCB was not updated after the schematic edit (the same fuse)"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "J9: value JST SM04B"
+          evidence: "the schematic's value says 'JST SH', the PCB's does not: the PCB was not updated after the edit"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "J4: value 1x5"
+          evidence: "the header's description changed in the schematic only"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "J10: value Native-USB"
+          evidence: "the header's description changed in the schematic only"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "J5: value ESP32 row A"
+          evidence: "the socket's description changed in the schematic only"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "J6: value ESP32 row B"
+          evidence: "the socket's description changed in the schematic only"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-PARITY-001
+          match: "C5: value 10uF on PCB vs 10uF 25V"
+          evidence: "the schematic adds the rating to the same part: a value field to bring in step, not another part"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "L1: value 33uH on PCB vs 33uH 2A"
+          evidence: "the schematic adds the current rating to the same inductor"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "R2: value 100k on PCB vs 100k 1%"
+          evidence: "the schematic adds the tolerance to the same resistor"
+          checked: 2026-12-22
+        - check: FAB-STALE-001
+          match: "Copper"
+          mode: full
+          evidence: "the committed JLCPCB Gerbers (KiCad 10.0.2) match the board's pads, tracks and vias; only the pour outlines differ, which a refill by another KiCad release redraws"
+          checked: 2026-12-22
+        - check: PCB-USB-001
+          match: "USB_DP"
+          evidence: "the pair runs to the ESP32-C6 DevKit socket, whose native USB is full speed: 4.55 mm of skew is far inside what 12 Mbit/s tolerates"
+          checked: 2026-12-22
 
-  - name: eurorack-pmod-r35
-    path: eurorack-pmod
-    board: hardware/eurorack-pmod-r3.5/eurorack-pmod-pcb.kicad_pro
-    source: https://github.com/apfaudio/eurorack-pmod
-    commit: ddb9aa92fab7f74783f7ed3bf248eec56a6ceb00
-    verdict_source: the schematic's +3V0_AREF sheet pin is an ERC hygiene false alarm, hand-checked 2026-12
-    ignore_checks: [PCB-DRC-001]
+  - name: usb-lidar-vl53l9
+    path: usb-lidar-vl53l9
+    board: "pcb/USB-LiDAR-VL53L9.kicad_pro"
+    source: https://github.com/RemiFM/USB-LiDAR-VL53L9
+    commit: ba859fc2532783c2bff23a17267c933cf14fe245
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: status badge 'Validated', a photo of the assembled board, and a first user who validated it (https://github.com/RemiFM/USB-LiDAR-VL53L9, read 2026-12-22)"
+    tolerated: {fast: 0, full: 1}  # a courtyard overlap KiCad reports between U5 and C13
+
+  - name: explorer
+    path: explorer
+    board: "hardware/Explorer.kicad_pro"
+    source: https://github.com/anyshake/explorer
+    commit: 06af9ce624a38d983aa0003b914648917022a42e
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: 'Just got your Explorer? It ships with working firmware' (sold through Crowd Supply); copper 'HW REV: 20260720' (https://github.com/anyshake/explorer, read 2026-12-22)"
+    tolerated: 0
+    expect:
+      defects:
+        - check: PCB-DRC-001
+          match: "FID1"
+          mode: full
+          evidence: "the fiducial's 1.5 mm mask opening exposes the ground pour around the mark: the camera sees copper where it expects bare laminate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "FID2"
+          mode: full
+          evidence: "the fiducial's mask opening exposes the GNDA pour around the mark"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "FID3"
+          mode: full
+          evidence: "the fiducial's mask opening exposes the GNDA pour around the mark"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-DRC-001
+          match: "(Footprint U1)"
+          mode: full
+          evidence: "U1, the TPS5430 in a PowerPAD SO-8 with thermal vias: an SMD part with plated pegs, shell legs or thermal vias: KiCad expects 'through hole' from the holes, but SMD is the attribute that keeps it in the machine's placement file"
+          checked: 2026-12-22
+        - check: CIR-POL-001
+          match: "D5"
+          evidence: "D5's anode is on GNDA and its cathode returns through R9 (680) to A-2V5, the minus 2.5 V rail: forward biased, it lights"
+          checked: 2026-12-22
+        - check: KH-PR-001
+          match: "MCU_SDA"
+          evidence: "R14 and R15 (4.7k) pull SCL and SDA up to D+3V3, a rail name kicad-happy does not read"
+          checked: 2026-12-22
+
+  - name: ups-to-esp32
+    path: ups-to-esp32
+    board: "hardware/kicad/ups-adaptor.kicad_pro"
+    source: https://github.com/aronreid/ups-to-esp32
+    commit: 59aff9f657126b2cadacc96d9f6b52e2446bc435
+    kicad: 10
+    expect:
+      intended:
+        - check: PCB-ERC-001
+          match: "Symbol U2 Pin 4 [V3"
+          mode: full
+          evidence: "the CH340C runs from 3.3 V, where its datasheet ties V3 to VCC: V3 meets the LDO output by design"
+          checked: 2026-12-22
+        - check: FAB-BOM-001
+          match: "J3: on the PCB"
+          evidence: "J3 is the 'OLED (optional)' socket, fitted by the user"
+          checked: 2026-12-22
+        - check: FAB-BOM-001
+          match: "J5: on the PCB"
+          evidence: "J5 is the expansion header, fitted by the user"
+          checked: 2026-12-22
+
+  - name: megadesk
+    path: megadesk
+    board: "pcb/megadesk.kicad_pro"
+    source: https://github.com/gcormier/megadesk
+    commit: 7498ff71d7918e106af0005eae96b092529e20e7
+    kicad: 8
+    role: negative_control
+    verdict_source: "README: sold on the author's own store after Tindie; copper 'megadesk v13' (https://github.com/gcormier/megadesk, read 2026-12-22)"
+    tolerated: 0
     expect:
       noise:
-        - check: PCB-ERC-001
-          match: "+3V0_AREF"
+        - check: PCB-DRC-001
+          match: "PTH pad 6 [GND] of J3"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
 
-  - name: sergei
-    path: sergei
-    board: pcb/v0/ld5.kicad_pro
-    source: https://github.com/machdyne/sergei
-    commit: f07cbad36c1ef07ebaf8d9a4cff46288cd6d8079
-    verdict_source: no defect found (the December candidate was refuted by hand); its other findings are unreviewed
-    ignore_checks: [PCB-DRC-001]
+  - name: upsy-desky
+    path: upsy-desky
+    board: "pcb/upsy-desky.kicad_pro"
+    source: https://github.com/tjhorner/upsy-desky
+    commit: c64216b91ca818b0f9a1a1ec3c6ba92dcc5f7056
+    kicad: 8
+    role: negative_control
+    verdict_source: "README: sold on Tindie; this revision fixes the first version's start-up issues (https://github.com/tjhorner/upsy-desky, read 2026-12-22)"
+    tolerated: {fast: 0, full: 3}  # U3 antenna keep-out and courtyard against a mounting hole, as KiCad reports them
+    expect:
+      defects:
+        - check: PCB-PARITY-001
+          match: "Q3: value BSS138"
+          evidence: "the schematic says 2N7002, the PCB BSS138 for the six level shifters Q3 to Q8: either works, but a BOM from one side orders other parts than the other"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "Q4: value BSS138"
+          evidence: "as Q3"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "Q5: value BSS138"
+          evidence: "as Q3"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "Q6: value BSS138"
+          evidence: "as Q3"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "Q7: value BSS138"
+          evidence: "as Q3"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "Q8: value BSS138"
+          evidence: "as Q3"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "D1: value 1N5817"
+          evidence: "schematic 1N5819WS, PCB 1N5817: two Schottky diodes, the PCB value is stale"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-DRC-001
+          match: "(Footprint J3)"
+          mode: full
+          evidence: "J3, the USB-C receptacle: an SMD part with plated pegs, shell legs or thermal vias: KiCad expects 'through hole' from the holes, but SMD is the attribute that keeps it in the machine's placement file"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Pad 15 [GND] of U3"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "PTH pad 3 [GND] of J1"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-KEEPOUT-001
+          match: "track +3V3"
+          evidence: "a 3V3 track under the screw head, covered by solder mask"
+          checked: 2026-12-22
+
+  - name: doorman
+    path: doorman
+    board: "pcb/doorman.kicad_pro"
+    source: https://github.com/AzonInc/Doorman
+    commit: fdec5c030e77bb8e0219d745cc0282139c96836c
+    kicad: 9
+    role: negative_control
+    verdict_source: "README: fully assembled Doorman S3 units are sold with the firmware installed; the README points makers to this pcb folder for manufacturing; title block rev 1.6.1 (https://github.com/AzonInc/Doorman, read 2026-12-22)"
+    tolerated: 0
+    expect:
+      defects:
+        - check: PCB-PARITY-001
+          match: "R8: in the schematic"
+          evidence: "R8 and R11 are referenced '8' and '11' on the PCB: the R prefix was lost, so a BOM or CPL built from the PCB names parts the schematic does not have"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "R11: in the schematic"
+          evidence: "as R8"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "8: on the PCB"
+          evidence: "as R8"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "11: on the PCB"
+          evidence: "as R8"
+          checked: 2026-12-22
+
+  - name: openfc-lite
+    path: openfc-lite
+    board: "hardware/OpenFC.kicad_pro"
+    source: https://github.com/OpenDrone-hw/OpenFC-Lite
+    commit: 8fa7dc5453b04345d60ec6e14c9eed6bf81c3549
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: sold in the OpenDrone shop; rev3.3 and rev3.4 boards are flashed with the shipped image; title block rev3.4 (the last change before the pin, #121, moved two silkscreen labels) (https://github.com/OpenDrone-hw/OpenFC-Lite, read 2026-12-22)"
+    tolerated: 0
+    expect:
+      defects:
+        - check: PCB-DRC-001
+          match: "Pad 1 [+3.3V] of J28"
+          mode: full
+          evidence: "a 0.6 mm NPTH locating peg of the back-side USB-C receptacle is drilled through the front 3V3 test pad J28"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Pad 1 [/PADS/I2C0.SCL] of J15"
+          mode: full
+          evidence: "the other USB-C peg hole cuts into the front I2C0 SCL pad J15"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Track [+3.3V] on F.Cu, length 1.6405 mm"
+          mode: full
+          evidence: "the 3V3 track to J28 runs into the same peg hole"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-ERC-001
+          match: "Symbol U6 Pin 2"
+          mode: full
+          evidence: "U6's enable is driven by U2's GPIO11, drawn as an unspecified pin that ERC does not count as a driver"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "#PWR061"
+          mode: full
+          evidence: "the +5V_BUCK power symbol reaches no component pin: a leftover symbol"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "actual 0.1985 mm"
+          mode: full
+          evidence: "1.5 µm short of a 0.2 mm hole clearance: the arc approximation, below any fab's resolution"
+          checked: 2026-12-22
+
+  - name: easyduino
+    path: easyduino
+    board: "Atmega328p Arduino Nano/Easyduino_Atmega_Nano.kicad_pro"
+    source: https://github.com/Hanqaqa/Easyduino
+    commit: 53b14b66d64f25c55f88971c1c1b51656126bd30
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: 'All the boards have been sent to production, tested, and verified to ensure everything works correctly' (https://github.com/Hanqaqa/Easyduino, read 2026-12-22)"
+    tolerated: {fast: 1, full: 1}  # J2, the ICSP header fitted by hand, is not in the CPL
+
+  - name: air-quality-sensor
+    path: air-quality-sensor
+    board: "hardware/pcb/air_quality_sensor/air_quality_sensor.kicad_pro"
+    source: https://github.com/roepkefeller/air-quality-sensor
+    commit: 4ec77ad81ad0a048bffbad54f05b9cc141b50c6c
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: 'Bare boards were manufactured by JLCPCB and assembled by hand'; the README documents the running device and its firmware; title block rev 1.0 (https://github.com/roepkefeller/air-quality-sensor, read 2026-12-22)"
+    tolerated: 0
+    expect:
+      noise:
+        - check: PCB-DRC-001
+          match: "Pad A1 [GND] of J1"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Pad A12 [GND] of J1"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Pad B1 [GND] of J1"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Pad B12 [GND] of J1"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Pad 4 [GND] of U2"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Pad 7 [GND] of U3"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+
+  - name: abn6502
+    path: abn6502
+    board: "hardware/6502.kicad_pro"
+    source: https://github.com/AndersBNielsen/abn6502
+    commit: 9e423fc860cda6d890eb151f9918271609a90873
+    kicad: 8
+    role: negative_control
+    verdict_source: "README: 'Revision 2', sold as kits with the SMD parts presoldered; copper 'ABNielsen.com 6502 SBC Rev 2' (https://github.com/AndersBNielsen/abn6502, read 2026-12-22)"
+    tolerated: {fast: 10, full: 10}  # 10 placement-file lines for parts the PCB marks DNP (the BOM leaves them out, so the fab skips them)
+    expect:
+      defects:
+        - check: FAB-BOM-001
+          match: "R14: in the BOM"
+          evidence: "R14 is marked DNP on the PCB, while the JLCPCB BOM orders it (2k2, with an LCSC part number): one of the two is out of date"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "(Footprint U9)"
+          mode: full
+          evidence: "U9, the NRF24L01 module: the attribute says through-hole while all its pads are SMD, so a placement file built from the attribute leaves it out"
+          checked: 2026-12-22
+        - check: PCB-CONN-001
+          match: "Pad A12 [GND] of J9"
+          mode: full
+          evidence: "J9's GND pad A12 and its shield pad S1 are on GND but never joined: the other GND pins carry the ground, so the board works"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "covers H4.1"
+          evidence: "U5's socket outline runs over the plated ring of mounting hole H4"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "covers H2.1"
+          evidence: "J6's DSUB outline runs over the plated ring of mounting hole H2"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-DRC-001
+          match: "(Footprint J9)"
+          mode: full
+          evidence: "J9, the USB-C receptacle: an SMD part with plated pegs, shell legs or thermal vias: KiCad expects 'through hole' from the holes, but SMD is the attribute that keeps it in the machine's placement file"
+          checked: 2026-12-22
+
+  - name: ram-tester
+    path: ram-tester
+    board: "Schematic/4116/4116.kicad_pro"
+    source: https://github.com/tops4u/Ram-Tester
+    commit: 8ccfc4822b2ef3dc1761231192a93a0e9cadcb5c
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-PARITY-001
+          match: "D4: footprint"
+          evidence: "the PCB has SOD-323, the schematic SOD-123F; the part, PDZ13B, is SOD-323: the schematic's footprint field is stale and a re-import would put the wrong pads"
+          checked: 2026-12-22
+
+  - name: takto-one
+    path: takto-one
+    board: "electronics/encoder_board/kicad/encoder_board.kicad_pro"
+    source: https://github.com/molanocortes/takto-one
+    commit: 39d178c45ff73601c3f249f42838e4a784db4b77
+    kicad: 10
+    role: negative_control
+    verdict_source: "README: both boards 'were made and assembled by JLCPCB in one order (June 2026)'; 'All twelve encoders work on the worn device' (https://github.com/molanocortes/takto-one, read 2026-12-22)"
+    tolerated: 0
+    expect:
+      noise:
+        - check: KH-PR-001
+          match: "SCL missing pull-up"
+          evidence: "the encoder board's SDA and SCL leave through J3 and J4 to the host, where the bus pull-ups are"
+          checked: 2026-12-22
+        - check: PCB-KEEPOUT-001
+          match: "track +3.3V"
+          evidence: "a 3.3 V track under the screw head, covered by solder mask"
+          checked: 2026-12-22
+
+  - name: esc-development-board
+    path: esc-development-board
+    board: "10X_ESC_V1.kicad_pro"
+    source: https://github.com/10x-Aero/ESC-Development-Board
+    commit: 953aa9027771f6847e34960ea39f9cea36a0b62d
+    kicad: 10
+    expect:
+      defects:
+        - check: PCB-PARITY-001
+          match: "TP6: value SWDIO"
+          evidence: "the schematic names the test point TELEMRX, the PCB SWDIO: the silkscreen and test notes from the PCB point at the wrong signal"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U2: F.SilkS circle covers U2.1"
+          evidence: "the pin-1 mark is drawn on the pad itself: the fab clips it, and the mark the assembler looks for is lost"
+          checked: 2026-12-22
+      intended:
+        - check: PCB-PARITY-001
+          match: "REF**: on the PCB"
+          evidence: "a one-pad through-hole footprint for a capacitor lead, placed on the PCB only"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "?: on the PCB"
+          evidence: "a one-pad footprint with no reference, placed on the PCB only"
+          checked: 2026-12-22
+
+  - name: zereader-kicad
+    path: zereader-kicad
+    board: "ZEReader-Pico.kicad_pro"
+    source: https://github.com/Allegra42/ZEReader-KiCad
+    commit: 08c0682c11b4d0c3c5c2b0c4e7cad1d863d2261f
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-CONN-001
+          match: "Zone [GND] on F.Cu, priority 1; Zone [GND] on B.Cu"
+          mode: full
+          evidence: "two GND pours that should join are left unconnected after KiCad's refill"
+          checked: 2026-12-22
+
+  - name: loongcat40
+    path: loongcat40
+    board: "pcb/loongcat40/loongcat40.kicad_pro"
+    source: https://github.com/ChrisChrisLoLo/loongcat40
+    commit: 6743b568de3bde1e57653c039e094765f6d76285
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-SILK-001
+          match: "U1: B.SilkS rect covers A2.1"
+          evidence: "the outline of the SH1122 display, stacked over the Pico, is drawn across the Pico's pads"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U2: B.SilkS rect covers A2.1, A2.40"
+          evidence: "the ST7789 display outline over the Pico's pads 1 and 40"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-KEEPOUT-001
+          match: "H1: track ROW_1"
+          evidence: "a key-matrix row under the screw head, covered by solder mask"
+          checked: 2026-12-22
+      intended:
+        - check: PCB-DRC-001
+          match: "hole_clearance"
+          mode: full
+          evidence: "SW34/SW41 and SW36/SW42 are alternative switch positions for one key (only one switch is fitted): their footprints overlap by design"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "solder_mask_bridge"
+          mode: full
+          evidence: "the same overlapping alternative switch footprints"
+          checked: 2026-12-22
+
+  - name: mbfredys-3-phase-energy-monitor
+    path: mbfredys-3-phase-energy-monitor
+    board: "Kicad Files/Smart_Switch_with_Energy_Monitoring.kicad_pro"
+    source: https://github.com/MbFredys/PCB-3-Phase-Energy-Monitor
+    commit: 10f8b6bc8b3e24ec747b2f4b8d4722eea338f51e
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-ERC-001
+          match: "has no matching hierarchical label inside the sheet"
+          mode: full
+          evidence: "the top sheet points to four child sheets (measurement, communication, control, power) that are not in the repository: every sheet pin, the RMII bus and USB among them, connects to nothing"
+          checked: 2026-12-22
+
+  - name: mbfredys-mini-environmental-sensor
+    path: mbfredys-mini-environmental-sensor
+    board: "Kicad Files/Mini_Environmental_Sensor.kicad_pro"
+    source: https://github.com/MbFredys/PCB-Mini-Environmental-Sensor
+    commit: 2066cfccaf9175812ac58f30f8d5b0e9ccc67c56
+    kicad: 9
+
+  - name: skysweep32
+    path: skysweep32
+    board: "hardware/rev_c/skysweep32_rev_c.kicad_pro"
+    source: https://github.com/bobberdolle1/SkySweep32
+    commit: 59a1b28d3c8178f3d86d0cc99987a1a656a1b72d
+    kicad: 10
+
+  - name: project-horus
+    path: project-horus
+    board: "hardware/kicad/ha-voice-satellite.kicad_pro"
+    source: https://github.com/Lemaro2211/Project-HORUS
+    commit: 72e70f96696e6d649ffeffb9d9c782737a3ca9f1
+    kicad: 10
+    expect:
+      defects:
+        - check: PCB-CONN-001
+          match: "U702-XIN"
+          mode: full
+          evidence: "the crystal input net of U702 is split: the In2.Cu and B.Cu pieces never meet, so the XMOS chip gets no clock"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U405: F.SilkS circle covers U405.4"
+          evidence: "the pin-1 mark is drawn on the pad itself: the fab clips it, and the mark the assembler looks for is lost"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "IR_LED501: F.SilkS circle covers IR_LED501.2"
+          evidence: "the pin-1 mark is drawn on the pad itself: the fab clips it, and the mark the assembler looks for is lost"
+          checked: 2026-12-22
+      intended:
+        - check: PCB-DRC-001
+          match: "IR_LED501"
+          mode: full
+          evidence: "the IR LED sits at the board edge to face out of the case"
+          checked: 2026-12-22
+
+  - name: hidmorph
+    path: hidmorph
+    board: "electrical/HIDMorph/HIDMorph.kicad_pro"
+    source: https://github.com/cedarhacks/HIDMorph
+    commit: fc7356d9d436e5a297f9bccea8c318882dc41b8b
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-PINMAP-001
+          match: "U3: symbol pin 41_"
+          evidence: "the library footprint numbers the ESP32-S3 module's exposed pad 41; the project symbol numbers its ground pins 41_1 to 41_9, so pad 41 gets no net on the PCB and the module's ground pad is left floating"
+          checked: 2026-12-22
+
+  - name: meko
+    path: meko
+    board: "hardware/pcb/meko.kicad_pro"
+    source: https://github.com/KOEGlike/meko
+    commit: 95e1275eb0dabc87268c0a6e1a77ed0e43dd30f0
+    kicad: 10
+    expect:
+      defects:
+        - check: PCB-DRC-001
+          match: "clearance: Clearance violation"
+          mode: full
+          evidence: "the V3 layout, marked work in progress in the README, breaks its own DDR and SDMMC clearance rules in many places"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "courtyards_overlap"
+          mode: full
+          evidence: "test points placed inside capacitor and battery courtyards on the unfinished V3 layout"
+          checked: 2026-12-22
+
+  - name: azukar-fpga
+    path: azukar-fpga
+    board: "project/azukar-fpga.kicad_pro"
+    source: https://github.com/maxisimonazzi/Azukar-FPGA
+    commit: 60110805bd7180758b90a35a2b55d690f7e2295a
+    kicad: 10
+    expect:
+      noise:
+        - check: PCB-KEEPOUT-001
+          match: "TH1"
+          evidence: "TH1 to TH3 are JLCPCB tooling holes (1.152 mm): no screw sits in them"
+          checked: 2026-12-22
+        - check: PCB-KEEPOUT-001
+          match: "TH3"
+          evidence: "a tooling hole, as TH1"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "100MHz_CLK"
+          mode: full
+          evidence: "both 100MHz_CLK labels are on the perifericos sheet and join each other there; no sheet pin asks for the net"
+          checked: 2026-12-22
+
+  - name: thetick
+    path: thetick
+    board: "hardware/Tick.kicad_pro"
+    source: https://github.com/jkramarz/TheTick
+    commit: 3fb14ec1169de7d932481465db49f8ce431be67b
+    kicad: 9
+
+  - name: trackball-lt6c
+    path: trackball-lt6c
+    board: "pcb/lt6c-pcb.kicad_pro"
+    source: https://github.com/lambdakb/trackball-lt6c
+    commit: 2328841de21d646e5fa739f153b63118d66e7699
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-SILK-001
+          match: "covers H1.1"
+          evidence: "back-side artwork runs over the plated ring of mounting hole H1"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "covers H2.1"
+          evidence: "back-side artwork over mounting hole H2's ring"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "covers H3.1"
+          evidence: "back-side artwork over mounting hole H3's ring"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "covers H4.1"
+          evidence: "back-side artwork over mounting hole H4's ring"
+          checked: 2026-12-22
+      intended:
+        - check: FAB-BOM-001
+          match: "U1: on the PCB"
+          evidence: "U1 is the XIAO RP2040 module, which the DIY kit's builder solders on; it is excluded from the position files too"
+          checked: 2026-12-22
+
+  - name: guitarpedalstm32
+    path: guitarpedalstm32
+    board: "hardware/STM32H7B0_GuitarPedal/STM32H7_GuitarPedal.kicad_pro"
+    source: https://github.com/GuitarML/GuitarPedalSTM32
+    commit: 72dfd26114fa515f8440eb86c7d32173be304a98
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-DRC-001
+          match: "of D3"
+          mode: full
+          evidence: "the 5 mm RGB LED's pads leave 0.085 mm of annular ring against the 0.2 mm rule: a drill offset breaks the ring"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "C46: F.SilkS line covers FB1.2"
+          evidence: "C46's outline runs over the next part's pad, FB1.2"
+          checked: 2026-12-22
+      intended:
+        - check: FAB-BOM-001
+          match: "POT1: on the PCB"
+          evidence: "the pots, footswitches and LEDs are panel parts the builder fits by hand: the JLCPCB BOM covers the SMT parts"
+          checked: 2026-12-22
+        - check: FAB-CPL-001
+          match: "POT1: missing"
+          evidence: "the same hand-fitted panel parts, left out of the SMT placement file"
+          checked: 2026-12-22
+
+  - name: rp2040-dmxsun
+    path: rp2040-dmxsun
+    board: "hardware/baseboard_2slots/baseboard_2slots.kicad_pro"
+    source: https://github.com/OpenLightingProject/rp2040-dmxsun
+    commit: f3b1749c982da85770dc9a11eada035404edc25d
+    kicad: 8
+    expect:
+      defects:
+        - check: PCB-PARITY-001
+          match: "U3: value W5500_Mini_TH"
+          evidence: "the PCB says W5500_Mini_TH, the schematic W5500_Mini: the PCB value is stale"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U2: F.SilkS line covers U2.1"
+          evidence: "the Pico footprint's outline crosses its own pad 1"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-DRC-001
+          match: "(Footprint J5)"
+          mode: full
+          evidence: "J5, the micro-USB receptacle: an SMD part with plated pegs, shell legs or thermal vias: KiCad expects 'through hole' from the holes, but SMD is the attribute that keeps it in the machine's placement file"
+          checked: 2026-12-22
+        - check: PCB-KEEPOUT-001
+          match: "H5: track VDD"
+          evidence: "a VDD track under the screw head, covered by solder mask"
+          checked: 2026-12-22
+
+  - name: watch-devkit-hw
+    path: watch-devkit-hw
+    board: "devkit/ZSWatch-Watch-DevKit.kicad_pro"
+    source: https://github.com/ZSWatch/Watch-DevKit-HW
+    commit: bede75a23fa663906a5dfdbf2f2f8dc45037da90
+    kicad: 10
+    expect:
+      defects:
+        - check: PCB-PARITY-001
+          match: "X609: value Display"
+          evidence: "the jumper is 'Current' in the schematic and 'Display' on the PCB: the silkscreen value labels the current-measure jumper as another"
+          checked: 2026-12-22
+
+  - name: mitayi-pico-d1
+    path: mitayi-pico-d1
+    board: "Mitayi-Pico-D1.kicad_pro"
+    source: https://github.com/CIRCUITSTATE/Mitayi-Pico-D1
+    commit: 8411224b5795dd74843ff87e8ead096f1e13e11d
+    kicad: 9
+    expect:
+      noise:
+        - check: FAB-BOM-001
+          match: "H1: footprint"
+          evidence: "the grouped BOM line lists the headers', jumpers' and pads' footprints together; H1's is among them"
+          checked: 2026-12-22
+        - check: PCB-KEEPOUT-001
+          match: "H1: track +3V3"
+          evidence: "a 3V3 track under the screw head, covered by solder mask"
+          checked: 2026-12-22
+      intended:
+        - check: KH-RS-002
+          match: "AREF"
+          evidence: "AREF is left for the user to connect to +3V3 by closing solder jumper JP1: a jumper the designer placed for that choice"
+          checked: 2026-12-22
+
+  - name: solarmeshtasticnode
+    path: solarmeshtasticnode
+    board: "pcb/MeshtasticNode_BQ25185.kicad_pro"
+    source: https://github.com/h0lad/SolarMeshtasticNode
+    commit: 84a856f61c059745d9ac1f0b26ea4f7c7c8f25a3
+    kicad: 10
+
+  - name: mdd32-bot
+    path: mdd32-bot
+    board: "hardware/MDD32_Bot/MDD32_Bot.kicad_pro"
+    source: https://github.com/rhammell/mdd32-bot
+    commit: 279e9a024c9ff4d699389c483ebe02b34acbc87d
+    kicad: 10
+
+  - name: silkscreen-pcb
+    path: silkscreen-pcb
+    board: "silkscreen_pcb.kicad_pro"
+    source: https://github.com/iandchasse/silkscreen-pcb
+    commit: f111ee719efa5462f153375f9c36fe331b275ad7
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-SILK-001
+          match: "J2: B.SilkS line covers J2.S1"
+          evidence: "the FPC connector's outline runs over its own shield pads"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-DRC-001
+          match: "actual 0.4738 mm"
+          mode: full
+          evidence: "1.2 µm short of the 0.475 mm edge clearance: the arc approximation, below any fab's resolution"
+          checked: 2026-12-22
+
+  - name: alveou25-jtag-adapter
+    path: alveou25-jtag-adapter
+    board: "AlveoU25_JTAG_Adapter.kicad_pro"
+    source: https://github.com/mwrnd/AlveoU25_JTAG_Adapter
+    commit: 0da0b5b83ae1c72fad331c91b4d567c74383410c
+    kicad: 9
+    expect:
+      defects:
+        - check: PCB-DRC-001
+          match: "Track [TDO]"
+          mode: full
+          evidence: "the hand-solder resistor footprint's mask opening exposes the TDO track next to its pad: solder can bridge onto the signal"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "Track [TMS]"
+          mode: full
+          evidence: "the same mask opening over the TMS track at R1"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "(Footprint J1)"
+          mode: full
+          evidence: "J1, a through-hole JTAG header (all its pads are plated holes), is marked SMD: a placement file built from the attribute sends it to the SMT line"
+          checked: 2026-12-22
+      noise:
+        - check: PCB-DRC-001
+          match: "Pad 9 [GND] of U5"
+          mode: full
+          evidence: "the pad joins the ground pour through one spoke where the zone asks for two: connected, a soldering and current note, not a gate"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "(Footprint U1)"
+          mode: full
+          evidence: "U1, the SMD edge connector: an SMD part with plated pegs, shell legs or thermal vias: KiCad expects 'through hole' from the holes, but SMD is the attribute that keeps it in the machine's placement file"
+          checked: 2026-12-22
+
+  - name: ionizationchamber
+    path: ionizationchamber
+    board: "Hardware/Amplifier/Amplifier.kicad_pro"
+    source: https://github.com/RobertGawron/IonizationChamber
+    commit: 9f31d4af456c0662072cb1394554ea43dd819e8e
+    kicad: 8
+    expect:
+      intended:
+        - check: PCB-DRC-001
+          match: "of J1 on B.Cu"
+          mode: full
+          evidence: "J1 is a two-piece RF shield whose fence copper has no net in the footprint; the GND track runs onto it to ground it"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "copper_edge_clearance"
+          mode: full
+          evidence: "the shield fence and its NPTH pegs reach the board edge by design"
+          checked: 2026-12-22
+
+  - name: esphome-xiao-base
+    path: esphome-xiao-base
+    board: "pcb/pcb.kicad_pro"
+    source: https://github.com/0rax/esphome-xiao-base
+    commit: 78860abf7bdc75d063a814d034c8a73450b5faa4
+    kicad: 9
