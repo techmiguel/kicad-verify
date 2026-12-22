@@ -1443,3 +1443,17 @@ def test_ercset_reads_the_project_file(tmp_path):
     res = ercset.run(p, "t")
     assert res.status == PASS and res.violations == []
     assert "defaults in use" in res.detail
+
+
+def test_bom_package_shorthand_and_retired_export_folders(tmp_path):
+    # ulx3s: a hand-made BOM writes the package as 603, SOD-323...; and the only BOMs in the
+    # repository sit under old/plot/, exports of an older revision that are not this board's
+    from kicadverify.checks import fab
+    assert fab._same_package("603", "R_0603_1608Metric") and fab._same_package("SOD-323", "D_SOD-323")
+    assert not fab._same_package("603", "C_0805_2012Metric") and not fab._same_package("SMD 2-pin", "Keystone_3000")
+    (tmp_path / "old" / "plot").mkdir(parents=True)
+    (tmp_path / "old" / "plot" / "board_bom.csv").write_text("Designator,Footprint\nR1,603\n", encoding="utf-8")
+    (tmp_path / "fab").mkdir()
+    (tmp_path / "fab" / "board_bom.csv").write_text("Designator,Footprint\nR1,603\n", encoding="utf-8")
+    _g, _d, boms, _c = fab.find_outputs(tmp_path, {})
+    assert [b.relative_to(tmp_path).as_posix() for b in boms] == ["fab/board_bom.csv"]
