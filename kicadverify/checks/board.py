@@ -804,15 +804,51 @@ def _usb_route(board, net):
             bool(segs))
 
 
+# the chip on a USB pair sets its speed. Full-speed-only parts (12 Mb/s): MCUs with a built-in FS
+# PHY and the common USB-serial bridges. High-speed parts (480 Mb/s): hubs, ULPI PHYs, HS bridges
+# and SoCs. Protection arrays, connectors and passives say nothing about the speed
+USB_FS_PART_RE = re.compile(
+    r"ESP32-(S2|S3|C3|C5|C6|C61|H2)|RP20[34]0|RP2350|ATMEGA\d+U\d|AT90USB|ATSAMD|SAMD\d\d|"
+    r"NRF52840|NRF5340|ISP18\d\d|MDBT50Q|CH340|CH341|CH343|CH9102|CH552|CH554|CP210\d|CP2102N|"
+    r"FT23[0-4]X|FT232R|FT201X|MCP2200|MCP2221|PIC1[68]F\d+K50|STM32(F0|F1|F3|L0|L1|L4|G0|G4|C0|U0|WB)|"
+    r"GD32F[13]|CH32V[012]0[0-3]|CH32X|ATTINY\d+|PL2303", re.I)
+USB_HS_PART_RE = re.compile(
+    r"USB25\d\d|USB24\d\d|USB26\d\d|USB57\d\d|USB33\d\d|CH33[4-9]|FE1\.1|GL85\d|SL2\.1|"
+    r"FT2232H|FT4232H|FT232H|FT600|FT601|CYUSB|CY7C680|TUSB|CM\d{4}|ESP32-P4|SAMA[57]|IMX|AM335|"
+    r"STM32(F72[23]|F73[23]|U5[9A]|H7R|N6)|CH32V30[57]|RK3\d{3}|ALLWINNER|A13|H3\b|CM[45]\b|CM5|"
+    r"RTL815\d|AR9331|LAN95\d\d|LAN78\d\d", re.I)
+USB_PASSIVE_RE = re.compile(r"USBLC|TPD\d|ESD|PRTR|SRV05|IP4220|RCLAMP|TVS|SP05|PESD", re.I)
+
+
+def _usb_speed(board, nets):
+    """'high', 'full' or None for the chips on a USB pair: high when any is a high-speed part, full
+    when every chip on it is full-speed only, None when a chip is not known either way."""
+    chips = []
+    for fp in board["footprints"]:
+        if not any(p["net"] in nets for p in fp["pads"]):
+            continue
+        if not re.match(r"(U|IC|MOD|M)\d", fp["ref"]) or USB_PASSIVE_RE.search(fp["value"] or ""):
+            continue
+        chips.append(f"{fp['value']} {fp['name']}")
+    if any(USB_HS_PART_RE.search(c) for c in chips):
+        return "high"
+    if chips and all(USB_FS_PART_RE.search(c) for c in chips):
+        return "full"
+    return None
+
+
 def usb_skew(board, label, params):
     """PCB-USB-001. The two lines of a USB data pair reach the receiver as a matched set: the same
     routed length within the skew budget, the same layer changes (a via on one line only adds skew
-    and a stub) and the same layers. The budget defaults to 1.5 mm, which leaves full-speed and
-    low-speed USB alone and asks a high-speed (480 Mbps) design to set params.pcb.usb_skew_mm to its
-    own budget (0.5 mm or tighter). Pairs are matched by name; a pair named another way is declared
-    in params.pcb.usb_pairs."""
+    and a stub) and the same layers. The budget is 1.5 mm (params.pcb.usb_skew_mm) for a high-speed
+    pair or one whose chip is not known. A pair whose chips are all full-speed only (ESP32-S3,
+    RP2040, CH340, CP2102N...) gets 15 mm (params.pcb.usb_fs_skew_mm, about 100 ps, the pair skew
+    USB 2.0 allows a cable), and beyond that a warning, not a FAIL: at 12 Mb/s a few centimetres of
+    skew change nothing the receiver sees, as boards shipping with 24 mm show. Pairs are matched by
+    name; a pair named another way is declared in params.pcb.usb_pairs."""
     pcb = params.get("pcb") or {}
     tol = float(pcb.get("usb_skew_mm", 1.5))
+    fs_tol = float(pcb.get("usb_fs_skew_mm", 15))
     declared, found, lone = usb_pairs(board, params)
     bad, warn = [], []
     checked = 0
@@ -826,10 +862,19 @@ def usb_skew(board, label, params):
                         "text": f"{plus} and {minus}: {missing} not routed on the board"})
             continue
         skew = abs(lp - lm)
-        if skew > tol:
+        speed = None if "usb_skew_mm" in pcb else _usb_speed(board, {plus, minus})
+        if speed == "full":
+            if skew > fs_tol:
+                warn.append({"key": vkey("usb", plus, minus, "skew"),
+                             "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart on a full-speed "
+                                     f"pair (guideline {fs_tol:g} mm, params.pcb.usb_fs_skew_mm; harmless at "
+                                     "12 Mb/s, it would matter at high speed)"})
+        elif skew > tol:
             bad.append({"key": vkey("usb", plus, minus, "skew"),
                         "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart (limit {tol:g} mm, "
-                                "params.pcb.usb_skew_mm)"})
+                                "params.pcb.usb_skew_mm)"
+                                + ("" if speed == "high" else "; the chip on the pair is not known as "
+                                   "full-speed only")})
         if vp != vm:
             warn.append({"key": vkey("usb", plus, minus, "via"),
                          "text": f"{plus} and {minus}: {count(vp, 'via')} against {count(vm, 'via')} "

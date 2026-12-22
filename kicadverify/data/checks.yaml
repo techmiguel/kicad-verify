@@ -129,8 +129,8 @@ checks:
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb]
-    covers: "The two lines of a USB data pair matched: routed length within the skew budget (params.pcb.usb_skew_mm), the same layer changes and the same layers; pairs matched by name (D+/D-, DP/DM, USB_D_P...) or declared in params.pcb.usb_pairs"
-    limits: "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the default budget is sized for full-speed USB, a high-speed design sets its own"
+    covers: "The two lines of a USB data pair matched: routed length within the skew budget (params.pcb.usb_skew_mm, or params.pcb.usb_fs_skew_mm on a full-speed-only pair), the same layer changes and the same layers; pairs matched by name (D+/D-, DP/DM, USB_D_P...) or declared in params.pcb.usb_pairs"
+    limits: "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the speed comes from the chip on the pair (a list of full-speed-only and high-speed parts): a chip in neither list gets the 1.5 mm budget, and a full-speed pair only warns past 15 mm"
   PCB-WIDTH-001:
     title: Power track width
     layer: board

@@ -1601,3 +1601,28 @@ def test_orphan_sheet_pin_is_hygiene_but_a_labelled_one_is_not(tmp_path, monkeyp
     erc, hyg = kc.erc(sch, "t", params={}, nl={"pin_net": {}, "nets": {}})
     assert len(erc.violations) == 1 and "ADC_IN" in erc.violations[0]["text"]
     assert len(hyg.violations) == 2 and all("+3V0_AREF" in v["text"] for v in hyg.violations)
+
+
+def _usb_chip(text, value):
+    # a chip on both lines of the pair, as the USB controller of the board
+    chip = (f' (footprint "Package_DFN_QFN:QFN-24" (layer "F.Cu") (at 5 15) (property "Reference" "U1")'
+            f' (property "Value" "{value}")'
+            ' (pad "1" smd rect (at 0 0) (size 0.3 0.3) (layers "F.Cu") (net 1 "USB_DP"))'
+            ' (pad "2" smd rect (at 0 1) (size 0.3 0.3) (layers "F.Cu") (net 2 "USB_DM")))\n'
+            ' (segment (start 10 10)')
+    return text.replace(" (segment (start 10 10)", chip, 1)
+
+
+def test_usb_skew_on_a_full_speed_pair_is_judged_at_full_speed(tmp_path):
+    # ups-to-esp32 ships with 24 mm of skew on the ESP32-S3's pair: at 12 Mb/s that is harmless. The
+    # same 6 mm on a CH340C passes, 30 mm warns, and a high-speed hub still fails at 1.5 mm
+    res = _usb_run(tmp_path, _usb_chip(USB_PCB, "CH340C"))
+    assert res.status != FAIL and not any("apart" in v["text"] for v in res.violations), res.violations
+    far = _usb_chip(USB_PCB, "ESP32-S3-WROOM-1").replace("(end 40 10)", "(end 64 10)")
+    res = _usb_run(tmp_path, far)
+    assert res.status == WARN and any("30.00 mm apart on a full-speed pair" in v["text"] for v in res.violations)
+    res = _usb_run(tmp_path, _usb_chip(USB_PCB, "USB2514B"))
+    assert res.status == FAIL and any("6.00 mm apart (limit 1.5 mm" in v["text"] for v in res.violations)
+    # a design that sets its own budget gets it, whatever the chip
+    res = _usb_run(tmp_path, _usb_chip(USB_PCB, "CH340C"), {"pcb": {"usb_skew_mm": 2}})
+    assert res.status == FAIL
