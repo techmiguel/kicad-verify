@@ -3,7 +3,7 @@
   "tool": "kicad-verify",
   "project": "blaustahl",
   "mode": "fast",
-  "time": "2026-12-22T12:01:45+00:00",
+  "time": "2026-12-22T19:24:17+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.13.18",
@@ -1631,7 +1631,7 @@
         ],
         "acceptance": "no_findings",
         "gate": "fab",
-        "limits": "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the default budget is sized for full-speed USB, a high-speed design sets its own",
+        "limits": "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the speed comes from the chip on the pair (a list of full-speed-only and high-speed parts): a chip in neither list gets the 1.5 mm budget, and a full-speed pair only warns past 15 mm",
         "status": "VERIFIED",
         "severity": null,
         "reason": "blaustahl: 0 USB data pairs out of match over 1 USB data pair (0 lines without its partner; declare unusual names in params.pcb.usb_pairs)",
@@ -3343,7 +3343,7 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:7f73190051b4b14538804642384579da713c25c35a0f977ff2f6546abf915f8f",
+      "digest": "sha256:55ac8a8d8271b55129420a0ddedf9dca9082fa758e5b8f1ace0b64bc2b0b9e2b",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
@@ -3351,14 +3351,14 @@
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:23ad9c2e4656f6252ef304734168698be29b4e0cf28c0ca245b8c3b301ac0f60",
+        "verifier_registry": "sha256:46a1abeffb34270b26a8c09d1f862c11ad45463f11db25ff8e8ea48ac424b5d9",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4d0159a3d84e2a1a6ba4fac4e8de36db8201751ee02e12957beb8ca4881197f2"
+          "sha256": "4c406cefbeceecee2635f9a14586e32bfa915acab23466fc62ee54983216826f"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3393,9 +3393,9 @@
     "tools": {
       "kicad-verify": {
         "version": "0.9.0",
-        "code_digest": "sha256:ff35374739275049871b4cef9e54146ca7fdb5190a9b86c2c77b93e8878a4ebb",
+        "code_digest": "sha256:3f0eda9779cf82a0250ded49f5b8deae611cabd5de1e602146619eea054275ad",
         "git": {
-          "commit": "c3f3f8b8320ce1b12e83a56db562df2003d67c0f",
+          "commit": "965f7a9ffc5a1ed028dcea7d2b529ce9e22c552b",
           "dirty": false
         }
       },
