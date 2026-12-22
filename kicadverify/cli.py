@@ -76,6 +76,12 @@ def checks(root, proj, mode):
         if k["sch"].exists():
             try:
                 nl = netlist.load(k["sch"], cache)
+            except FileNotFoundError as e:
+                # no kicad-cli on this machine says nothing about the design: the checks that need a
+                # netlist are not run, which the report shows, but nothing FAILs for it
+                results.append(Result("PCB-NETLIST", WARN, f"{label}: no netlist, kicad-cli is not installed "
+                                      f"here ({e.filename or e}); the checks that need one are not run",
+                                      outcome=report.NOT_VERIFIABLE))
             except Exception as e:
                 results.append(Result("PCB-NETLIST", FAIL, f"{label}: netlist export failed: {e}"))
         designs[label] = nl
@@ -93,14 +99,22 @@ def checks(root, proj, mode):
         if k["pcb"].exists():
             try:
                 b = board_mod.load(k["pcb"])
-                results += board_mod.run(b, label, proj, k["pcb"], nl, refill=(mode == "full"))
-                results += parity.run(b, nl, label)
-                results += dfm.run(b, k["pro"], label, params, k["pcb"])
-                results += isolation.run(b, k["pro"], label, params, k["pcb"])
-                results += fab.run(root, k["pcb"], b, label, params, mode)
-                results.append(ercset.run(k["pro"], label))
             except Exception as e:
-                results.append(Result("PCB-PARSE", FAIL, f"{label}: could not parse or check the PCB: {e}"))
+                results.append(Result("PCB-PARSE", FAIL, f"{label}: could not parse the PCB: {e}"))
+            # one checker that crashes must not take the others with it: each group reports its
+            # own crash and the rest still run (open-ambient-sensor lost parity, DFM and fab
+            # checks to a crash in the decoupling check)
+            steps = (("board checks", board_mod.run, (b, label, proj, k["pcb"], nl), {"refill": mode == "full"}),
+                     ("parity", parity.run, (b, nl, label), {}),
+                     ("DFM", dfm.run, (b, k["pro"], label, params, k["pcb"]), {}),
+                     ("isolation", isolation.run, (b, k["pro"], label, params, k["pcb"]), {}),
+                     ("fab outputs", fab.run, (root, k["pcb"], b, label, params, mode), {}),
+                     ("ERC settings", lambda *a: [ercset.run(*a)], (k["pro"], label), {}))
+            for what, step, args, kw in steps if b else ():
+                try:
+                    results += step(*args, **kw)
+                except Exception as e:
+                    results.append(Result("PCB-PARSE", FAIL, f"{label}: {what} crashed: {e}"))
         dnp = {fp["ref"] for fp in b["footprints"] if fp["dnp"]} if b else set()
         try:
             results += assertions.run(proj["requirements"], nl, b, label)

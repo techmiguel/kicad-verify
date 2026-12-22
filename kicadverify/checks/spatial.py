@@ -185,8 +185,10 @@ def decoupling(board, label, params):
             if not anchors or not near:
                 skipped.append(f"{c['ref']}")
                 continue
-            best = min((math.hypot(a["x"] - n["x"], a["y"] - n["y"]), fp, a)
-                       for fp, a in anchors for n in near)
+            # two supply pins at the same distance (a capacitor between two pins of one IC) must
+            # not fall back to comparing the pad dicts
+            best = min(((math.hypot(a["x"] - n["x"], a["y"] - n["y"]), fp, a)
+                        for fp, a in anchors for n in near), key=lambda t: t[0])
             d, fp, a = best
             if d > tol:
                 bad.append({"key": vkey("dec", c["ref"], rail),
