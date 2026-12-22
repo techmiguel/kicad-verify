@@ -606,13 +606,27 @@ def _dnp_row(row):
     return False
 
 
+REF_COLUMNS = ("designator", "designators", "reference", "references", "ref", "refs", "ref des", "refdes",
+               "reference designator", "reference designators", "part reference")
+
+
+def _has_ref_column(f):
+    """A component BOM names its parts: a CSV with no designator column (Meko's BOM.csv is a cost
+    sheet: Item, Cost, Note, Link) is not one."""
+    try:
+        rows = _rows(f)
+    except (OSError, csv.Error):
+        return False
+    return bool(rows) and any((k or "").lower().strip() in REF_COLUMNS for k in rows[0])
+
+
 def _bom_check(board, f):
     rows = _rows(f)
     want = _assembled(board)
     fitted = _fitted(board, "exclude_from_bom")
     seen, diffs, warns = {}, [], []
     for r in rows:
-        des = _col(r, "designator", "reference", "references", "ref", "designators") or ""
+        des = _col(r, *REF_COLUMNS) or ""
         fpn = (_col(r, "footprint", "package") or "").strip()
         parts = _part_numbers(r)
         dnp = _dnp_row(r)
@@ -647,6 +661,11 @@ def _best(files, check):
 
 
 def bom(board, files, label):
+    named = [f for f in files if _has_ref_column(f)]
+    if files and not named:
+        return [not_verifiable("FAB-BOM-001", f"{label}: no BOM: {', '.join(Path(f).name for f in files)} "
+                               "lists no reference designators", "export the BOM (or set params.fab.bom)")]
+    files = named
     if not files:
         return [not_verifiable("FAB-BOM-001", f"{label}: no BOM", "export the BOM (or set params.fab.bom)")]
     (diffs, warns, nwant), f, note = _best(files, lambda f: _bom_check(board, f))
@@ -667,7 +686,7 @@ def _cpl_check(board, f, tol):
     want = _assembled(board)
     entries = {}
     for r in rows:
-        d = (_col(r, "designator", "ref", "reference") or "").strip()
+        d = (_col(r, *REF_COLUMNS) or "").strip()
         x, y = _num(_col(r, "mid x", "posx", "x", "center-x(mm)")), _num(_col(r, "mid y", "posy", "y",
                                                                                "center-y(mm)"))
         side = (_col(r, "layer", "side") or "").strip().lower()

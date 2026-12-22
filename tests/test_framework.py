@@ -1189,3 +1189,16 @@ def test_happy_spi_pair_read_as_i2c_is_suppressed():
     failing = [x for x in r if x.status == FAIL]
     assert len(failing) == 1 and [v["text"] for v in failing[0].violations] == [f"{i2c} (deterministic)"]
     assert any(x.status == PASS and "SPI" in x.detail for x in r)
+
+
+def test_bom_refs_column_and_a_cost_sheet_is_not_a_bom(assy_board, tmp_path):
+    # SkySweep32 heads its designators "Refs"; Meko's BOM.csv is a cost sheet (Item, Cost, Note, Link)
+    f = tmp_path / "bom.csv"
+    f.write_text('"Refs","Value","Footprint"\n"B1-B3","1k","R:R"\n"C1","100n","R:R"\n"J1","hdr","Conn:J"\n'
+                 '"HS1","Heatsink","Mech:Heatsink"\n', encoding="utf-8")
+    assert fab.bom(assy_board, [f], "t")[0].status == PASS
+    cost = tmp_path / "BOM.csv"
+    cost.write_text("Item, Cost, Note, Link\nMain PCB + PCBA, $690, three boards, \n", encoding="utf-8")
+    r = fab.bom(assy_board, [cost], "t")[0]
+    assert r.outcome == report.NOT_VERIFIABLE and "lists no reference designators" in r.detail
+    assert fab.bom(assy_board, [cost, f], "t")[0].status == PASS  # the real BOM is picked
