@@ -29,6 +29,19 @@ def _members(pin_net, pcb):
     return sch, brd
 
 
+def _same_part_more_said(a, b):
+    """'10uF' on one side and '10uF 25V' or '10uF (bulk)' on the other: the words of the shorter
+    value, before any parenthesis, open the longer one. The same part with a rating or a note added
+    on one side only: a value field to bring in step, not a different part ('BSS138' vs '2N7002')."""
+    def words(v):
+        return [w for w in re.split(r"[\s/,]+", (v or "").split("(")[0].strip()) if w]
+    wa, wb = words(a), words(b)
+    if not wa or not wb or wa == wb and (a or "").strip() == (b or "").strip():
+        return False
+    short, long_ = (wa, wb) if len(wa) <= len(wb) else (wb, wa)
+    return same_value(" ".join(short), " ".join(long_[:len(short)]))
+
+
 def _base_ref(ref):
     return ref.rstrip("0123456789").rstrip("_")
 
@@ -69,6 +82,7 @@ def run(board, nl, label):
     sch_members, pcb_members = _members(pin_net, pcb)
     diffs, pinmap, n_comp, n_pins = [], [], 0, 0
     pin_warn = set()
+    value_warn = []
     renamed = set()
     for ref, c in comps.items():
         if ref.startswith("#") or c.get("exclude_from_board"):
@@ -82,7 +96,11 @@ def run(board, nl, label):
         if c["footprint"] and c["footprint"] != fp["name"]:
             diffs.append(f"{ref}: footprint {fp['name']} on PCB vs {c['footprint']} in schematic")
         if not same_value(c["value"], fp["value"]):
-            diffs.append(f"{ref}: value {fp['value'] or '(empty)'} on PCB vs {c['value'] or '(empty)'} in schematic")
+            text = f"{ref}: value {fp['value'] or '(empty)'} on PCB vs {c['value'] or '(empty)'} in schematic"
+            if _same_part_more_said(c["value"], fp["value"]):
+                value_warn.append(text + " (the same part; one side says more)")
+            else:
+                diffs.append(text)
         padnet, pad_count = {}, {}
         for p in fp["pads"]:
             padnet.setdefault(p["number"], p["net"])
@@ -165,10 +183,12 @@ def run(board, nl, label):
         detail += f", {count(len(renamed), 'renamed net')} with the same pins"
     if relabelled:
         detail += f", {count(len(relabelled), 'part')} annotated differently"
+    if value_warn:
+        detail += f", {count(len(value_warn), 'value')} worded differently for the same part"
     return [
-        Result("PCB-PARITY-001", FAIL if diffs else WARN if renames else PASS, detail,
+        Result("PCB-PARITY-001", FAIL if diffs else WARN if renames or value_warn else PASS, detail,
                violations=[{"key": vkey("parity", d), "text": d} for d in diffs]
-               + [{"key": vkey("parity", d), "text": d, "status": WARN} for d in renames],
+               + [{"key": vkey("parity", d), "text": d, "status": WARN} for d in renames + value_warn],
                coverage=coverage("schematic components", n_comp)),
         Result("PCB-PINMAP-001", FAIL if any(p not in pin_warn for p in pinmap) else WARN if pinmap else PASS,
                f"{label}: {count(len(pinmap), 'symbol-pin/footprint-pad mismatch')}",
