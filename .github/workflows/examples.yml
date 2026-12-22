@@ -4,9 +4,9 @@ name: examples
 on:
   push:
     branches: [main]
-    paths: ["kicadverify/**", "examples/**", ".github/workflows/examples.yml"]
+    paths: ["kicadverify/**", "examples/**", "bench/**", ".github/workflows/examples.yml"]
   pull_request:
-    paths: ["kicadverify/**", "examples/**", ".github/workflows/examples.yml"]
+    paths: ["kicadverify/**", "examples/**", "bench/**", ".github/workflows/examples.yml"]
   workflow_dispatch:
 
 jobs:
@@ -23,3 +23,5 @@ jobs:
         run: python -c "from kicadverify.checks.happy import install; install()"
       - name: Examples must reproduce their baseline verdicts
         run: python examples/check_verdicts.py
+      - name: Every FAIL on the examples is labelled (strict bench, fast mode)
+        run: kicadverify bench bench/examples.yaml --mode fast --out "$RUNNER_TEMP/bench"

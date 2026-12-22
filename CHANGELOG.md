@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+**Fixed** (false alarms found by labelling every FAIL on the ten example boards)
+- Boards saved by KiCad 6 and 7 keep a footprint's reference and value in `fp_text`; they were read
+  as "?" for every footprint (ulx3s), which broke the BOM, CPL and silkscreen checks on them.
+- PCB-ZONE-001 read fills as unconnected islands that KiCad's refill keeps (nine on five boards):
+  vias now count with their ring, tracks with their width and only on the fill's layer, and fills
+  of one net on one layer that meet are one piece of copper. A track on another layer no longer
+  connects a pour.
+- PCB-SILK-001 compared only a pad's corners with each silkscreen line and missed lines crossing a
+  pad between them (five SOIC and SOT-23 outlines on DSP-ADAU1452). The stroke is now sampled;
+  ink whose centre line enters the copper fails, a stroke that only grazes the pad edge with half
+  its width warns, and identical strokes of one footprint are one finding.
+- PCB-PARITY-001: a part annotated differently on each side (OpenEVSE's DC_RELAY0 against
+  DC_RELAY) is one warning instead of two missing parts and a net difference per pin, and netless
+  fiducials from a project library are PCB-only parts.
+- FAB-BOM-001 and FAB-CPL-001 no longer pick exports from folders named old, archive, obsolete,
+  deprecated, backup or previous (ulx3s's 3.0.3 BOMs under `old/`), and a BOM's package shorthand
+  (603, SOD-323) matches the footprint that carries it.
+- PCB-DIFF-001 skips a pair found by name whose lines end on one pad each and carry no copper
+  (sergei's spare FPGA outputs): there is nothing to route.
+
+**New**
+- A violation can carry its own status, so a WARN-level line (renamed net, edge graze) inside a
+  failing check is judged as a warning by the bench and the agent review.
+- Bench manifests: a relative `root:` resolves against the manifest's folder; boards can pin
+  `commit:` and `kicadverify bench --fetch` clones the pinned sources; `intended` labels account
+  for findings the designer chose; `strict: true` fails a board on any FAIL without a label.
+- `bench/examples.yaml`: every FAIL on the ten example boards labelled by hand, run strict in CI.
+
 ## 0.9.0 — 2026-12-22
 **New**
 - `kicadverify diff REV_A REV_B`: runs the verifiers on two revisions of the

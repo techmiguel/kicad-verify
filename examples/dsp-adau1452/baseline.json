@@ -3,18 +3,18 @@
   "tool": "kicad-verify",
   "project": "ohdsp",
   "mode": "fast",
-  "time": "2026-12-22T11:18:14+00:00",
+  "time": "2026-12-22T12:02:12+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.13.18",
     "kicad-cli": "unavailable",
-    "kicad-verify": "0.8.0"
+    "kicad-verify": "0.9.0"
   },
   "results": [
     {
       "check": "PCB-PARITY-001",
       "status": "FAIL",
-      "detail": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
+      "detail": "DSP-ADAU1452: 3 schematic/PCB differences, 38 renamed nets with the same pins",
       "evidence": [],
       "violations": [
         {
@@ -30,172 +30,194 @@
           "text": "MNT?: in the schematic, missing on the PCB"
         },
         {
-          "key": "aa94a71b15",
-          "text": "FID1: on the PCB, not in the schematic"
-        },
-        {
-          "key": "27ba9dc2c2",
-          "text": "FID2: on the PCB, not in the schematic"
-        },
-        {
-          "key": "544aabd57b",
-          "text": "FID3: on the PCB, not in the schematic"
-        },
-        {
-          "key": "13389ff706",
-          "text": "FID4: on the PCB, not in the schematic"
-        },
-        {
           "key": "834ec8d3c6",
-          "text": "net /ADAU1452/ADAU_SPDIF_RX on PCB is /SPDIF_RX in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADAU_SPDIF_RX on PCB is /SPDIF_RX in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "0ca0fae186",
-          "text": "net /ADAU1452/ADAU_SPDIF_TX on PCB is /SPDIF_TX in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADAU_SPDIF_TX on PCB is /SPDIF_TX in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "fb1c474b42",
-          "text": "net /ADAU1452/ADCIN_BCLK0 on PCB is /IN_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_BCLK0 on PCB is /IN_BCLK0 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "acc22ed7a0",
-          "text": "net /ADAU1452/ADCIN_BCLK1 on PCB is /IN_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_BCLK1 on PCB is /IN_BCLK1 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "17832e2424",
-          "text": "net /ADAU1452/ADCIN_BCLK2 on PCB is /IN_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_BCLK2 on PCB is /IN_BCLK2 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "ce8abc26ef",
-          "text": "net /ADAU1452/ADCIN_BCLK3 on PCB is /IN_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_BCLK3 on PCB is /IN_BCLK3 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "0178ad5585",
-          "text": "net /ADAU1452/ADCIN_LRCLK0 on PCB is /IN_LRCLK0 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_LRCLK0 on PCB is /IN_LRCLK0 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "473f31c5cb",
-          "text": "net /ADAU1452/ADCIN_LRCLK1 on PCB is /IN_LRCLK1 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_LRCLK1 on PCB is /IN_LRCLK1 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "a6d2eb2071",
-          "text": "net /ADAU1452/ADCIN_LRCLK2 on PCB is /IN_LRCLK2 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_LRCLK2 on PCB is /IN_LRCLK2 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "3a5e6112d3",
-          "text": "net /ADAU1452/ADCIN_LRCLK3 on PCB is /IN_LRCLK3 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_LRCLK3 on PCB is /IN_LRCLK3 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "2d97b479ee",
-          "text": "net /ADAU1452/ADCIN_SDATA0 on PCB is /IN_SDATA0 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_SDATA0 on PCB is /IN_SDATA0 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "c4c11ca821",
-          "text": "net /ADAU1452/ADCIN_SDATA1 on PCB is /IN_SDATA1 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_SDATA1 on PCB is /IN_SDATA1 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "e297f673e5",
-          "text": "net /ADAU1452/ADCIN_SDATA2 on PCB is /IN_SDATA2 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_SDATA2 on PCB is /IN_SDATA2 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "026ccc230f",
-          "text": "net /ADAU1452/ADCIN_SDATA3 on PCB is /IN_SDATA3 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/ADCIN_SDATA3 on PCB is /IN_SDATA3 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "dbcd845b20",
-          "text": "net /ADAU1452/DACOUT_BCLK0 on PCB is /OUT_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_BCLK0 on PCB is /OUT_BCLK0 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "b23714b551",
-          "text": "net /ADAU1452/DACOUT_BCLK1 on PCB is /OUT_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_BCLK1 on PCB is /OUT_BCLK1 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "b1cc844d11",
-          "text": "net /ADAU1452/DACOUT_BCLK2 on PCB is /OUT_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_BCLK2 on PCB is /OUT_BCLK2 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "7cc3603043",
-          "text": "net /ADAU1452/DACOUT_BCLK3 on PCB is /OUT_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_BCLK3 on PCB is /OUT_BCLK3 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "d359bdd265",
-          "text": "net /ADAU1452/DACOUT_LRCLK0 on PCB is /OUT_LRCLK0 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_LRCLK0 on PCB is /OUT_LRCLK0 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "c594da53dd",
-          "text": "net /ADAU1452/DACOUT_LRCLK1 on PCB is /OUT_LRCLK1 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_LRCLK1 on PCB is /OUT_LRCLK1 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "6122de85e6",
-          "text": "net /ADAU1452/DACOUT_LRCLK2 on PCB is /OUT_LRCLK2 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_LRCLK2 on PCB is /OUT_LRCLK2 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "8ed920bd77",
-          "text": "net /ADAU1452/DACOUT_LRCLK3 on PCB is /OUT_LRCLK3 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_LRCLK3 on PCB is /OUT_LRCLK3 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "88db51a6bd",
-          "text": "net /ADAU1452/DACOUT_SDATA0 on PCB is /OUT_SDATA0 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_SDATA0 on PCB is /OUT_SDATA0 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "2ec7439fc9",
-          "text": "net /ADAU1452/DACOUT_SDATA1 on PCB is /OUT_SDATA1 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_SDATA1 on PCB is /OUT_SDATA1 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "00a1a0b5ed",
-          "text": "net /ADAU1452/DACOUT_SDATA2 on PCB is /OUT_SDATA2 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_SDATA2 on PCB is /OUT_SDATA2 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "497b50e253",
-          "text": "net /ADAU1452/DACOUT_SDATA3 on PCB is /OUT_SDATA3 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/DACOUT_SDATA3 on PCB is /OUT_SDATA3 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "ec5bbcfa0e",
-          "text": "net /ADAU1452/MAN_RST_IN on PCB is /MAN_RESET in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /ADAU1452/MAN_RST_IN on PCB is /MAN_RESET in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "11ec988b62",
-          "text": "net /Connectors/AUXADCIN_1 on PCB is /AUXADC1 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/AUXADCIN_1 on PCB is /AUXADC1 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "9db75b5846",
-          "text": "net /Connectors/AUXADCIN_2 on PCB is /AUXADC2 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/AUXADCIN_2 on PCB is /AUXADC2 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "ca6dc7d688",
-          "text": "net /Connectors/AUXADCIN_3 on PCB is /AUXADC3 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/AUXADCIN_3 on PCB is /AUXADC3 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "d2080fcab8",
-          "text": "net /Connectors/AUXADCIN_4 on PCB is /AUXADC4 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/AUXADCIN_4 on PCB is /AUXADC4 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "b1102eb1f5",
-          "text": "net /Connectors/AUXADCIN_5 on PCB is /AUXADC5 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/AUXADCIN_5 on PCB is /AUXADC5 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "e22a3440d7",
-          "text": "net /Connectors/AUXADCIN_6 on PCB is /AUXADC6 in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/AUXADCIN_6 on PCB is /AUXADC6 in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "345957f351",
-          "text": "net /Connectors/M_MUTE on PCB is /SPI_M_MUTE in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/M_MUTE on PCB is /SPI_M_MUTE in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "6968b9884b",
-          "text": "net /Connectors/M_SPI_MISO on PCB is /SPI_M_MISO in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/M_SPI_MISO on PCB is /SPI_M_MISO in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "e9d0ed15a5",
-          "text": "net /Connectors/M_SPI_MOSI on PCB is /SPI_M_MOSI in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/M_SPI_MOSI on PCB is /SPI_M_MOSI in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "be8813eb45",
-          "text": "net /Connectors/M_SPI_SCLK on PCB is /SPI_M_CLK in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/M_SPI_SCLK on PCB is /SPI_M_CLK in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         },
         {
           "key": "59d3aa87a3",
-          "text": "net /Connectors/M_SPI_SS on PCB is /SPI_M_CS in the schematic, same pins (rename not applied to the PCB)"
+          "text": "net /Connectors/M_SPI_SS on PCB is /SPI_M_CS in the schematic, same pins (rename not applied to the PCB)",
+          "status": "WARN"
         }
       ],
       "coverage": {
@@ -208,26 +230,62 @@
     {
       "check": "PCB-SILK-001",
       "status": "FAIL",
-      "detail": "DSP-ADAU1452: 5 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "detail": "DSP-ADAU1452: 14 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
       "evidence": [
         "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
       ],
       "violations": [
         {
-          "key": "15550178bd",
-          "text": "U301: F.SilkS line covers U301.5"
+          "key": "63b7ac0d73",
+          "text": "U301: F.SilkS line covers U301.1, U301.2, U301.3"
         },
         {
           "key": "15550178bd",
-          "text": "U301: F.SilkS line covers U301.5"
+          "text": "U301: F.SilkS line covers U301.5, U301.6"
+        },
+        {
+          "key": "83287e3d46",
+          "text": "U301: F.SilkS line covers U301.4, U301.5"
+        },
+        {
+          "key": "a476b92f3d",
+          "text": "U404: F.SilkS line covers U404.1, U404.2, U404.3, U404.4 and 3 more"
+        },
+        {
+          "key": "20d091bfcf",
+          "text": "U404: F.SilkS line covers U404.10, U404.11, U404.12, U404.13 and 3 more"
+        },
+        {
+          "key": "1176c6918d",
+          "text": "U202: B.SilkS line covers U202.5, U202.6, U202.7, U202.8"
+        },
+        {
+          "key": "49e67c5b61",
+          "text": "U202: B.SilkS line covers U202.1, U202.2, U202.3, U202.4"
         },
         {
           "key": "49e67c5b61",
           "text": "U202: B.SilkS line covers U202.1"
         },
         {
+          "key": "da6f0d43bd",
+          "text": "U501: B.SilkS line covers U501.5, U501.6, U501.7, U501.8"
+        },
+        {
+          "key": "e067c75e80",
+          "text": "U501: B.SilkS line covers U501.1, U501.2, U501.3, U501.4"
+        },
+        {
           "key": "e067c75e80",
           "text": "U501: B.SilkS line covers U501.1"
+        },
+        {
+          "key": "281e35af74",
+          "text": "U502: B.SilkS line covers U502.5, U502.6, U502.7, U502.8"
+        },
+        {
+          "key": "65a12f8496",
+          "text": "U502: B.SilkS line covers U502.1, U502.2, U502.3, U502.4"
         },
         {
           "key": "65a12f8496",
@@ -3168,7 +3226,7 @@
         "limits": "Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored",
         "status": "FAILED",
         "severity": "error",
-        "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
+        "reason": "DSP-ADAU1452: 3 schematic/PCB differences, 38 renamed nets with the same pins",
         "coverage": {
           "scope": "schematic components",
           "total": 371,
@@ -3180,7 +3238,7 @@
             "check": "PCB-PARITY-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
+            "detail": "DSP-ADAU1452: 3 schematic/PCB differences, 38 renamed nets with the same pins",
             "artifacts": []
           }
         ],
@@ -3202,113 +3260,135 @@
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "aa94a71b15",
-            "text": "FID1: on the PCB, not in the schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "27ba9dc2c2",
-            "text": "FID2: on the PCB, not in the schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "544aabd57b",
-            "text": "FID3: on the PCB, not in the schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
-            "key": "13389ff706",
-            "text": "FID4: on the PCB, not in the schematic"
-          },
-          {
-            "check": "PCB-PARITY-001",
             "key": "834ec8d3c6",
-            "text": "net /ADAU1452/ADAU_SPDIF_RX on PCB is /SPDIF_RX in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADAU_SPDIF_RX on PCB is /SPDIF_RX in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "0ca0fae186",
-            "text": "net /ADAU1452/ADAU_SPDIF_TX on PCB is /SPDIF_TX in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADAU_SPDIF_TX on PCB is /SPDIF_TX in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "fb1c474b42",
-            "text": "net /ADAU1452/ADCIN_BCLK0 on PCB is /IN_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_BCLK0 on PCB is /IN_BCLK0 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "acc22ed7a0",
-            "text": "net /ADAU1452/ADCIN_BCLK1 on PCB is /IN_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_BCLK1 on PCB is /IN_BCLK1 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "17832e2424",
-            "text": "net /ADAU1452/ADCIN_BCLK2 on PCB is /IN_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_BCLK2 on PCB is /IN_BCLK2 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "ce8abc26ef",
-            "text": "net /ADAU1452/ADCIN_BCLK3 on PCB is /IN_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_BCLK3 on PCB is /IN_BCLK3 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "0178ad5585",
-            "text": "net /ADAU1452/ADCIN_LRCLK0 on PCB is /IN_LRCLK0 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_LRCLK0 on PCB is /IN_LRCLK0 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "473f31c5cb",
-            "text": "net /ADAU1452/ADCIN_LRCLK1 on PCB is /IN_LRCLK1 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_LRCLK1 on PCB is /IN_LRCLK1 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "a6d2eb2071",
-            "text": "net /ADAU1452/ADCIN_LRCLK2 on PCB is /IN_LRCLK2 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_LRCLK2 on PCB is /IN_LRCLK2 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "3a5e6112d3",
-            "text": "net /ADAU1452/ADCIN_LRCLK3 on PCB is /IN_LRCLK3 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_LRCLK3 on PCB is /IN_LRCLK3 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "2d97b479ee",
-            "text": "net /ADAU1452/ADCIN_SDATA0 on PCB is /IN_SDATA0 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_SDATA0 on PCB is /IN_SDATA0 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "c4c11ca821",
-            "text": "net /ADAU1452/ADCIN_SDATA1 on PCB is /IN_SDATA1 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_SDATA1 on PCB is /IN_SDATA1 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "e297f673e5",
-            "text": "net /ADAU1452/ADCIN_SDATA2 on PCB is /IN_SDATA2 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_SDATA2 on PCB is /IN_SDATA2 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "026ccc230f",
-            "text": "net /ADAU1452/ADCIN_SDATA3 on PCB is /IN_SDATA3 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/ADCIN_SDATA3 on PCB is /IN_SDATA3 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "dbcd845b20",
-            "text": "net /ADAU1452/DACOUT_BCLK0 on PCB is /OUT_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/DACOUT_BCLK0 on PCB is /OUT_BCLK0 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "b23714b551",
-            "text": "net /ADAU1452/DACOUT_BCLK1 on PCB is /OUT_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/DACOUT_BCLK1 on PCB is /OUT_BCLK1 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "b1cc844d11",
-            "text": "net /ADAU1452/DACOUT_BCLK2 on PCB is /OUT_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/DACOUT_BCLK2 on PCB is /OUT_BCLK2 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           },
           {
             "check": "PCB-PARITY-001",
             "key": "7cc3603043",
-            "text": "net /ADAU1452/DACOUT_BCLK3 on PCB is /OUT_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
+            "text": "net /ADAU1452/DACOUT_BCLK3 on PCB is /OUT_BCLK3 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "d359bdd265",
+            "text": "net /ADAU1452/DACOUT_LRCLK0 on PCB is /OUT_LRCLK0 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "c594da53dd",
+            "text": "net /ADAU1452/DACOUT_LRCLK1 on PCB is /OUT_LRCLK1 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "6122de85e6",
+            "text": "net /ADAU1452/DACOUT_LRCLK2 on PCB is /OUT_LRCLK2 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-PARITY-001",
+            "key": "8ed920bd77",
+            "text": "net /ADAU1452/DACOUT_LRCLK3 on PCB is /OUT_LRCLK3 in the schematic, same pins (rename not applied to the PCB)",
+            "status": "WARN"
           }
         ],
         "deviations": []
@@ -4041,7 +4121,7 @@
         "limits": "Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)",
         "status": "FAILED",
         "severity": "error",
-        "reason": "DSP-ADAU1452: 5 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+        "reason": "DSP-ADAU1452: 14 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
         "coverage": {
           "scope": "silkscreen items",
           "total": 1656,
@@ -4053,7 +4133,7 @@
             "check": "PCB-SILK-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "DSP-ADAU1452: 5 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "detail": "DSP-ADAU1452: 14 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "artifacts": [
               {
                 "path": "DSP-ADAU1452.kicad_pcb",
@@ -4065,13 +4145,38 @@
         "findings": [
           {
             "check": "PCB-SILK-001",
-            "key": "15550178bd",
-            "text": "U301: F.SilkS line covers U301.5"
+            "key": "63b7ac0d73",
+            "text": "U301: F.SilkS line covers U301.1, U301.2, U301.3"
           },
           {
             "check": "PCB-SILK-001",
             "key": "15550178bd",
-            "text": "U301: F.SilkS line covers U301.5"
+            "text": "U301: F.SilkS line covers U301.5, U301.6"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "83287e3d46",
+            "text": "U301: F.SilkS line covers U301.4, U301.5"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "a476b92f3d",
+            "text": "U404: F.SilkS line covers U404.1, U404.2, U404.3, U404.4 and 3 more"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "20d091bfcf",
+            "text": "U404: F.SilkS line covers U404.10, U404.11, U404.12, U404.13 and 3 more"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "1176c6918d",
+            "text": "U202: B.SilkS line covers U202.5, U202.6, U202.7, U202.8"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "49e67c5b61",
+            "text": "U202: B.SilkS line covers U202.1, U202.2, U202.3, U202.4"
           },
           {
             "check": "PCB-SILK-001",
@@ -4080,8 +4185,28 @@
           },
           {
             "check": "PCB-SILK-001",
+            "key": "da6f0d43bd",
+            "text": "U501: B.SilkS line covers U501.5, U501.6, U501.7, U501.8"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "e067c75e80",
+            "text": "U501: B.SilkS line covers U501.1, U501.2, U501.3, U501.4"
+          },
+          {
+            "check": "PCB-SILK-001",
             "key": "e067c75e80",
             "text": "U501: B.SilkS line covers U501.1"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "281e35af74",
+            "text": "U502: B.SilkS line covers U502.5, U502.6, U502.7, U502.8"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "65a12f8496",
+            "text": "U502: B.SilkS line covers U502.1, U502.2, U502.3, U502.4"
           },
           {
             "check": "PCB-SILK-001",
@@ -5588,13 +5713,13 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
+            "reason": "DSP-ADAU1452: 3 schematic/PCB differences, 38 renamed nets with the same pins",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 5 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "DSP-ADAU1452: 14 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           }
         ],
@@ -5626,7 +5751,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
+            "reason": "DSP-ADAU1452: 3 schematic/PCB differences, 38 renamed nets with the same pins",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5668,7 +5793,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 5 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "DSP-ADAU1452: 14 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5768,7 +5893,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
+            "reason": "DSP-ADAU1452: 3 schematic/PCB differences, 38 renamed nets with the same pins",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5816,7 +5941,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 5 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "DSP-ADAU1452: 14 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5969,7 +6094,7 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:80bba95e6e35457a17dbef75d3bb7ee2e116c1b416b68bb67b5afe5079e2c478",
+      "digest": "sha256:7f73190051b4b14538804642384579da713c25c35a0f977ff2f6546abf915f8f",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
@@ -5977,14 +6102,14 @@
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:d0446490c7047fd8a619aceee21f0352cdbb2a0e1ee5345aabd43b78d60d4785",
+        "verifier_registry": "sha256:23ad9c2e4656f6252ef304734168698be29b4e0cf28c0ca245b8c3b301ac0f60",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "549abd8b321a9e9569049848a28138ea2f20ee0f04043cc645d2b3991a48b436"
+          "sha256": "4d0159a3d84e2a1a6ba4fac4e8de36db8201751ee02e12957beb8ca4881197f2"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -6018,11 +6143,11 @@
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.8.0",
-        "code_digest": "sha256:f022619646929a3a8c8f568cfeab343fa91b62368e1385d6d0be43d5e8d34198",
+        "version": "0.9.0",
+        "code_digest": "sha256:ff35374739275049871b4cef9e54146ca7fdb5190a9b86c2c77b93e8878a4ebb",
         "git": {
-          "commit": "82e148008a3d295ca5a825e8b3d073804ddbb077",
-          "dirty": true
+          "commit": "c3f3f8b8320ce1b12e83a56db562df2003d67c0f",
+          "dirty": false
         }
       },
       "kicad-cli": {

@@ -3,234 +3,14 @@
   "tool": "kicad-verify",
   "project": "ulx3s",
   "mode": "fast",
-  "time": "2026-12-21T11:55:06+00:00",
+  "time": "2026-12-22T12:03:52+00:00",
   "overall": "FAIL",
   "tools": {
-    "python": "3.11.14",
+    "python": "3.13.18",
     "kicad-cli": "unavailable",
-    "kicad-verify": "0.8.0"
+    "kicad-verify": "0.9.0"
   },
   "results": [
-    {
-      "check": "FAB-BOM-001",
-      "status": "FAIL",
-      "detail": "ulx3s: 51 BOM/PCB mismatches, 0 warnings; ulx3s_bom_3.0.3_gore.csv checked, also found ulx3s_bom_3.0.3_dolje.csv (params.fab chooses one)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/ulx3s/old/plot/koncar/ulx3s_bom_3.0.3_gore.csv"
-      ],
-      "violations": [
-        {
-          "key": "eac7936192",
-          "text": "AUDIO1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "9086ce9d6b",
-          "text": "B0: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "a6c5e495d9",
-          "text": "B1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "f90a03ee80",
-          "text": "B2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "518b5186b6",
-          "text": "B3: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "ae09d3cf54",
-          "text": "B4: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "cd5e7c791e",
-          "text": "B5: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "ffa9065e7c",
-          "text": "B6: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "d0b9fe87de",
-          "text": "C36: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "ecb1ba394e",
-          "text": "C37: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "7d949ceb82",
-          "text": "C38: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "a526726e6b",
-          "text": "C39: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "a4fb5c023b",
-          "text": "C40: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "7fea756889",
-          "text": "C41: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "0a2425152d",
-          "text": "C42: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "0f8d25d151",
-          "text": "C43: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "f15bfdfc77",
-          "text": "C44: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "00e025b55e",
-          "text": "C45: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "a92d5c99df",
-          "text": "D0: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "88ed9b903e",
-          "text": "D4: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "1b5ae46cac",
-          "text": "D19: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "e8b7e10086",
-          "text": "D1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "6aeb967280",
-          "text": "D5: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "7c3a995f4d",
-          "text": "D2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "51cabe9fd9",
-          "text": "D6: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "371063f23f",
-          "text": "D18: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "a820ba1a7a",
-          "text": "D3: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "c75191c599",
-          "text": "D7: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "402d045e92",
-          "text": "D22: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "1efb24fe44",
-          "text": "GPDI1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "9fde5927db",
-          "text": "R36: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "fc95060ad7",
-          "text": "R37: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "a23877f0fd",
-          "text": "R41: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "b70fd09806",
-          "text": "R42: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "b9a7a01e2b",
-          "text": "R43: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "73a231201c",
-          "text": "R44: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "c7e1c1420d",
-          "text": "R45: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "257d525581",
-          "text": "R46: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "77fa1a56f4",
-          "text": "R47: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "27883e0671",
-          "text": "R48: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "3d83e3b930",
-          "text": "R62: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "31530bdf63",
-          "text": "RV3: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "449835773b",
-          "text": "SD1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "f13d31d6bf",
-          "text": "SW1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "0583ff7f9d",
-          "text": "U1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "e4524cf25d",
-          "text": "U2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "d42c13a760",
-          "text": "U8: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "26b70e8521",
-          "text": "US1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "9fa39ca47b",
-          "text": "US2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "b96e9b5022",
-          "text": "Y1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-        },
-        {
-          "key": "4b9e943ee3",
-          "text": "?: on the PCB but not in the BOM"
-        }
-      ],
-      "coverage": {
-        "scope": "assembled parts",
-        "total": 1,
-        "checked": 1,
-        "unchecked": []
-      }
-    },
     {
       "check": "FAB-DRILL-001",
       "status": "FAIL",
@@ -469,44 +249,30 @@
     {
       "check": "PCB-SILK-001",
       "status": "FAIL",
-      "detail": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "detail": "ulx3s: 1 silkscreen item over exposed pads, 2 more only grazing a pad edge (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
       "evidence": [
         "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
       ],
       "violations": [
         {
-          "key": "b7fdcac9b5",
-          "text": "?: B.SilkS line covers ?.1"
+          "key": "af7108d709",
+          "text": "U11: B.SilkS line covers U11.1"
         },
         {
-          "key": "b7fdcac9b5",
-          "text": "?: B.SilkS line covers ?.1"
+          "key": "f54eaf9df5",
+          "text": "D21: 2 B.SilkS lines cover R52.1 (ink edge only, 0.04 mm onto the copper edge: the fab clips it)",
+          "status": "WARN"
+        },
+        {
+          "key": "4a5fc6b95d",
+          "text": "D20: B.SilkS line covers R53.1 (ink edge only, 0.02 mm onto the copper edge: the fab clips it)",
+          "status": "WARN"
         }
       ],
       "coverage": {
         "scope": "silkscreen items",
         "total": 1426,
         "checked": 1426,
-        "unchecked": []
-      }
-    },
-    {
-      "check": "PCB-ZONE-001",
-      "status": "FAIL",
-      "detail": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
-      ],
-      "violations": [
-        {
-          "key": "dfeaff2a76",
-          "text": "zone fill for GND on B.Cu near (127.90, 103.66) touches no pad, track or via of its net - unconnected island"
-        }
-      ],
-      "coverage": {
-        "scope": "copper zones and fills",
-        "total": 119,
-        "checked": 119,
         "unchecked": []
       }
     },
@@ -925,6 +691,38 @@
           "text": "Thermal vias: U8 none (0/5 min) (deterministic)"
         }
       ]
+    },
+    {
+      "check": "PCB-DEC-001",
+      "status": "WARN",
+      "detail": "ulx3s: 4 bypass capacitors beyond 5 mm of every IC pin it could feed, over 18 rail-side capacitors checked",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "7fcd0843b0",
+          "text": "C16: 6.4 mm from its nearest supply pin (U2.27 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "6b636d3628",
+          "text": "C46: 14.6 mm from its nearest supply pin (U2.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "932e116871",
+          "text": "C50: 6.0 mm from its nearest supply pin (U2.27 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+        },
+        {
+          "key": "60423ceb78",
+          "text": "C51: 11.3 mm from its nearest supply pin (U2.27 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+        }
+      ],
+      "coverage": {
+        "scope": "bypass capacitors",
+        "total": 18,
+        "checked": 18,
+        "unchecked": []
+      }
     },
     {
       "check": "PCB-FOOT-001",
@@ -2781,54 +2579,379 @@
       ],
       "violations": [
         {
-          "key": "bc0238a3d3",
-          "text": "?.W10"
+          "key": "48be5f2023",
+          "text": "U1.W10"
         },
         {
-          "key": "0610d75af0",
-          "text": "?.W11"
+          "key": "312f10e23c",
+          "text": "U1.W11"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "6747dcdbb3",
-          "text": "?.X"
+          "key": "0c8091ac61",
+          "text": "U1.X"
         },
         {
-          "key": "5b4794f06e",
-          "text": "?.40"
+          "key": "7302131541",
+          "text": "U2.40"
         }
       ],
       "coverage": {
         "scope": "electrical pads",
         "total": 1167,
         "checked": 1167,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-SILK-002",
+      "status": "WARN",
+      "detail": "ulx3s: 74 silkscreen texts over exposed pads, printed cut at the mask opening (378 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "614913feb4",
+          "text": "U2: 'U2' (F.SilkS) covers U2.53, U2.54"
+        },
+        {
+          "key": "8921d8d287",
+          "text": "C45: 'C45' (F.SilkS) covers C44.2, C45.2"
+        },
+        {
+          "key": "2bf009b2a5",
+          "text": "C38: 'C38' (F.SilkS) covers C38.2, C39.2"
+        },
+        {
+          "key": "0defb09981",
+          "text": "R42: 'R42' (F.SilkS) covers R43.1, R43.2"
+        },
+        {
+          "key": "f7fc6c18bd",
+          "text": "R43: 'R43' (F.SilkS) covers R44.1, R44.2"
+        },
+        {
+          "key": "58f62afcfc",
+          "text": "R44: 'R44' (F.SilkS) covers R45.1, R45.2"
+        },
+        {
+          "key": "1bb6423abe",
+          "text": "R45: 'R45' (F.SilkS) covers R46.1, R46.2"
+        },
+        {
+          "key": "87a946f331",
+          "text": "R46: 'R46' (F.SilkS) covers R47.1, R47.2"
+        },
+        {
+          "key": "dd3b749be9",
+          "text": "R47: 'R47' (F.SilkS) covers R48.1, R48.2"
+        },
+        {
+          "key": "9bcf050b93",
+          "text": "R48: 'R48' (F.SilkS) covers R48.1, R48.2"
+        },
+        {
+          "key": "4f66ded069",
+          "text": "R36: 'R36' (F.SilkS) covers R36.1, R36.2, R62.1, R62.2"
+        },
+        {
+          "key": "823101223c",
+          "text": "D18: 'D18' (F.SilkS) covers D18.2"
+        },
+        {
+          "key": "4e8c3d9b3f",
+          "text": "R37: 'R37' (F.SilkS) covers R36.1, R36.2, R37.1, R37.2"
+        },
+        {
+          "key": "dd38943310",
+          "text": "US1: 'MICRO_USB' (F.SilkS) covers US1.6"
+        },
+        {
+          "key": "7f1c89e47f",
+          "text": "US2: 'MICRO_USB' (F.SilkS) covers US2.6"
+        },
+        {
+          "key": "afec3d1e48",
+          "text": "radiona: 'radiona' (F.SilkS) covers U1.J17, U1.J18, U1.J19, U1.J20 and 8 more"
+        },
+        {
+          "key": "fce1aedeb7",
+          "text": "fer: 'fer' (F.SilkS) covers SW1.6, SW1.7"
+        },
+        {
+          "key": "e1ff127315",
+          "text": "R62: 'R62' (F.SilkS) covers R62.1, R62.2"
+        },
+        {
+          "key": "347bd6d0de",
+          "text": "U7: 'U7' (B.SilkS) covers C58.1"
+        },
+        {
+          "key": "41ccb01783",
+          "text": "C15: 'C15' (B.SilkS) covers R35.1"
+        },
+        {
+          "key": "137d69bce1",
+          "text": "C19: 'C19' (B.SilkS) covers C19.2"
+        },
+        {
+          "key": "fab6e89645",
+          "text": "C20: 'C20' (B.SilkS) covers C19.1"
+        },
+        {
+          "key": "66c5cb4c40",
+          "text": "C30: 'C30' (B.SilkS) covers C30.1, C30.2"
+        },
+        {
+          "key": "db95e4f41c",
+          "text": "C49: 'C49' (B.SilkS) covers C49.1, C49.2"
+        },
+        {
+          "key": "8c48c6e576",
+          "text": "C50: 'C50' (B.SilkS) covers C50.1, C50.2"
+        },
+        {
+          "key": "bc63a9c927",
+          "text": "C51: 'C51' (B.SilkS) covers H2.1"
+        },
+        {
+          "key": "ad24c51fcd",
+          "text": "C54: 'C54' (B.SilkS) covers C54.2"
+        },
+        {
+          "key": "0e9c711636",
+          "text": "D17: 'D17' (B.SilkS) covers R3.1"
+        },
+        {
+          "key": "edd5ddc19c",
+          "text": "C55: 'C55' (B.SilkS) covers C55.1, C55.2"
+        },
+        {
+          "key": "950a86186f",
+          "text": "R50: 'R50' (B.SilkS) covers C10.1, RA2.1"
+        },
+        {
+          "key": "ea7937ae9f",
+          "text": "R60: 'R60' (B.SilkS) covers R60.1, R60.2"
+        },
+        {
+          "key": "42075d00d0",
+          "text": "R22: 'R22' (B.SilkS) covers R22.1"
+        },
+        {
+          "key": "ad351ab1fe",
+          "text": "R24: 'R24' (B.SilkS) covers R24.2"
+        },
+        {
+          "key": "359a84e5cf",
+          "text": "R26: 'R26' (B.SilkS) covers R25.1, R25.2"
+        },
+        {
+          "key": "6cedd52ac8",
+          "text": "RB3: 'RB3' (B.SilkS) covers C34.2"
+        },
+        {
+          "key": "3a5f8505af",
+          "text": "R38: 'R38' (B.SilkS) covers R38.1, R38.2"
+        },
+        {
+          "key": "ea750e5d17",
+          "text": "D28: 'D28' (B.SilkS) covers Q1.1, Q1.2"
+        },
+        {
+          "key": "77949416c9",
+          "text": "RP1: 'RP1' (B.SilkS) covers RP1.1, RP1.2"
+        },
+        {
+          "key": "5a73db078d",
+          "text": "RP2: 'RP2' (B.SilkS) covers RP2.1"
+        },
+        {
+          "key": "c12f5f99dc",
+          "text": "D52: 'D52' (B.SilkS) covers D52.1"
+        },
+        {
+          "key": "811bf0d996",
+          "text": "D51: 'D51' (B.SilkS) covers D51.2"
+        },
+        {
+          "key": "eef28531b3",
+          "text": "C58: 'C58' (B.SilkS) covers C58.1"
+        },
+        {
+          "key": "4099de0d4d",
+          "text": "C29: 'C29' (B.SilkS) covers C29.1, C29.2"
+        },
+        {
+          "key": "9d7b50fdef",
+          "text": "C65: 'C65' (B.SilkS) covers C64.1, C64.2, C65.1, C65.2"
+        },
+        {
+          "key": "42d02c80a8",
+          "text": "R31: 'R31' (B.SilkS) covers R31.1, R31.2"
+        },
+        {
+          "key": "75399a6823",
+          "text": "koncar: 'koncar' (B.SilkS) covers R60.2"
+        },
+        {
+          "key": "0db6f80098",
+          "text": "D30: 'D30' (B.SilkS) covers R25.1"
+        },
+        {
+          "key": "3ea8d4e629",
+          "text": "C72: 'C72' (B.SilkS) covers C72.1, C72.2"
+        },
+        {
+          "key": "d3ec9a0cd6",
+          "text": "C18: 'C18' (B.SilkS) covers C18.1, C18.2, GPDI1.0"
+        },
+        {
+          "key": "a3d1fe69ae",
+          "text": "U9: 'Espressif Systems' (B.SilkS) covers U9.15, U9.16, U9.23, U9.24"
+        },
+        {
+          "key": "cb4950493f",
+          "text": "D&M: 'D&M' (B.SilkS) covers J5.1"
+        },
+        {
+          "key": "fa4629a75d",
+          "text": "'+-' (B.SilkS) covers J2.15, J2.17"
+        },
+        {
+          "key": "9e9709d580",
+          "text": "'-+' (B.SilkS) covers J1.23, J1.25"
+        },
+        {
+          "key": "24d465103a",
+          "text": "'-+' (B.SilkS) covers J1.15, J1.17"
+        },
+        {
+          "key": "a7316b8e0a",
+          "text": "'+-' (B.SilkS) covers J2.5, J2.7"
+        },
+        {
+          "key": "5276a952e4",
+          "text": "'+-' (B.SilkS) covers J2.23, J2.25"
+        },
+        {
+          "key": "fdd0bd3a41",
+          "text": "'2.5/3.3V' (B.SilkS) covers H4.1, J1.1"
+        },
+        {
+          "key": "40c69dec65",
+          "text": "'-+' (B.SilkS) covers J1.33, J1.35"
+        },
+        {
+          "key": "7c8876f0e7",
+          "text": "'3.3V' (B.SilkS) covers AE1.1, H2.1"
+        },
+        {
+          "key": "05f5b24670",
+          "text": "'+-' (B.SilkS) covers J2.33, J2.35"
+        },
+        {
+          "key": "c364c2c333",
+          "text": "'2.5/3.3V' (B.SilkS) covers H1.1, J1.39"
+        },
+        {
+          "key": "18d99a4f2c",
+          "text": "'-+' (B.SilkS) covers J1.5, J1.7"
+        },
+        {
+          "key": "c364c2c333",
+          "text": "'2.5/3.3V' (F.SilkS) covers H1.1, J1.39"
+        },
+        {
+          "key": "24d465103a",
+          "text": "'+-' (F.SilkS) covers J1.15, J1.17"
+        },
+        {
+          "key": "fdd0bd3a41",
+          "text": "'2.5/3.3V' (F.SilkS) covers H4.1, J1.1"
+        },
+        {
+          "key": "18d99a4f2c",
+          "text": "'+-' (F.SilkS) covers J1.5, J1.7"
+        },
+        {
+          "key": "05f5b24670",
+          "text": "'-+' (F.SilkS) covers J2.33, J2.35"
+        },
+        {
+          "key": "a7316b8e0a",
+          "text": "'-+' (F.SilkS) covers J2.5, J2.7"
+        },
+        {
+          "key": "9e9709d580",
+          "text": "'+-' (F.SilkS) covers J1.23, J1.25"
+        },
+        {
+          "key": "7b84181753",
+          "text": "'3.3V' (F.SilkS) covers H2.1"
+        },
+        {
+          "key": "40c69dec65",
+          "text": "'+-' (F.SilkS) covers J1.33, J1.35"
+        },
+        {
+          "key": "fa4629a75d",
+          "text": "'-+' (F.SilkS) covers J2.15, J2.17"
+        },
+        {
+          "key": "5276a952e4",
+          "text": "'-+' (F.SilkS) covers J2.23, J2.25"
+        },
+        {
+          "key": "a1e44959c3",
+          "text": "'2.5/3.3V' (F.SilkS) covers J1.19"
+        }
+      ],
+      "coverage": {
+        "scope": "silkscreen text items",
+        "total": 378,
+        "checked": 378,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "CIR-ERCSET-001",
+      "status": "PASS",
+      "detail": "ulx3s: 0 ERC rules and 0 DRC rules configured, 0 exclusions recorded; advisory, never gates (defaults in use, nothing overridden)",
+      "evidence": [],
+      "violations": [],
+      "coverage": {
+        "scope": "ERC and DRC severities and exclusions",
+        "total": 0,
+        "checked": 0,
         "unchecked": []
       }
     },
@@ -2884,21 +3007,6 @@
       "violations": []
     },
     {
-      "check": "PCB-DEC-001",
-      "status": "PASS",
-      "detail": "ulx3s: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
-      ],
-      "violations": [],
-      "coverage": {
-        "scope": "capacitors",
-        "total": 0,
-        "checked": 0,
-        "unchecked": []
-      }
-    },
-    {
       "check": "PCB-DIFF-001",
       "status": "PASS",
       "detail": "ulx3s: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
@@ -2925,6 +3033,21 @@
         "scope": "drilled holes",
         "total": 663,
         "checked": 663,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-IMP-001",
+      "status": "PASS",
+      "detail": "ulx3s: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 287,
+        "checked": 287,
         "unchecked": []
       }
     },
@@ -2988,21 +3111,36 @@
         "unchecked": [
           {
             "key": "8f484a92ac",
-            "text": "+1V1: tracks down to 0.127 mm (thin tracks reach ?.1, ?.H10, ?.H11, ?.H12, ?.H13, ?.H8, ?.H9, ?.J13 and 25 more); declare the net's current in params.net_currents to check them against IPC-2221"
+            "text": "+1V1: tracks down to 0.127 mm (thin tracks reach C17.1, C27.1, C28.1, U1.H10, U1.H11, U1.H12, U1.H13, U1.H8 and 27 more); declare the net's current in params.net_currents to check them against IPC-2221"
           },
           {
             "key": "b3181136f4",
-            "text": "+2V5: tracks down to 0.127 mm (thin tracks reach ?.1, ?.F15, ?.F6, ?.P15, ?.P6, ?.V10, ?.V11, ?.V17 and 1 more); declare the net's current in params.net_currents to check them against IPC-2221"
+            "text": "+2V5: tracks down to 0.127 mm (thin tracks reach C29.1, C30.1, U1.F15, U1.F6, U1.P15, U1.P6, U1.V10, U1.V11 and 2 more); declare the net's current in params.net_currents to check them against IPC-2221"
           },
           {
             "key": "f07cd0394b",
-            "text": "+3V3: tracks down to 0.127 mm (thin tracks reach ?.1, ?.49, ?.8, ?.F11, ?.F12, ?.H14, ?.H15, ?.J15 and 12 more); declare the net's current in params.net_currents to check them against IPC-2221"
+            "text": "+3V3: tracks down to 0.127 mm (thin tracks reach C21.1, C31.1, C32.1, C34.1, R27.1, R30.1, R31.1, R32.1 and 22 more); declare the net's current in params.net_currents to check them against IPC-2221"
           },
           {
             "key": "21f43d94bf",
-            "text": "GND: tracks down to 0.127 mm (thin tracks reach ?.0, ?.1, ?.10, ?.11, ?.13, ?.14, ?.15, ?.16 and 99 more); declare the net's current in params.net_currents to check them against IPC-2221"
+            "text": "GND: tracks down to 0.127 mm (thin tracks reach BAT1.2, C17.2, C20.2, C25.2, C26.2, C31.2, GPDI1.0, GPDI1.11 and 106 more); declare the net's current in params.net_currents to check them against IPC-2221"
           }
         ]
+      }
+    },
+    {
+      "check": "PCB-ZONE-001",
+      "status": "PASS",
+      "detail": "ulx3s: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "copper zones and fills",
+        "total": 119,
+        "checked": 119,
+        "unchecked": []
       }
     },
     {
@@ -3063,6 +3201,19 @@
         "/workspace/kicad-verify/examples/ulx3s/ulx3s.kicad_sch"
       ],
       "violations": [],
+      "outcome": "NOT_VERIFIABLE"
+    },
+    {
+      "check": "FAB-BOM-001",
+      "status": "SKIP",
+      "detail": "ulx3s: no BOM",
+      "evidence": [],
+      "violations": [
+        {
+          "key": "missing-input",
+          "text": "export the BOM (or set params.fab.bom)"
+        }
+      ],
       "outcome": "NOT_VERIFIABLE"
     },
     {
@@ -3680,58 +3831,58 @@
         "findings": [
           {
             "check": "PCB-PADNET-001",
-            "key": "bc0238a3d3",
-            "text": "?.W10"
+            "key": "48be5f2023",
+            "text": "U1.W10"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "0610d75af0",
-            "text": "?.W11"
+            "key": "312f10e23c",
+            "text": "U1.W11"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "6747dcdbb3",
-            "text": "?.X"
+            "key": "0c8091ac61",
+            "text": "U1.X"
           },
           {
             "check": "PCB-PADNET-001",
-            "key": "5b4794f06e",
-            "text": "?.40"
+            "key": "7302131541",
+            "text": "U2.40"
           }
         ],
         "deviations": []
@@ -3760,19 +3911,19 @@
           "unchecked": [
             {
               "key": "8f484a92ac",
-              "text": "+1V1: tracks down to 0.127 mm (thin tracks reach ?.1, ?.H10, ?.H11, ?.H12, ?.H13, ?.H8, ?.H9, ?.J13 and 25 more); declare the net's current in params.net_currents to check them against IPC-2221"
+              "text": "+1V1: tracks down to 0.127 mm (thin tracks reach C17.1, C27.1, C28.1, U1.H10, U1.H11, U1.H12, U1.H13, U1.H8 and 27 more); declare the net's current in params.net_currents to check them against IPC-2221"
             },
             {
               "key": "b3181136f4",
-              "text": "+2V5: tracks down to 0.127 mm (thin tracks reach ?.1, ?.F15, ?.F6, ?.P15, ?.P6, ?.V10, ?.V11, ?.V17 and 1 more); declare the net's current in params.net_currents to check them against IPC-2221"
+              "text": "+2V5: tracks down to 0.127 mm (thin tracks reach C29.1, C30.1, U1.F15, U1.F6, U1.P15, U1.P6, U1.V10, U1.V11 and 2 more); declare the net's current in params.net_currents to check them against IPC-2221"
             },
             {
               "key": "f07cd0394b",
-              "text": "+3V3: tracks down to 0.127 mm (thin tracks reach ?.1, ?.49, ?.8, ?.F11, ?.F12, ?.H14, ?.H15, ?.J15 and 12 more); declare the net's current in params.net_currents to check them against IPC-2221"
+              "text": "+3V3: tracks down to 0.127 mm (thin tracks reach C21.1, C31.1, C32.1, C34.1, R27.1, R30.1, R31.1, R32.1 and 22 more); declare the net's current in params.net_currents to check them against IPC-2221"
             },
             {
               "key": "21f43d94bf",
-              "text": "GND: tracks down to 0.127 mm (thin tracks reach ?.0, ?.1, ?.10, ?.11, ?.13, ?.14, ?.15, ?.16 and 99 more); declare the net's current in params.net_currents to check them against IPC-2221"
+              "text": "GND: tracks down to 0.127 mm (thin tracks reach BAT1.2, C17.2, C20.2, C25.2, C26.2, C31.2, GPDI1.0, GPDI1.11 and 106 more); declare the net's current in params.net_currents to check them against IPC-2221"
             }
           ]
         },
@@ -3931,7 +4082,7 @@
         "limits": "Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)",
         "status": "FAILED",
         "severity": "error",
-        "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+        "reason": "ulx3s: 1 silkscreen item over exposed pads, 2 more only grazing a pad edge (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
         "coverage": {
           "scope": "silkscreen items",
           "total": 1426,
@@ -3943,7 +4094,7 @@
             "check": "PCB-SILK-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "detail": "ulx3s: 1 silkscreen item over exposed pads, 2 more only grazing a pad edge (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "artifacts": [
               {
                 "path": "ulx3s.kicad_pcb",
@@ -3955,13 +4106,20 @@
         "findings": [
           {
             "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: B.SilkS line covers ?.1"
+            "key": "af7108d709",
+            "text": "U11: B.SilkS line covers U11.1"
           },
           {
             "check": "PCB-SILK-001",
-            "key": "b7fdcac9b5",
-            "text": "?: B.SilkS line covers ?.1"
+            "key": "f54eaf9df5",
+            "text": "D21: 2 B.SilkS lines cover R52.1 (ink edge only, 0.04 mm onto the copper edge: the fab clips it)",
+            "status": "WARN"
+          },
+          {
+            "check": "PCB-SILK-001",
+            "key": "4a5fc6b95d",
+            "text": "D20: B.SilkS line covers R53.1 (ink edge only, 0.02 mm onto the copper edge: the fab clips it)",
+            "status": "WARN"
           }
         ],
         "deviations": []
@@ -4060,21 +4218,21 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "That a capacitor exists at all is the circuit layer's check; a cap fed through a plane pour is still judged by distance; ICs are footprints referenced U*",
-        "status": "VERIFIED",
-        "severity": null,
-        "reason": "ulx3s: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+        "status": "FAILED",
+        "severity": "warning",
+        "reason": "ulx3s: 4 bypass capacitors beyond 5 mm of every IC pin it could feed, over 18 rail-side capacitors checked",
         "coverage": {
-          "scope": "capacitors",
-          "total": 0,
-          "checked": 0,
+          "scope": "bypass capacitors",
+          "total": 18,
+          "checked": 18,
           "unchecked": []
         },
         "evidence": [
           {
             "check": "PCB-DEC-001",
-            "status": "PASS",
-            "outcome": "VERIFIED",
-            "detail": "ulx3s: no bypass capacitor on a supply rail found (ground-referenced capacitors on a power net are what this checks)",
+            "status": "WARN",
+            "outcome": "FAILED",
+            "detail": "ulx3s: 4 bypass capacitors beyond 5 mm of every IC pin it could feed, over 18 rail-side capacitors checked",
             "artifacts": [
               {
                 "path": "ulx3s.kicad_pcb",
@@ -4083,7 +4241,28 @@
             ]
           }
         ],
-        "findings": [],
+        "findings": [
+          {
+            "check": "PCB-DEC-001",
+            "key": "7fcd0843b0",
+            "text": "C16: 6.4 mm from its nearest supply pin (U2.27 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "6b636d3628",
+            "text": "C46: 14.6 mm from its nearest supply pin (U2.1 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "932e116871",
+            "text": "C50: 6.0 mm from its nearest supply pin (U2.27 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+          },
+          {
+            "check": "PCB-DEC-001",
+            "key": "60423ceb78",
+            "text": "C51: 11.3 mm from its nearest supply pin (U2.27 on +3V3; limit 5 mm, params.pcb.dec_max_mm)"
+          }
+        ],
         "deviations": []
       },
       {
@@ -4341,9 +4520,9 @@
         "acceptance": "no_findings",
         "gate": "fab",
         "limits": "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "ulx3s: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
         "coverage": {
           "scope": "copper zones and fills",
           "total": 119,
@@ -4353,9 +4532,9 @@
         "evidence": [
           {
             "check": "PCB-ZONE-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "ulx3s: 0 zone problems (net assigned and filled on every layer it claims, no unconnected fill island)",
             "artifacts": [
               {
                 "path": "ulx3s.kicad_pcb",
@@ -4364,13 +4543,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "PCB-ZONE-001",
-            "key": "dfeaff2a76",
-            "text": "zone fill for GND on B.Cu near (127.90, 103.66) touches no pad, track or via of its net - unconnected island"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -5025,154 +5198,24 @@
         "acceptance": "no_fail",
         "gate": "fab",
         "limits": "Whether the supplier code is the right part (value, voltage, tolerance); stock",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "ulx3s: 51 BOM/PCB mismatches, 0 warnings; ulx3s_bom_3.0.3_gore.csv checked, also found ulx3s_bom_3.0.3_dolje.csv (params.fab chooses one)",
-        "coverage": {
-          "scope": "assembled parts",
-          "total": 1,
-          "checked": 1,
-          "unchecked": []
-        },
+        "status": "NOT_VERIFIABLE",
+        "severity": null,
+        "reason": "ulx3s: no BOM",
+        "coverage": null,
         "evidence": [
           {
             "check": "FAB-BOM-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "ulx3s: 51 BOM/PCB mismatches, 0 warnings; ulx3s_bom_3.0.3_gore.csv checked, also found ulx3s_bom_3.0.3_dolje.csv (params.fab chooses one)",
-            "artifacts": [
-              {
-                "path": "old/plot/koncar/ulx3s_bom_3.0.3_gore.csv",
-                "sha256": "76fa7835a05d41e21d6e258cedde815f4035973316ee19075ad48a799994f747"
-              }
-            ]
+            "status": "SKIP",
+            "outcome": "NOT_VERIFIABLE",
+            "detail": "ulx3s: no BOM",
+            "artifacts": []
           }
         ],
         "findings": [
           {
             "check": "FAB-BOM-001",
-            "key": "eac7936192",
-            "text": "AUDIO1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "9086ce9d6b",
-            "text": "B0: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "a6c5e495d9",
-            "text": "B1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "f90a03ee80",
-            "text": "B2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "518b5186b6",
-            "text": "B3: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "ae09d3cf54",
-            "text": "B4: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "cd5e7c791e",
-            "text": "B5: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "ffa9065e7c",
-            "text": "B6: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "d0b9fe87de",
-            "text": "C36: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "ecb1ba394e",
-            "text": "C37: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "7d949ceb82",
-            "text": "C38: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "a526726e6b",
-            "text": "C39: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "a4fb5c023b",
-            "text": "C40: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "7fea756889",
-            "text": "C41: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "0a2425152d",
-            "text": "C42: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "0f8d25d151",
-            "text": "C43: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "f15bfdfc77",
-            "text": "C44: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "00e025b55e",
-            "text": "C45: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "a92d5c99df",
-            "text": "D0: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "88ed9b903e",
-            "text": "D4: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "1b5ae46cac",
-            "text": "D19: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "e8b7e10086",
-            "text": "D1: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "6aeb967280",
-            "text": "D5: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "7c3a995f4d",
-            "text": "D2: in the BOM but not assembled on the PCB (or excluded from BOM)"
-          },
-          {
-            "check": "FAB-BOM-001",
-            "key": "51cabe9fd9",
-            "text": "D6: in the BOM but not assembled on the PCB (or excluded from BOM)"
+            "key": "missing-input",
+            "text": "export the BOM (or set params.fab.bom)"
           }
         ],
         "deviations": []
@@ -5520,24 +5563,56 @@
         "deviations": [],
         "status": "VERIFIED",
         "severity": null,
-        "evidence": [],
+        "evidence": [
+          {
+            "check": "PCB-SILK-002",
+            "status": "WARN",
+            "outcome": null,
+            "detail": "ulx3s: 74 silkscreen texts over exposed pads, printed cut at the mask opening (378 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "artifacts": [
+              {
+                "path": "ulx3s.kicad_pcb",
+                "sha256": "1172f7b0fc262422bab01c62fb4dc84f16d9f1ea8902dc6fe2da859bba9035fc"
+              }
+            ]
+          },
+          {
+            "check": "PCB-IMP-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "ulx3s: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "ulx3s.kicad_pcb",
+                "sha256": "1172f7b0fc262422bab01c62fb4dc84f16d9f1ea8902dc6fe2da859bba9035fc"
+              }
+            ]
+          },
+          {
+            "check": "CIR-ERCSET-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "ulx3s: 0 ERC rules and 0 DRC rules configured, 0 exclusions recorded; advisory, never gates (defaults in use, nothing overridden)",
+            "artifacts": []
+          }
+        ],
         "findings": [],
-        "reason": "0 untraced verifier results, none failing"
+        "reason": "3 untraced verifier results, none failing"
       }
     ],
     "summary": {
       "total": 48,
       "by_status": {
         "VERIFIED": 7,
-        "FAILED": 7,
-        "NOT_VERIFIABLE": 18,
+        "FAILED": 6,
+        "NOT_VERIFIABLE": 19,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
           "VERIFIED": 7,
-          "FAILED": 7,
-          "NOT_VERIFIABLE": 18,
+          "FAILED": 6,
+          "NOT_VERIFIABLE": 19,
           "NOT_RUN": 6
         },
         "model": {
@@ -5557,8 +5632,8 @@
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 5775,
-        "checked": 5732
+        "total": 5792,
+        "checked": 5749
       },
       "deviations": 0,
       "excluded": 1
@@ -5570,13 +5645,7 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "PCB-ZONE-001",
-            "status": "FAILED",
-            "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "ulx3s: 1 silkscreen item over exposed pads, 2 more only grazing a pad edge (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5589,12 +5658,6 @@
             "id": "FAB-DRILL-001",
             "status": "FAILED",
             "reason": "ulx3s: 2 PCB/.drl drill mismatches in 2 drill sets (slots not compared)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "FAB-BOM-001",
-            "status": "FAILED",
-            "reason": "ulx3s: 51 BOM/PCB mismatches, 0 warnings; ulx3s_bom_3.0.3_gore.csv checked, also found ulx3s_bom_3.0.3_dolje.csv (params.fab chooses one)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           }
         ],
@@ -5668,13 +5731,13 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "ulx3s: 1 silkscreen item over exposed pads, 2 more only grazing a pad edge (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-ZONE-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "ulx3s: 4 bypass capacitors beyond 5 mm of every IC pin it could feed, over 18 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5757,9 +5820,9 @@
           },
           {
             "id": "FAB-BOM-001",
-            "status": "FAILED",
-            "reason": "ulx3s: 51 BOM/PCB mismatches, 0 warnings; ulx3s_bom_3.0.3_gore.csv checked, also found ulx3s_bom_3.0.3_dolje.csv (params.fab chooses one)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "ulx3s: no BOM",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
           },
           {
             "id": "FAB-CPL-001",
@@ -5840,13 +5903,13 @@
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
-            "reason": "ulx3s: 2 silkscreen items over exposed pads (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "reason": "ulx3s: 1 silkscreen item over exposed pads, 2 more only grazing a pad edge (1426 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
-            "id": "PCB-ZONE-001",
+            "id": "PCB-DEC-001",
             "status": "FAILED",
-            "reason": "ulx3s: 1 zone problem (net assigned and filled on every layer it claims, no unconnected fill island)",
+            "reason": "ulx3s: 4 bypass capacitors beyond 5 mm of every IC pin it could feed, over 18 rail-side capacitors checked",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5929,9 +5992,9 @@
           },
           {
             "id": "FAB-BOM-001",
-            "status": "FAILED",
-            "reason": "ulx3s: 51 BOM/PCB mismatches, 0 warnings; ulx3s_bom_3.0.3_gore.csv checked, also found ulx3s_bom_3.0.3_dolje.csv (params.fab chooses one)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
+            "status": "NOT_VERIFIABLE",
+            "reason": "ulx3s: no BOM",
+            "action": "provide the missing input named in the reason, or exclude the requirement with a reason"
           },
           {
             "id": "FAB-CPL-001",
@@ -6014,12 +6077,16 @@
         "text": "Every declared board-to-board connection joins compatible pins: same voltage, no two outputs, no signal into an unconnected pin, matching pin counts"
       }
     ],
-    "orphan_checks": [],
+    "orphan_checks": [
+      "CIR-ERCSET-001",
+      "PCB-IMP-001",
+      "PCB-SILK-002"
+    ],
     "lint": []
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
+      "digest": "sha256:7f73190051b4b14538804642384579da713c25c35a0f977ff2f6546abf915f8f",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
@@ -6027,14 +6094,14 @@
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
+        "verifier_registry": "sha256:23ad9c2e4656f6252ef304734168698be29b4e0cf28c0ca245b8c3b301ac0f60",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
+          "sha256": "4d0159a3d84e2a1a6ba4fac4e8de36db8201751ee02e12957beb8ca4881197f2"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -6068,30 +6135,27 @@
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.8.0",
-        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
+        "version": "0.9.0",
+        "code_digest": "sha256:ff35374739275049871b4cef9e54146ca7fdb5190a9b86c2c77b93e8878a4ebb",
         "git": {
-          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
-          "dirty": true
+          "commit": "c3f3f8b8320ce1b12e83a56db562df2003d67c0f",
+          "dirty": false
         }
       },
       "kicad-cli": {
         "version": null,
-        "path": "/workspace/kicad9/usr/bin/kicad-cli"
+        "path": "kicad-cli"
       },
       "kicad-happy": {
         "pinned": "v2.3.1",
-        "installed": "/workspace/.cache/kicad-verify/kicad-happy-v2.3.1",
+        "installed": "/root/.cache/kicad-verify/kicad-happy-v2.3.1",
         "commit": "06840467ad0f5d76af45f64449b1f5ecb10f052f",
         "ran": [
           "ulx3s"
         ]
       },
-      "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39"
     },
     "intent": {
       "file": {
@@ -6135,14 +6199,6 @@
           }
         ],
         "fabrication": [
-          {
-            "path": "old/plot/koncar/ulx3s_bom_3.0.3_dolje.csv",
-            "sha256": "fe7019526622bfc99ecd635b83f727acf89c3264a3fe6d02e85598af1457a4d0"
-          },
-          {
-            "path": "old/plot/koncar/ulx3s_bom_3.0.3_gore.csv",
-            "sha256": "76fa7835a05d41e21d6e258cedde815f4035973316ee19075ad48a799994f747"
-          },
           {
             "path": "plot/gerbers/ulx3s-B_Cu.gbl",
             "sha256": "6940548f441407ac18700bf0da1c42a25eea1647d945af21e71c00f073e74d06"
@@ -6264,7 +6320,7 @@
           }
         ]
       },
-      "digest": "sha256:16a93e2e3fac1aeef8e53898bcb9ff2c06898bb1d5d829ae58b76dfc235007ee"
+      "digest": "sha256:316ad5c5ec301ec5d8b93adc14aa6855ebccced534cfe6353ef6b074f2c8848c"
     },
     "design_hash": "74417d31d5df53a3ebfa001e16900c4dc5b0a34c63e3375a3736465c7de8557c"
   },

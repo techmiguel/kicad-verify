@@ -1,0 +1,115 @@
+schema: kicad-verify/bench@1
+# The ten public boards vendored in examples/, run in fast mode, with every FAIL labelled by hand.
+# strict: a FAIL that no label accounts for fails the bench, so a new false alarm cannot hide among
+# the unlabelled findings. Labels were checked against the board files on 2026-12-22; each carries
+# what was checked. Run from anywhere: `kicadverify bench bench/examples.yaml --mode fast`.
+# ignore_checks lists checks that need kicad-cli, which the CI job for this bench does not install.
+root: ../examples
+strict: true
+
+boards:
+  - name: blaustahl
+    path: blaustahl
+    source: https://github.com/machdyne/blaustahl
+    expect:
+      defects:
+        # the schematic says MB85RS64 (64 kbit FRAM), the PCB still MB85RS16: a BOM or CPL built
+        # from the PCB orders the wrong part
+        - check: PCB-PARITY-001
+          match: "U3: value MB85RS16 on PCB vs MB85RS64"
+
+  - name: dsp-adau1452
+    path: dsp-adau1452
+    source: https://github.com/ohdsp/DSP-ADAU1452
+    expect:
+      defects:
+        # P511 pin 10 carries /Connectors/GPIO in the schematic and no net on the PCB
+        - check: PCB-PARITY-001
+          match: "P511.10: pad has no net"
+        # a fiducial and a mounting-hole symbol never annotated in the schematic
+        - check: PCB-PARITY-001
+          match: "FID?:"
+        - check: PCB-PARITY-001
+          match: "MNT?:"
+        # project-library body outlines drawn across the pads: the stroke's centre line runs
+        # 0.2 to 0.3 mm inside each pad (SOT-23-6, SOIC-14, SOIC-8)
+        - {check: PCB-SILK-001, match: "U301:"}
+        - {check: PCB-SILK-001, match: "U404:"}
+        - {check: PCB-SILK-001, match: "U202:"}
+        - {check: PCB-SILK-001, match: "U501:"}
+        - {check: PCB-SILK-001, match: "U502:"}
+
+  - name: einszeit
+    path: einszeit
+    source: https://github.com/machdyne/einszeit
+    ignore_checks: [PCB-NETLIST]
+    expect:
+      defects:
+        # the microSD footprint's outline rectangle crosses pad 6 (centre line 0.06 mm inside)
+        - {check: PCB-SILK-001, match: "J2.6"}
+
+  - name: eurorack-pmod
+    path: eurorack-pmod
+    source: https://github.com/apfaudio/eurorack-pmod
+
+  - name: floptini
+    path: floptini
+    source: https://github.com/lynchaj/floptini
+    ignore_checks: [PCB-NETLIST]
+
+  - name: ohmyomi
+    path: ohmyomi
+    source: https://github.com/acidvegas/OhMyOmi
+    expect:
+      defects:
+        # 34 tracks of 0.09 mm in the file, under JLCPCB's 0.1 mm advanced minimum
+        - {check: KH-DFM-001, match: "Track width 0.09mm"}
+        # USB pair lengths hand-measured from the file (the December bench label)
+        - {check: PCB-USB-001, match: "USB_DP and USB_DN"}
+      intended:
+        # tighter than JLCPCB's standard process, inside its advanced one: a cost, not a defect
+        - {check: KH-DFM-001, match: "requires advanced process"}
+
+  - name: openevse
+    path: openevse
+    source: https://github.com/OpenEVSE/OpenEVSE_PLUS
+    expect:
+      defects:
+        # schematic and PCB of the Eagle import do not match (C9 confirmed by hand in December)
+        - {check: PCB-PARITY-001, match: "C9: in the schematic, missing"}
+        - {check: PCB-PARITY-001, match: "footprint"}
+        - {check: PCB-PARITY-001, match: "value (empty) on PCB"}
+        - {check: PCB-PARITY-001, match: "JP2.2: pad has no net"}
+        - {check: PCB-PARITY-001, match: "U1.1: net +5V on PCB vs unconnected"}
+
+  - name: sergei
+    path: sergei
+    source: https://github.com/machdyne/sergei
+    expect:
+      defects:
+        # the HDMI shell outline runs 0.68 mm into the shell pads; the USB-C outline 0.03 mm
+        # into the enlarged shell pads of this BIG-PADS variant
+        - {check: PCB-SILK-001, match: "J8:"}
+        - {check: PCB-SILK-001, match: "J1.S1"}
+
+  - name: ulx3s
+    path: ulx3s
+    source: https://github.com/emard/ulx3s
+    expect:
+      defects:
+        # the committed plot/ drill files hold ten 0.4 mm holes, the PCB nine: exports of
+        # another revision (the full run's Gerber comparison agrees)
+        - {check: FAB-DRILL-001, match: "0.4 mm: 9 on the PCB vs 10"}
+        # SM8 outline 0.14 mm inside pad 1
+        - {check: PCB-SILK-001, match: "U11:"}
+      intended:
+        # dense placement of a board made in volume: courtyards touching by under 1 mm^2
+        # between passives, and BAT1's holder over two parts it clears in height
+        - {check: KH-PM-001, match: "Courtyard overlap"}
+
+  - name: werkzeug
+    path: werkzeug
+    source: https://github.com/machdyne/werkzeug
+    expect:
+      defects:
+        - {check: PCB-SILK-001, match: "J1.S1"}

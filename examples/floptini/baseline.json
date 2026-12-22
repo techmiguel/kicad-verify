@@ -3,12 +3,12 @@
   "tool": "kicad-verify",
   "project": "floptini",
   "mode": "fast",
-  "time": "2026-12-22T11:18:21+00:00",
+  "time": "2026-12-22T12:02:33+00:00",
   "overall": "FAIL",
   "tools": {
     "python": "3.13.18",
     "kicad-cli": "unavailable",
-    "kicad-verify": "0.8.0"
+    "kicad-verify": "0.9.0"
   },
   "results": [
     {
@@ -3404,7 +3404,7 @@
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:80bba95e6e35457a17dbef75d3bb7ee2e116c1b416b68bb67b5afe5079e2c478",
+      "digest": "sha256:7f73190051b4b14538804642384579da713c25c35a0f977ff2f6546abf915f8f",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
@@ -3412,14 +3412,14 @@
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:d0446490c7047fd8a619aceee21f0352cdbb2a0e1ee5345aabd43b78d60d4785",
+        "verifier_registry": "sha256:23ad9c2e4656f6252ef304734168698be29b4e0cf28c0ca245b8c3b301ac0f60",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "549abd8b321a9e9569049848a28138ea2f20ee0f04043cc645d2b3991a48b436"
+          "sha256": "4d0159a3d84e2a1a6ba4fac4e8de36db8201751ee02e12957beb8ca4881197f2"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -3453,11 +3453,11 @@
     },
     "tools": {
       "kicad-verify": {
-        "version": "0.8.0",
-        "code_digest": "sha256:f022619646929a3a8c8f568cfeab343fa91b62368e1385d6d0be43d5e8d34198",
+        "version": "0.9.0",
+        "code_digest": "sha256:ff35374739275049871b4cef9e54146ca7fdb5190a9b86c2c77b93e8878a4ebb",
         "git": {
-          "commit": "82e148008a3d295ca5a825e8b3d073804ddbb077",
-          "dirty": true
+          "commit": "c3f3f8b8320ce1b12e83a56db562df2003d67c0f",
+          "dirty": false
         }
       },
       "kicad-cli": {
