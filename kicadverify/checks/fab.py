@@ -58,6 +58,12 @@ RETIRED_DIRS = {"old", "archive", "archived", "obsolete", "deprecated", "backup"
 REV_NAME_RE = re.compile(r"(?:^|[-_ .])(?:rev|r|v)[-_ .]?(\d+(?:\.\d+)*)(?=$|[-_ .])", re.I)
 
 
+def _versioned(name):
+    """True when an export's name says which version it is (V2.zip, r0.4, rev3, 2025-04-11): an
+    earlier version kept beside the current one, not an archive that may be uploaded by mistake."""
+    return bool(REV_NAME_RE.search(Path(str(name)).stem) or re.search(r"(19|20)\d\d-?[01]\d-?[0-3]\d", str(name)))
+
+
 def _rev_key(r):
     k = [int(x) for x in re.findall(r"\d+", str(r))]
     while len(k) > 1 and k[-1] == 0:  # r2 is rev 2.0
@@ -361,13 +367,21 @@ def gerbers(pcb, board, files, label):
     if board.get("plot_aux_origin"):
         args.insert(-1, "--use-drill-file-origin")
     try:
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
-            subprocess.run([a.replace("{td}", td) for a in args], capture_output=True, text=True, timeout=300)
-            fresh = _gerber_sets([p for p in Path(td).iterdir() if p.suffix != ".gbrjob"])
+        # two re-plots: the board as saved, and with its zones refilled as KiCad's plot dialog does by
+        # default (a board saved with its planes unfilled, SkySweep32, was exported filled). Each
+        # export is compared with the one it matches best. Older engines lack --check-zones
+        plots = []
+        for extra in ([], ["--check-zones"]):
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+                cmd = [a.replace("{td}", td) for a in args]
+                subprocess.run(cmd[:-1] + extra + cmd[-1:], capture_output=True, text=True, timeout=300)
+                got = _gerber_sets([p for p in Path(td).iterdir() if p.suffix != ".gbrjob"])
+            if got:
+                plots.append(got)
     except Exception as e:
         res.append(not_verifiable("FAB-STALE-001", f"{label}: could not re-plot Gerbers: {e}"))
         return res
-    if not fresh:
+    if not plots:
         res.append(not_verifiable("FAB-STALE-001", f"{label}: kicad-cli produced no Gerbers to compare with"))
         return res
     # mask openings over non-plated holes are plotted by some KiCad versions and not by others: they
@@ -375,31 +389,95 @@ def gerbers(pcb, board, files, label):
     ox, oy = board["aux_origin"] if board.get("plot_aux_origin") else (0.0, 0.0)
     npth = {(p["x"] - ox, -(p["y"] - oy)) for fp in board["footprints"] for p in fp["pads"]
             if p["type"] == "np_thru_hole"}
-    diffs, gap, total = [], [], 0
-    for name, have in sets.items():
-        total += len({f for f in set(have) | set(fresh) if have.get(f) or fresh.get(f)})
+
+    def compare(name, have, fresh):
+        out, gaps = [], []
+        # the export may have used another origin than the re-plot (the drill/place origin on, or off,
+        # when it was made): every item of every layer is then shifted by the same vector. The shift
+        # that lines up the board outline best is applied before comparing
+        dx, dy = _best_shift(have, fresh, board)
         for func, coords in fresh.items():
             if func in have:
-                ref = have[func]
+                ref = {(x - dx, y - dy) for x, y in have[func]} if (dx or dy) else have[func]
                 if func.startswith(("Soldermask", "Paste")) and npth:
                     coords = {c for c in coords if _unmatched([c], npth)}
                     ref = {c for c in ref if _unmatched([c], npth)}
                 extra, lost = _unmatched(coords, ref), _unmatched(ref, coords)
                 if extra or lost:
-                    diffs.append(f"{tag(name)}{func}: {extra} items new on the PCB, {lost} items no longer on the PCB")
+                    out.append(f"{tag(name)}{func}: {extra} items new on the PCB, {lost} items no longer on the PCB")
             elif coords:  # an empty layer (e.g. bottom paste with no bottom SMD) needs no export
-                gap.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
-                            "text": f"{tag(name)}{func}: plotted from the PCB, not in the exported set"})
+                gaps.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
+                             "text": f"{tag(name)}{func}: plotted from the PCB, not in the exported set"})
         for func in [f for f in set(have) - set(fresh) if have[f]]:
-            gap.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
-                        "text": f"{tag(name)}{func}: exported, not compared (no KiCad layer re-plots it)"})
+            gaps.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
+                         "text": f"{tag(name)}{func}: exported, not compared (no KiCad layer re-plots it)"})
+        return out, gaps
+
+    diffs, gap, total = [], [], 0
+    per_set = {}
+    for name, have in sets.items():
+        total += len({f for f in set(have) | set(plots[0]) if have.get(f) or plots[0].get(f)})
+        d, g = min((compare(name, have, fresh) for fresh in plots), key=lambda r: len(r[0]))
+        per_set[name] = d
+        diffs += d
+        gap += g
+    if len(sets) > 1:
+        # as for drill sets: one export that matches the PCB is this board's, the others are older
+        clean = sorted(n for n, d in per_set.items() if not d)
+        if clean and all(_versioned(n) for n, d in per_set.items() if d):
+            viol = [{"key": vkey("stale", n, "set"), "status": WARN,
+                     "text": f"[{n}] {count(len(d), 'layer')} differ from the PCB, while {clean[0]} matches it: "
+                             f"an earlier version's export (first: {d[0].split('] ', 1)[-1]})"}
+                    for n, d in sorted(per_set.items()) if d]
+            res.append(Result("FAB-STALE-001", WARN if viol else PASS,
+                              f"{label}: Gerber set {clean[0]} matches the current PCB"
+                              + (f"; {count(len(viol), 'earlier set')} differ" if viol else "")
+                              + f" ({count(len(sets), 'Gerber set')} compared)",
+                              violations=viol, evidence=list(files), coverage=coverage("Gerber layers", total, gap)))
+            return res
+        if clean:  # a stale archive with no version in its name beside a fresh export: it may be the one uploaded
+            diffs = [d for n in sorted(per_set) for d in per_set[n]]
+            res.append(Result("FAB-STALE-001", FAIL,
+                              f"{label}: {count(len(diffs), 'Gerber layer')} not matching the current PCB (re-export "
+                              f"them; {count(len(sets), 'Gerber set')} compared, {clean[0]} matches)",
+                              violations=[{"key": vkey("stale", d.split(':')[0]), "text": d} for d in diffs],
+                              evidence=list(files), coverage=coverage("Gerber layers", total, gap)))
+            return res
+        best = min(per_set, key=lambda n: (len(per_set[n]), n))
+        diffs = per_set[best]
     res.append(Result("FAB-STALE-001", FAIL if diffs else PASS,
                       f"{label}: {count(len(diffs), 'Gerber layer')} not matching the current PCB"
                       + (" (re-export them)" if diffs else "")
-                      + (f" ({count(len(sets), 'Gerber set')} compared)" if len(sets) > 1 else ""),
+                      + (f" (the closest of {count(len(sets), 'Gerber set')} compared)" if len(sets) > 1 else ""),
                       violations=[{"key": vkey("stale", d.split(':')[0]), "text": d} for d in diffs],
                       evidence=list(files), coverage=coverage("Gerber layers", total, gap)))
     return res
+
+
+def _best_shift(have, fresh, board):
+    """(dx, dy) to subtract from the exported coordinates so they line up with the re-plot: the
+    candidate (no shift, the drill/place origin, the grid origin, either sign, or the offset between
+    the two board outlines' corners) that leaves the fewest outline and copper items unmatched."""
+    keys = [f for f in fresh if f in have and (f.startswith("Profile") or f.startswith("Copper"))][:3]
+    if not keys:
+        return (0.0, 0.0)
+    cands = {(0.0, 0.0)}
+    for ox, oy in (board.get("aux_origin") or (0, 0), board.get("grid_origin") or (0, 0)):
+        if ox or oy:
+            cands |= {(ox, -oy), (-ox, oy)}
+    prof = next((f for f in keys if f.startswith("Profile")), None)
+    if prof and have[prof] and fresh[prof]:
+        hx, hy = min(x for x, _ in have[prof]), min(y for _, y in have[prof])
+        fx, fy = min(x for x, _ in fresh[prof]), min(y for _, y in fresh[prof])
+        cands.add((round(hx - fx, 4), round(hy - fy, 4)))
+
+    def miss(d):
+        return sum(_unmatched({(x - d[0], y - d[1]) for x, y in have[f]}, fresh[f]) for f in keys)
+    base = miss((0.0, 0.0))
+    if not base:
+        return (0.0, 0.0)
+    best = min(cands, key=lambda d: (miss(d), abs(d[0]) + abs(d[1])))
+    return best if miss(best) < base else (0.0, 0.0)
 
 
 # ---------------------------------------------------------------- drill
@@ -488,13 +566,21 @@ def drills(board, files, label):
     res = {name: _drill_set(board, fs, label)[0] for name, fs in sets.items()}
     clean = sorted(name for name, r in res.items() if not r.violations)
     total = sum(r.coverage["total"] for r in res.values())
+    if clean and not all(_versioned(n) for n in set(res) - set(clean)):
+        # a stale archive with no version in its name beside a fresh export may be the one uploaded
+        viol = [{"key": vkey(name, v["key"]), "text": f"[{name}] {v['text']}"}
+                for name, r in sorted(res.items()) for v in r.violations]
+        return [Result("FAB-DRILL-001", FAIL,
+                       f"{label}: {count(len(viol), 'PCB/.drl drill mismatch')} in {count(len(sets), 'drill set')} "
+                       f"(slots not compared; {clean[0]} matches the PCB)", violations=viol,
+                       evidence=[str(f) for f in files], coverage=coverage("drilled holes", total))]
     if clean:
         # a set that differs beside one that matches is most often an earlier export kept for history,
         # but it may also be the archive someone uploads: one warning per set, not a FAIL per hole
         others = sorted(set(res) - set(clean))
         viol = [{"key": vkey(name, "set"), "status": WARN,
                  "text": f"[{name}] {count(len(res[name].violations), 'mismatch')} with the PCB, while "
-                         f"{clean[0]} matches it: an older export? Make sure it is not the one uploaded "
+                         f"{clean[0]} matches it: an earlier version's export "
                          f"(first: {res[name].violations[0]['text']})"} for name in others]
         return [Result("FAB-DRILL-001", WARN if others else PASS,
                        f"{label}: drill set {clean[0]} matches the PCB (slots not compared)"
@@ -685,7 +771,8 @@ def _cpl_check(board, f, tol):
     rows = _rows(f)
     # a part the designer excluded from position files (abn6502's solder jumpers, hand-fitted
     # headers) is not expected in the placement file
-    want = {d: fp for d, fp in _assembled(board).items() if "exclude_from_pos_files" not in fp["attr"]}
+    assembled = _assembled(board)
+    want = {d: fp for d, fp in assembled.items() if "exclude_from_pos_files" not in fp["attr"]}
     entries = {}
     for r in rows:
         d = (_col(r, *REF_COLUMNS) or "").strip()
@@ -704,13 +791,13 @@ def _cpl_check(board, f, tol):
 
     # CPL<->PCB transform: absolute/aux/grid origin, Y flipped or not; keep the lowest median error
     # (each fab house and exporter version uses its own convention)
-    common = [d for d in entries if d in want]
+    common = [d for d in entries if d in assembled]
     best = None
     for ox, oy in {(0.0, 0.0), board["aux_origin"], board["grid_origin"]}:
         for sy in (-1, 1):
             errs = []
             for d in common:
-                cx, cy = padcenter(want[d])
+                cx, cy = padcenter(assembled[d])
                 e = entries[d]
                 errs.append(math.hypot(e[0] - (cx - ox), e[1] - sy * (cy - oy)))
             if errs:
@@ -734,23 +821,23 @@ def _cpl_check(board, f, tol):
                 warns.append(f"{d}: through-hole, not in the SMD-only CPL (fitted by hand?)")
             else:
                 diffs.append(f"{d}: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)")
-    for d in entries:
-        if d not in want and d not in fitted:
+    for d in entries:  # a part excluded from position files may still be listed (placed by hand, or by the fab)
+        if d not in assembled and d not in fitted:
             diffs.append(f"{d}: in the CPL but not assembled according to the PCB")
     if best:
         _, ox, oy, sy = best
         for d in common:
-            cx, cy = padcenter(want[d])
+            cx, cy = padcenter(assembled[d])
             e = entries[d]
             err = math.hypot(e[0] - (cx - ox), e[1] - sy * (cy - oy))
             # a footprint whose origin is not its pad centre (a USB-C mid-mount at the board edge, a
             # module with asymmetric pads) exports its origin by design: the placement invariant is
             # the footprint origin, so a CPL line matching either reference is consistent with the PCB
-            org_err = math.hypot(e[0] - (want[d]["x"] - ox), e[1] - sy * (want[d]["y"] - oy))
+            org_err = math.hypot(e[0] - (assembled[d]["x"] - ox), e[1] - sy * (assembled[d]["y"] - oy))
             if err > tol and org_err > tol:
                 diffs.append(f"{d}: CPL position {min(err, org_err):.2f} mm off "
                              f"(pad centre {err:.2f} mm, footprint origin {org_err:.2f} mm; tolerance {tol} mm)")
-            side = "bottom" if want[d]["layer"].startswith("B.") else "top"
+            side = "bottom" if assembled[d]["layer"].startswith("B.") else "top"
             if e[2] and not e[2].startswith(side[0]):
                 diffs.append(f"{d}: side {e[2]} in CPL vs {side} on PCB")
     return diffs, warns, len(want)

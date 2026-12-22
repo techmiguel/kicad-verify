@@ -1,6 +1,7 @@
 """Unit tests of the requirements framework (no KiCad, no network)."""
 import argparse
 import json
+import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -658,15 +659,24 @@ def test_drill_sets_are_checked_one_by_one_and_zips_extract_safely(tmp_path):
     assert sorted(p.relative_to(tmp_path).as_posix() for p in drl) == [
         "out/b.drl", "unz/out/order.zip/b.drl", "unz/out/order.zip/evil.drl"]
     r = fab.drills(b, drl[:2], "t")[0]
-    # merged, every hole counted twice; one set at a time: the loose files match, so the stale archive
-    # beside them is one warning (an older export, or the archive someone would upload)
-    assert r.status == WARN and [v["text"].split(" (first:")[0] for v in r.violations] == [
-        "[order.zip] 1 mismatch with the PCB, while out matches it: an older export? Make sure it is "
-        "not the one uploaded"]
-    # with the loose files gone, the stale archive is the closest set and FAILs per hole
-    r = fab.drills(b, [d for d in drl[:2] if "order.zip" in str(d)], "t")[0]
+    # merged, every hole counted twice; one set at a time, only the stale archive fails: its name says
+    # no version, so it may be the archive that gets uploaded
+    assert r.status == FAIL and [v["text"] for v in r.violations] == [
+        "[order.zip] hole Ø0.3 mm at (20.00, 10.00) on the PCB has no match in the .drl files"]
+    # an archive named for an earlier version (V2.zip) beside the matching export is one warning
+    v2 = [Path(str(d).replace("order.zip", "V2.zip")) for d in drl[:2]]
+    for src, dst in zip(drl[:2], v2, strict=True):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(Path(src).read_text())
+    r = fab.drills(b, v2, "t")[0]
+    assert r.status == WARN and r.violations[0]["text"].startswith("[V2.zip] 1 mismatch with the PCB, while out")
+    # with no export matching, the mismatches are those of the closest set
+    r = fab.drills(b, [d for d in v2 if "V2.zip" in str(d)], "t")[0]
     assert r.status == FAIL and [v["text"] for v in r.violations] == [
         "hole Ø0.3 mm at (20.00, 10.00) on the PCB has no match in the .drl files"]
+    for d in v2:
+        if "V2.zip" in str(d):
+            shutil.rmtree(d.parent)
     assert fab.archives(tmp_path, {}) == [tmp_path / "out" / "order.zip"]
     # an archive with the same name in another folder is extracted beside it, not over it
     (tmp_path / "rev1").mkdir()
