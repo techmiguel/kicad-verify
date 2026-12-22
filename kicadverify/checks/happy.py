@@ -151,14 +151,66 @@ def _spi_not_i2c(f):
             and not any(I2C_NET_RE.search(n) for n in names))
 
 
-def to_results(data, label, params, dnp=(), cir=None):
+I2C_PIN_RE = re.compile(r"^(SDA|SCL|I2C_?SDA|I2C_?SCL|SDA\d|SCL\d)$", re.I)
+BUS_CONNECTOR_RE = re.compile(r"^(J|P|CN|CON|X)\d", re.I)
+
+
+def _i2c_bus_nets(cir, refs):
+    """{'SDA': net, 'SCL': net} of the parts kicad-happy names for an I2C bus, read from their pin names."""
+    out = {}
+    for ref in refs:
+        if ref not in cir.c:
+            continue
+        for nm, net in cir.pins(ref).values():
+            m = I2C_PIN_RE.match(nm or "")
+            if m and net:
+                out.setdefault("SDA" if "SDA" in nm.upper() else "SCL", net)
+    return out
+
+
+def _i2c_pullup_check(cir, f):
+    """Cross-check for PR-001 (an I2C line with no pull-up) on kicad-verify's own netlist:
+    ('pulled', text) when both lines have a resistor to a positive rail (AnyShake Explorer's 4.7k to
+    D+3V3, a rail kicad-happy does not read), ('offboard', text) when a line with no pull-up leaves
+    the board through a connector (a sensor board whose bus pull-ups sit on the host), else None."""
+    nets = _i2c_bus_nets(cir, f.get("components") or [])
+    if set(nets) != {"SDA", "SCL"}:
+        return None
+
+    def pulled(net):
+        return any((cir.v.get(far) or 0) > 0 and ohms for _r, ohms, far in cir.through_resistor(net, None))
+
+    if all(pulled(n) for n in nets.values()):
+        return "pulled", ", ".join(f"{k} on {n}" for k, n in sorted(nets.items()))
+    conns = {k: [x["ref"] for x in cir.others(n, None) if BUS_CONNECTOR_RE.match(x["ref"])]
+             for k, n in nets.items() if not pulled(n)}
+    if conns and all(conns.values()):
+        return "offboard", ", ".join(f"{k} leaves through {'/'.join(sorted(set(v)))}" for k, v in sorted(conns.items()))
+    return None
+
+
+# kicad-happy rules that repeat a check of KiCad's own DRC: the project's severity for that DRC type
+# is the designer's decision, and a rule the designer set to warning or ignore does not gate here
+DRC_TWIN = {"PM-001": "courtyards_overlap"}
+
+
+def project_severities(pro):
+    """{DRC type: severity} the project sets in its .kicad_pro ({} when unreadable)."""
+    try:
+        data = json.loads(Path(pro).read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return {}
+    return ((data.get("board") or {}).get("design_settings") or {}).get("rule_severities") or {}
+
+
+def to_results(data, label, params, dnp=(), cir=None, severities=None):
     if data is None:
         return [Result("KH-ENGINE", WARN, "kicad-happy not installed: circuit/DFM detectors skipped "
                        "(run `kicadverify setup`)", outcome=NOT_VERIFIABLE)]
     cfg = params.get("kicad_happy") or {}
     overrides = {**DEFAULT_OVERRIDES, **(cfg.get("severity") or {})}
     groups, seen = {}, set()
-    suppressed, suppressed_spi = [], []
+    suppressed, suppressed_spi, suppressed_i2c = [], [], []
     for _source, f in findings(data):
         rule = f.get("rule_id") or f.get("detector") or "UNKNOWN"
         refs = f.get("components") or []
@@ -173,6 +225,15 @@ def to_results(data, label, params, dnp=(), cir=None):
             # a net KiCad names unconnected-(...) is a pin the schematic leaves free; two pads of a
             # module sharing that pin number (a Pico's castellated and through-hole rows) need no track
             continue
+        i2c = None
+        if rule == "PR-001" and cir is not None:
+            try:
+                i2c = _i2c_pullup_check(cir, f)
+            except Exception:
+                i2c = None  # a cross-check that cannot run keeps the finding
+        if i2c and i2c[0] == "pulled":
+            suppressed_i2c.append((f.get("summary") or rule) + f" [pull-ups found: {i2c[1]}]")
+            continue
         if rule == "PR-001" and _spi_not_i2c(f):
             # kicad-happy reads an SPI pair (MOSI and SCK) as an I2C bus and asks for pull-ups; SPI
             # is push-pull and needs none (OpenFC-Lite, USB-LiDAR-VL53L9)
@@ -182,6 +243,12 @@ def to_results(data, label, params, dnp=(), cir=None):
         mapped = overrides.get(rule) or {"error": "fail", "warning": "warn"}.get(sev, "info")
         if mapped in ("info", "off"):
             continue
+        twin = DRC_TWIN.get(rule)
+        project_soft = bool(twin and (severities or {}).get(twin) in ("warning", "ignore"))
+        if project_soft and mapped == "fail":
+            mapped = "warn"  # the designer set KiCad's own check of the same thing below an error
+        if i2c and i2c[0] == "offboard" and mapped == "fail":
+            mapped = "warn"  # the pull-ups may sit on the board at the other end of the connector
         dnp_refs = sorted(set(refs) & set(dnp)) if rule in DNP_PLACEMENT_RULES else []
         if dnp_refs and mapped == "fail":
             mapped = "warn"
@@ -194,6 +261,10 @@ def to_results(data, label, params, dnp=(), cir=None):
             text += f" [{refs_txt}]"
         if dnp_refs:
             text += f" [DNP: {', '.join(dnp_refs)}]"
+        if project_soft:
+            text += f" [the project sets KiCad's {twin} to {severities[twin]}]"
+        if i2c and i2c[0] == "offboard":
+            text += f" [{i2c[1]}: the pull-ups may be on the board at the other end]"
         if (rule, text) in seen:  # the same finding repeated (one per pad of a thermal via array)
             continue
         seen.add((rule, text))
@@ -221,6 +292,12 @@ def to_results(data, label, params, dnp=(), cir=None):
                           "are push-pull and need no pull-up",
                           violations=[{"key": f"PR-001-spi-{i}", "text": t}
                                       for i, t in enumerate(suppressed_spi)]))
+    if suppressed_i2c:
+        res.append(Result("KH-PR-001", PASS, f"{label}: kicad-happy PR-001: {len(suppressed_i2c)} "
+                          "suppressed: both lines have a resistor to a positive rail in kicad-verify's "
+                          "netlist (a rail name kicad-happy does not read)",
+                          violations=[{"key": f"PR-001-pulled-{i}", "text": t}
+                                      for i, t in enumerate(suppressed_i2c)]))
     n = sum(1 for _ in findings(data))
     ran = [k for k in ("schematic", "pcb", "cross", "gerbers") if data.get(k)]
     res.append(Result("KH-ENGINE", PASS, f"{label}: kicad-happy {data.get('_version')} ran "
