@@ -230,3 +230,13 @@ def test_negative_control_takes_no_intended_label(tmp_path):
                  "    expect:\n      intended:\n        - {check: KH-PM-001}\n", encoding="utf-8")
     with pytest.raises(bench.BoardError):
         bench.load(f)
+
+
+def test_known_miss_counts_in_recall_but_does_not_fail():
+    fnd = [F("PCB-USB-001:a", text="skew 26.04 mm")]
+    e = entry(expect={"defects": [{"check": "PCB-USB-001", "match": "26.04"},
+                                  {"check": "PCB-PINS-001", "match": "J2", "known_miss": True}]})
+    s = bench.score_board(e, fnd)
+    assert s["recall"] == [1, 2] and s["passed"]
+    e["expect"]["defects"][1].pop("known_miss")
+    assert not bench.score_board(e, fnd)["passed"]

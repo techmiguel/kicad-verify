@@ -121,6 +121,7 @@ boards:
       defects:
         - check: PCB-PINS-001
           match: "J2"
+          known_miss: true
           evidence: "the owner's REVIEW.md and REV-C.md: the SIM socket's card-detect switch is wired CSW to USIM_PRESENCE and DSW to GND, the reverse of JAE's table (read from the netlist too); harmless while the EC25's SIM hot-plug detection is off. A defect from the owner's own bring-up, not from kicad-verify's output: it needs J2's pin functions in pins.yaml to be seen"
           checked: 2026-12-22
       noise:

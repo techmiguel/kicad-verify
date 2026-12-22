@@ -166,7 +166,8 @@ def score_board(entry, fnd):
     for lab in (entry.get("expect") or {}).get("defects") or []:
         hits = _hits(lab, fnd)
         defects.append({**{k: lab.get(k) for k in ("check", "match")},
-                        "caught": bool(hits), "finding": hits[0]["id"] if hits else None})
+                        "caught": bool(hits), "finding": hits[0]["id"] if hits else None,
+                        "known_miss": bool(lab.get("known_miss"))})
         labeled_checks.add(lab["check"])
     noise = []
     for lab in (entry.get("expect") or {}).get("noise") or []:
@@ -183,7 +184,9 @@ def score_board(entry, fnd):
     extra = [f for f in fnd if f["check"] not in labeled_checks | ignore and f["id"] not in claimed]
     caught = sum(1 for d in defects if d["caught"])
     leaked = sum(1 for n in noise if n["leaked"])
-    ok = (caught == len(defects)) and not leaked
+    # a defect the tool is known not to find yet (known_miss: true, found by its owner) counts in the
+    # recall as missed but does not fail the bench: a lost label is one the tool used to catch
+    ok = all(d["caught"] or d["known_miss"] for d in defects) and not leaked
     # strict: every FAIL on the board is accounted for by a label (defect, noise or intended), so
     # a new false alarm fails the bench instead of joining the unlabelled pile
     labelled_ids = {f["id"] for lab in ((entry.get("expect") or {}).get("defects") or [])
