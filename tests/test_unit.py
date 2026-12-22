@@ -1178,6 +1178,18 @@ def test_diff_skew_declared_pair_with_missing_side():
     assert "A_MINUS not routed" in " ".join(v["text"] for v in r.violations)
 
 
+
+def test_diff_pair_wired_to_one_pad_per_line_has_nothing_to_route():
+    # sergei: the FPGA's spare outputs DS0_P/DS0_N are labelled at U2 and wired nowhere
+    from kicadverify.checks import spatial
+    u2 = _sp_fp("U2", [_sp_pad("/DS0_P", 0, 0, "52"), _sp_pad("/DS0_N", 0, 1, "50")])
+    r = spatial.diff_skew(_sp_board(fps=[u2]), "T", {})
+    assert r.status == PASS and "1 pair wired to one pad per line skipped" in r.detail, r.violations
+    # with a second pad on a line there is a connection to make, and it is not routed
+    j1 = _sp_fp("J1", [_sp_pad("/DS0_P", 5, 0, "1"), _sp_pad("/DS0_N", 5, 1, "2")])
+    r = spatial.diff_skew(_sp_board(fps=[u2, j1]), "T", {})
+    assert r.status == FAIL and "not routed" in r.violations[0]["text"]
+
 def test_decoupling_distance_warns_only_when_far():
     from kicadverify.checks import spatial
     u1 = _sp_fp("U1", [_sp_pad("+3V3", 0, 0, "4"), _sp_pad("GND", 0, 2, "5")])

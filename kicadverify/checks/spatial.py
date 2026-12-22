@@ -83,12 +83,24 @@ def diff_skew(board, label, params):
     declared, found, lone = diff_pairs(board, params)
     bad, warn = [], []
     checked = 0
+    pads_on = {}
+    for fp in board["footprints"]:
+        for p in fp["pads"]:
+            if p.get("net"):
+                pads_on[p["net"]] = pads_on.get(p["net"], 0) + 1
+    unused = 0
     for plus, minus in declared + found:
+        lp, ly_p, vp, has_p = _usb_route(board, plus)
+        lm, ly_m, vm, has_m = _usb_route(board, minus)
+        if ((plus, minus) not in declared and not has_p and not has_m
+                and pads_on.get(plus, 0) < 2 and pads_on.get(minus, 0) < 2):
+            # a pair whose lines each end on one pad and carry no copper (sergei's spare FPGA
+            # outputs DS0..DS2, labelled at the FPGA and wired nowhere) has nothing to route
+            unused += 1
+            continue
         checked += 1
         fast = bool(DIFF_FAST_RE.search(plus) or DIFF_FAST_RE.search(minus))
         budget = tol_fast if fast else tol
-        lp, ly_p, vp, has_p = _usb_route(board, plus)
-        lm, ly_m, vm, has_m = _usb_route(board, minus)
         if not has_p or not has_m:
             missing = " and ".join(n for n, has in ((plus, has_p), (minus, has_m)) if not has)
             bad.append({"key": vkey("diff", plus, minus, "route"),
@@ -112,7 +124,7 @@ def diff_skew(board, label, params):
     # A lone polarity net is a naming guess, not a defect (COIL_N has no COIL_P and needs
     # none): it belongs in the detail, never in the violations, so it can never gate a fab.
     loose = [net for net in lone if not any(net in pair for pair in declared)]
-    if not n_all:
+    if not n_all and not unused:
         return Result("PCB-DIFF-001", PASS,
                       f"{label}: no differential pair found (declare one in params.pcb.diff_pairs "
                       "to check it)",
@@ -121,6 +133,8 @@ def diff_skew(board, label, params):
     return Result("PCB-DIFF-001", FAIL if bad else WARN if warn else PASS,
                   f"{label}: {count(len(bad) + len(warn), 'differential pair')} out of match over "
                   f"{count(checked, 'differential pair')}"
+                  + (f"; {count(unused, 'pair')} wired to one pad per line skipped (nothing to route)"
+                     if unused else "")
                   + (f" ({count(len(loose), 'line')} without its partner on the board: "
                      f"{', '.join(loose)}; declare unusual names in params.pcb.diff_pairs)"
                      if loose else ""),
