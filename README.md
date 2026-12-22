@@ -101,6 +101,10 @@ Full run on `main`, 2026-12-20: recall over labelled defects **7/7**, known nois
 FAILing **0/2**, no board failed. The report lists, per board, each labelled verdict caught
 or missed, and the unlabelled findings left for future labels.
 
+Nine labels on ten boards are enough to catch a regression, not to quote a recall rate: four of
+the seven defects are USB pair checks, and the seeded-defect table above was measured on the
+author's own board. The bench grows before any rate is published.
+
 ## How it works
 
 ```
@@ -155,6 +159,9 @@ kicadverify init PATH [--board X.kicad_pro] [--ci github|github-pr]  # verificat
                                                     # (and a CI workflow, or the PR bot)
 kicadverify verify PATH [--gate fab] [--fast] # deterministic checks; --fast skips ERC/DRC/re-plot (~4 s)
 kicadverify review PATH                      # + independent reviewer (Claude Code CLI, 2-5 min)
+kicadverify agent-review PATH [--fix]        # + an agent classifies every finding with checked citations;
+                                             # --fix repairs a copy and re-verifies it as the gate
+kicadverify diff REV_A REV_B [--fast]        # what a change introduced, resolved or moved
 kicadverify signoff HUM-FIT-001 --by "Name" --path PATH [--fail --note "..."]
 kicadverify release PATH                     # fab gate + review + sign-offs, then the release manifest
 kicadverify audit PATH                       # do the files still match the release manifest?
@@ -163,6 +170,7 @@ kicadverify requirements PATH [--lint]       # traceability table, or validate t
 kicadverify checks                           # what each verifier covers and does not
 kicadverify tokens PATH                      # token usage of the AI sessions driving this project
 kicadverify profiles [--from FAB.kicad_dru]  # built-in fab profiles, or one made from a fab's KiCad rules
+kicadverify bench bench/boards.yaml          # the labelled bench: recall and noise over hand-verified boards
 ```
 
 `kicadverify --help` lists every command. `verify` writes `verification/pcb/reports/verification_report.md` and `verify_report.json`; `--junit FILE` and `--markdown FILE` write copies for CI. Exit codes: 0 the gate passes, 1 blocked, 2 the requirement set has errors, 3 no KiCad project.

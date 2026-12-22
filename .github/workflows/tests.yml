@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[test]"
-      - run: pytest -q tests/test_unit.py tests/test_framework.py
+      - run: pytest -q --ignore=tests/test_integration.py
   integration:
     # Real KiCad 10 on a fabricated board, with kicad-cli from the official image through the same
     # wrapper the `kicadverify init --ci github` template uses.
@@ -45,4 +45,4 @@ jobs:
           chmod +x "$RUNNER_TEMP/bin/kicad-cli"
           echo "KICAD_CLI=$RUNNER_TEMP/bin/kicad-cli" >> "$GITHUB_ENV"
       - run: pip install -e ".[test]" && kicadverify setup
-      - run: pytest -q tests/test_integration.py
+      - run: pytest -q tests/test_integration.py tests/test_verify.py
