@@ -119,7 +119,7 @@ def checks(root, proj, mode):
             if k["pcb"].exists():
                 jobs.append(lambda p=k["pcb"], lab=label, d=dnp: kicad_cli.drc(p, lab, ev_dir, d))
                 jobs.append(lambda kk=k: _interface(kk, params, proj))
-            jobs.append(lambda s=k["sch"], lab=label: kicad_cli.erc(s, lab, ev_dir, params))
+            jobs.append(lambda s=k["sch"], lab=label, n=nl: kicad_cli.erc(s, lab, ev_dir, params, n))
     if jobs:  # ERC, DRC and the STEP export take tens of seconds each: run them in parallel
         with ThreadPoolExecutor(max_workers=4) as ex:
             for r in ex.map(lambda j: j(), jobs):

@@ -60,7 +60,65 @@ def _items_text(v):
 
 def _violation(v, label):
     text = f"[{v.get('severity')}] {v.get('type')}: {v.get('description')} ({_items_text(v)})"
-    return {"key": vkey(label, v.get("type"), _items_text(v)), "text": text}
+    out = {"key": vkey(label, v.get("type"), _items_text(v)), "text": text}
+    if v.get("severity") != "error":
+        # the engine's own warning stays a warning inside a failing ERC or DRC: an unconnected
+        # wire end beside a real error is not itself a blocker
+        out["status"] = WARN
+    return out
+
+
+# pin types that can carry a supply onto a net without being a power output: a connector or a
+# ferrite (passive), a bidirectional or output pin of a module. A net holding one of these is fed;
+# ERC's power_pin_not_driven there only asks for a PWR_FLAG
+SOURCE_PIN_TYPES = {"passive", "power_out", "output", "bidirectional", "tri_state", "open_collector",
+                    "open_emitter", "unspecified"}
+PIN_ITEM_RE = re.compile(r"Symbol (\S+) (?:Hidden )?[Pp]in (\S+) \[([^,\]]*)")
+
+
+ITEM_PIN_RE = re.compile(r"Symbol (\S+) (?:Hidden )?[Pp]in (\S+) \[([^,\]]*), ([^,\]]*)")
+
+
+def _erc_hygiene_reason(v, nl):
+    """Why an ERC error is drawing hygiene rather than a circuit error, or None:
+    - pin_to_pin between two power outputs that are the same pin name of one symbol (a part drawn
+      with every GND pin as a power output: sergei's U2, werkzeug's PMOD1) or two PWR_FLAGs;
+    - pin_not_driven on an input pin that is alone on its net: the same pin ERC already reports as
+      pin_not_connected, counted twice."""
+    pins = [m.groups() for m in (ITEM_PIN_RE.search(i.get("description", "")) for i in v.get("items", [])) if m]
+    if v.get("type") == "pin_to_pin" and len(pins) == 2:
+        (r1, _p1, n1, t1), (r2, _p2, n2, t2) = pins
+        same_pin = r1 == r2 and n1 == n2
+        if t1 == t2 == "Power output" and (same_pin or r1.startswith("#FLG") or r2.startswith("#FLG")):
+            return ("two power outputs of one rail drawn as such (one symbol's repeated pins, or a PWR_FLAG "
+                    "on a rail something already drives)")
+    if v.get("type") == "pin_not_driven" and nl and len(pins) == 1:
+        ref, pin = pins[0][0], pins[0][1]
+        net = nl["pin_net"].get((ref, pin))
+        if net is not None and len(nl["nets"].get(net) or []) <= 1:
+            return "the pin is alone on its net: the unconnected pin ERC also reports as pin_not_connected"
+    return None
+
+
+def _power_source(v, nl):
+    """For a power_pin_not_driven: the pin that can feed the net ('J1 pin 1 (passive)'), or None
+    when every pin on it is a power input (a rail nothing feeds: a mistyped label, a missing
+    regulator) or the net cannot be resolved."""
+    if not nl:
+        return None
+    for it in v.get("items", []):
+        m = PIN_ITEM_RE.search(it.get("description", ""))
+        if not m:
+            continue
+        ref, pin, pin_name = m.group(1), m.group(2), m.group(3).strip()
+        net = nl["pin_net"].get((ref, pin))
+        if net is None and pin_name in nl["nets"]:
+            net = pin_name  # a power symbol (#PWR) is not in the netlist: its net is its name
+        for node in nl["nets"].get(net) or []:
+            t = (node.get("type") or "").split("+")[0]
+            if t in SOURCE_PIN_TYPES and not str(node.get("ref", "")).startswith("#"):
+                return f"{node['ref']} pin {node['pin']} ({t})"
+    return None
 
 
 def _status(vs_raw):
@@ -86,13 +144,24 @@ def _tool_failed(cid, label, what):
     return Result(cid, WARN, f"{label}: {what}", outcome=NOT_VERIFIABLE)
 
 
+SHEET_PIN_RE = re.compile(r"[Ss]heet [Pp]in '?([^'\s]+)'?")
+
+
+def _sheet_pin_name(v):
+    """The sheet pin a violation names, when its only item is a sheet pin."""
+    items = v.get("items", [])
+    m = len(items) == 1 and SHEET_PIN_RE.search(items[0].get("description", ""))
+    return m.group(1) if m else None
+
+
 def _sheet_pin_wired(sch, violation, cache):
     """A hier_label_mismatch only breaks the circuit when the parent side of the sheet pin is
     wired: a pin nobody connects is a leftover label (ERC hygiene), a wired pin whose label
     vanished is a real connection error."""
     name, pos = None, None
     for it in violation.get("items", []):
-        m = re.search(r"[Ss]heet [Pp]in (\S+)", it.get("description", ""))
+        # KiCad 10.0.9 quotes the name ("Hierarchical Sheet Pin '+3V0_AREF'"); earlier releases did not
+        m = SHEET_PIN_RE.search(it.get("description", ""))
         if m and it.get("pos"):
             name, pos = m.group(1), it["pos"]
             break
@@ -104,7 +173,7 @@ def _sheet_pin_wired(sch, violation, cache):
     return cache[key]
 
 
-def erc(sch, label, evidence_dir=None, params=None):
+def erc(sch, label, evidence_dir=None, params=None, nl=None):
     cid = "PCB-ERC-001"
     if not Path(sch).exists():
         return [not_verifiable(cid, f"{label}: no schematic")]
@@ -122,19 +191,63 @@ def erc(sch, label, evidence_dir=None, params=None):
     allv = [v for s in data.get("sheets", []) for v in s.get("violations", [])]
     extra_hyg = {str(t) for t in (params or {}).get("erc_hygiene_types") or []}
     wired_cache = {}
+    # a sheet pin with no label inside and no wire outside connects nothing on either side: the
+    # pin_not_connected ERC reports on it is the same orphan drawing, not an open signal
+    orphans = {_sheet_pin_name(v) for v in allv
+               if v.get("type") == "hier_label_mismatch" and not _sheet_pin_wired(sch, v, wired_cache)}
+    orphans.discard(None)
     raw, hyg_raw = [], []
     for v in allv:
         if v.get("type") == "hier_label_mismatch" and not _sheet_pin_wired(sch, v, wired_cache):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [the sheet pin is not "
                                                 "wired on the parent sheet: drawing hygiene]"})
+        elif v.get("type") == "pin_not_connected" and _sheet_pin_name(v) in orphans:
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [an orphan sheet pin: no "
+                                                "label inside the sheet, no wire outside: drawing hygiene]"})
         elif v.get("type") in HYGIENE_TYPES | extra_hyg:
             hyg_raw.append(v)
+        elif v.get("severity") == "error" and (why := _erc_hygiene_reason(v, nl)):
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [{why}: drawing hygiene]"})
+        elif v.get("type") == "power_pin_not_driven" and (src := _power_source(v, nl)):
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [the net is fed through "
+                                                f"{src}: a missing PWR_FLAG, drawing hygiene]"})
         else:
             raw.append(v)
     vs = [_violation(v, f"erc:{label}") for v in raw]
     ev = [str(sch)] + ([kept] if kept else [])
     return [Result(cid, _status(raw), f"{label}: {count(len(raw), 'ERC violation')}", violations=vs, evidence=ev),
             _hygiene(hyg_raw, label, "ERC", ev)]
+
+
+# DRC findings judged against the project's design rules: with no rules in the project they are
+# judged against KiCad's defaults, which are not the designer's (ulx3s ships a KiCad 7 board with
+# only a KiCad 5 .pro beside it, and DRC against defaults reports 2000 violations)
+RULE_TYPES = {"clearance", "hole_clearance", "drill_out_of_range", "track_width", "via_diameter",
+              "annular_width", "copper_edge_clearance", "hole_to_hole", "connection_width",
+              "solder_mask_bridge", "starved_thermal", "copper_sliver", "length_out_of_range",
+              "skew_out_of_range", "diff_pair_gap_out_of_range", "diff_pair_uncoupled_length_too_long",
+              "microvia_drill_out_of_range", "via_annulus"}
+
+
+def _project_rules(pcb):
+    """The design rules the project carries ({} when the .kicad_pro is missing, unreadable or a stub)."""
+    pro = Path(pcb).with_suffix(".kicad_pro")
+    try:
+        data = json.loads(pro.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return ((data.get("board") or {}).get("design_settings") or {}).get("rules") or {}
+
+
+ZONE_NET_RE = re.compile(r"Zone \[([^\]]*)\]")
+
+
+def _same_zone_net(v):
+    nets = [m.group(1) for i in v.get("items", []) for m in [ZONE_NET_RE.search(i.get("description", ""))] if m]
+    return len(nets) == 2 and nets[0] == nets[1] and nets[0] not in ("", "<no net>")
+
+
+NO_RULES_NOTE = " [the project holds no design rules: judged against KiCad's defaults, not the designer's]"
 
 
 def drc(pcb, label, evidence_dir=None, dnp=()):
@@ -161,15 +274,30 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
         data = json.loads(out.read_text(encoding="utf-8"))
         kept = _keep(out, evidence_dir, f"{label}.drc.json")
     allv = [_dnp_downgrade(v, dnp) for v in data.get("violations", []) if v.get("type") not in PARITY_TYPES]
-    drc_raw = [v for v in allv if v.get("type") not in HYGIENE_TYPES]
     unconn = data.get("unconnected_items", [])
+    # zones of one net that overlap are one piece of copper: KiCad 10 asks for distinct priorities,
+    # but the copper is the same whichever fills first (werkzeug's and sergei's power pours)
+    allv = [{**v, "severity": "warning", "description": v.get("description", "") + " [both zones carry the "
+             "same net: one piece of copper]"}
+            if v.get("type") == "zones_intersect" and v.get("severity") == "error" and _same_zone_net(v) else v
+            for v in allv]
+    no_rules = not _project_rules(pcb)
+    if no_rules:
+        allv = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}
+                if v.get("type") in RULE_TYPES and v.get("severity") == "error" else v for v in allv]
+        # zones were refilled with those default clearances too, so their connections are in doubt
+        unconn = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}
+                  for v in unconn]
+    drc_raw = [v for v in allv if v.get("type") not in HYGIENE_TYPES]
     res = [_hygiene([v for v in allv if v.get("type") in HYGIENE_TYPES], label, "DRC",
                     [str(pcb)] + ([kept] if kept else []))]
     vs = [_violation(v, f"drc:{label}") for v in drc_raw]
-    res.append(Result("PCB-DRC-001", _status(drc_raw), f"{label}: {count(len(drc_raw), 'DRC violation')}",
+    note = " (the project holds no design rules: rule checks judged against KiCad's defaults warn)" \
+        if no_rules else ""
+    res.append(Result("PCB-DRC-001", _status(drc_raw), f"{label}: {count(len(drc_raw), 'DRC violation')}{note}",
                       violations=vs, evidence=[str(pcb)] + ([kept] if kept else [])))
     vs = [_violation(v, f"unconn:{label}") for v in unconn]
-    res.append(Result("PCB-CONN-001", FAIL if unconn else PASS,
-                      f"{label}: {count(len(unconn), 'unrouted connection')}", violations=vs,
+    res.append(Result("PCB-CONN-001", (WARN if no_rules else FAIL) if unconn else PASS,
+                      f"{label}: {count(len(unconn), 'unrouted connection')}{note}", violations=vs,
                       evidence=[str(pcb)] + ([kept] if kept else [])))
     return res

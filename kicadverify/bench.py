@@ -61,6 +61,7 @@ def fetch(manifest_path, only=None, git="git"):
     without a commit is skipped and named: an unpinned board is not reproducible. Returns
     (fetched, skipped) lists of board names; an existing checkout at the right commit is kept."""
     import subprocess
+    env = {**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}  # board files are plain text; LFS holds media
     m = load(manifest_path)
     fetched, skipped = [], []
     for b in m["boards"]:
@@ -79,8 +80,8 @@ def fetch(manifest_path, only=None, git="git"):
         if head.returncode == 0 and head.stdout.strip().startswith(sha):
             fetched.append(b["name"])
             continue
-        subprocess.run([git, "-C", str(dest), "fetch", "-q", "--depth", "1", "origin", sha], check=True)
-        subprocess.run([git, "-C", str(dest), "checkout", "-q", "FETCH_HEAD"], check=True)
+        subprocess.run([git, "-C", str(dest), "fetch", "-q", "--depth", "1", "origin", sha], check=True, env=env)
+        subprocess.run([git, "-C", str(dest), "checkout", "-q", "FETCH_HEAD"], check=True, env=env)
         fetched.append(b["name"])
     return fetched, skipped
 
@@ -172,6 +173,9 @@ def run(manifest, mode="full", run_board=None, init_missing=False, only=None,
     for entry in m["boards"]:
         if only and entry["name"] not in only:
             continue
+        # a label can hold for one mode only (ERC and DRC findings exist only in full mode)
+        entry = {**entry, "expect": {k: [lab for lab in (v or []) if lab.get("mode") in (None, mode)]
+                                     for k, v in (entry.get("expect") or {}).items()}}
         cache = cache_dir / f"{entry['name']}.json" if cache_dir else None
         try:
             if cache and cache.exists() and not fresh:

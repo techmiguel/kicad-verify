@@ -37,11 +37,15 @@ Every FAIL kicad-verify prints on a public board is either a real defect or a fi
   fixed `/tmp` path and the boards track their default branch).
 - Known open item: ulx3s's FAB-BOM-001 compares against a BOM under `old/plot/`, an old export.
 
-Progress, 2026-12-22: every FAIL on the ten `examples/` boards in fast mode is labelled in
-`bench/examples.yaml`, which CI runs strict; labelling them found and fixed nine classes of false
-alarm, the ulx3s item among them. Still open: the full-mode findings (ERC and DRC) of those boards,
-and commit SHAs for the six boards of `bench/boards.yaml` that are not vendored, after which
-`kicadverify bench --fetch` reproduces that bench from a fresh clone.
+Progress, 2026-12-22: done. Every FAIL on the ten `examples/` boards is labelled in
+`bench/examples.yaml`, in fast mode (CI runs it strict) and in full mode with KiCad 10.0.9's ERC and
+DRC (35 defects, intended findings marked, no unlabelled FAIL). Labelling them found and fixed
+nine classes of false alarm in fast mode and ten in full mode, the ulx3s item among them. Every
+board of `bench/boards.yaml` is pinned to a commit and `kicadverify bench bench/boards.yaml --fetch`
+rebuilds it from a fresh clone: 6/6 defects caught, 0/2 noise labels failing, no FAIL on the
+negative control. Pinning removed one wrong label (smartRele's U2 silkscreen, a loader bug).
+Left for M2: the full-mode bench runs by hand, not in CI, and the DRC findings of the
+`bench/boards.yaml` boards are not labelled yet (PCB-DRC-001 is left out of that count).
 
 ## M2: a public bench with published rates
 

@@ -1159,3 +1159,13 @@ def test_isolation_declared_or_not_verifiable(iso_board):
         {"name": "m", "required_mm": 4,
          "source": {"kind": "regulatory", "ref": "IEC 62368-1 T.x", "confirmed": False}}]}})
     assert reqs[0]["source"]["confirmed"] is False and "IEC 62368-1" in reqs[0]["source"]["ref"]
+
+
+
+def test_happy_outline_count_heuristic_warns():
+    # OhMyOmi: one Edge.Cuts circle, closed by definition; kicad-happy's GR-005 counted two draws
+    # and said the outline "may not be closed", failing the gate
+    kh = {"_version": "t", "pcb": {"findings": [
+        {"rule_id": "GR-005", "severity": "error", "confidence": "heuristic",
+         "summary": "Board outline may not be closed"}]}}
+    assert {r.check_id: r for r in happy.to_results(kh, "t", {})}["KH-GR-005"].status == WARN

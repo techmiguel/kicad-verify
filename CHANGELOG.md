@@ -20,6 +20,16 @@
   (603, SOD-323) matches the footprint that carries it.
 - PCB-DIFF-001 skips a pair found by name whose lines end on one pad each and carry no copper
   (sergei's spare FPGA outputs): there is nothing to route.
+- PCB-ERC-001 (full mode) gated on everything KiCad lists, warnings included. It now gates only
+  on KiCad's errors; a power input on a net that another pin already feeds (a missing PWR_FLAG),
+  a part's own repeated power pins, a PWR_FLAG on a driven rail and a pin reported alone on its
+  net are drawing hygiene, and so is a sheet pin with no label inside and no wire outside (KiCad
+  reports it twice). Sheet pin names quoted by KiCad 10.0.9 are read.
+- PCB-DRC-001 and PCB-CONN-001 (full mode): a board whose project stores no design rules (ulx3s
+  ships a KiCad 5 `.pro`) is checked against KiCad's defaults, so its rule findings warn and say
+  so instead of failing; two zones of the same net that intersect warn.
+- KH-GR-005, kicad-happy's count of closed outline contours, warns: it counts a round outline
+  drawn as arcs (OhMyOmi) as open.
 
 **New**
 - A violation can carry its own status, so a WARN-level line (renamed net, edge graze) inside a
@@ -28,6 +38,10 @@
   `commit:` and `kicadverify bench --fetch` clones the pinned sources; `intended` labels account
   for findings the designer chose; `strict: true` fails a board on any FAIL without a label.
 - `bench/examples.yaml`: every FAIL on the ten example boards labelled by hand, run strict in CI.
+  Labels can name a mode (`mode: full`), and the ERC and DRC findings of full mode are labelled
+  too.
+- `bench/boards.yaml` pins every board to a commit; `kicadverify bench bench/boards.yaml --fetch`
+  rebuilds that bench from a fresh clone (sources go to `.bench-pool/`, ignored by git).
 
 ## 0.9.0 — 2026-12-22
 **New**

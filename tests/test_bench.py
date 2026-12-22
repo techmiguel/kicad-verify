@@ -127,3 +127,13 @@ def test_fetch_clones_pinned_commits_and_names_unpinned(tmp_path):
     assert got == ["pinned"] and skipped == ["loose"]
     assert (tmp_path / "pool" / "p" / "a.txt").read_text(encoding="utf-8") == "1"
     assert bench.fetch(m) == (["pinned"], ["loose"])  # an existing checkout at the commit is kept
+
+
+def test_labels_for_one_mode_only(tmp_path):
+    m = tmp_path / "m.yaml"
+    m.write_text("schema: kicad-verify/bench@1\nboards:\n  - name: b\n    path: /x\n    strict: true\n"
+                 "    expect:\n      defects:\n        - check: PCB-ERC-001\n          mode: full\n", encoding="utf-8")
+    packs = {"fast": [], "full": [F("PCB-ERC-001:a", text="[error] label_dangling")]}
+    for mode in ("fast", "full"):
+        s = bench.run(str(m), mode=mode, run_board=lambda e, md: packs[md])
+        assert s["failed"] == [] and s["recall"] == ([0, 0] if mode == "fast" else [1, 1])

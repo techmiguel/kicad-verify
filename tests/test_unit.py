@@ -1,5 +1,8 @@
 """Unit tests that need neither KiCad nor network."""
 
+import json
+from pathlib import Path
+
 from kicadverify import cli, netlist, review, sexp, waivers
 from kicadverify.checks import circuit, fab, parity
 from kicadverify.report import FAIL, PASS, WARN, Result
@@ -1469,3 +1472,132 @@ def test_bom_package_shorthand_and_retired_export_folders(tmp_path):
     (tmp_path / "fab" / "board_bom.csv").write_text("Designator,Footprint\nR1,603\n", encoding="utf-8")
     _g, _d, boms, _c = fab.find_outputs(tmp_path, {})
     assert [b.relative_to(tmp_path).as_posix() for b in boms] == ["fab/board_bom.csv"]
+
+
+def _fake_kicad(monkeypatch, report):
+    """kicad-cli stand-in that writes `report` where the -o argument asks for it."""
+    from kicadverify.checks import kicad_cli
+
+    def run(args, timeout=900):
+        out = args[args.index("-o") + 1]
+        Path(out).write_text(json.dumps(report), encoding="utf-8")
+    monkeypatch.setattr(kicad_cli, "_run", run)
+    return kicad_cli
+
+
+def test_erc_engine_warnings_and_fed_power_pins_do_not_block(tmp_path, monkeypatch):
+    # werkzeug, sergei, blaustahl...: dozens of [warning] unconnected wire ends inside a failing ERC,
+    # and power_pin_not_driven on rails a connector feeds (a missing PWR_FLAG). A rail whose every pin
+    # is a power input stays an error: nothing feeds it
+    sch = tmp_path / "b.kicad_sch"
+    sch.write_text("(kicad_sch)", encoding="utf-8")
+    report = {"sheets": [{"violations": [
+        {"severity": "warning", "type": "unconnected_wire_endpoint", "description": "Unconnected wire endpoint",
+         "items": [{"description": "Horizontal Wire, length 2 mm"}]},
+        {"severity": "error", "type": "power_pin_not_driven", "description": "Input Power pin not driven",
+         "items": [{"description": "Symbol U1 Pin 3 [VDD, Power input, Line]"}]},
+        {"severity": "error", "type": "power_pin_not_driven", "description": "Input Power pin not driven",
+         "items": [{"description": "Symbol U2 Pin 5 [VCC, Power input, Line]"}]}]}]}
+    kc = _fake_kicad(monkeypatch, report)
+    nl = {"pin_net": {("U1", "3"): "+5V", ("J1", "1"): "+5V", ("U2", "5"): "/VRAIL"},
+          "nets": {"+5V": [{"ref": "U1", "pin": "3", "type": "power_in"}, {"ref": "J1", "pin": "1", "type": "passive"}],
+                   "/VRAIL": [{"ref": "U2", "pin": "5", "type": "power_in"}]}}
+    erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
+    assert erc.status == FAIL and len(erc.violations) == 2
+    warn = [v for v in erc.violations if v.get("status") == WARN]
+    assert len(warn) == 1 and "unconnected_wire_endpoint" in warn[0]["text"]
+    assert any("U2 Pin 5" in v["text"] and "status" not in v for v in erc.violations)
+    assert "fed through J1 pin 1 (passive)" in hyg.violations[0]["text"]
+
+
+def test_drc_without_project_rules_judges_rule_checks_as_warnings(tmp_path, monkeypatch):
+    # ulx3s: a KiCad 7 board whose .kicad_pro is a stub; DRC against KiCad's defaults reports
+    # thousands of clearance and track-width errors that are not the designer's rules
+    pcb = tmp_path / "b.kicad_pcb"
+    pcb.write_text("(kicad_pcb)", encoding="utf-8")
+    (tmp_path / "b.kicad_pro").write_text('{"meta": {"filename": "b.kicad_pro", "version": 3}}', encoding="utf-8")
+    report = {"violations": [
+        {"severity": "error", "type": "clearance", "description": "Clearance violation", "items": []},
+        {"severity": "error", "type": "courtyards_overlap", "description": "Courtyards overlap", "items": []}],
+        "unconnected_items": [{"severity": "error", "type": "unconnected_items", "description": "Missing",
+                               "items": []}]}
+    kc = _fake_kicad(monkeypatch, report)
+    res = {r.check_id: r for r in kc.drc(pcb, "t")}
+    drc = res["PCB-DRC-001"]
+    assert drc.status == FAIL and "no design rules" in drc.detail  # the courtyard overlap does not depend on rules
+    assert [v.get("status") for v in drc.violations] == [WARN, None]
+    assert res["PCB-CONN-001"].status == WARN
+    (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
+                                          encoding="utf-8")
+    res = {r.check_id: r for r in kc.drc(pcb, "t")}
+    assert [v.get("status") for v in res["PCB-DRC-001"].violations] == [None, None]
+    assert res["PCB-CONN-001"].status == FAIL
+
+
+def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
+    # sergei's U2 draws every GND pin as a power output; eurorack-pmod has two PWR_FLAGs on one rail;
+    # an unconnected input is reported twice (pin_not_connected and pin_not_driven). Two outputs of
+    # different names still conflict
+    sch = tmp_path / "b.kicad_sch"
+    sch.write_text("(kicad_sch)", encoding="utf-8")
+    pin = "Symbol {} Pin {} [{}, {}, Line]"
+    po = "Power output"
+    viol = [("pin_to_pin", [pin.format("U2", 5, "GND", po), pin.format("U2", 39, "GND", po)]),
+            ("pin_to_pin", [pin.format("#FLG01", 1, "pwr", po), pin.format("#FLG06", 1, "pwr", po)]),
+            ("pin_to_pin", [pin.format("U3", 1, "VOUT", po), pin.format("U4", 1, "VOUT", po)]),
+            ("pin_to_pin", [pin.format("#FLG03", 1, "pwr", po), pin.format("U8", 2, "VO", po)]),
+            ("pin_not_driven", [pin.format("U4", 24, "SWCLK", "Input")])]
+    report = {"sheets": [{"violations": [
+        {"severity": "error", "type": t, "description": t, "items": [{"description": d} for d in items]}
+        for t, items in viol]}]}
+    kc = _fake_kicad(monkeypatch, report)
+    nl = {"pin_net": {("U4", "24"): "unconnected-(U4-SWCLK-Pad24)"},
+          "nets": {"unconnected-(U4-SWCLK-Pad24)": [{"ref": "U4", "pin": "24", "type": "input"}]}}
+    erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
+    assert [v["text"].split(":")[0] for v in erc.violations] == ["[error] pin_to_pin"]
+    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 4
+    pcb = tmp_path / "b.kicad_pcb"
+    pcb.write_text("(kicad_pcb)", encoding="utf-8")
+    (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
+                                          encoding="utf-8")
+    z = "Zone [{}] on F.Cu, priority 0"
+    kc = _fake_kicad(monkeypatch, {"violations": [
+        {"severity": "error", "type": "zones_intersect", "description": "Copper zones intersect",
+         "items": [{"description": z.format("/PWR3V3")}, {"description": z.format("/PWR3V3")}]},
+        {"severity": "error", "type": "zones_intersect", "description": "Copper zones intersect",
+         "items": [{"description": z.format("/PWR3V3")}, {"description": z.format("GND")}]}],
+        "unconnected_items": []})
+    drc = {r.check_id: r for r in kc.drc(pcb, "t")}["PCB-DRC-001"]
+    assert [v.get("status") for v in drc.violations] == [WARN, None] and drc.status == FAIL
+
+
+
+def test_quoted_sheet_pin_name_is_found(tmp_path):
+    # KiCad 10.0.9 writes "Hierarchical Sheet Pin '+3V0_AREF'": with the quotes kept, the pin was not
+    # found, the engine's word was kept, and eurorack-pmod's unwired +3V0_AREF failed the ERC
+    from kicadverify.checks import kicad_cli
+    sch = tmp_path / "root.kicad_sch"
+    sch.write_text('(kicad_sch (sheet (at 140 35) (size 20 10) (pin "+3V0_AREF" output (at 161.29 40.64 0))))',
+                   encoding="utf-8")
+    v = {"items": [{"description": "Hierarchical Sheet Pin '+3V0_AREF'", "pos": {"x": 161.29, "y": 40.64}}]}
+    assert kicad_cli._sheet_pin_wired(sch, v, {}) is False
+
+
+def test_orphan_sheet_pin_is_hygiene_but_a_labelled_one_is_not(tmp_path, monkeypatch):
+    # eurorack-pmod's +3V0_AREF: no hierarchical label inside the sheet, no wire outside. KiCad reports
+    # it twice (hier_label_mismatch and pin_not_connected); both are one orphan drawing. A sheet pin
+    # with a label inside but no wire outside is an open signal and stays an error
+    sch = tmp_path / "root.kicad_sch"
+    sch.write_text('(kicad_sch (sheet (at 140 35) (size 20 10) (pin "+3V0_AREF" output (at 161.29 40.64 0))'
+                   ' (pin "ADC_IN" input (at 161.29 43.18 0))))', encoding="utf-8")
+    orphan = {"description": "Hierarchical Sheet Pin '+3V0_AREF'", "pos": {"x": 161.29, "y": 40.64}}
+    labelled = {"description": "Hierarchical Sheet Pin 'ADC_IN'", "pos": {"x": 161.29, "y": 43.18}}
+    report = {"sheets": [{"violations": [
+        {"severity": "error", "type": "hier_label_mismatch", "description": "Sheet pin +3V0_AREF has no label",
+         "items": [orphan]},
+        {"severity": "error", "type": "pin_not_connected", "description": "Pin not connected", "items": [orphan]},
+        {"severity": "error", "type": "pin_not_connected", "description": "Pin not connected", "items": [labelled]}]}]}
+    kc = _fake_kicad(monkeypatch, report)
+    erc, hyg = kc.erc(sch, "t", params={}, nl={"pin_net": {}, "nets": {}})
+    assert len(erc.violations) == 1 and "ADC_IN" in erc.violations[0]["text"]
+    assert len(hyg.violations) == 2 and all("+3V0_AREF" in v["text"] for v in hyg.violations)

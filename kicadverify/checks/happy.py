@@ -26,6 +26,8 @@ DEFAULT_OVERRIDES = {
                         # current, and a missing resistor is a WARN there too (constant-current driver?)
     "FD-001": "warn",   # fiducial count: what the assembler needs (JLCPCB adds its own rails; 2 global
                         # fiducials are common practice), not a defect of the board
+    "GR-005": "warn",   # "board outline may not be closed", counted by draws: one Edge.Cuts circle (OhMyOmi's
+                        # round board) is closed by definition. KiCad's DRC checks the outline itself
     "PP-001": "warn",   # "IC power pin has no DC path to a rail": wrong on all three cases checked on
                         # real boards (a buck bootstrap pin, an LDO input fed through a resistor, an
                         # ASIC's internally generated I/O supply decoupled to ground)

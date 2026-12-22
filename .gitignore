@@ -7,3 +7,4 @@ dist/
 .pytest_cache/
 tests/.fixtures/
 tests/seeded/*.log
+.bench-pool/
