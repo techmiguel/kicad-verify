@@ -323,6 +323,28 @@ def test_parity_renamed_net_with_the_same_pins_is_one_warning():
     assert r.status == FAIL, r.violations
 
 
+
+def test_parity_part_annotated_differently_is_one_warning():
+    # OpenEVSE (an Eagle import): the schematic calls the relay DC_RELAY0, the PCB DC_RELAY. Same
+    # footprint and value: one warning, and the nets on its pins compare by members, not as
+    # differences on every pin it shares
+    pins = {"1": {"name": "A", "type": "passive"}, "2": {"name": "B", "type": "passive"}}
+    nl = {"components": {"K0": {"value": "RELAY", "footprint": "K:Relay", "pins": pins},
+                         "R1": {"value": "1k", "footprint": "R:R_0603", "pins": pins}},
+          "pin_net": {("K0", "1"): "Net-(K0-Pad1)", ("R1", "1"): "Net-(K0-Pad1)",
+                      ("K0", "2"): "GND", ("R1", "2"): "GND"}}
+    fps = [_fp("K", "K:Relay", [("1", "COIL", "thru_hole"), ("2", "GND", "thru_hole")], value="RELAY"),
+           _fp("R1", "R:R_0603", [("1", "COIL", "smd"), ("2", "GND", "smd")], value="1k")]
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert r.status == WARN, r.violations
+    assert [v["text"] for v in r.violations] == [
+        "K on the PCB is K0 in the schematic (same footprint and value; annotation not applied to the PCB)"]
+    assert r.violations[0]["status"] == WARN and "1 part annotated differently" in r.detail
+    # another footprint is another part: both stay differences
+    fps[0]["name"] = "K:Other"
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert r.status == FAIL and any("K0: in the schematic, missing on the PCB" in v["text"] for v in r.violations)
+
 def test_model_and_padnet_skip_bodyless_and_mounting_footprints():
     from kicadverify.checks import board
     fps = [_fp("LOGO2", "LibreSolar:LIBRESOLAR_LOGO", [], ["through_hole"]),

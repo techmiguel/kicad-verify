@@ -61,8 +61,10 @@ def findings(results):
         ev = [e if isinstance(e, (dict, str)) else str(e) for e in r.evidence]
         if r.violations:
             for i, v in enumerate(r.violations):
+                # a violation may carry its own, milder status (a renamed net beside real parity
+                # differences, an edge graze beside ink on a pad): the finding is judged by it
                 out.append({"id": f'{r.check_id}:{v.get("key") or i}', "check": r.check_id,
-                            "status": r.status, "text": v.get("text") or v.get("detail") or "",
+                            "status": v.get("status") or r.status, "text": v.get("text") or v.get("detail") or "",
                             "rule": rule, "evidence": ev})
         else:
             out.append({"id": r.check_id, "check": r.check_id, "status": r.status, "text": r.detail,

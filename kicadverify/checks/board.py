@@ -705,7 +705,10 @@ def silk_over_pads(board, params):
         text = f"{src + ': ' if src else ''}{what}{at} {verb} {', '.join(hits[:4])}{more}"
         if not on_pad:
             text += f" (ink edge only, {d:.2f} mm onto the copper edge: the fab clips it)"
-        (bad if on_pad else edge).append({"key": vkey("silk", src or "board", kind, hits[0]), "text": text})
+        item = {"key": vkey("silk", src or "board", kind, hits[0]), "text": text}
+        if not on_pad:
+            item["status"] = WARN
+        (bad if on_pad else edge).append(item)
     return bad, edge, n, gaps
 
 
@@ -1257,7 +1260,7 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                           violations=[{"key": vkey("keepout", b), "text": b} for b in bad],
                           coverage=coverage("mounting holes", len(mhs))))
     bad, edge, n_silk, silk_gaps = silk_over_pads(board, params)
-    edge_note = f", {count(len(edge), 'more')} only grazing a pad edge" if edge else ""
+    edge_note = f", {len(edge)} more only grazing a pad edge" if edge else ""
     res.append(Result("PCB-SILK-001", FAIL if bad else WARN if edge else PASS,
                       f"{label}: {count(len(bad), 'silkscreen item')} over exposed pads{edge_note} "
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
