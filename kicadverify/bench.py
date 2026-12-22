@@ -304,7 +304,7 @@ def summarize(m, results):
             "recall_ci": wilson(*c), "leak_ci": wilson(*lk),
             "families": dict(sorted(fam.items())),
             "boards": len(ok), "repos": len({r["repo"] for r in ok if r.get("repo")}),
-            "kicad": sorted({str(r["kicad"]) for r in ok if r.get("kicad")}),
+            "kicad": sorted({str(r["kicad"]) for r in ok if r.get("kicad")}, key=lambda v: (len(v), v)),
             "intended": sum(len(r.get("intended") or []) for r in ok),
             "controls": {"boards": len(controls), "with_false_fail": nc_dirty,
                          "false_fails": sum(r["false_fails"] for r in controls),
