@@ -683,12 +683,16 @@ def _num(s):
 
 def _cpl_check(board, f, tol):
     rows = _rows(f)
-    want = _assembled(board)
+    # a part the designer excluded from position files (abn6502's solder jumpers, hand-fitted
+    # headers) is not expected in the placement file
+    want = {d: fp for d, fp in _assembled(board).items() if "exclude_from_pos_files" not in fp["attr"]}
     entries = {}
     for r in rows:
         d = (_col(r, *REF_COLUMNS) or "").strip()
-        x, y = _num(_col(r, "mid x", "posx", "x", "center-x(mm)")), _num(_col(r, "mid y", "posy", "y",
-                                                                               "center-y(mm)"))
+        x = _num(_col(r, "mid x", "posx", "pos_x", "pos x", "x", "center-x(mm)", "center x", "centre x",
+                      "position x"))
+        y = _num(_col(r, "mid y", "posy", "pos_y", "pos y", "y", "center-y(mm)", "center y", "centre y",
+                      "position y"))
         side = (_col(r, "layer", "side") or "").strip().lower()
         if d and x is not None and y is not None:
             entries[d] = (x, y, side)

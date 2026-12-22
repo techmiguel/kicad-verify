@@ -1202,3 +1202,16 @@ def test_bom_refs_column_and_a_cost_sheet_is_not_a_bom(assy_board, tmp_path):
     r = fab.bom(assy_board, [cost], "t")[0]
     assert r.outcome == report.NOT_VERIFIABLE and "lists no reference designators" in r.detail
     assert fab.bom(assy_board, [cost, f], "t")[0].status == PASS  # the real BOM is picked
+
+
+def test_cpl_skips_parts_excluded_from_position_files_and_reads_pos_x(assy_board, tmp_path):
+    # abn6502's solder jumpers carry "exclude from position files": not expected in the CPL.
+    # MbFredys' placement files head their columns pos_x, pos_y, designator
+    for fp in assy_board["footprints"]:
+        if fp["ref"] in ("C1", "J1"):
+            fp["attr"] = fp["attr"] + ["exclude_from_pos_files"]
+    f = tmp_path / "positions.csv"
+    f.write_text("pos_x,pos_y,rotation,side,designator\n10,-20,0,top,B1\n12.54,-20,0,top,B2\n"
+                 "15.08,-20,0,top,B3\n", encoding="utf-8")
+    r = fab.cpl(assy_board, [f], "t", 0.5)[0]
+    assert r.status == PASS, [v["text"] for v in r.violations]
