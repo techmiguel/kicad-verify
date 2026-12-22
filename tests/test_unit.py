@@ -1683,3 +1683,23 @@ def test_power_symbol_on_a_rail_fed_by_a_connector_is_hygiene(tmp_path, monkeypa
     erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
     assert len(erc.violations) == 1 and "#PWR05" in erc.violations[0]["text"]
     assert len(hyg.violations) == 1 and "fed through J1 pin 2" in hyg.violations[0]["text"]
+
+
+def test_drc_inside_one_footprint_warns(tmp_path, monkeypatch):
+    # upsy-desky's USB-C receptacle: its pads sit 0.18 mm from its own NPTH pegs, under KiCad's 0.25 mm
+    # hole clearance. Between two footprints, or a track and a footprint, the error stays
+    pcb = tmp_path / "b.kicad_pcb"
+    pcb.write_text("(kicad_pcb)", encoding="utf-8")
+    (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
+                                          encoding="utf-8")
+    hc = "Hole clearance violation"
+    kc = _fake_kicad(monkeypatch, {"violations": [
+        {"severity": "error", "type": "hole_clearance", "description": hc,
+         "items": [{"description": "Pad A1 [GND] of J3 on F.Cu"}, {"description": "NPTH pad of J3"}]},
+        {"severity": "error", "type": "hole_clearance", "description": hc,
+         "items": [{"description": "Pad 2 [Net-(D35-A)] of SW41 on F.Cu"}, {"description": "NPTH pad of SW34"}]}],
+        "unconnected_items": []})
+    res = {r.check_id: r for r in kc.drc(pcb, "t")}
+    drc = res["PCB-DRC-001"]
+    assert drc.status == FAIL and [v.get("status", FAIL) for v in drc.violations] == [WARN, FAIL]
+    assert "the footprint's own geometry" in drc.violations[0]["text"]

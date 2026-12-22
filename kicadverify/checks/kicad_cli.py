@@ -274,6 +274,22 @@ def _same_zone_net(v):
 NO_RULES_NOTE = " [the project holds no design rules: judged against KiCad's defaults, not the designer's]"
 
 
+INTERNAL_TYPES = {"clearance", "hole_clearance", "shorting_items", "solder_mask_bridge", "copper_sliver",
+                  "annular_width", "hole_to_hole"}
+OF_FOOTPRINT_RE = re.compile(r"\bof ([A-Za-z_#][\w#.\-]*)(?: on |$)")
+
+
+def _one_footprint(v):
+    """The footprint reference when every item of a DRC violation belongs to the same footprint."""
+    refs = []
+    for it in v.get("items", []):
+        m = OF_FOOTPRINT_RE.search(it.get("description", ""))
+        if not m:
+            return None
+        refs.append(m.group(1))
+    return refs[0] if len(refs) >= 2 and len(set(refs)) == 1 else None
+
+
 def drc(pcb, label, evidence_dir=None, dnp=()):
     """DRC (zones refilled in memory, file untouched) and unrouted connections. Parity lives in parity.py.
     `dnp`: references of DNP footprints, whose placement conflicts are reported as warnings."""
@@ -305,6 +321,13 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
              "same net: one piece of copper]"}
             if v.get("type") == "zones_intersect" and v.get("severity") == "error" and _same_zone_net(v) else v
             for v in allv]
+    # a clearance between two items of one footprint (a USB-C receptacle's pads and its own NPTH
+    # pegs, a connector's copper polygon and its hole) is the part's own geometry as its maker
+    # drew it: reported, not gating; the fab's DFM review judges it against what it can build
+    allv = [{**v, "severity": "warning", "description": v.get("description", "") + " [both items belong "
+             f"to {ref}: the footprint's own geometry]"}
+            if v.get("severity") == "error" and v.get("type") in INTERNAL_TYPES and (ref := _one_footprint(v))
+            else v for v in allv]
     no_rules = not _project_rules(pcb)
     if no_rules:
         allv = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}
