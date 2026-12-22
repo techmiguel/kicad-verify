@@ -3,419 +3,23 @@
   "tool": "kicad-verify",
   "project": "ohdsp",
   "mode": "fast",
-  "time": "2026-12-21T11:53:09+00:00",
+  "time": "2026-12-22T11:18:14+00:00",
   "overall": "FAIL",
   "tools": {
-    "python": "3.11.14",
+    "python": "3.13.18",
     "kicad-cli": "unavailable",
     "kicad-verify": "0.8.0"
   },
   "results": [
     {
-      "check": "CIR-XTAL-001",
-      "status": "FAIL",
-      "detail": "DSP-ADAU1452: 1 crystal wiring problem (5 crystals recognised)",
-      "evidence": [
-        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_sch"
-      ],
-      "violations": [
-        {
-          "key": "0b84b140f6",
-          "text": "L301 (600R@100MHz): no load capacitor on Net-(D301-K)"
-        }
-      ],
-      "coverage": {
-        "scope": "crystals",
-        "total": 5,
-        "checked": 5,
-        "unchecked": []
-      }
-    },
-    {
       "check": "PCB-PARITY-001",
       "status": "FAIL",
-      "detail": "DSP-ADAU1452: 101 schematic/PCB differences",
+      "detail": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
       "evidence": [],
       "violations": [
         {
-          "key": "2d03a38a60",
-          "text": "C239.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
-        },
-        {
-          "key": "223b5eb6c0",
-          "text": "P202.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
-        },
-        {
-          "key": "97b8bcbf59",
-          "text": "R225.2: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
-        },
-        {
-          "key": "0d419dae94",
-          "text": "R227.1: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
-        },
-        {
-          "key": "89c249de1e",
-          "text": "R228.2: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
-        },
-        {
-          "key": "64eded048b",
-          "text": "R229.2: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
-        },
-        {
-          "key": "77e7cdffad",
-          "text": "R236.2: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
-        },
-        {
-          "key": "0820a7484e",
-          "text": "R248.2: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
-        },
-        {
-          "key": "9cde3e25e4",
-          "text": "SW201.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
-        },
-        {
-          "key": "35786d1070",
-          "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
-        },
-        {
-          "key": "b1e7d20371",
-          "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
-        },
-        {
-          "key": "34ac7ce136",
-          "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
-        },
-        {
-          "key": "16b3c962a4",
-          "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
-        },
-        {
-          "key": "d602339db2",
-          "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
-        },
-        {
-          "key": "6ffc3dc23a",
-          "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
-        },
-        {
-          "key": "445365b3bc",
-          "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
-        },
-        {
-          "key": "2b1811bcfa",
-          "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
-        },
-        {
-          "key": "765904363b",
-          "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
-        },
-        {
-          "key": "6995158324",
-          "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
-        },
-        {
-          "key": "4baec2b4aa",
-          "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
-        },
-        {
-          "key": "65070b9d72",
-          "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
-        },
-        {
-          "key": "01871db4fe",
-          "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
-        },
-        {
-          "key": "080e1be389",
-          "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
-        },
-        {
-          "key": "3a8c2f7a81",
-          "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
-        },
-        {
-          "key": "00f8f01392",
-          "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
-        },
-        {
-          "key": "a6bde94816",
-          "text": "U201.43: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
-        },
-        {
-          "key": "b3b2b76380",
-          "text": "U201.70: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
-        },
-        {
-          "key": "33ec029011",
-          "text": "U201.11: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "5639d3415f",
-          "text": "U201.50: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
-        },
-        {
-          "key": "6571e64649",
-          "text": "U201.13: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
-        },
-        {
-          "key": "6e171bee47",
-          "text": "U201.68: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
-        },
-        {
-          "key": "78a27618c7",
-          "text": "U201.5: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
-        },
-        {
-          "key": "80853b1dd4",
-          "text": "U201.49: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
-        },
-        {
-          "key": "d50a2f6146",
-          "text": "U201.39: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
-        },
-        {
-          "key": "b119b4d70d",
-          "text": "U201.4: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
-        },
-        {
-          "key": "456cbae0af",
-          "text": "U201.44: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
-        },
-        {
-          "key": "cd0e73792e",
-          "text": "U201.65: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
-        },
-        {
-          "key": "3221896d9d",
-          "text": "U201.61: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
-        },
-        {
-          "key": "d5b27da992",
-          "text": "U201.47: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-        },
-        {
-          "key": "20f98d56da",
-          "text": "U201.60: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
-        },
-        {
-          "key": "f574f79a43",
-          "text": "U201.29: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
-        },
-        {
-          "key": "9a074b9aaa",
-          "text": "U201.40: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
-        },
-        {
-          "key": "2453c41541",
-          "text": "U204.5: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
-        },
-        {
-          "key": "eecc515948",
-          "text": "U204.6: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
-        },
-        {
-          "key": "64800ba4c4",
-          "text": "D501.1: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
-        },
-        {
-          "key": "3c96df8206",
-          "text": "D502.2: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
-        },
-        {
-          "key": "32062f5d60",
-          "text": "D503.1: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
-        },
-        {
-          "key": "67485bc28e",
-          "text": "D504.2: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
-        },
-        {
-          "key": "72f5a70fea",
-          "text": "D505.1: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
-        },
-        {
-          "key": "f04486d2b2",
-          "text": "D506.2: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
-        },
-        {
-          "key": "bebc32c1ca",
-          "text": "D507.1: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "337fc042b7",
-          "text": "D508.2: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "a89a41f6a4",
-          "text": "D509.1: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
-        },
-        {
-          "key": "054917c241",
-          "text": "D510.2: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
-        },
-        {
-          "key": "b90637bb10",
-          "text": "D511.1: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
-        },
-        {
-          "key": "d145ce0f46",
-          "text": "D512.2: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
-        },
-        {
           "key": "4787593230",
           "text": "P511.10: pad has no net on the PCB (schematic: /Connectors/GPIO)"
-        },
-        {
-          "key": "c4369278b7",
-          "text": "P512.12: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
-        },
-        {
-          "key": "e2dc67832f",
-          "text": "P512.8: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
-        },
-        {
-          "key": "08e8c2e947",
-          "text": "P512.4: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
-        },
-        {
-          "key": "bfe5b81e00",
-          "text": "P512.6: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
-        },
-        {
-          "key": "8b60ca66e3",
-          "text": "R518.2: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
-        },
-        {
-          "key": "87a89279ff",
-          "text": "R519.2: net /ADAU1452/ADCIN_BCLK3 on PCB vs /IN_BCLK3 in schematic"
-        },
-        {
-          "key": "0deb1c373e",
-          "text": "R520.2: net /ADAU1452/ADCIN_SDATA3 on PCB vs /IN_SDATA3 in schematic"
-        },
-        {
-          "key": "0eae5edddc",
-          "text": "R522.2: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
-        },
-        {
-          "key": "532febd233",
-          "text": "R523.2: net /ADAU1452/ADCIN_BCLK2 on PCB vs /IN_BCLK2 in schematic"
-        },
-        {
-          "key": "6911f34776",
-          "text": "R524.2: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
-        },
-        {
-          "key": "e2c2a1286d",
-          "text": "R526.2: net /ADAU1452/ADCIN_LRCLK1 on PCB vs /IN_LRCLK1 in schematic"
-        },
-        {
-          "key": "298e3390a4",
-          "text": "R527.2: net /ADAU1452/ADCIN_BCLK1 on PCB vs /IN_BCLK1 in schematic"
-        },
-        {
-          "key": "a0dff0db9c",
-          "text": "R528.2: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
-        },
-        {
-          "key": "d7c6a36cd7",
-          "text": "R530.2: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
-        },
-        {
-          "key": "e84bbd313a",
-          "text": "R531.2: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
-        },
-        {
-          "key": "e48460d865",
-          "text": "R532.2: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
-        },
-        {
-          "key": "aed558381c",
-          "text": "R535.2: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
-        },
-        {
-          "key": "58623ef4cd",
-          "text": "R536.2: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
-        },
-        {
-          "key": "2a0502e9fa",
-          "text": "R537.2: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
-        },
-        {
-          "key": "6f66eb0552",
-          "text": "R538.2: net /Connectors/AUXADCIN_4 on PCB vs /AUXADC4 in schematic"
-        },
-        {
-          "key": "cb7625e2db",
-          "text": "R539.2: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
-        },
-        {
-          "key": "453a377796",
-          "text": "R540.2: net /Connectors/AUXADCIN_6 on PCB vs /AUXADC6 in schematic"
-        },
-        {
-          "key": "0124394e32",
-          "text": "R541.2: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
-        },
-        {
-          "key": "0f90c30510",
-          "text": "R553.1: net /ADAU1452/DACOUT_LRCLK0 on PCB vs /OUT_LRCLK0 in schematic"
-        },
-        {
-          "key": "7f9c6965c3",
-          "text": "R554.1: net /ADAU1452/DACOUT_BCLK0 on PCB vs /OUT_BCLK0 in schematic"
-        },
-        {
-          "key": "bb7254d0c6",
-          "text": "R555.1: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
-        },
-        {
-          "key": "ff56f6f9cc",
-          "text": "R557.1: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
-        },
-        {
-          "key": "b6b205b1ac",
-          "text": "R558.1: net /ADAU1452/DACOUT_BCLK1 on PCB vs /OUT_BCLK1 in schematic"
-        },
-        {
-          "key": "d2c9f1d89e",
-          "text": "R559.1: net /ADAU1452/DACOUT_SDATA1 on PCB vs /OUT_SDATA1 in schematic"
-        },
-        {
-          "key": "52971a603a",
-          "text": "R561.1: net /ADAU1452/DACOUT_LRCLK2 on PCB vs /OUT_LRCLK2 in schematic"
-        },
-        {
-          "key": "baad0d3487",
-          "text": "R562.1: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
-        },
-        {
-          "key": "c8b99f5e4e",
-          "text": "R563.1: net /ADAU1452/DACOUT_SDATA2 on PCB vs /OUT_SDATA2 in schematic"
-        },
-        {
-          "key": "2f681b5543",
-          "text": "R565.1: net /ADAU1452/DACOUT_LRCLK3 on PCB vs /OUT_LRCLK3 in schematic"
-        },
-        {
-          "key": "bdb344769a",
-          "text": "R566.1: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
-        },
-        {
-          "key": "fbc6d750e0",
-          "text": "R567.1: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
-        },
-        {
-          "key": "f8bf43bfd5",
-          "text": "R586.2: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
-        },
-        {
-          "key": "3a1cd4a1ba",
-          "text": "JP401.2: net /ADAU1452/ADAU_SPDIF_RX on PCB vs /SPDIF_RX in schematic"
-        },
-        {
-          "key": "c8370a7c98",
-          "text": "R403.2: net /ADAU1452/ADAU_SPDIF_TX on PCB vs /SPDIF_TX in schematic"
         },
         {
           "key": "9a5adb66bd",
@@ -440,6 +44,158 @@
         {
           "key": "13389ff706",
           "text": "FID4: on the PCB, not in the schematic"
+        },
+        {
+          "key": "834ec8d3c6",
+          "text": "net /ADAU1452/ADAU_SPDIF_RX on PCB is /SPDIF_RX in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "0ca0fae186",
+          "text": "net /ADAU1452/ADAU_SPDIF_TX on PCB is /SPDIF_TX in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "fb1c474b42",
+          "text": "net /ADAU1452/ADCIN_BCLK0 on PCB is /IN_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "acc22ed7a0",
+          "text": "net /ADAU1452/ADCIN_BCLK1 on PCB is /IN_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "17832e2424",
+          "text": "net /ADAU1452/ADCIN_BCLK2 on PCB is /IN_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "ce8abc26ef",
+          "text": "net /ADAU1452/ADCIN_BCLK3 on PCB is /IN_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "0178ad5585",
+          "text": "net /ADAU1452/ADCIN_LRCLK0 on PCB is /IN_LRCLK0 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "473f31c5cb",
+          "text": "net /ADAU1452/ADCIN_LRCLK1 on PCB is /IN_LRCLK1 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "a6d2eb2071",
+          "text": "net /ADAU1452/ADCIN_LRCLK2 on PCB is /IN_LRCLK2 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "3a5e6112d3",
+          "text": "net /ADAU1452/ADCIN_LRCLK3 on PCB is /IN_LRCLK3 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "2d97b479ee",
+          "text": "net /ADAU1452/ADCIN_SDATA0 on PCB is /IN_SDATA0 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "c4c11ca821",
+          "text": "net /ADAU1452/ADCIN_SDATA1 on PCB is /IN_SDATA1 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "e297f673e5",
+          "text": "net /ADAU1452/ADCIN_SDATA2 on PCB is /IN_SDATA2 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "026ccc230f",
+          "text": "net /ADAU1452/ADCIN_SDATA3 on PCB is /IN_SDATA3 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "dbcd845b20",
+          "text": "net /ADAU1452/DACOUT_BCLK0 on PCB is /OUT_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "b23714b551",
+          "text": "net /ADAU1452/DACOUT_BCLK1 on PCB is /OUT_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "b1cc844d11",
+          "text": "net /ADAU1452/DACOUT_BCLK2 on PCB is /OUT_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "7cc3603043",
+          "text": "net /ADAU1452/DACOUT_BCLK3 on PCB is /OUT_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "d359bdd265",
+          "text": "net /ADAU1452/DACOUT_LRCLK0 on PCB is /OUT_LRCLK0 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "c594da53dd",
+          "text": "net /ADAU1452/DACOUT_LRCLK1 on PCB is /OUT_LRCLK1 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "6122de85e6",
+          "text": "net /ADAU1452/DACOUT_LRCLK2 on PCB is /OUT_LRCLK2 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "8ed920bd77",
+          "text": "net /ADAU1452/DACOUT_LRCLK3 on PCB is /OUT_LRCLK3 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "88db51a6bd",
+          "text": "net /ADAU1452/DACOUT_SDATA0 on PCB is /OUT_SDATA0 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "2ec7439fc9",
+          "text": "net /ADAU1452/DACOUT_SDATA1 on PCB is /OUT_SDATA1 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "00a1a0b5ed",
+          "text": "net /ADAU1452/DACOUT_SDATA2 on PCB is /OUT_SDATA2 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "497b50e253",
+          "text": "net /ADAU1452/DACOUT_SDATA3 on PCB is /OUT_SDATA3 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "ec5bbcfa0e",
+          "text": "net /ADAU1452/MAN_RST_IN on PCB is /MAN_RESET in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "11ec988b62",
+          "text": "net /Connectors/AUXADCIN_1 on PCB is /AUXADC1 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "9db75b5846",
+          "text": "net /Connectors/AUXADCIN_2 on PCB is /AUXADC2 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "ca6dc7d688",
+          "text": "net /Connectors/AUXADCIN_3 on PCB is /AUXADC3 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "d2080fcab8",
+          "text": "net /Connectors/AUXADCIN_4 on PCB is /AUXADC4 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "b1102eb1f5",
+          "text": "net /Connectors/AUXADCIN_5 on PCB is /AUXADC5 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "e22a3440d7",
+          "text": "net /Connectors/AUXADCIN_6 on PCB is /AUXADC6 in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "345957f351",
+          "text": "net /Connectors/M_MUTE on PCB is /SPI_M_MUTE in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "6968b9884b",
+          "text": "net /Connectors/M_SPI_MISO on PCB is /SPI_M_MISO in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "e9d0ed15a5",
+          "text": "net /Connectors/M_SPI_MOSI on PCB is /SPI_M_MOSI in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "be8813eb45",
+          "text": "net /Connectors/M_SPI_SCLK on PCB is /SPI_M_CLK in the schematic, same pins (rename not applied to the PCB)"
+        },
+        {
+          "key": "59d3aa87a3",
+          "text": "net /Connectors/M_SPI_SS on PCB is /SPI_M_CS in the schematic, same pins (rename not applied to the PCB)"
         }
       ],
       "coverage": {
@@ -2804,6 +2560,58 @@
       }
     },
     {
+      "check": "PCB-SILK-002",
+      "status": "WARN",
+      "detail": "DSP-ADAU1452: 9 silkscreen texts over exposed pads, printed cut at the mask opening (78 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [
+        {
+          "key": "153936ea94",
+          "text": "D305: 'A' (F.SilkS) covers D305.1"
+        },
+        {
+          "key": "98a7258f55",
+          "text": "'SPInSlave' (F.SilkS) covers U204.1"
+        },
+        {
+          "key": "a836ea0c29",
+          "text": "'ExternalnReset' (F.SilkS) covers P202.2"
+        },
+        {
+          "key": "90a8b7f5fa",
+          "text": "'External nMaster Clo' (F.SilkS) covers U204.4"
+        },
+        {
+          "key": "b9d80d2a07",
+          "text": "'I2SnOUT3' (F.SilkS) covers R566.2, R567.2, TP527.1, TP528.1"
+        },
+        {
+          "key": "03608234ab",
+          "text": "'I2SnOUT2' (F.SilkS) covers TP515.1"
+        },
+        {
+          "key": "71ae8d6e88",
+          "text": "'I2SnIN0' (F.SilkS) covers TP516.1"
+        },
+        {
+          "key": "e900c4e87c",
+          "text": "'Licensed under TAPR ' (B.SilkS) covers P501.7, P501.9"
+        },
+        {
+          "key": "2d29e0223b",
+          "text": "'Copyright © nPaul Ja' (B.SilkS) covers C305.1, C324.1"
+        }
+      ],
+      "coverage": {
+        "scope": "silkscreen text items",
+        "total": 78,
+        "checked": 78,
+        "unchecked": []
+      }
+    },
+    {
       "check": "CIR-BJT-001",
       "status": "PASS",
       "detail": "DSP-ADAU1452: 0 transistor base-drive problems",
@@ -2815,6 +2623,19 @@
         "scope": "NPN transistors",
         "total": 0,
         "checked": 0,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "CIR-ERCSET-001",
+      "status": "PASS",
+      "detail": "DSP-ADAU1452: 44 ERC rules and 58 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: ERC: footprint_filter, four_way_junction, simulation_model_issue, single_global_label; DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, npth_inside_courtyard, pth_inside_courtyard",
+      "evidence": [],
+      "violations": [],
+      "coverage": {
+        "scope": "ERC and DRC severities and exclusions",
+        "total": 102,
+        "checked": 102,
         "unchecked": []
       }
     },
@@ -2925,6 +2746,21 @@
       }
     },
     {
+      "check": "CIR-XTAL-001",
+      "status": "PASS",
+      "detail": "DSP-ADAU1452: 0 crystal wiring problems (0 crystals recognised)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_sch"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "crystals",
+        "total": 0,
+        "checked": 0,
+        "unchecked": []
+      }
+    },
+    {
       "check": "GEN-INTENT-001",
       "status": "PASS",
       "detail": "0/7 intent fields declared (intent 0506cfc23f5a)",
@@ -3002,6 +2838,21 @@
         "scope": "drilled holes",
         "total": 574,
         "checked": 574,
+        "unchecked": []
+      }
+    },
+    {
+      "check": "PCB-IMP-001",
+      "status": "PASS",
+      "detail": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+      "evidence": [
+        "/workspace/kicad-verify/examples/dsp-adau1452/DSP-ADAU1452.kicad_pcb"
+      ],
+      "violations": [],
+      "coverage": {
+        "scope": "nets on the board",
+        "total": 189,
+        "checked": 189,
         "unchecked": []
       }
     },
@@ -3317,7 +3168,7 @@
         "limits": "Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored",
         "status": "FAILED",
         "severity": "error",
-        "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
+        "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
         "coverage": {
           "scope": "schematic components",
           "total": 371,
@@ -3329,135 +3180,135 @@
             "check": "PCB-PARITY-001",
             "status": "FAIL",
             "outcome": "FAILED",
-            "detail": "DSP-ADAU1452: 101 schematic/PCB differences",
+            "detail": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
             "artifacts": []
           }
         ],
         "findings": [
           {
             "check": "PCB-PARITY-001",
-            "key": "2d03a38a60",
-            "text": "C239.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
+            "key": "4787593230",
+            "text": "P511.10: pad has no net on the PCB (schematic: /Connectors/GPIO)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "223b5eb6c0",
-            "text": "P202.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
+            "key": "9a5adb66bd",
+            "text": "FID?: in the schematic, missing on the PCB"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "97b8bcbf59",
-            "text": "R225.2: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
+            "key": "e6b5441983",
+            "text": "MNT?: in the schematic, missing on the PCB"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "0d419dae94",
-            "text": "R227.1: net /Connectors/M_SPI_MISO on PCB vs /SPI_M_MISO in schematic"
+            "key": "aa94a71b15",
+            "text": "FID1: on the PCB, not in the schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "89c249de1e",
-            "text": "R228.2: net /Connectors/M_SPI_SCLK on PCB vs /SPI_M_CLK in schematic"
+            "key": "27ba9dc2c2",
+            "text": "FID2: on the PCB, not in the schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "64eded048b",
-            "text": "R229.2: net /Connectors/M_SPI_MOSI on PCB vs /SPI_M_MOSI in schematic"
+            "key": "544aabd57b",
+            "text": "FID3: on the PCB, not in the schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "77e7cdffad",
-            "text": "R236.2: net /Connectors/M_SPI_SS on PCB vs /SPI_M_CS in schematic"
+            "key": "13389ff706",
+            "text": "FID4: on the PCB, not in the schematic"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "0820a7484e",
-            "text": "R248.2: net /Connectors/M_MUTE on PCB vs /SPI_M_MUTE in schematic"
+            "key": "834ec8d3c6",
+            "text": "net /ADAU1452/ADAU_SPDIF_RX on PCB is /SPDIF_RX in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "9cde3e25e4",
-            "text": "SW201.1: net /ADAU1452/MAN_RST_IN on PCB vs /MAN_RESET in schematic"
+            "key": "0ca0fae186",
+            "text": "net /ADAU1452/ADAU_SPDIF_TX on PCB is /SPDIF_TX in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "35786d1070",
-            "text": "U201.51: net /ADAU1452/DACOUT_BCLK3 on PCB vs /OUT_BCLK3 in schematic"
+            "key": "fb1c474b42",
+            "text": "net /ADAU1452/ADCIN_BCLK0 on PCB is /IN_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "b1e7d20371",
-            "text": "U201.57: net /ADAU1452/ADCIN_BCLK0 on PCB vs /IN_BCLK0 in schematic"
+            "key": "acc22ed7a0",
+            "text": "net /ADAU1452/ADCIN_BCLK1 on PCB is /IN_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "34ac7ce136",
-            "text": "U201.41: net /ADAU1452/DACOUT_SDATA0 on PCB vs /OUT_SDATA0 in schematic"
+            "key": "17832e2424",
+            "text": "net /ADAU1452/ADCIN_BCLK2 on PCB is /IN_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "16b3c962a4",
-            "text": "U201.59: net /ADAU1452/ADCIN_SDATA0 on PCB vs /IN_SDATA0 in schematic"
+            "key": "ce8abc26ef",
+            "text": "net /ADAU1452/ADCIN_BCLK3 on PCB is /IN_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "d602339db2",
-            "text": "U201.58: net /ADAU1452/ADCIN_LRCLK0 on PCB vs /IN_LRCLK0 in schematic"
+            "key": "0178ad5585",
+            "text": "net /ADAU1452/ADCIN_LRCLK0 on PCB is /IN_LRCLK0 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "6ffc3dc23a",
-            "text": "U201.52: net /ADAU1452/DACOUT_SDATA3 on PCB vs /OUT_SDATA3 in schematic"
+            "key": "473f31c5cb",
+            "text": "net /ADAU1452/ADCIN_LRCLK1 on PCB is /IN_LRCLK1 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "445365b3bc",
-            "text": "U201.67: net /ADAU1452/ADCIN_SDATA2 on PCB vs /IN_SDATA2 in schematic"
+            "key": "a6d2eb2071",
+            "text": "net /ADAU1452/ADCIN_LRCLK2 on PCB is /IN_LRCLK2 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "2b1811bcfa",
-            "text": "U201.62: net /ADAU1452/ADCIN_SDATA1 on PCB vs /IN_SDATA1 in schematic"
+            "key": "3a5e6112d3",
+            "text": "net /ADAU1452/ADCIN_LRCLK3 on PCB is /IN_LRCLK3 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "765904363b",
-            "text": "U201.42: net /ADAU1452/DACOUT_LRCLK1 on PCB vs /OUT_LRCLK1 in schematic"
+            "key": "2d97b479ee",
+            "text": "net /ADAU1452/ADCIN_SDATA0 on PCB is /IN_SDATA0 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "6995158324",
-            "text": "U201.10: net /Connectors/AUXADCIN_3 on PCB vs /AUXADC3 in schematic"
+            "key": "c4c11ca821",
+            "text": "net /ADAU1452/ADCIN_SDATA1 on PCB is /IN_SDATA1 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "4baec2b4aa",
-            "text": "U201.9: net /Connectors/AUXADCIN_2 on PCB vs /AUXADC2 in schematic"
+            "key": "e297f673e5",
+            "text": "net /ADAU1452/ADCIN_SDATA2 on PCB is /IN_SDATA2 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "65070b9d72",
-            "text": "U201.48: net /ADAU1452/DACOUT_BCLK2 on PCB vs /OUT_BCLK2 in schematic"
+            "key": "026ccc230f",
+            "text": "net /ADAU1452/ADCIN_SDATA3 on PCB is /IN_SDATA3 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "01871db4fe",
-            "text": "U201.8: net /Connectors/AUXADCIN_1 on PCB vs /AUXADC1 in schematic"
+            "key": "dbcd845b20",
+            "text": "net /ADAU1452/DACOUT_BCLK0 on PCB is /OUT_BCLK0 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "080e1be389",
-            "text": "U201.69: net /ADAU1452/ADCIN_LRCLK3 on PCB vs /IN_LRCLK3 in schematic"
+            "key": "b23714b551",
+            "text": "net /ADAU1452/DACOUT_BCLK1 on PCB is /OUT_BCLK1 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "3a8c2f7a81",
-            "text": "U201.12: net /Connectors/AUXADCIN_5 on PCB vs /AUXADC5 in schematic"
+            "key": "b1cc844d11",
+            "text": "net /ADAU1452/DACOUT_BCLK2 on PCB is /OUT_BCLK2 in the schematic, same pins (rename not applied to the PCB)"
           },
           {
             "check": "PCB-PARITY-001",
-            "key": "00f8f01392",
-            "text": "U201.66: net /ADAU1452/ADCIN_LRCLK2 on PCB vs /IN_LRCLK2 in schematic"
+            "key": "7cc3603043",
+            "text": "net /ADAU1452/DACOUT_BCLK3 on PCB is /OUT_BCLK3 in the schematic, same pins (rename not applied to the PCB)"
           }
         ],
         "deviations": []
@@ -4922,21 +4773,21 @@
         "acceptance": "no_fail",
         "gate": "dev",
         "limits": "Oscillator modules and resonators (built-in caps) are skipped; a crystal wired without ground-referenced load caps by design needs `xtal_no_caps`",
-        "status": "FAILED",
-        "severity": "error",
-        "reason": "DSP-ADAU1452: 1 crystal wiring problem (5 crystals recognised)",
+        "status": "VERIFIED",
+        "severity": null,
+        "reason": "DSP-ADAU1452: 0 crystal wiring problems (0 crystals recognised)",
         "coverage": {
           "scope": "crystals",
-          "total": 5,
-          "checked": 5,
+          "total": 0,
+          "checked": 0,
           "unchecked": []
         },
         "evidence": [
           {
             "check": "CIR-XTAL-001",
-            "status": "FAIL",
-            "outcome": "FAILED",
-            "detail": "DSP-ADAU1452: 1 crystal wiring problem (5 crystals recognised)",
+            "status": "PASS",
+            "outcome": "VERIFIED",
+            "detail": "DSP-ADAU1452: 0 crystal wiring problems (0 crystals recognised)",
             "artifacts": [
               {
                 "path": "DSP-ADAU1452.kicad_sch",
@@ -4945,13 +4796,7 @@
             ]
           }
         ],
-        "findings": [
-          {
-            "check": "CIR-XTAL-001",
-            "key": "0b84b140f6",
-            "text": "L301 (600R@100MHz): no load capacitor on Net-(D301-K)"
-          }
-        ],
+        "findings": [],
         "deviations": []
       },
       {
@@ -5661,23 +5506,55 @@
         "deviations": [],
         "status": "VERIFIED",
         "severity": null,
-        "evidence": [],
+        "evidence": [
+          {
+            "check": "PCB-SILK-002",
+            "status": "WARN",
+            "outcome": null,
+            "detail": "DSP-ADAU1452: 9 silkscreen texts over exposed pads, printed cut at the mask opening (78 text items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          },
+          {
+            "check": "PCB-IMP-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "DSP-ADAU1452: no differential pair found (declare one in params.pcb.diff_pairs to check it)",
+            "artifacts": [
+              {
+                "path": "DSP-ADAU1452.kicad_pcb",
+                "sha256": "06f8a54b4361fbab3fadad4a52fd5886765ec1711c505462f9cbd07c0f650973"
+              }
+            ]
+          },
+          {
+            "check": "CIR-ERCSET-001",
+            "status": "PASS",
+            "outcome": null,
+            "detail": "DSP-ADAU1452: 44 ERC rules and 58 DRC rules configured, 0 exclusions recorded; advisory, never gates; muted to ignore: ERC: footprint_filter, four_way_junction, simulation_model_issue, single_global_label; DRC: footprint_filters_mismatch, footprint_type_mismatch, missing_courtyard, npth_inside_courtyard, pth_inside_courtyard",
+            "artifacts": []
+          }
+        ],
         "findings": [],
-        "reason": "0 untraced verifier results, none failing"
+        "reason": "3 untraced verifier results, none failing"
       }
     ],
     "summary": {
       "total": 48,
       "by_status": {
-        "VERIFIED": 10,
-        "FAILED": 7,
+        "VERIFIED": 11,
+        "FAILED": 6,
         "NOT_VERIFIABLE": 15,
         "NOT_RUN": 16
       },
       "by_method": {
         "auto": {
-          "VERIFIED": 10,
-          "FAILED": 7,
+          "VERIFIED": 11,
+          "FAILED": 6,
           "NOT_VERIFIABLE": 15,
           "NOT_RUN": 6
         },
@@ -5694,12 +5571,12 @@
           "NOT_RUN": 4
         }
       },
-      "verified_pct": 20.8,
+      "verified_pct": 22.9,
       "with_source": 48,
       "unconfirmed_sources": [],
       "scope_items": {
-        "total": 5718,
-        "checked": 5671
+        "total": 5713,
+        "checked": 5666
       },
       "deviations": 0,
       "excluded": 1
@@ -5711,19 +5588,13 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
+            "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "PCB-SILK-001",
             "status": "FAILED",
             "reason": "DSP-ADAU1452: 5 silkscreen items over exposed pads (1656 silkscreen items checked; accept deliberate overlaps with params.pcb.silk_pads_ok)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
-          },
-          {
-            "id": "CIR-XTAL-001",
-            "status": "FAILED",
-            "reason": "DSP-ADAU1452: 1 crystal wiring problem (5 crystals recognised)",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           }
         ],
@@ -5755,7 +5626,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
+            "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5817,12 +5688,6 @@
             "status": "NOT_VERIFIABLE",
             "reason": "partial coverage: 0/1 LEDs verified, 1 not checkable",
             "action": "check the unchecked items by hand and waive each one, or extend the inputs"
-          },
-          {
-            "id": "CIR-XTAL-001",
-            "status": "FAILED",
-            "reason": "DSP-ADAU1452: 1 crystal wiring problem (5 crystals recognised)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "FAB-RULES-001",
@@ -5903,7 +5768,7 @@
           {
             "id": "PCB-PARITY-001",
             "status": "FAILED",
-            "reason": "DSP-ADAU1452: 101 schematic/PCB differences",
+            "reason": "DSP-ADAU1452: 7 schematic/PCB differences, 38 renamed nets with the same pins",
             "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
@@ -5971,12 +5836,6 @@
             "status": "NOT_VERIFIABLE",
             "reason": "partial coverage: 0/1 LEDs verified, 1 not checkable",
             "action": "check the unchecked items by hand and waive each one, or extend the inputs"
-          },
-          {
-            "id": "CIR-XTAL-001",
-            "status": "FAILED",
-            "reason": "DSP-ADAU1452: 1 crystal wiring problem (5 crystals recognised)",
-            "action": "fix the findings, or waive each one in waivers.yaml with a reason"
           },
           {
             "id": "FAB-RULES-001",
@@ -6101,12 +5960,16 @@
         "text": "Every declared board-to-board connection joins compatible pins: same voltage, no two outputs, no signal into an unconnected pin, matching pin counts"
       }
     ],
-    "orphan_checks": [],
+    "orphan_checks": [
+      "CIR-ERCSET-001",
+      "PCB-IMP-001",
+      "PCB-SILK-002"
+    ],
     "lint": []
   },
   "provenance": {
     "policy": {
-      "digest": "sha256:ba3ea49a880d6f473e7c6b0e66b16e2a8d0ae709eb763bee585845baa48b5253",
+      "digest": "sha256:80bba95e6e35457a17dbef75d3bb7ee2e116c1b416b68bb67b5afe5079e2c478",
       "components": {
         "requirements": "sha256:480a94cabe9effe3686003c3c33cf068737204964c981d23d4b21dae695e6f41",
         "params": "sha256:466d601fcda9fcaa1b29d74d4f66ec2fcbef0cb5c5eeea862b208a5e42b60eb6",
@@ -6114,14 +5977,14 @@
         "waivers": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "excluded": "sha256:1c49f2448e9ee527599d920a2e176646e8e2071f845d86fc43786f10886442f6",
         "fab_profile": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-        "verifier_registry": "sha256:53eb208252b3adbf8b74b0205cc5f08a9dc15a1ac28b562bbdbc55cb51784bf1",
+        "verifier_registry": "sha256:d0446490c7047fd8a619aceee21f0352cdbb2a0e1ee5345aabd43b78d60d4785",
         "reviewer_prompt": "sha256:6df56f89b700710ec9b6ff3dbfdea13e363b299947388510078836891dcc89c3",
         "pins": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
       },
       "files": [
         {
           "path": "../../kicadverify/data/checks.yaml",
-          "sha256": "4d75978bdd5c5d00bf09c3585bd31fc0c00a87f3288059e9de9901ff13c433c8"
+          "sha256": "549abd8b321a9e9569049848a28138ea2f20ee0f04043cc645d2b3991a48b436"
         },
         {
           "path": "../../kicadverify/data/fab_profiles.yaml",
@@ -6156,29 +6019,26 @@
     "tools": {
       "kicad-verify": {
         "version": "0.8.0",
-        "code_digest": "sha256:4ed792b6bf1017763d049af4e8e2b7bfce94b6fc1625cfb3fbb4fdffe443a294",
+        "code_digest": "sha256:f022619646929a3a8c8f568cfeab343fa91b62368e1385d6d0be43d5e8d34198",
         "git": {
-          "commit": "014b3f2380801dff8eed927b4d907ac309dc1313",
+          "commit": "82e148008a3d295ca5a825e8b3d073804ddbb077",
           "dirty": true
         }
       },
       "kicad-cli": {
         "version": null,
-        "path": "/workspace/kicad9/usr/bin/kicad-cli"
+        "path": "kicad-cli"
       },
       "kicad-happy": {
         "pinned": "v2.3.1",
-        "installed": "/workspace/.cache/kicad-verify/kicad-happy-v2.3.1",
+        "installed": "/root/.cache/kicad-verify/kicad-happy-v2.3.1",
         "commit": "06840467ad0f5d76af45f64449b1f5ecb10f052f",
         "ran": [
           "DSP-ADAU1452"
         ]
       },
-      "python": "3.11.14",
-      "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
-      "environment": {
-        "KICAD_CLI": "/workspace/kicad9/usr/bin/kicad-cli"
-      }
+      "python": "3.13.18",
+      "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39"
     },
     "intent": {
       "file": {

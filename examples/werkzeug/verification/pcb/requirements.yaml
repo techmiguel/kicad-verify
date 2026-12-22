@@ -8,9 +8,6 @@
 params:
   fab:
     profile: null      # target fab capabilities, e.g. jlcpcb-1-2-layer-standard (`kicadverify profiles`)
-    # found by `kicadverify init` outside the project folder: check them
-    bom: ../ohmyomi/jlcpcb/omi-bom.csv
-    cpl: ../ohmyomi/jlcpcb/omi-cpl.csv
   # interconnects:                   # connectors that mate with another board (BRD-LINK-001)
   #   - {name: sensor board, connector: J3, mate: {board: ../sensor/sensor.kicad_pro, connector: P1},
   #      mapping: straight}          # straight, reverse, or a pin table {1: 2, 2: 1}
