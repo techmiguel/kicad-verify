@@ -1703,3 +1703,16 @@ def test_drc_inside_one_footprint_warns(tmp_path, monkeypatch):
     drc = res["PCB-DRC-001"]
     assert drc.status == FAIL and [v.get("status", FAIL) for v in drc.violations] == [WARN, FAIL]
     assert "the footprint's own geometry" in drc.violations[0]["text"]
+
+
+def test_bridge_rectifier_is_not_a_reversed_diode():
+    # Doorman's MB6S: its + output on +24V and its - output on GND is how a bridge is used
+    comps = {"D2": {"value": "MB6S", "part": "D_Bridge_+-AA", "pins": {
+        "1": {"name": "+", "type": "passive"}, "2": {"name": "-", "type": "passive"},
+        "3": {"name": "~", "type": "passive"}, "4": {"name": "~", "type": "passive"}}}}
+    nets = {"+24V": [{"ref": "D2", "pin": "1", "name": "+", "type": "passive"}],
+            "GND": [{"ref": "D2", "pin": "2", "name": "-", "type": "passive"}],
+            "/AC1": [{"ref": "D2", "pin": "3", "name": "~", "type": "passive"}],
+            "/AC2": [{"ref": "D2", "pin": "4", "name": "~", "type": "passive"}]}
+    res, _ = circuit.run(_nl(comps, nets), "t", {})
+    assert _status(res, "CIR-POL-001") == PASS

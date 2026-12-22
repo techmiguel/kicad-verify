@@ -109,6 +109,9 @@ def _kind(c):
     if any(k in part for k in ("zener", "tvs", "d_tvs", "esd")) or \
             any(k in val for k in ("zener", "tvs", "smaj", "smbj", "esd")):
         return "clamp"
+    # a bridge rectifier (Doorman's MB6S) has + and - outputs and two AC inputs: not one diode
+    if "bridge" in part or "bridge" in lib or re.match(r"^(mb\d+[sf]|db\d+|df\d+[ms]|abs\d+|kbp|gbu|kbu|w0\d)", val):
+        return "bridge"
     if ref.startswith("D") or part.startswith("d_") or part in ("d", "diode") or "diode" in lib:
         return "diode"
     if ref.startswith(("C", "CP")) and ("polar" in part or part in ("cp", "c_polarized", "cp_small") or "elec" in val):
