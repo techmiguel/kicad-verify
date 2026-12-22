@@ -1716,3 +1716,28 @@ def test_bridge_rectifier_is_not_a_reversed_diode():
             "/AC2": [{"ref": "D2", "pin": "4", "name": "~", "type": "passive"}]}
     res, _ = circuit.run(_nl(comps, nets), "t", {})
     assert _status(res, "CIR-POL-001") == PASS
+
+
+def test_pinmap_merged_connector_contacts_and_unused_pads_warn():
+    # a 16-pin USB-C receptacle: VBUS on pads A4 and A9, the 24-pin symbol's B4 and B9 have no pad of
+    # their own; a tactile switch's second pad pair (3, 4) has no symbol pin and no net. Both warn,
+    # each line carrying its own status, beside a lost connection that still fails
+    vb = {"name": "VBUS", "type": "passive"}
+    pins = {"A4": vb, "A9": vb, "B4": vb, "B9": vb}
+    nl = {"components": {"J1": {"value": "USB_C", "footprint": "C:USB16", "pins": pins},
+                         "SW1": {"value": "SW", "footprint": "B:TACT", "pins": {
+                             "1": {"name": "1", "type": "passive"}, "2": {"name": "2", "type": "passive"}}},
+                         "U1": {"value": "MCU", "footprint": "Q:QFN", "pins": {
+                             "1": {"name": "GND", "type": "power_in"}, "33": {"name": "GND", "type": "power_in"}}}},
+          "pin_net": {**{("J1", p): "VBUS" for p in pins}, ("SW1", "1"): "/EN", ("SW1", "2"): "GND",
+                      ("U1", "1"): "GND", ("U1", "33"): "GND"}}
+    b = {"footprints": [_fp("J1", "C:USB16", [("A4", "VBUS", "smd"), ("A9", "VBUS", "smd")], value="USB_C"),
+                        _fp("SW1", "B:TACT", [("1", "/EN", "smd"), ("2", "GND", "smd"), ("3", "", "smd"),
+                                               ("4", "", "smd")], value="SW"),
+                        _fp("U1", "Q:QFN", [("1", "GND", "smd")], value="MCU")]}
+    r = parity.run(b, nl, "t")[1]
+    st = {v["text"].split(":")[0] + ":" + v["text"].split("pin ")[-1][:3]: v.get("status", FAIL) for v in r.violations}
+    assert r.status == FAIL
+    assert [v.get("status", FAIL) for v in r.violations if v["text"].startswith("U1")] == [FAIL]
+    assert all(v.get("status") == WARN for v in r.violations if v["text"].startswith(("J1", "SW1"))), st
+    assert any("contacts merged in the footprint" in v["text"] for v in r.violations)

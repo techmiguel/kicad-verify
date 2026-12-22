@@ -3,12 +3,15 @@
 Own implementation because `kicad-cli pcb drc --schematic-parity` hangs (>10 min, growing memory)
 with KiCad 10.0.5 on at least one real project, while the netlist export takes ~1 s.
 """
+import re
+
 from ..netlist import norm_net, same_net_name, same_value
 from ..report import FAIL, PASS, WARN, Result, count, coverage, not_verifiable
 from ..waivers import vkey
 
 PCB_ONLY = ("MountingHole", "Fiducial", "TestPoint", "NetTie", "Logo")
 NON_ELECTRICAL_PAD = {"", "MP", "SH", "S", "0", "EP_MECH"}
+CONNECTOR_REF = re.compile(r"(J|P|CN|USB|X|CON)\d", re.I)
 AUTO_NET = ("Net-(", "unconnected-(")  # names KiCad derives from a pin; they change with connectivity
 
 
@@ -65,6 +68,7 @@ def run(board, nl, label):
         pcb[sch_ref] = pcb.pop(pcb_ref)
     sch_members, pcb_members = _members(pin_net, pcb)
     diffs, pinmap, n_comp, n_pins = [], [], 0, 0
+    pin_warn = set()
     renamed = set()
     for ref, c in comps.items():
         if ref.startswith("#") or c.get("exclude_from_board"):
@@ -101,6 +105,16 @@ def run(board, nl, label):
                     # nothing is lost electrically; whether the part still fits (a module row
                     # without holes) is for a person to confirm
                     text += " (the pin is unconnected in the schematic)"
+                    pin_warn.add(text)
+                else:
+                    carrier = next((q for q in sorted(sym_pins) if q != pin and q in padnet and padnet[q]
+                                    and pin_net.get((ref, q)) == want and norm_net(padnet[q]) == norm_net(want)), None)
+                    # a connector whose footprint merges contacts the symbol draws apart (a 16-pin USB-C
+                    # receptacle: VBUS on A4 and A9, the symbol's B4 and B9 with no pad of their own), or
+                    # an exposed pad drawn as pins 41_2.. beside pad 41: the net still reaches the part
+                    if carrier and (CONNECTOR_REF.match(ref) or pin.split("_")[0] == carrier):
+                        text += f" (pin {carrier} carries {want} on a pad: contacts merged in the footprint?)"
+                        pin_warn.add(text)
                 pinmap.append(text)
                 continue
             got = padnet.get(pin)
@@ -127,8 +141,11 @@ def run(board, nl, label):
         extra = sorted({p["number"] for p in fp["pads"] if p["type"] != "np_thru_hole"} - sym_pins - NON_ELECTRICAL_PAD)
         unused = [n for n in extra if not padnet.get(n)]
         if unused and sym_pins:
-            pinmap.append(f"{ref}: footprint pads {', '.join(unused)} have no symbol pin "
-                          "(wrong footprint or pin numbering?)")
+            # pads with no symbol pin and no net on the PCB (a tactile switch's second pair, a
+            # connector's shell tabs) lose no connection: a warning to confirm the footprint
+            text = f"{ref}: footprint pads {', '.join(unused)} have no symbol pin (wrong footprint or pin numbering?)"
+            pinmap.append(text)
+            pin_warn.add(text)
     for ref, fp in pcb.items():
         no_nets = not any(p["net"] for p in fp["pads"])
         mech_only = all(p["type"] == "np_thru_hole" or p["number"] in NON_ELECTRICAL_PAD for p in fp["pads"])
@@ -153,9 +170,9 @@ def run(board, nl, label):
                violations=[{"key": vkey("parity", d), "text": d} for d in diffs]
                + [{"key": vkey("parity", d), "text": d, "status": WARN} for d in renames],
                coverage=coverage("schematic components", n_comp)),
-        Result("PCB-PINMAP-001", FAIL if any("has no pad" in p and "unconnected in the schematic" not in p
-                                             for p in pinmap) else WARN if pinmap else PASS,
+        Result("PCB-PINMAP-001", FAIL if any(p not in pin_warn for p in pinmap) else WARN if pinmap else PASS,
                f"{label}: {count(len(pinmap), 'symbol-pin/footprint-pad mismatch')}",
-               violations=[{"key": vkey("pinmap", p), "text": p} for p in pinmap],
+               violations=[{"key": vkey("pinmap", p), "text": p, **({"status": WARN} if p in pin_warn else {})}
+                           for p in pinmap],
                coverage=coverage("symbol pins", n_pins)),
     ]
