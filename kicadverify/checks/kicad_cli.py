@@ -76,6 +76,29 @@ SOURCE_PIN_TYPES = {"passive", "power_out", "output", "bidirectional", "tri_stat
 PIN_ITEM_RE = re.compile(r"Symbol (\S+) (?:Hidden )?[Pp]in (\S+) \[([^,\]]*)")
 
 
+ITEM_PIN_RE = re.compile(r"Symbol (\S+) (?:Hidden )?[Pp]in (\S+) \[([^,\]]*), ([^,\]]*)")
+
+
+def _erc_hygiene_reason(v, nl):
+    """Why an ERC error is drawing hygiene rather than a circuit error, or None:
+    - pin_to_pin between two power outputs that are the same pin name of one symbol (a part drawn
+      with every GND pin as a power output: sergei's U2, werkzeug's PMOD1) or two PWR_FLAGs;
+    - pin_not_driven on an input pin that is alone on its net: the same pin ERC already reports as
+      pin_not_connected, counted twice."""
+    pins = [m.groups() for m in (ITEM_PIN_RE.search(i.get("description", "")) for i in v.get("items", [])) if m]
+    if v.get("type") == "pin_to_pin" and len(pins) == 2:
+        (r1, _p1, n1, t1), (r2, _p2, n2, t2) = pins
+        same_pin = r1 == r2 and n1 == n2
+        if t1 == t2 == "Power output" and (same_pin or (r1.startswith("#FLG") and r2.startswith("#FLG"))):
+            return "two power outputs of one rail drawn as such (one symbol's repeated pins, or two PWR_FLAGs)"
+    if v.get("type") == "pin_not_driven" and nl and len(pins) == 1:
+        ref, pin = pins[0][0], pins[0][1]
+        net = nl["pin_net"].get((ref, pin))
+        if net is not None and len(nl["nets"].get(net) or []) <= 1:
+            return "the pin is alone on its net: the unconnected pin ERC also reports as pin_not_connected"
+    return None
+
+
 def _power_source(v, nl):
     """For a power_pin_not_driven: the pin that can feed the net ('J1 pin 1 (passive)'), or None
     when every pin on it is a power input (a rail nothing feeds: a mistyped label, a missing
@@ -163,6 +186,8 @@ def erc(sch, label, evidence_dir=None, params=None, nl=None):
                                                 "wired on the parent sheet: drawing hygiene]"})
         elif v.get("type") in HYGIENE_TYPES | extra_hyg:
             hyg_raw.append(v)
+        elif v.get("severity") == "error" and (why := _erc_hygiene_reason(v, nl)):
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [{why}: drawing hygiene]"})
         elif v.get("type") == "power_pin_not_driven" and (src := _power_source(v, nl)):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [the net is fed through "
                                                 f"{src}: a missing PWR_FLAG, drawing hygiene]"})
@@ -194,6 +219,14 @@ def _project_rules(pcb):
     return ((data.get("board") or {}).get("design_settings") or {}).get("rules") or {}
 
 
+ZONE_NET_RE = re.compile(r"Zone \[([^\]]*)\]")
+
+
+def _same_zone_net(v):
+    nets = [m.group(1) for i in v.get("items", []) for m in [ZONE_NET_RE.search(i.get("description", ""))] if m]
+    return len(nets) == 2 and nets[0] == nets[1] and nets[0] not in ("", "<no net>")
+
+
 NO_RULES_NOTE = " [the project holds no design rules: judged against KiCad's defaults, not the designer's]"
 
 
@@ -222,6 +255,12 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
         kept = _keep(out, evidence_dir, f"{label}.drc.json")
     allv = [_dnp_downgrade(v, dnp) for v in data.get("violations", []) if v.get("type") not in PARITY_TYPES]
     unconn = data.get("unconnected_items", [])
+    # zones of one net that overlap are one piece of copper: KiCad 10 asks for distinct priorities,
+    # but the copper is the same whichever fills first (werkzeug's and sergei's power pours)
+    allv = [{**v, "severity": "warning", "description": v.get("description", "") + " [both zones carry the "
+             "same net: one piece of copper]"}
+            if v.get("type") == "zones_intersect" and v.get("severity") == "error" and _same_zone_net(v) else v
+            for v in allv]
     no_rules = not _project_rules(pcb)
     if no_rules:
         allv = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}

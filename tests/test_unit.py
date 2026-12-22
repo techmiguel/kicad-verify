@@ -1532,3 +1532,39 @@ def test_drc_without_project_rules_judges_rule_checks_as_warnings(tmp_path, monk
     res = {r.check_id: r for r in kc.drc(pcb, "t")}
     assert [v.get("status") for v in res["PCB-DRC-001"].violations] == [None, None]
     assert res["PCB-CONN-001"].status == FAIL
+
+
+def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
+    # sergei's U2 draws every GND pin as a power output; eurorack-pmod has two PWR_FLAGs on one rail;
+    # an unconnected input is reported twice (pin_not_connected and pin_not_driven). Two outputs of
+    # different names still conflict
+    sch = tmp_path / "b.kicad_sch"
+    sch.write_text("(kicad_sch)", encoding="utf-8")
+    pin = "Symbol {} Pin {} [{}, {}, Line]"
+    po = "Power output"
+    viol = [("pin_to_pin", [pin.format("U2", 5, "GND", po), pin.format("U2", 39, "GND", po)]),
+            ("pin_to_pin", [pin.format("#FLG01", 1, "pwr", po), pin.format("#FLG06", 1, "pwr", po)]),
+            ("pin_to_pin", [pin.format("U3", 1, "VOUT", po), pin.format("U4", 1, "VOUT", po)]),
+            ("pin_not_driven", [pin.format("U4", 24, "SWCLK", "Input")])]
+    report = {"sheets": [{"violations": [
+        {"severity": "error", "type": t, "description": t, "items": [{"description": d} for d in items]}
+        for t, items in viol]}]}
+    kc = _fake_kicad(monkeypatch, report)
+    nl = {"pin_net": {("U4", "24"): "unconnected-(U4-SWCLK-Pad24)"},
+          "nets": {"unconnected-(U4-SWCLK-Pad24)": [{"ref": "U4", "pin": "24", "type": "input"}]}}
+    erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
+    assert [v["text"].split(":")[0] for v in erc.violations] == ["[error] pin_to_pin"]
+    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 3
+    pcb = tmp_path / "b.kicad_pcb"
+    pcb.write_text("(kicad_pcb)", encoding="utf-8")
+    (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
+                                          encoding="utf-8")
+    z = "Zone [{}] on F.Cu, priority 0"
+    kc = _fake_kicad(monkeypatch, {"violations": [
+        {"severity": "error", "type": "zones_intersect", "description": "Copper zones intersect",
+         "items": [{"description": z.format("/PWR3V3")}, {"description": z.format("/PWR3V3")}]},
+        {"severity": "error", "type": "zones_intersect", "description": "Copper zones intersect",
+         "items": [{"description": z.format("/PWR3V3")}, {"description": z.format("GND")}]}],
+        "unconnected_items": []})
+    drc = {r.check_id: r for r in kc.drc(pcb, "t")}["PCB-DRC-001"]
+    assert [v.get("status") for v in drc.violations] == [WARN, None] and drc.status == FAIL
