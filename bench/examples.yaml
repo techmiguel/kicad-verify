@@ -1,8 +1,12 @@
 schema: kicad-verify/bench@1
-# The ten public boards vendored in examples/, run in fast mode, with every FAIL labelled by hand.
+# The ten public boards vendored in examples/, with every FAIL labelled by hand in fast and in full
+# mode (`mode: full` marks a label for findings only the full run produces: ERC, DRC, Gerbers).
 # strict: a FAIL that no label accounts for fails the bench, so a new false alarm cannot hide among
 # the unlabelled findings. Labels were checked against the board files on 2026-12-22; each carries
-# what was checked. Run from anywhere: `kicadverify bench bench/examples.yaml --mode fast`.
+# what was checked. Run from anywhere: `kicadverify bench bench/examples.yaml --mode fast` (or
+# --mode full, which needs kicad-cli 10).
+# A class label (`match: pin_not_connected`) covers every finding of that kind on the board: the
+# pins it covers were listed and read on 2026-12-22, and a new pin of that kind would hide under it.
 # ignore_checks lists checks that need kicad-cli, which the CI job for this bench does not install.
 root: ../examples
 strict: true
@@ -17,6 +21,10 @@ boards:
         # from the PCB orders the wrong part
         - check: PCB-PARITY-001
           match: "U3: value MB85RS16 on PCB vs MB85RS64"
+      intended:
+        # RP2040 pins left free without a no-connect flag: SWCLK and SWD (flashed over USB) and
+        # GPIO0-25 not used by the design, 23 pins
+        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
 
   - name: dsp-adau1452
     path: dsp-adau1452
@@ -38,6 +46,16 @@ boards:
         - {check: PCB-SILK-001, match: "U202:"}
         - {check: PCB-SILK-001, match: "U501:"}
         - {check: PCB-SILK-001, match: "U502:"}
+        # the SPI master reset label reaches no sheet: SPI_M_RST floats at both ends
+        - {check: PCB-ERC-001, match: "Label 'SPI_M_RST'", mode: full}
+        - {check: PCB-ERC-001, match: "SPI_M_RST has no matching", mode: full}
+        # GNDD thermal reliefs on In2.Cu with one spoke where the zone asks for two (C251, C403,
+        # CN401...): KiCad's own error under the project's rules
+        - {check: PCB-DRC-001, match: starved_thermal, mode: full}
+      intended:
+        # 74HC04 pin 6 is the 3Y output; the project's symbol types it as an input, so ERC sees four
+        # inputs on the net that ties the unused gates' inputs to gate 3's output
+        - {check: PCB-ERC-001, match: "U404 Pin 6", mode: full}
 
   - name: einszeit
     path: einszeit
@@ -47,15 +65,43 @@ boards:
       defects:
         # the microSD footprint's outline rectangle crosses pad 6 (centre line 0.06 mm inside)
         - {check: PCB-SILK-001, match: "J2.6"}
+        # RN1 is 20K in the schematic and 4K7 on the PCB (the full run's netlist; fast mode has none)
+        - {check: PCB-PARITY-001, match: "RN1: value 4K7", mode: full}
+      intended:
+        # RP2040 SWCLK/SWD and free GPIOs, the microSD card's DAT1/DAT2 (SPI mode) and two passive
+        # pins of U5, 26 pins without a no-connect flag
+        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
 
   - name: eurorack-pmod
     path: eurorack-pmod
     source: https://github.com/apfaudio/eurorack-pmod
+    expect:
+      defects:
+        # U5 (24AA025UIDT) sits on a 5-pin symbol: SOT-23-6 pad 6 has no net and the VDD track
+        # touches it (the December issue draft); KiCad reports the short and the mask bridge
+        - {check: PCB-DRC-001, match: shorting_items, mode: full}
+        - {check: PCB-DRC-001, match: solder_mask_bridge, mode: full}
+        # U1 is marked through-hole with SMD pads: a CPL export leaves it out
+        - {check: PCB-DRC-001, match: "footprint_type_mismatch", mode: full}
+      noise:
+        # the +3V0_AREF sheet pin is wired to nothing on the parent sheet: drawing hygiene
+        - {check: PCB-ERC-001, match: "+3V0_AREF", mode: full}
+      intended:
+        # tightly packed parts (LED and jack rows), 35 courtyard overlaps on a board sold assembled
+        - {check: PCB-DRC-001, match: courtyards_overlap, mode: full}
+        # unused channels CS0-CS4, CS14, CS15 of the touch controller U7
+        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
 
   - name: floptini
     path: floptini
     source: https://github.com/lynchaj/floptini
     ignore_checks: [PCB-NETLIST]
+    expect:
+      defects:
+        # symbol and footprint of the barrel jack disagree: the symbol's mounting pin MP is tied to
+        # GND (which pin 2 also carries), the Wuerth footprint has no MP and leaves its pad 3 without
+        # a net. Electrically GND still reaches the jack; the pin map does not hold
+        - {check: PCB-PINMAP-001, match: "J1:", mode: full}
 
   - name: ohmyomi
     path: ohmyomi
@@ -81,6 +127,13 @@ boards:
         - {check: PCB-PARITY-001, match: "value (empty) on PCB"}
         - {check: PCB-PARITY-001, match: "JP2.2: pad has no net"}
         - {check: PCB-PARITY-001, match: "U1.1: net +5V on PCB vs unconnected"}
+        # the schematic leaves U1's FB pin unconnected while the PCB ties it to +5V
+        - {check: PCB-ERC-001, match: "U1 Pin 1 [FB", mode: full}
+        # a GND label wired to nothing
+        - {check: PCB-ERC-001, match: "Label 'GND'", mode: full}
+      intended:
+        # spare pins of D1, D11, IC4 and IC7 left free without a no-connect flag
+        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
 
   - name: sergei
     path: sergei
@@ -91,6 +144,9 @@ boards:
         # into the enlarged shell pads of this BIG-PADS variant
         - {check: PCB-SILK-001, match: "J8:"}
         - {check: PCB-SILK-001, match: "J1.S1"}
+      intended:
+        # USB-C SBU1/SBU2, free RP2040 GPIOs and one element of RN2, 20 pins without a no-connect flag
+        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
 
   - name: ulx3s
     path: ulx3s
@@ -102,10 +158,15 @@ boards:
         - {check: FAB-DRILL-001, match: "0.4 mm: 9 on the PCB vs 10"}
         # SM8 outline 0.14 mm inside pad 1
         - {check: PCB-SILK-001, match: "U11:"}
+        # the committed plot/ Gerbers are another revision's: 14 layers differ from the PCB
+        - {check: FAB-STALE-001, mode: full}
+        # copper polygons of RP3 and D51 without a net touch the +3V3 and +5V tracks
+        - {check: PCB-DRC-001, match: shorting_items, mode: full}
       intended:
         # dense placement of a board made in volume: courtyards touching by under 1 mm^2
         # between passives, and BAT1's holder over two parts it clears in height
         - {check: KH-PM-001, match: "Courtyard overlap"}
+        - {check: PCB-DRC-001, match: courtyards_overlap, mode: full}
 
   - name: werkzeug
     path: werkzeug
@@ -113,3 +174,8 @@ boards:
     expect:
       defects:
         - {check: PCB-SILK-001, match: "J1.S1"}
+        # a 0.254 mm wire stub connected to nothing
+        - {check: PCB-ERC-001, match: wire_dangling, mode: full}
+      intended:
+        # USB-C SBU1/SBU2 and one pin of SW1 without a no-connect flag
+        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}

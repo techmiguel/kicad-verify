@@ -2,27 +2,30 @@ schema: kicad-verify/bench@1
 # Boards with hand-verified verdicts, measured against the board files (December 2026).
 # The defects are the findings confirmed by hand during the December review hunt; the noise
 # labels are findings a human cleared and the tool must not FAIL on; ignore_checks lists
-# environment-dependent checks the bench machine cannot run (KiCad 9 CLI has no DRC export).
-# Clone the `source` repos anywhere and point `root:` at the folder that holds them.
-root: /tmp/pool2
+# checks left out of the count: the netlist export where the bench machine cannot rebuild it,
+# and PCB-DRC-001, whose findings on these boards are not labelled yet.
+# Every board is pinned to the commit its labels were checked on; `kicadverify bench bench/boards.yaml
+# --fetch --init` clones the pinned sources into .bench-pool/ (ignored by git) and runs them.
+root: ../.bench-pool
 
 boards:
   - name: smartrele-v31
-    path: /tmp/smartrele-v31
+    path: smartrele-v31
     role: negative_control
     source: https://github.com/techmiguel/smartRele
+    commit: b4c16510c395a393df3a865d26098858bb7d1291  # tag v3.1
     verdict_source: bank-tested and commissioned at 100% (board owner); hand-checked 2026-12
     ignore_checks: [PCB-NETLIST, PCB-DRC-001]
     tolerated: 0
-    expect:
-      defects:
-        - check: PCB-SILK-001
-          match: covers U2.8
+    # Until 2026-12-21 this board carried one defect label, PCB-SILK-001 "covers U2.8". It came
+    # from the loader turning the pads of a footprint at -90 twice (fixed in 947f422); KiCad's
+    # own DRC finds no silk on U2's copper. The control is clean: any FAIL here is a false alarm.
 
   - name: einkpda-keyboard-v36
     path: PocketMage_PDA
     board: Resources/PCB/V3.6/einkPDA_keyboard/einkPDA_keyboard.kicad_pro
     source: https://github.com/TalismanDesign/PocketMage_PDA
+    commit: b8d77d67e22d14b14fe49ceccb1ac6c199f4b83f
     verdict_source: hand-checked 2026-12; the kept fill islands are intentional pours
     ignore_checks: [PCB-DRC-001]
     expect:
@@ -33,6 +36,7 @@ boards:
     path: 4wd_camera_robot_neo
     board: kicad/4wd_camera_robot_neo.kicad_pro
     source: https://github.com/abourdim/4wd_camera_robot_neo
+    commit: f44e4e062c1001c4644ec42d665a3b5db4f05079
     verdict_source: USB pair lengths hand-measured from the file, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
@@ -44,6 +48,7 @@ boards:
     path: OhMyOmi
     board: pcb/omi.kicad_pro
     source: https://github.com/acidvegas/OhMyOmi
+    commit: 8fc85d51d51137c0f382be03b7a20ec9e954461e
     verdict_source: USB pair lengths hand-measured from the file, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
@@ -55,6 +60,7 @@ boards:
     path: Pseudo-Vinyl-MP3-Player
     board: MP3PlayerPCB_v3/MP3PlayerPCB_v3.kicad_pro
     source: https://github.com/PotatoPeaSea/Pseudo-Vinyl-MP3-Player
+    commit: 1d4bf75e7595ed62f1c7a67027e01b1fbf59a5c8
     verdict_source: USB pair lengths hand-measured from the file, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
@@ -66,6 +72,7 @@ boards:
     path: kut-1
     board: hw/watch1/kut1/prototype/watch1.kicad_pro
     source: https://github.com/jemkox/kut-1
+    commit: 6aaf34193a96636677b8181d6d6cd2eee76f386b
     verdict_source: USB stub hand-measured from the file, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
@@ -77,6 +84,7 @@ boards:
     path: stack-chan
     board: schematics/m5-pantilt/m5-pantilt.kicad_pro
     source: https://github.com/stack-chan/stack-chan
+    commit: 3ab115e4cd14fc830055fd3e87517ad86ca8abf3
     verdict_source: via coordinates vs keep-out circles hand-measured, 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
@@ -88,6 +96,7 @@ boards:
     path: OpenEVSE_PLUS
     board: OpenEVSE_PLUS_v6.5.1_6Layer/v6_6layer.kicad_pro
     source: https://github.com/OpenEVSE/OpenEVSE_PLUS
+    commit: 36abfe2cfb95c7b80b22b3f91f8e871537d80b83
     verdict_source: schematic vs PCB compared by hand, 2026-12 (C9 in sch, absent from pcb)
     ignore_checks: [PCB-DRC-001]
     expect:
@@ -99,16 +108,18 @@ boards:
     path: eurorack-pmod
     board: hardware/eurorack-pmod-r3.5/eurorack-pmod-pcb.kicad_pro
     source: https://github.com/apfaudio/eurorack-pmod
+    commit: ddb9aa92fab7f74783f7ed3bf248eec56a6ceb00
     verdict_source: the schematic's +3V0_AREF sheet pin is an ERC hygiene false alarm, hand-checked 2026-12
     ignore_checks: [PCB-DRC-001]
     expect:
       noise:
-        - check: PCB-HYGIENE-001
-          match: hier_label
+        - check: PCB-ERC-001
+          match: "+3V0_AREF"
 
   - name: sergei
     path: sergei
     board: pcb/v0/ld5.kicad_pro
     source: https://github.com/machdyne/sergei
+    commit: f07cbad36c1ef07ebaf8d9a4cff46288cd6d8079
     verdict_source: no defect found (the December candidate was refuted by hand); its other findings are unreviewed
     ignore_checks: [PCB-DRC-001]
