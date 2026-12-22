@@ -277,8 +277,8 @@ def load(pcb):
                                  for (x, y), (u, v) in _outline_segments(kind, g)]
         fps.append({
             "edges": edges_fp,
-            "name": fp[1] if len(fp) > 1 else "", "ref": sexp.prop(fp, "Reference") or "?",
-            "value": sexp.prop(fp, "Value") or "", "layer": (sexp.child(fp, "layer") or ["", "F.Cu"])[1],
+            "name": fp[1] if len(fp) > 1 else "", "ref": _fp_field(fp, "Reference") or "?",
+            "value": _fp_field(fp, "Value") or "", "layer": (sexp.child(fp, "layer") or ["", "F.Cu"])[1],
             "x": fx, "y": fy, "rot": rot, "attr": attr, "dnp": "dnp" in attr,
             "models": [m[1] for m in sexp.children(fp, "model") if len(m) > 1], "pads": pads,
             "silk": silk_fp, "silk_text": silk_text_fp,
@@ -452,6 +452,19 @@ def approved_footprints(root):
                 if line:
                     (patterns if any(c in line for c in "*?[") else names).add(line)
     return names, patterns
+
+
+def _fp_field(fp, key):
+    """A footprint's Reference or Value: a (property ...) since KiCad 8, an (fp_text reference ...)
+    or (fp_text value ...) in boards saved by KiCad 6 and 7, which still open in KiCad 10. Reading
+    only the property left every footprint of a KiCad 7 board named "?"."""
+    v = sexp.prop(fp, key)
+    if v is not None:
+        return v
+    for t in sexp.children(fp, "fp_text"):
+        if len(t) > 2 and str(t[1]).lower() == key.lower():
+            return t[2]
+    return None
 
 
 def _pt_in_poly(pt, poly):

@@ -336,6 +336,30 @@ def test_model_and_padnet_skip_bodyless_and_mounting_footprints():
     assert [v["text"] for v in res["PCB-PADNET-001"].violations] == ["R1.2"]
 
 
+KICAD7_PCB = """(kicad_pcb (version 20221018) (generator pcbnew)
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (37 "F.SilkS" user "F.Silkscreen") (44 "Edge.Cuts" user))
+ (net 0 "") (net 1 "GND")
+ (footprint "Resistor_SMD:R_0603_1608Metric" (layer "F.Cu") (at 10 10)
+  (fp_text reference "R7" (at 0 -1.4) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "4k7" (at 0 1.4) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (pad "1" smd roundrect (at -0.8 0) (size 0.8 0.95) (layers "F.Cu" "F.Paste" "F.Mask")
+   (roundrect_rratio 0.25) (net 1 "GND"))
+  (pad "2" smd roundrect (at 0.8 0) (size 0.8 0.95) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25)))
+)
+"""
+
+
+def test_kicad7_board_reads_reference_and_value_from_fp_text(tmp_path):
+    # ulx3s is saved by KiCad 7: its footprints carry (fp_text reference ...), not (property "Reference"),
+    # and every one of its 235 footprints was read as "?"
+    from kicadverify.checks import board
+    f = tmp_path / "k7.kicad_pcb"
+    f.write_text(KICAD7_PCB, encoding="utf-8")
+    fp = board.load(f)["footprints"][0]
+    assert (fp["ref"], fp["value"]) == ("R7", "4k7")
+
+
 KICAD9_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
  (general (thickness 1.6))
  (layers (0 "F.Cu" signal) (4 "In1.Cu" signal) (2 "B.Cu" signal) (25 "Edge.Cuts" user))
