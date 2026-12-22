@@ -706,6 +706,12 @@ def _has_ref_column(f):
     return bool(rows) and any((k or "").lower().strip() in REF_COLUMNS for k in rows[0])
 
 
+def _kicad_footprint_name(name):
+    """A BOM footprint cell written as a KiCad footprint ('Capacitor_SMD:C_0805_2012Metric',
+    'C_0805_2012Metric'): library:name, or the library's Prefix_Package naming."""
+    return ":" in name or bool(re.match(r"^[A-Za-z]{1,12}_[A-Za-z0-9.\-]+_", name))
+
+
 def _bom_check(board, f):
     rows = _rows(f)
     want = _assembled(board)
@@ -728,7 +734,13 @@ def _bom_check(board, f):
                 continue
             short = want[d]["name"].split(":")[-1]
             if fpn and fpn != short and fpn != want[d]["name"] and not _same_package(fpn, short):
-                diffs.append(f"{d}: footprint {fpn} in BOM vs {short} on PCB")
+                if _kicad_footprint_name(fpn) or re.fullmatch(r"\d{3,4}", fpn.split()[0]):  # 603 vs C_0805: a size
+                    diffs.append(f"{d}: footprint {fpn} in BOM vs {short} on PCB")
+                else:
+                    # a supplier's package name (JLCPCB's "SMD,D6.3xL7.7mm", "SOD-123FL") cannot be
+                    # matched to a footprint name by text: a person compares the two
+                    warns.append(f"{d}: package {fpn} in the BOM, footprint {short} on the PCB "
+                                 "(a supplier's package name: check it is the same package)")
             if parts is not None and not any(x.strip() for x in parts):
                 warns.append(f"{d}: no supplier or manufacturer part number")
     for d in want:
@@ -755,7 +767,8 @@ def bom(board, files, label):
     if not files:
         return [not_verifiable("FAB-BOM-001", f"{label}: no BOM", "export the BOM (or set params.fab.bom)")]
     (diffs, warns, nwant), f, note = _best(files, lambda f: _bom_check(board, f))
-    vs = [{"key": vkey("bom", d), "text": d} for d in diffs + warns]
+    vs = ([{"key": vkey("bom", d), "text": d} for d in diffs]
+          + [{"key": vkey("bom", d), "text": d, "status": WARN} for d in warns])
     st = FAIL if diffs else (WARN if warns else PASS)
     return [Result("FAB-BOM-001", st,
                    f"{label}: {count(len(diffs), 'BOM/PCB mismatch')}, {count(len(warns), 'warning')}{note}",
@@ -850,8 +863,8 @@ def cpl(board, files, label, tol):
     return [Result("FAB-CPL-001", FAIL if diffs else (WARN if warns else PASS),
                    f"{label}: {count(len(diffs), 'CPL/PCB mismatch')}, {count(len(warns), 'warning')} "
                    f"(rotations NOT verified){note}",
-                   violations=[{"key": vkey("cpl", d.split(':')[0], d.split(':')[1][:12]), "text": d}
-                               for d in diffs + warns],
+                   violations=[{"key": vkey("cpl", d.split(':')[0], d.split(':')[1][:12]), "text": d,
+                                **({"status": WARN} if d in warns else {})} for d in diffs + warns],
                    evidence=[str(f)], coverage=coverage("assembled parts", nwant))]
 
 

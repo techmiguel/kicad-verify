@@ -1237,3 +1237,16 @@ def test_happy_unrouted_unconnected_net_and_generic_dfm():
     r = {x.check_id: x for x in happy.to_results(kh, "t", {})}
     assert [v["text"].split(" (")[0] for v in r["KH-RT-001"].violations] == ["Unrouted net +5V"]
     assert r["KH-DFM-001"].status == WARN
+
+
+def test_bom_supplier_package_name_warns(assy_board, tmp_path):
+    # GuitarPedalSTM32's JLCPCB BOM writes "SMD,D6.3xL7.7mm" for a CP_Elec_6.3x7.7 footprint: text cannot
+    # tell, so it is a warning; a KiCad footprint name that differs is still a mismatch
+    f = tmp_path / "bom.csv"
+    f.write_text('"Reference","Value","Footprint"\n"B1-B3","1k","SMD,D6.3xL7.7mm"\n"C1","100n","R_0805_2012Metric"\n'
+                 '"J1","hdr","Conn:J"\n"HS1","Heatsink","Mech:Heatsink"\n', encoding="utf-8")
+    r = fab.bom(assy_board, [f], "t")[0]
+    assert r.status == FAIL
+    texts = [v["text"] for v in r.violations]
+    assert "C1: footprint R_0805_2012Metric in BOM vs R on PCB" in texts
+    assert any(t.startswith("B1: package SMD,D6.3xL7.7mm in the BOM") for t in texts)
