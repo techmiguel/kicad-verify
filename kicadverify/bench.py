@@ -37,14 +37,52 @@ def load(path):
         if not b.get("name") or not b.get("path"):
             raise BoardError(f"{path}: boards[{i}] needs name and path")
         if not Path(b["path"]).is_absolute():  # relative paths live under the manifest's `root:`
-            b["path"] = str(Path(m.get("root", ".")) / b["path"])
+            b["path"] = str(_root(m, path) / b["path"])
+        if m.get("strict") and "strict" not in b:
+            b["strict"] = True
         if b.get("role") not in (None, "board", "negative_control"):
             raise BoardError(f"{path}: boards[{i}].role must be board or negative_control")
-        for kind in ("defects", "noise"):
+        for kind in ("defects", "noise", "intended"):
             for lab in (b.get("expect") or {}).get(kind) or []:
                 if not lab.get("check"):
                     raise BoardError(f"{path}: boards[{i}] {kind} label needs check")
     return m
+
+
+def _root(m, manifest_path):
+    """The folder relative board paths live under: `root:` as written when absolute, else relative
+    to the manifest's own folder, so a manifest kept in the repository runs from any directory."""
+    root = Path(m.get("root", ".")).expanduser()
+    return root if root.is_absolute() else (Path(manifest_path).resolve().parent / root)
+
+
+def fetch(manifest_path, only=None, git="git"):
+    """Clones each board's `source` at its pinned `commit` under the manifest's root. A board
+    without a commit is skipped and named: an unpinned board is not reproducible. Returns
+    (fetched, skipped) lists of board names; an existing checkout at the right commit is kept."""
+    import subprocess
+    m = load(manifest_path)
+    fetched, skipped = [], []
+    for b in m["boards"]:
+        if only and b["name"] not in only:
+            continue
+        src, sha = b.get("source"), b.get("commit")
+        if not src or not sha:
+            skipped.append(b["name"])
+            continue
+        dest = Path(b["path"])
+        if not (dest / ".git").exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([git, "init", "-q", str(dest)], check=True)
+            subprocess.run([git, "-C", str(dest), "remote", "add", "origin", src], check=True)
+        head = subprocess.run([git, "-C", str(dest), "rev-parse", "HEAD"], capture_output=True, text=True)
+        if head.returncode == 0 and head.stdout.strip().startswith(sha):
+            fetched.append(b["name"])
+            continue
+        subprocess.run([git, "-C", str(dest), "fetch", "-q", "--depth", "1", "origin", sha], check=True)
+        subprocess.run([git, "-C", str(dest), "checkout", "-q", "FETCH_HEAD"], check=True)
+        fetched.append(b["name"])
+    return fetched, skipped
 
 
 def _hits(label, fnd):
@@ -68,16 +106,30 @@ def score_board(entry, fnd):
         noise.append({**{k: lab.get(k) for k in ("check", "match")},
                       "leaked": bool(hits), "finding": hits[0]["id"] if hits else None})
         labeled_checks.add(lab["check"])
+    intended, claimed = [], set()
+    for lab in (entry.get("expect") or {}).get("intended") or []:
+        hits = _hits(lab, fnd)
+        intended.append({**{k: lab.get(k) for k in ("check", "match")}, "found": bool(hits)})
+        claimed.update(f["id"] for f in hits)
     ignore = set(entry.get("ignore_checks") or [])
-    extra = [f for f in fnd if f["check"] not in labeled_checks | ignore]
+    extra = [f for f in fnd if f["check"] not in labeled_checks | ignore and f["id"] not in claimed]
     caught = sum(1 for d in defects if d["caught"])
     leaked = sum(1 for n in noise if n["leaked"])
     ok = (caught == len(defects)) and not leaked
+    # strict: every FAIL on the board is accounted for by a label (defect, noise or intended), so
+    # a new false alarm fails the bench instead of joining the unlabelled pile
+    labelled_ids = {f["id"] for lab in ((entry.get("expect") or {}).get("defects") or [])
+                    + ((entry.get("expect") or {}).get("noise") or []) for f in _hits(lab, fnd)} | claimed
+    unlabelled_fails = [f for f in fnd if f["status"] == FAIL and f["check"] not in ignore
+                        and f["id"] not in labelled_ids]
+    if entry.get("strict"):
+        ok = ok and not unlabelled_fails
     if entry.get("role") == "negative_control":
         # a known-good board must not FAIL on anything unexplained; review-note WARNs are fine
         ok = ok and sum(1 for f in extra if f["status"] == "FAIL") <= int(entry.get("tolerated", 0))
     return {"name": entry["name"], "role": entry.get("role") or "board",
-            "defects": defects, "noise": noise, "extra": extra,
+            "defects": defects, "noise": noise, "intended": intended, "extra": extra,
+            "unlabelled_fails": [f["text"] for f in unlabelled_fails] if entry.get("strict") else [],
             "recall": [caught, len(defects)], "leak": [leaked, len(noise)],
             "passed": ok}
 
@@ -170,6 +222,11 @@ def write_report(out_dir, s):
             lines.append(f"- noise {n['check']}"
                          + (f" match {n['match']!r}" if n.get("match") else "")
                          + f": {'LEAKED' if n['leaked'] else 'clean'}")
+        for i in r.get("intended") or []:
+            lines.append(f"- intended {i['check']}" + (f" match {i['match']!r}" if i.get("match") else "")
+                         + f": {'present' if i['found'] else 'gone'}")
+        for t in r.get("unlabelled_fails") or []:
+            lines.append(f"- UNLABELLED FAIL: {t[:120]}")
         if r["role"] == "negative_control":
             lines.append(f"- extra findings (should be none): {len(r['extra'])}")
         else:

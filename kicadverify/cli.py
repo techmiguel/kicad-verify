@@ -412,6 +412,8 @@ def build_parser():
     p.add_argument("--out", default="bench-out",
                    help="directory for reports and the findings cache (default bench-out)")
     p.add_argument("--json", action="store_true", help="print the JSON summary")
+    p.add_argument("--fetch", action="store_true",
+                   help="first clone each board's source at its pinned commit under the manifest's root")
     p = sub.add_parser("profiles", help="list the built-in fab capability profiles, or make one from a fab's "
                                         "KiCad rules (--from)")
     p.add_argument("--from", dest="from_file", metavar="FILE",
@@ -500,6 +502,10 @@ def main(argv=None):
     if a.cmd == "bench":
         from . import bench
         try:
+            if a.fetch:
+                _got, skipped = bench.fetch(a.manifest, only=set(a.only.split(",")) if a.only else None)
+                if skipped:
+                    print(f"not fetched (no source or commit pinned): {', '.join(skipped)}", file=sys.stderr)
             s = bench.run(a.manifest, mode=a.mode, init_missing=a.init,
                           only=set(a.only.split(",")) if a.only else None,
                           cache_dir=Path(a.out) / "findings", fresh=a.fresh)
