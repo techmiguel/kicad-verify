@@ -32,8 +32,9 @@ def _base_ref(ref):
 
 def _match_renamed_refs(comps, pcb):
     """[(schematic ref, PCB ref)] for parts annotated differently on each side: a schematic ref
-    missing on the PCB and a PCB ref missing from the schematic with the same base name, footprint
-    and value, and no other candidate (an Eagle import that annotated DC_RELAY as DC_RELAY0 in the
+    missing on the PCB and a PCB ref missing from the schematic with the same base name and
+    footprint, the same value or none on the PCB (an Eagle import drops PCB values), and no other
+    candidate (an Eagle import that annotated DC_RELAY as DC_RELAY0 in the
     schematic only). Without this, one renamed part read as two missing parts plus a net
     difference on every pin it shares."""
     sch_only = [r for r, c in comps.items() if r not in pcb and not r.startswith("#")
@@ -45,7 +46,7 @@ def _match_renamed_refs(comps, pcb):
         cands = [p_ref for p_ref in pcb_only
                  if _base_ref(p_ref) == _base_ref(s_ref) and _base_ref(s_ref)
                  and (not c["footprint"] or c["footprint"] == pcb[p_ref]["name"])
-                 and same_value(c["value"], pcb[p_ref]["value"])
+                 and (same_value(c["value"], pcb[p_ref]["value"]) or not pcb[p_ref]["value"])
                  and len({p["number"] for p in pcb[p_ref]["pads"] if p["number"]}) >= len(c["pins"])]
         if len(cands) == 1 and sum(1 for r in sch_only if _base_ref(r) == _base_ref(s_ref)) == 1:
             pairs.append((s_ref, cands[0]))
@@ -140,7 +141,7 @@ def run(board, nl, label):
             diffs.append(f"{ref}: on the PCB, not in the schematic")
     renames = [f"net {got} on PCB is {want} in the schematic, same pins (rename not applied to the PCB)"
                for got, want in sorted(renamed)]
-    renames += [f"{p_ref} on the PCB is {s_ref} in the schematic (same footprint and value; "
+    renames += [f"{p_ref} on the PCB is {s_ref} in the schematic (same footprint; "
                 "annotation not applied to the PCB)" for s_ref, p_ref in relabelled]
     detail = f"{label}: {count(len(diffs), 'schematic/PCB difference')}"
     if renamed:

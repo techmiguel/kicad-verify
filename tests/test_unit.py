@@ -351,7 +351,7 @@ def test_parity_part_annotated_differently_is_one_warning():
     r = parity.run({"footprints": fps}, nl, "t")[0]
     assert r.status == WARN, r.violations
     assert [v["text"] for v in r.violations] == [
-        "K on the PCB is K0 in the schematic (same footprint and value; annotation not applied to the PCB)"]
+        "K on the PCB is K0 in the schematic (same footprint; annotation not applied to the PCB)"]
     assert r.violations[0]["status"] == WARN and "1 part annotated differently" in r.detail
     # another footprint is another part: both stay differences
     fps[0]["name"] = "K:Other"

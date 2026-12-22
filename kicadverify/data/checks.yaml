@@ -87,7 +87,7 @@ checks:
     layer: kicad
     modes: [fast, full]
     inputs: [.kicad_sch, .kicad_pcb]
-    covers: Same references, values, footprints and net per pin in schematic and PCB (values compared as numbers when both parse, so 4k7 = 4.7k = 4700 and 100n = 100nF; a net name KiCad derives from a pin, Net-(...) or unconnected-(...), is compared by the pins on it; a named net renamed on one side only with the same pins, and a part annotated differently on each side with the same footprint and value, are warnings, not differences)
+    covers: Same references, values, footprints and net per pin in schematic and PCB (values compared as numbers when both parse, so 4k7 = 4.7k = 4700 and 100n = 100nF; a net name KiCad derives from a pin, Net-(...) or unconnected-(...), is compared by the pins on it; a named net renamed on one side only with the same pins, and a part annotated differently on each side with the same footprint, are warnings, not differences)
     limits: Errors present in both. Fields other than the value (MPN, voltage or tolerance fields). PCB-only parts (MountingHole, Fiducial, TestPoint, board_only) are ignored
   PCB-PINMAP-001:
     title: Symbol pin to footprint pad mapping
