@@ -1192,6 +1192,22 @@ def zone_planes(board, label, refilled=None):
 
 
 
+GROUND_NET_RE = re.compile(r"^(.*[/_\-])?(A|D|P|S|SIG)?GND(A|D|PWR|\d)?$|^/?(VSS|GROUND|EARTH|0V)$", re.I)
+
+
+def _keepout_net(text, board):
+    """The net of a keep-out finding: the one written after 'track'/'via', or the pad's net."""
+    m = re.match(r"[^:]+: (?:track|via) (\S+)", text)
+    if m:
+        return m.group(1)
+    m = re.match(r"[^:]+: pad ([^.\s]+)\.(\S+) inside", text)
+    if m:
+        for fp in board["footprints"]:
+            if fp["ref"] == m.group(1):
+                return next((p["net"] or "" for p in fp["pads"] if p["number"] == m.group(2)), "")
+    return ""
+
+
 def _norm(n):
     return (n or "").lstrip("/").upper()
 
@@ -1326,9 +1342,15 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                     if math.hypot(p["x"] - c[0], p["y"] - c[1]) - max(p["size"]) / 2 < rk:
                         bad.append(f"{h['ref']}: pad {fp['ref']}.{p['number']} inside the Ø{2 * rk:.1f} mm keep-out")
         bad = list(dict.fromkeys(bad))
-        res.append(Result("PCB-KEEPOUT-001", FAIL if bad else PASS,
-                          f"{label}: {count(len(bad), 'item')} inside the mounting-hole keep-out (washer/screw head)",
-                          violations=[{"key": vkey("keepout", b), "text": b} for b in bad],
+        # ground copper under the head of a screw that is not on any net (stitching vias around an
+        # unplated hole, ESP32S3 plant monitor's H1 to H4): at worst the screw is grounded, which is
+        # usually wanted. A warning; any other net there is a short waiting for worn solder mask
+        gnd = [b for b in bad if GROUND_NET_RE.search(_keepout_net(b, board))]
+        res.append(Result("PCB-KEEPOUT-001", FAIL if len(gnd) < len(bad) else WARN if bad else PASS,
+                          f"{label}: {count(len(bad), 'item')} inside the mounting-hole keep-out (washer/screw head)"
+                          + (f", {len(gnd)} of them ground" if gnd else ""),
+                          violations=[{"key": vkey("keepout", b), "text": b, **({"status": WARN} if b in gnd else {})}
+                                      for b in bad],
                           coverage=coverage("mounting holes", len(mhs))))
     bad, edge, n_silk, silk_gaps = silk_over_pads(board, params)
     edge_note = f", {len(edge)} more only grazing a pad edge" if edge else ""

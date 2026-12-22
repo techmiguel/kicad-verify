@@ -428,6 +428,10 @@ def test_kicad9_track_nets_resolve_through_the_net_table(tmp_path):
     # the In1.Cu track under the screw head is not in the keep-out; the B.Cu track and the via are
     assert sorted(v["text"] for v in res["PCB-KEEPOUT-001"].violations) == [
         "H1: track +5V (B.Cu) inside the Ø6.0 mm keep-out", "H1: via GND inside the Ø6.0 mm keep-out"]
+    # the GND via under the head of an unplated hole's screw warns; the +5V track fails
+    assert {v["text"].split(": ")[1].split()[1]: v.get("status", FAIL)
+            for v in res["PCB-KEEPOUT-001"].violations} == {"+5V": FAIL, "GND": WARN}
+    assert res["PCB-KEEPOUT-001"].status == FAIL
 
 
 def test_padnet_leaves_pads_without_a_symbol_pin_to_pinmap():
