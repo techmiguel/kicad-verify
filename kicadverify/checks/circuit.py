@@ -62,6 +62,11 @@ def net_voltage_from_name(name):
     for k, v in NAMED_V.items():
         if u == k or u.endswith("_" + k):
             return v
+    # an analog or digital negative rail written with a one-letter prefix: A-2V5, D-5V, AVSS_-5V
+    # (AnyShake Explorer's A-2V5 was read as +2.5 V and its LED to it as reversed)
+    m = re.fullmatch(r"(?:[AD]|[A-Z0-9]+_)-(\d+)(?:V(\d+)|(?:\.(\d+))?V)", u)
+    if m:
+        return -float(m.group(1) + "." + (m.group(2) or m.group(3) or "0"))
     # a minus sign right before the number is a negative rail: -12V, -3V3, V-12V (it was read as +12 V)
     m = re.search(r"(?:^|[_/])(?:VCC|VDD|VIN|V)_?(-?)(\d+)V(\d+)?$", u)  # VCC_3V3, V-12V, VDD_-5V
     if m:
@@ -342,7 +347,10 @@ def run(nl, label, params):
                     # anode pulled to GND (directly or through its series resistor) => reversed / never lights
                     a_low = va == 0 or any(cir.v.get(f) == 0 for _, _, f in cir.through_resistor(a, r))
                     k_high = (vk or 0) > 0 or any((cir.v.get(f) or 0) > 0 for _, _, f in cir.through_resistor(kk, r))
-                    if a_low or (k_high and (va == 0 or a_low)):
+                    # an anode on ground lights when its cathode returns to a negative rail (A-2V5)
+                    k_neg = (vk is not None and vk < 0) or any((cir.v.get(f) or 0) < 0
+                                                              for _, _, f in cir.through_resistor(kk, r))
+                    if (a_low or (k_high and (va == 0 or a_low))) and not k_neg:
                         pol.append(f"{name} ({c['value']}): LED anode on {a} resolves to GND - reversed, "
                                    "it will never light")
                     elif va is not None and vk is not None and va < vk:
