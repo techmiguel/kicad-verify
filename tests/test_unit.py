@@ -960,6 +960,29 @@ def test_zone_net_fill_and_islands():
     assert spoke.status == PASS   # thermal relief: centre outside the fill, its copper reaches it
 
 
+
+def test_zone_island_reached_by_a_via_ring_a_track_edge_or_a_sibling_fill():
+    # blaustahl: a small GND pour whose only GND copper is a via whose ring, not centre, reaches
+    # it; werkzeug and sergei: power pours split into fills of two zones meeting on a common edge.
+    # KiCad's refill keeps all of these: they are not islands
+    from kicadverify.checks import board
+    zones = [{"net": "GND", "layers": ["F.Cu"], "keepout": False}]
+    sq = {"net": "GND", "layer": "F.Cu", "pts": [(0, 0), (1, 0), (1, 1), (0, 1)]}
+    ring = board.zone_planes(_mini_board(zones=zones, fills=[sq],
+                                         vias=[{"net": "GND", "pos": (-0.15, 0.5), "drill": 0.2, "size": 0.45}]), "t")
+    assert ring.status == PASS, ring.violations
+    edge = board.zone_planes(_mini_board(zones=zones, fills=[sq], tracks=[
+        {"net": "GND", "start": (-0.1, -1), "end": (-0.1, 2), "width": 0.25, "layer": "F.Cu"}]), "t")
+    assert edge.status == PASS, edge.violations
+    other_layer = board.zone_planes(_mini_board(zones=zones, fills=[sq], tracks=[
+        {"net": "GND", "start": (0.5, -1), "end": (0.5, 2), "width": 0.25, "layer": "B.Cu"}]), "t")
+    assert other_layer.status == FAIL  # a track on another layer does not reach an F.Cu pour
+    sibling = {"net": "GND", "layer": "F.Cu", "pts": [(1, 0), (5, 0), (5, 1), (1, 1)]}
+    pad = [{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (0.5, 0.5),
+            "shape": "rect", "net": "GND", "x": 4, "y": 0.5, "layers": ["F.Cu"]}]
+    joined = board.zone_planes(_mini_board(fp_pads=pad, zones=zones, fills=[sq, sibling]), "t")
+    assert joined.status == PASS, joined.violations
+
 def test_zone_refill_verdicts():
     from kicadverify.checks import board
     isl = {"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}

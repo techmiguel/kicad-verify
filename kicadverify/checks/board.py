@@ -900,28 +900,48 @@ def drill_vs_pads(board, label):
 
 
 def _copper_maps(bd):
-    """Copper per net of a board dict: pads by net, track segments by net, via points by net."""
+    """Copper per net of a board dict: pads by net, tracks by net as (start, end, width, layer),
+    vias by net as (centre, diameter)."""
     pads, track_segs, via_pts = {}, {}, {}
     for fp in bd["footprints"]:
         for p in fp["pads"]:
             if p["net"]:
                 pads.setdefault(p["net"], []).append(p)
     for t in bd["tracks"]:
-        if t["net"]:
-            track_segs.setdefault(t["net"], []).append((t["start"], t["end"]))
+        if t["net"] and t["start"] and t["end"]:
+            track_segs.setdefault(t["net"], []).append(
+                (t["start"], t["end"], t.get("width") or 0.0, t.get("layer") or ""))
     for v in bd["vias"]:
         if v["net"] and v["pos"]:
-            via_pts.setdefault(v["net"], []).append(tuple(v["pos"]))
+            via_pts.setdefault(v["net"], []).append((tuple(v["pos"]), v.get("size") or 0.0))
     return pads, track_segs, via_pts
 
 
-def _touches_net(net, pts, pads, track_segs, via_pts):
-    """Copper of `net` reaching the fill polygon: a thermal-relief pad connects through its
-    spokes (the pad centre sits in the clearance hole), so pads are judged on their copper
-    outline and tracks on their whole run, not just their ends."""
+def _on_layer(layers, layer):
+    lys = set(layers or [])
+    return (not lys or layer in lys or "*.Cu" in lys or "*" in lys
+            or ("F&B.Cu" in lys and layer in ("F.Cu", "B.Cu")))
+
+
+def _seg_seg_dist(a, b, c, d):
+    if _seg_cross(a, b, c, d):
+        return 0.0
+    return min(_seg_dist(a, c, d), _seg_dist(b, c, d), _seg_dist(c, a, b), _seg_dist(d, a, b))
+
+
+def _touches_net(net, pts, pads, track_segs, via_pts, layer=None):
+    """Copper of `net` reaching the fill polygon on its layer. A thermal-relief pad connects through
+    its spokes (the pad centre sits in the clearance hole), so pads are judged on their copper
+    outline; a track counts with its width and a via with its ring, so copper that reaches the fill
+    edge without its centre line or centre inside it still connects (blaustahl's GND via whose ring
+    joins a small pour read as an island). A track or a single-layer pad on another layer does not
+    connect; through vias reach every layer."""
     fx, fy = [p[0] for p in pts], [p[1] for p in pts]
     lo_x, hi_x, lo_y, hi_y = min(fx), max(fx), min(fy), max(fy)
+    edges = _poly_edges(pts)
     for p in pads.get(net, []):
+        if layer and not _on_layer(p.get("layers"), layer):
+            continue
         r = max((p.get("size") or (0, 0))[0], (p.get("size") or (0, 0))[1]) / 2 + 1.0
         if p["x"] < lo_x - r or p["x"] > hi_x + r or p["y"] < lo_y - r or p["y"] > hi_y + r:
             continue
@@ -931,27 +951,90 @@ def _touches_net(net, pts, pads, track_segs, via_pts):
                 return True
         elif _polys_touch(poly, pts):
             return True
-    for s in track_segs.get(net, []):
-        (x1, y1), (x2, y2) = s
-        if max(x1, x2) < lo_x or min(x1, x2) > hi_x or max(y1, y2) < lo_y or min(y1, y2) > hi_y:
+    for (x1, y1), (x2, y2), w, ly in track_segs.get(net, []):
+        if layer and ly and ly != layer:
             continue
-        n = max(2, int(math.hypot(x2 - x1, y2 - y1) / 0.3) + 2)
-        if any(_pt_in_poly((x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n), pts)
-               for i in range(n + 1)):
+        hw = w / 2
+        if max(x1, x2) < lo_x - hw or min(x1, x2) > hi_x + hw or max(y1, y2) < lo_y - hw or min(y1, y2) > hi_y + hw:
+            continue
+        if _pt_in_poly((x1, y1), pts) or _pt_in_poly((x2, y2), pts):
             return True
-    return any(_pt_in_poly(v, pts) for v in via_pts.get(net, []))
+        if min(_seg_seg_dist((x1, y1), (x2, y2), c, e) for c, e in edges) <= hw + 1e-6:
+            return True
+    for c, size in via_pts.get(net, []):
+        if c[0] < lo_x - size or c[0] > hi_x + size or c[1] < lo_y - size or c[1] > hi_y + size:
+            continue
+        if _pt_in_poly(c, pts) or min(_seg_dist(c, e1, e2) for e1, e2 in edges) <= size / 2 + 1e-6:
+            return True
+    return False
+
+
+def _floating_fills(bd):
+    """Indexes of the zone fills that reach no copper of their net. Fills of one net on one layer
+    that touch each other are one piece of copper, so a fill that only abuts another fill of its
+    net is connected through it: two zones of one net drawn side by side leave such slivers at their
+    common edge (werkzeug's and sergei's power pours read as islands where KiCad keeps them)."""
+    pads, track_segs, via_pts = _copper_maps(bd)
+    fills = bd.get("zone_fills") or []
+    idx = [i for i, f in enumerate(fills) if f.get("pts") and str(f.get("layer") or "").endswith(".Cu")]
+    parent = {i: i for i in idx}
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    boxes = {i: _bbox(fills[i]["pts"], 0.001) for i in idx}
+    for n, i in enumerate(idx):
+        for j in idx[n + 1:]:
+            fi, fj = fills[i], fills[j]
+            if fi["net"] != fj["net"] or fi["layer"] != fj["layer"]:
+                continue
+            a, b = boxes[i], boxes[j]
+            if a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1]:
+                continue
+            if _fills_join(fi["pts"], fj["pts"], a, b):
+                parent[find(i)] = find(j)
+    grounded = set()
+    for i in idx:
+        f = fills[i]
+        if find(i) not in grounded and _touches_net(f["net"], f["pts"], pads, track_segs, via_pts, f["layer"]):
+            grounded.add(find(i))
+    return [i for i in idx if find(i) not in grounded]
+
+
+def _clip_edges(poly, box):
+    """The edges of `poly` with any part inside the box (x0, y0, x1, y1)."""
+    x0, y0, x1, y1 = box
+    return [(c, d) for c, d in _poly_edges(poly)
+            if not (max(c[0], d[0]) < x0 or min(c[0], d[0]) > x1 or max(c[1], d[1]) < y0 or min(c[1], d[1]) > y1)]
+
+
+def _fills_join(a, b, box_a, box_b, tol=0.002):
+    """Two fill polygons of one net overlap or meet along an edge (within `tol` mm), as fills of
+    two zones drawn side by side do. Only the edges inside the boxes' common area are compared,
+    so two large pours cost what their shared border costs."""
+    box = (max(box_a[0], box_b[0]) - tol, max(box_a[1], box_b[1]) - tol,
+           min(box_a[2], box_b[2]) + tol, min(box_a[3], box_b[3]) + tol)
+    if box[0] > box[2] or box[1] > box[3]:
+        return False
+    ea, eb = _clip_edges(a, box), _clip_edges(b, box)
+    if not ea or not eb:
+        # one polygon wholly inside the other's box without an edge there: containment
+        return _pt_in_poly(a[0], b) or _pt_in_poly(b[0], a)
+    for c, d in ea:
+        for e, f in eb:
+            if _seg_seg_dist(c, d, e, f) <= tol:
+                return True
+    return _pt_in_poly(a[0], b) or _pt_in_poly(b[0], a)
 
 
 def _islands_of(bd):
     """(net, layer, first point) of every fill island on a board dict, the same rule zone_planes
     applies, used to judge the original run's islands against a refilled copy."""
-    pads, track_segs, via_pts = _copper_maps(bd)
-    out = []
-    for f in bd.get("zone_fills") or []:
-        pts = f.get("pts") or []
-        if pts and not _touches_net(f["net"], pts, pads, track_segs, via_pts):
-            out.append((f["net"], f["layer"], (pts[0][0], pts[0][1])))
-    return out
+    fills = bd.get("zone_fills") or []
+    return [(fills[i]["net"], fills[i]["layer"], (fills[i]["pts"][0][0], fills[i]["pts"][0][1]))
+            for i in _floating_fills(bd)]
 
 
 def _kept_island(island, theirs, tol=5.0):
@@ -991,14 +1074,13 @@ def zone_planes(board, label, refilled=None):
             if not any(f["net"] == net and f["layer"] == lay for f in fills):
                 issues.append(f"zone for {net} on {lay} has no copper fill (refill the zones)")
                 keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
-    pads, track_segs, via_pts = _copper_maps(board)
-
-    for f in fills:
+    floating = set(_floating_fills(board))
+    for i, f in enumerate(fills):
         pts = f.get("pts") or []
         if not pts or not str(f.get("layer") or "").endswith(".Cu"):
             continue
         total += 1
-        if not _touches_net(f["net"], pts, pads, track_segs, via_pts):
+        if i in floating:
             islands.append({"net": f["net"], "layer": f["layer"], "first": (pts[0][0], pts[0][1]),
                             "text": f"zone fill for {f['net']} on {f['layer']} near "
                                     f"({pts[0][0]:.2f}, {pts[0][1]:.2f}) touches no pad, track or "
