@@ -667,7 +667,13 @@ def _exposed_pads(board):
                 continue
             lys = set(p.get("layers") or [])
             for side in ("F", "B"):
-                if any(cu in lys for cu in (side + ".Cu", "*.Cu", "*")):
+                # copper on that side AND a mask opening there: a module's thermal-via pads (pad 41 of
+                # an ESP32-S3 module) carry *.Cu and F.Mask only, tented on the back where a logo sits
+                # (an SMD pad listing no mask layer at all is taken as exposed, as KiCad plots it)
+                no_mask = not any(str(m).endswith(".Mask") or m == "*" for m in lys)
+                if (any(cu in lys for cu in (side + ".Cu", "*.Cu", "*"))
+                        and (any(m in lys for m in (side + ".Mask", "*.Mask", "*"))
+                             or (no_mask and p.get("type") == "smd"))):
                     exposed[side].append((name, poly))
     return exposed, gaps
 

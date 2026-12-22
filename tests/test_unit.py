@@ -1745,3 +1745,20 @@ def test_pinmap_merged_connector_contacts_and_unused_pads_warn():
     assert [v.get("status", FAIL) for v in r.violations if v["text"].startswith("U1")] == [FAIL]
     assert all(v.get("status") == WARN for v in r.violations if v["text"].startswith(("J1", "SW1"))), st
     assert any("contacts merged in the footprint" in v["text"] for v in r.violations)
+
+
+def test_silk_over_a_pad_tented_on_that_side_is_not_flagged(tmp_path):
+    # Doorman's back-side logo over the ESP32-S3 module's thermal-via pads (pad 41: *.Cu and F.Mask only,
+    # tented on the back): ink on solder mask, not on copper. The same pad opened on both sides is flagged
+    from kicadverify.checks import board
+    def run(layers):
+        f = tmp_path / "t.kicad_pcb"
+        f.write_text(f"""(kicad_pcb (version 20241229) (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (37 "F.SilkS" user) (36 "B.SilkS" user))
+ (net 0 "") (net 1 "GND")
+ (footprint "RF_Module:ESP32-S3-WROOM-1" (layer "F.Cu") (at 10 10) (property "Reference" "U1")
+  (pad "41" thru_hole circle (at 0 0) (size 0.6 0.6) (drill 0.3) (layers {layers}) (net 1 "GND")))
+ (gr_line (start 8 10) (end 12 10) (stroke (width 0.2) (type solid)) (layer "B.SilkS")))""", encoding="utf-8")
+        return board.silk_over_pads(board.load(f), {})[0]
+    assert run('"*.Cu" "F.Mask"') == []
+    assert run('"*.Cu" "*.Mask"')
