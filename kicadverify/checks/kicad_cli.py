@@ -100,7 +100,23 @@ def _erc_hygiene_reason(v, nl):
     return None
 
 
-def _power_source(v, nl):
+def power_symbol_nets(sch):
+    """{#PWR reference: net} for the power symbols of a schematic and its sub-sheets. A power
+    symbol is left out of the netlist, and KiCad 10 names no pin in its ERC item ('Symbol #PWR02
+    Pin 1 [Power input, Line]'): the global net it puts on the wire is its Value."""
+    out = {}
+    for f in sorted(Path(sch).parent.glob("*.kicad_sch")):
+        try:
+            text = f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for m in re.finditer(r'\(lib_id "power:[^"]*"\).*?\(property "Reference" "([^"]+)".*?'
+                             r'\(property "Value" "([^"]*)"', text, re.S):
+            out.setdefault(m.group(1), m.group(2))
+    return out
+
+
+def _power_source(v, nl, pwr=None):
     """For a power_pin_not_driven: the pin that can feed the net ('J1 pin 1 (passive)'), or None
     when every pin on it is a power input (a rail nothing feeds: a mistyped label, a missing
     regulator) or the net cannot be resolved."""
@@ -114,6 +130,9 @@ def _power_source(v, nl):
         net = nl["pin_net"].get((ref, pin))
         if net is None and pin_name in nl["nets"]:
             net = pin_name  # a power symbol (#PWR) is not in the netlist: its net is its name
+        if net is None and ref.startswith("#") and (pwr or {}).get(ref):
+            name = pwr[ref]
+            net = name if name in nl["nets"] else next((n for n in nl["nets"] if n.lstrip("/") == name), None)
         for node in nl["nets"].get(net) or []:
             t = (node.get("type") or "").split("+")[0]
             if t in SOURCE_PIN_TYPES and not str(node.get("ref", "")).startswith("#"):
@@ -191,6 +210,7 @@ def erc(sch, label, evidence_dir=None, params=None, nl=None):
     allv = [v for s in data.get("sheets", []) for v in s.get("violations", [])]
     extra_hyg = {str(t) for t in (params or {}).get("erc_hygiene_types") or []}
     wired_cache = {}
+    pwr = power_symbol_nets(sch) if any(v.get("type") == "power_pin_not_driven" for v in allv) else {}
     # a sheet pin with no label inside and no wire outside connects nothing on either side: the
     # pin_not_connected ERC reports on it is the same orphan drawing, not an open signal
     orphans = {_sheet_pin_name(v) for v in allv
@@ -208,7 +228,7 @@ def erc(sch, label, evidence_dir=None, params=None, nl=None):
             hyg_raw.append(v)
         elif v.get("severity") == "error" and (why := _erc_hygiene_reason(v, nl)):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [{why}: drawing hygiene]"})
-        elif v.get("type") == "power_pin_not_driven" and (src := _power_source(v, nl)):
+        elif v.get("type") == "power_pin_not_driven" and (src := _power_source(v, nl, pwr)):
             hyg_raw.append({**v, "description": f"{v.get('description', '')} [the net is fed through "
                                                 f"{src}: a missing PWR_FLAG, drawing hygiene]"})
         else:

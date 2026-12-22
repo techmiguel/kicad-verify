@@ -1661,3 +1661,24 @@ def test_zone_on_f_and_b_cu_is_read_on_both_layers(tmp_path):
     b = board.load(f)
     assert b["zones"][0]["layers"] == ["F.Cu", "B.Cu"]
     assert not any("saved without its fill" in v["text"] for v in board.zone_planes(b, "t").violations)
+
+
+def test_power_symbol_on_a_rail_fed_by_a_connector_is_hygiene(tmp_path, monkeypatch):
+    # KiCad 10 writes "Symbol #PWR02 Pin 1 [Power input, Line]" with no pin name: the rail is the power
+    # symbol's Value, read from the schematic. GND fed by the connector's pin is a missing PWR_FLAG;
+    # +3V3 with nothing that can feed it stays an error
+    sch = tmp_path / "b.kicad_sch"
+    sch.write_text('(kicad_sch (symbol (lib_id "power:GND") (at 1 1 0) (property "Reference" "#PWR02" (at 0 0 0))'
+                   ' (property "Value" "GND" (at 0 0 0)))'
+                   ' (symbol (lib_id "power:+3V3") (at 2 2 0) (property "Reference" "#PWR05" (at 0 0 0))'
+                   ' (property "Value" "+3V3" (at 0 0 0))))', encoding="utf-8")
+    item = "Symbol {} Pin 1 [Power input, Line]"
+    kc = _fake_kicad(monkeypatch, {"sheets": [{"violations": [
+        {"severity": "error", "type": "power_pin_not_driven", "description": "Input Power pin not driven",
+         "items": [{"description": item.format(r)}]} for r in ("#PWR02", "#PWR05")]}]})
+    nl = {"pin_net": {("J1", "2"): "GND", ("U1", "1"): "+3V3"},
+          "nets": {"GND": [{"ref": "J1", "pin": "2", "type": "passive"}],
+                   "+3V3": [{"ref": "U1", "pin": "1", "type": "power_in"}]}}
+    erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
+    assert len(erc.violations) == 1 and "#PWR05" in erc.violations[0]["text"]
+    assert len(hyg.violations) == 1 and "fed through J1 pin 2" in hyg.violations[0]["text"]
