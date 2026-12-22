@@ -984,7 +984,7 @@ def test_zone_net_fill_and_islands():
     island = board.zone_planes(_mini_board(
         zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
         fills=[{"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}]), "t")
-    assert island.status == FAIL and "unconnected island" in island.violations[0]["text"]
+    assert island.status == WARN and "unconnected island" in island.violations[0]["text"]
     ok = board.zone_planes(_mini_board(
         fp_pads=[{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
                   "net": "GND", "x": 5, "y": 5}],
@@ -1015,7 +1015,7 @@ def test_zone_island_reached_by_a_via_ring_a_track_edge_or_a_sibling_fill():
     assert edge.status == PASS, edge.violations
     other_layer = board.zone_planes(_mini_board(zones=zones, fills=[sq], tracks=[
         {"net": "GND", "start": (0.5, -1), "end": (0.5, 2), "width": 0.25, "layer": "B.Cu"}]), "t")
-    assert other_layer.status == FAIL  # a track on another layer does not reach an F.Cu pour
+    assert other_layer.status == WARN and other_layer.violations  # another layer does not reach an F.Cu pour
     sibling = {"net": "GND", "layer": "F.Cu", "pts": [(1, 0), (5, 0), (5, 1), (1, 1)]}
     pad = [{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (0.5, 0.5),
             "shape": "rect", "net": "GND", "x": 4, "y": 0.5, "layers": ["F.Cu"]}]
@@ -1042,9 +1042,9 @@ def test_zone_refill_verdicts():
                               refilled=_mini_board(zones=zones, fills=[]))
     assert stale.status == PASS and stale.violations == []
     assert "refill clears" in stale.detail
-    # without a refill the finding stands as drawn
+    # without a refill the finding stands as drawn, as a warning the full mode decides
     plain = board.zone_planes(_mini_board(zones=zones, fills=[isl]), "t")
-    assert plain.status == FAIL
+    assert plain.status == WARN and "full mode" in plain.violations[0]["text"]
 
 
 def test_zone_refill_match_consumes():

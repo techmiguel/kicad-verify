@@ -1178,12 +1178,16 @@ def zone_planes(board, label, refilled=None):
     violations = [{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)]
     violations += [{"key": vkey("zone", k), "text": x, "status": WARN}
                    for x, k in zip(unfilled, ukeys, strict=False)]
-    violations += [{"key": vkey("zone", isl["key"]), "text": isl["text"]} for isl in drawn]
+    # without the engine's refill an island as drawn may be stale fill a refill clears or one the
+    # board's island-removal setting keeps (five public boards: every fast-mode island was one or the
+    # other): a warning, and the full mode's refill decides
+    violations += [{"key": vkey("zone", isl["key"]), "status": WARN,
+                    "text": isl["text"] + " [as saved; the full mode's refill decides]"} for isl in drawn]
     violations += [{"key": vkey("zone", isl["key"]),
                     "text": isl["text"] + " [KiCad refill keeps it: island removal allows it]"}
                    for isl in kept]
     return Result("PCB-ZONE-001",
-                  FAIL if issues or drawn else (WARN if kept or unfilled else PASS), detail,
+                  FAIL if issues else (WARN if drawn or kept or unfilled else PASS), detail,
                   violations=violations, coverage=coverage("copper zones and fills", total, gaps))
 
 
