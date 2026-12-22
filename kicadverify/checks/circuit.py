@@ -79,7 +79,7 @@ REG_PATTERNS = [
     re.compile(r"(?:AMS|LM|LD|AP|TLV|MIC|NCP|SPX|RT|ME|HT|XC|LP|MCP|TPS|L)\w*?[-_](\d{1,2})\.(\d{1,2})\b", re.I),
     re.compile(r"(?:AMS|LM|LD|AP|TLV|MIC|NCP|SPX|RT|ME|LP|TPS)\w*?[-_](\d{1,2})(\d)\b", re.I),  # -33 -> 3.3, -50 -> 5.0
     re.compile(r"^(?:L|LM|MC)?78(?:L|M)?(\d{2})", re.I),                                      # 7805 -> 5
-    re.compile(r"^HT7(\d)(\d)\d?", re.I),                                                     # HT7333 -> 3.3
+    re.compile(r"^HT7\d(\d)(\d)", re.I),  # HT7333 -> 3.3, HT7550 -> 5.0: HT7, the series digit, volts x 10
     re.compile(r"^XC62\d{2}[A-Z](\d)(\d)\d", re.I),                                          # XC6206P332 -> 3.3
 ]
 VOUT_PIN = re.compile(r"^(VO|VOUT|OUT|OUTPUT|V_?OUT)$", re.I)

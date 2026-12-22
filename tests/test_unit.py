@@ -66,6 +66,7 @@ def test_fixed_regulator_vout():
     f = circuit.fixed_regulator_vout
     assert f("AMS1117-3.3") == 3.3 and f("AMS1117-1.8") == 1.8 and f("LM7805") == 5
     assert f("XC6206P332MR") == 3.3 and f("HT7333") == 3.3 and f("ESP-12F") is None
+    assert f("HT7550-1") == 5.0 and f("HT7136") == 3.6  # megadesk: HT75 series, 50 = 5.0 V
 
 
 def _nl(comps, nets):
