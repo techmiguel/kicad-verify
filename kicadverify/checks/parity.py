@@ -131,8 +131,11 @@ def run(board, nl, label):
     for ref, fp in pcb.items():
         no_nets = not any(p["net"] for p in fp["pads"])
         mech_only = all(p["type"] == "np_thru_hole" or p["number"] in NON_ELECTRICAL_PAD for p in fp["pads"])
+        # fiducials drawn in a project library (FID-1MM-3MM, Eagle's FIDUCIAL-1X2.5) carry a copper
+        # pad without a net: placed on the PCB only, like the standard library's Fiducial
+        fiducial = no_nets and ("fiducial" in fp["name"].lower() or ref.upper().startswith("FID"))
         pcb_only = ("board_only" in fp["attr"] or fp["name"].split(":")[-1].startswith(PCB_ONLY)
-                    or (no_nets and (mech_only or "exclude_from_bom" in fp["attr"])))
+                    or fiducial or (no_nets and (mech_only or "exclude_from_bom" in fp["attr"])))
         if ref not in comps and not ref.startswith("#") and not pcb_only:
             diffs.append(f"{ref}: on the PCB, not in the schematic")
     renames = [f"net {got} on PCB is {want} in the schematic, same pins (rename not applied to the PCB)"

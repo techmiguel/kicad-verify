@@ -324,6 +324,19 @@ def test_parity_renamed_net_with_the_same_pins_is_one_warning():
 
 
 
+
+def test_parity_project_library_fiducials_are_pcb_only():
+    # DSP-ADAU1452 (FID-1MM-3MM) and OpenEVSE (FIDUCIAL-1X2.5): netless fiducials placed on the PCB only
+    pins = {"1": {"name": "A", "type": "passive"}}
+    nl = {"components": {"R1": {"value": "1k", "footprint": "R:R_0603", "pins": pins}},
+          "pin_net": {("R1", "1"): "GND"}}
+    fps = [_fp("R1", "R:R_0603", [("1", "GND", "smd")], value="1k"),
+           _fp("FID1", "Lib:FID-1MM-3MM", [("1", None, "smd")]),
+           _fp("X1", "Lib:FIDUCIAL-1X2.5", [("1", None, "smd")]),
+           _fp("J9", "Lib:Header", [("1", None, "thru_hole")])]
+    r = parity.run({"footprints": fps}, nl, "t")[0]
+    assert [v["text"] for v in r.violations] == ["J9: on the PCB, not in the schematic"], r.violations
+
 def test_parity_part_annotated_differently_is_one_warning():
     # OpenEVSE (an Eagle import): the schematic calls the relay DC_RELAY0, the PCB DC_RELAY. Same
     # footprint and value: one warning, and the nets on its pins compare by members, not as
