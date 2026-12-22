@@ -222,7 +222,7 @@ FREQ_RE = re.compile(r"\b\d+(?:\.\d+)?\s*[mk]?hz\b", re.I)
 CAP_REF = re.compile(r"^C\d+$", re.I)
 
 
-def _is_crystal(c):
+def _is_crystal(c, ref=""):
     """A crystal symbol: a Crystal footprint (Resonator and Oscillator modules are not), or a
     two-pin part whose value is a frequency (8 MHz, 32.768 kHz)."""
     fp, val = (c.get("footprint") or "").lower(), (c.get("value") or "").lower()
@@ -230,6 +230,10 @@ def _is_crystal(c):
         return False
     if fp.startswith("crystal:"):
         return True
+    # a ferrite bead's impedance is quoted at a frequency (600R@100MHz, 120 ohm @ 100 MHz): the
+    # frequency in its value does not make it a crystal, nor does it for an inductor or a filter
+    if "@" in val or "ohm" in val or "ferrite" in fp or "inductor" in fp or re.match(r"^(L|FB|FL)\d", ref, re.I):
+        return False
     return FREQ_RE.search(val) is not None and len(c.get("pins") or {}) == 2
 
 
@@ -512,7 +516,7 @@ def run(nl, label, params):
     cstray = float(params.get("crystal_cstray_pf", 3.0))
     tol = float(params.get("crystal_cl_tol", 0.3))
     for r, c in cir.c.items():
-        if r.startswith("#") or c.get("dnp") or c.get("exclude_from_board") or not _is_crystal(c):
+        if r.startswith("#") or c.get("dnp") or c.get("exclude_from_board") or not _is_crystal(c, r):
             continue
         xt_total += 1
         if r in no_caps:
