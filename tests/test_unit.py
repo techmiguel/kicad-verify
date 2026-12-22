@@ -1545,6 +1545,7 @@ def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
     viol = [("pin_to_pin", [pin.format("U2", 5, "GND", po), pin.format("U2", 39, "GND", po)]),
             ("pin_to_pin", [pin.format("#FLG01", 1, "pwr", po), pin.format("#FLG06", 1, "pwr", po)]),
             ("pin_to_pin", [pin.format("U3", 1, "VOUT", po), pin.format("U4", 1, "VOUT", po)]),
+            ("pin_to_pin", [pin.format("#FLG03", 1, "pwr", po), pin.format("U8", 2, "VO", po)]),
             ("pin_not_driven", [pin.format("U4", 24, "SWCLK", "Input")])]
     report = {"sheets": [{"violations": [
         {"severity": "error", "type": t, "description": t, "items": [{"description": d} for d in items]}
@@ -1554,7 +1555,7 @@ def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
           "nets": {"unconnected-(U4-SWCLK-Pad24)": [{"ref": "U4", "pin": "24", "type": "input"}]}}
     erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
     assert [v["text"].split(":")[0] for v in erc.violations] == ["[error] pin_to_pin"]
-    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 3
+    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 4
     pcb = tmp_path / "b.kicad_pcb"
     pcb.write_text("(kicad_pcb)", encoding="utf-8")
     (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
@@ -1568,3 +1569,15 @@ def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
         "unconnected_items": []})
     drc = {r.check_id: r for r in kc.drc(pcb, "t")}["PCB-DRC-001"]
     assert [v.get("status") for v in drc.violations] == [WARN, None] and drc.status == FAIL
+
+
+
+def test_quoted_sheet_pin_name_is_found(tmp_path):
+    # KiCad 10.0.9 writes "Hierarchical Sheet Pin '+3V0_AREF'": with the quotes kept, the pin was not
+    # found, the engine's word was kept, and eurorack-pmod's unwired +3V0_AREF failed the ERC
+    from kicadverify.checks import kicad_cli
+    sch = tmp_path / "root.kicad_sch"
+    sch.write_text('(kicad_sch (sheet (at 140 35) (size 20 10) (pin "+3V0_AREF" output (at 161.29 40.64 0))))',
+                   encoding="utf-8")
+    v = {"items": [{"description": "Hierarchical Sheet Pin '+3V0_AREF'", "pos": {"x": 161.29, "y": 40.64}}]}
+    assert kicad_cli._sheet_pin_wired(sch, v, {}) is False

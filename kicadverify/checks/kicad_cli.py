@@ -89,8 +89,9 @@ def _erc_hygiene_reason(v, nl):
     if v.get("type") == "pin_to_pin" and len(pins) == 2:
         (r1, _p1, n1, t1), (r2, _p2, n2, t2) = pins
         same_pin = r1 == r2 and n1 == n2
-        if t1 == t2 == "Power output" and (same_pin or (r1.startswith("#FLG") and r2.startswith("#FLG"))):
-            return "two power outputs of one rail drawn as such (one symbol's repeated pins, or two PWR_FLAGs)"
+        if t1 == t2 == "Power output" and (same_pin or r1.startswith("#FLG") or r2.startswith("#FLG")):
+            return ("two power outputs of one rail drawn as such (one symbol's repeated pins, or a PWR_FLAG "
+                    "on a rail something already drives)")
     if v.get("type") == "pin_not_driven" and nl and len(pins) == 1:
         ref, pin = pins[0][0], pins[0][1]
         net = nl["pin_net"].get((ref, pin))
@@ -149,7 +150,8 @@ def _sheet_pin_wired(sch, violation, cache):
     vanished is a real connection error."""
     name, pos = None, None
     for it in violation.get("items", []):
-        m = re.search(r"[Ss]heet [Pp]in (\S+)", it.get("description", ""))
+        # KiCad 10.0.9 quotes the name ("Hierarchical Sheet Pin '+3V0_AREF'"); earlier releases did not
+        m = re.search(r"[Ss]heet [Pp]in '?([^'\s]+)'?", it.get("description", ""))
         if m and it.get("pos"):
             name, pos = m.group(1), it["pos"]
             break
