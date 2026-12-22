@@ -691,6 +691,40 @@ def test_silk_over_pads_flags_ink_on_exposed_copper(tmp_path):
     ]
 
 
+
+SILK_EDGE_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+ (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "F.SilkS" user))
+ (net 0 "")
+ (net 1 "GND")
+ (footprint "SW:Button" (layer "F.Cu") (at 10 10) (property "Reference" "SW1")
+  (fp_line (start -2 -1.5) (end -2 1.5) (stroke (width 0.12)) (layer "F.SilkS"))
+  (pad "1" smd rect (at -2.5 0) (size 1 1.35) (layers "F.Cu") (net 1 "GND")))
+ (footprint "C:USB" (layer "F.Cu") (at 30 10) (property "Reference" "J1")
+  (fp_line (start -3 0) (end 3 0) (stroke (width 0.12)) (layer "F.SilkS"))
+  (fp_line (start -3 0.2) (end 3 0.2) (stroke (width 0.12)) (layer "F.SilkS"))
+  (fp_line (start -3 -0.2) (end 3 -0.2) (stroke (width 0.12)) (layer "F.SilkS"))
+  (pad "S1" smd rect (at 0 0) (size 4 2) (layers "F.Cu") (net 1 "GND"))))"""
+
+
+def test_silk_crossing_a_pad_between_its_corners_and_edge_grazes(tmp_path):
+    # J1: lines cross a 4 mm pad with both ends outside and far from its corners (comparing only the
+    # pad's corners with the line missed them); three such lines are one finding. SW1: a body line
+    # drawn on the pad edge (blaustahl, einszeit) only reaches the copper with half its stroke:
+    # the fab clips that at the mask opening, so it warns and does not gate
+    from kicadverify.checks import board
+    f = tmp_path / "e.kicad_pcb"
+    f.write_text(SILK_EDGE_PCB, encoding="utf-8")
+    b = board.load(f)
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    silk = res["PCB-SILK-001"]
+    texts = [v["text"] for v in silk.violations]
+    assert silk.status == FAIL and texts[0] == "J1: 3 F.SilkS lines cover J1.S1", texts
+    assert texts[1].startswith("SW1: F.SilkS line covers SW1.1 (ink edge only, 0.06 mm"), texts
+    b["footprints"] = [fp for fp in b["footprints"] if fp["ref"] == "SW1"]
+    res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
+    assert res["PCB-SILK-001"].status == WARN and "only grazing a pad edge" in res["PCB-SILK-001"].detail
+
 USB_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
  (general (thickness 1.6))
  (layers (0 "F.Cu" signal) (1 "In1.Cu" signal) (2 "B.Cu" signal))

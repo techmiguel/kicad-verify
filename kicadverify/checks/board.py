@@ -606,12 +606,40 @@ def _poly_edges(poly):
 
 
 def _silk_hits(seg, poly, sw):
-    """A silkscreen segment touches a pad when it enters its outline or runs within half the ink
-    width of the copper edge."""
+    """A silkscreen segment touches a pad when its ink reaches the copper (see _silk_overlap)."""
+    return _silk_overlap(seg, poly, sw) > 1e-9
+
+
+# the stroke's centre line has to enter the copper by more than this for the ink to be "on the pad";
+# less is the ink's edge grazing the pad edge, which the fab's clipping at the mask opening removes
+SILK_ENTER_MM = 0.01
+
+
+def _bbox(pts, grow=0.0):
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return min(xs) - grow, min(ys) - grow, max(xs) + grow, max(ys) + grow
+
+
+def _silk_overlap(seg, poly, sw):
+    """How far the ink of one silkscreen stroke reaches into a pad, in mm (0 or less: clear).
+    With its centre line inside the pad, half the stroke plus how deep the centre line goes;
+    outside, half the stroke minus the centre line's distance to the copper. The stroke is sampled
+    every 10 µm, so a line crossing a pad between two of its corners counts (comparing only the
+    pad's corners with the line missed it)."""
     a, b = seg
-    if _pt_in_poly(a, poly) or _pt_in_poly(b, poly):
-        return True
-    return min(_seg_dist(c, a, b) for c in poly) <= sw / 2 + 1e-9
+    sx0, sy0, sx1, sy1 = _bbox([a, b], sw / 2)
+    px0, py0, px1, py1 = _bbox(poly)
+    if sx1 < px0 or px1 < sx0 or sy1 < py0 or py1 < sy0:
+        return -1.0
+    edges = _poly_edges(poly)
+    n = max(2, min(400, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.01) + 2))
+    best = -1e9
+    for i in range(n):
+        t = i / (n - 1)
+        pt = (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+        d = min(_seg_dist(pt, c, e) for c, e in edges)
+        best = max(best, sw / 2 + d if _pt_in_poly(pt, poly) else sw / 2 - d)
+    return best
 
 
 def _exposed_pads(board):
@@ -649,22 +677,36 @@ def silk_over_pads(board, params):
         return name in ok or any(fnmatch(name, p) for p in ok)
 
     exposed, gaps = _exposed_pads(board)
-    bad, n = [], 0
+    groups, n = {}, 0
     items = [(fp["ref"], it) for fp in board["footprints"] for it in fp.get("silk", [])]
     items += [("", it) for it in board.get("silk", [])]
     for src, it in items:
         n += 1
-        hits = sorted({name for name, poly in exposed.get(it["layer"][0], [])
-                       if any(_silk_hits(s, poly, it["w"]) for s in it["segs"])})
-        hits = [h for h in hits if not allowed(h)]
-        if not hits:
+        depth = {}
+        for name, poly in exposed.get(it["layer"][0], []):
+            if allowed(name):
+                continue
+            d = max(_silk_overlap(s, poly, it["w"]) for s in it["segs"])
+            if d > 1e-9:
+                depth[name] = d
+        if not depth:
             continue
+        on_pad = any(d > it["w"] / 2 + SILK_ENTER_MM for d in depth.values())
+        hits = tuple(sorted(depth))
         at = "" if src else f" at ({it['segs'][0][0][0]:.1f}, {it['segs'][0][0][1]:.1f})"
+        g = groups.setdefault((src, it["layer"], it["kind"], at, hits, on_pad), [0, max(depth.values())])
+        g[0] += 1
+        g[1] = max(g[1], max(depth.values()))
+    bad, edge = [], []
+    for (src, layer, kind, at, hits, on_pad), (cnt, d) in groups.items():
         more = f" and {len(hits) - 4} more" if len(hits) > 4 else ""
-        bad.append({"key": vkey("silk", src or "board", it["kind"], hits[0]),
-                    "text": f"{src + ': ' if src else ''}{it['layer']} {it['kind']}{at} covers "
-                            f"{', '.join(hits[:4])}{more}"})
-    return bad, n, gaps
+        what = f"{cnt} {layer} {kind}s" if cnt > 1 else f"{layer} {kind}"
+        verb = "cover" if cnt > 1 else "covers"
+        text = f"{src + ': ' if src else ''}{what}{at} {verb} {', '.join(hits[:4])}{more}"
+        if not on_pad:
+            text += f" (ink edge only, {d:.2f} mm onto the copper edge: the fab clips it)"
+        (bad if on_pad else edge).append({"key": vkey("silk", src or "board", kind, hits[0]), "text": text})
+    return bad, edge, n, gaps
 
 
 def silk_text_over_pads(board, params):
@@ -1132,12 +1174,13 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                           f"{label}: {count(len(bad), 'item')} inside the mounting-hole keep-out (washer/screw head)",
                           violations=[{"key": vkey("keepout", b), "text": b} for b in bad],
                           coverage=coverage("mounting holes", len(mhs))))
-    bad, n_silk, silk_gaps = silk_over_pads(board, params)
-    res.append(Result("PCB-SILK-001", FAIL if bad else PASS,
-                      f"{label}: {count(len(bad), 'silkscreen item')} over exposed pads "
+    bad, edge, n_silk, silk_gaps = silk_over_pads(board, params)
+    edge_note = f", {count(len(edge), 'more')} only grazing a pad edge" if edge else ""
+    res.append(Result("PCB-SILK-001", FAIL if bad else WARN if edge else PASS,
+                      f"{label}: {count(len(bad), 'silkscreen item')} over exposed pads{edge_note} "
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
                       "params.pcb.silk_pads_ok)",
-                      violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
+                      violations=bad + edge, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
     bad_text, n_text = silk_text_over_pads(board, params)
     res.append(Result("PCB-SILK-002", WARN if bad_text else PASS,
                       f"{label}: {count(len(bad_text), 'silkscreen text')} over exposed pads, printed "

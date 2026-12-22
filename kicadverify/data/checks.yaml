@@ -122,7 +122,7 @@ checks:
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb]
-    covers: Silkscreen ink over exposed copper pads, from footprint art and board-level art on F.SilkS and B.SilkS; each finding names the item and every pad it touches
+    covers: Silkscreen ink over exposed copper pads, from footprint art and board-level art on F.SilkS and B.SilkS, the stroke sampled along its length so a line crossing a pad between its corners counts; each finding names the item and every pad it touches, identical strokes of one footprint grouped. A stroke whose centre line enters the copper fails; one that only reaches the pad edge with half its width warns (the fab clips it at the mask opening)
     limits: Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)
   PCB-USB-001:
     title: USB data pair match (direct .kicad_pcb parse)
