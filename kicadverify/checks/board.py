@@ -357,6 +357,12 @@ def load(pcb):
             er = sexp.child(ly, "epsilon_r")
             stackup.append({"kind": "dielectric", "thickness": sexp.num(th[1]) if th else None,
                             "er": sexp.num(er[1]) if er else None})
+    copper = [ly[1] for ly in layers[1:] if isinstance(ly, list) and len(ly) > 2 and str(ly[1]).endswith(".Cu")]
+    for z in zones:  # KiCad writes a zone on both outer layers as "F&B.Cu", and on every layer as "*.Cu"
+        out = []
+        for ly in z["layers"]:
+            out += (["F.Cu", "B.Cu"] if ly == "F&B.Cu" else copper if ly == "*.Cu" and copper else [ly])
+        z["layers"] = list(dict.fromkeys(out))
     return {"footprints": fps, "tracks": tracks, "vias": vias, "zones": zones, "silk": silk,
             "pours": pours,
             "edge_segments": edge_segments, "zone_fills": zone_fills,

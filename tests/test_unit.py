@@ -1645,3 +1645,18 @@ def test_zone_saved_without_fill_warns_and_the_refill_decides():
     assert board.zone_planes(saved, "t", refilled=filled).status == WARN
     r = board.zone_planes(saved, "t", refilled=saved)
     assert r.status == FAIL and "even after KiCad's refill" in r.violations[0]["text"]
+
+
+def test_zone_on_f_and_b_cu_is_read_on_both_layers(tmp_path):
+    # megadesk's planes are saved on "F&B.Cu": the fills on F.Cu and B.Cu belong to them
+    from kicadverify.checks import board
+    f = tmp_path / "z.kicad_pcb"
+    f.write_text("""(kicad_pcb (version 20240108) (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+ (net 0 "") (net 1 "GND")
+ (zone (net 1) (net_name "GND") (layers "F&B.Cu")
+  (filled_polygon (layer "F.Cu") (pts (xy 0 0) (xy 1 0) (xy 1 1)))
+  (filled_polygon (layer "B.Cu") (pts (xy 0 0) (xy 1 0) (xy 1 1)))))""", encoding="utf-8")
+    b = board.load(f)
+    assert b["zones"][0]["layers"] == ["F.Cu", "B.Cu"]
+    assert not any("saved without its fill" in v["text"] for v in board.zone_planes(b, "t").violations)
