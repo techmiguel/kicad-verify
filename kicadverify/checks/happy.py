@@ -6,6 +6,7 @@ Default mapping: error -> FAIL, warning -> WARN, info -> kept only for the revie
 `params.kicad_happy.severity` overrides it per rule (values: fail, warn, info, off). The defaults
 below were set after running kicad-happy v2.3.1 on boards that were fabricated and work.
 """
+import re
 import json
 import os
 import subprocess
@@ -131,6 +132,23 @@ def _lr001_led_ok(cir, ref):
     return True
 
 
+SPI_NET_RE = re.compile(r"(^|[/._\-])(MOSI|MISO|S?CLK|SCK|SDI|SDO|COPI|CIPO|N?CS)([._\-\d]|$)", re.I)
+I2C_NET_RE = re.compile(r"(^|[/._\-])(SDA|SCL)([._\-\d]|$)", re.I)
+
+
+def _spi_not_i2c(f):
+    """True when every net kicad-happy names for a missing I2C pull-up is an SPI signal."""
+    nets = [str(n) for n in (f.get("nets") or [])]
+    if not nets:
+        m = re.search(r"I2C bus (\S+?): ", f.get("summary") or "")
+        if m:  # "SDA_NET/SCL_NET", where a hierarchical net name starts with "/" itself
+            pair = m.group(1)
+            nets = pair.split("//") if "//" in pair else pair.split("/")
+    names = [n.rstrip("/").rsplit("/", 1)[-1] for n in nets if n.strip("/")]
+    return (bool(names) and all(SPI_NET_RE.search(n) for n in names)
+            and not any(I2C_NET_RE.search(n) for n in names))
+
+
 def to_results(data, label, params, dnp=(), cir=None):
     if data is None:
         return [Result("KH-ENGINE", WARN, "kicad-happy not installed: circuit/DFM detectors skipped "
@@ -138,7 +156,7 @@ def to_results(data, label, params, dnp=(), cir=None):
     cfg = params.get("kicad_happy") or {}
     overrides = {**DEFAULT_OVERRIDES, **(cfg.get("severity") or {})}
     groups, seen = {}, set()
-    suppressed = []
+    suppressed, suppressed_spi = [], []
     for _source, f in findings(data):
         rule = f.get("rule_id") or f.get("detector") or "UNKNOWN"
         refs = f.get("components") or []
@@ -149,6 +167,11 @@ def to_results(data, label, params, dnp=(), cir=None):
                     continue
             except Exception:
                 pass  # a cross-check that cannot run keeps the finding
+        if rule == "PR-001" and _spi_not_i2c(f):
+            # kicad-happy reads an SPI pair (MOSI and SCK) as an I2C bus and asks for pull-ups; SPI
+            # is push-pull and needs none (OpenFC-Lite, USB-LiDAR-VL53L9)
+            suppressed_spi.append(f.get("summary") or rule)
+            continue
         sev = (f.get("severity") or "info").lower()
         mapped = overrides.get(rule) or {"error": "fail", "warning": "warn"}.get(sev, "info")
         if mapped in ("info", "off"):
@@ -186,6 +209,12 @@ def to_results(data, label, params, dnp=(), cir=None):
         else:
             res.append(Result("KH-LR-001", PASS, f"{label}: kicad-happy LR-001: {note}",
                               violations=item))
+    if suppressed_spi:
+        res.append(Result("KH-PR-001", PASS, f"{label}: kicad-happy PR-001: {len(suppressed_spi)} "
+                          "suppressed: the nets read as an I2C bus are SPI signals (MOSI, SCK), which "
+                          "are push-pull and need no pull-up",
+                          violations=[{"key": f"PR-001-spi-{i}", "text": t}
+                                      for i, t in enumerate(suppressed_spi)]))
     n = sum(1 for _ in findings(data))
     ran = [k for k in ("schematic", "pcb", "cross", "gerbers") if data.get(k)]
     res.append(Result("KH-ENGINE", PASS, f"{label}: kicad-happy {data.get('_version')} ran "
