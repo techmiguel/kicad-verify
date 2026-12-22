@@ -59,6 +59,14 @@ Left for M2: the full-mode bench runs by hand, not in CI, and the DRC findings o
   defect label or a new noise FAIL.
 - No rate goes in the README before this milestone is met.
 
+Progress, 2026-12-22: met. `bench/boards.yaml` holds 53 boards from 53 repositories (KiCad 7 to 10),
+91 defect labels over 12 families, 42 noise and 26 intended-design labels, each with its evidence and
+date, and 13 negative controls quoted from their owners' READMEs (none confirmed with an owner in
+person yet: smartRele is the maintainer's own). `docs/RESULTS.md` carries the rates with Wilson
+intervals and the commit; the bench workflow runs fast mode in CI. Recall is 90/91, but 90 of those
+labels began as the tool's own findings: the one defect found without it is missed. M3's upstream
+reports are the way to defects found another way.
+
 ## M3: external users
 
 - 10 repositories owned by someone else run the gate in their CI, counted by a GitHub code search for

@@ -85,28 +85,37 @@ Defects seeded into a board that was fabricated and assembled ([smartRele](https
 | EN pull-up 10 kΩ → 10 MΩ, fuse 500 mA → 50 A | no rule: caught by the reviewer at the release gate |
 | Board-to-board header reversed (ground on the I2C lines of the mating board) | BRD-LINK-001 (declared connections) |
 
-## Does it work? The labelled bench
+## Does it work? The public bench
 
-`bench/boards.yaml` is a bench of real public boards whose verdicts were confirmed by hand:
-the defects the December 2026 review hunt confirmed in upstream projects, findings a human
-cleared that must not FAIL, and [smartRele](https://github.com/techmiguel/smartRele), a board
-that was fabricated and works, as a negative control. Every board is pinned to the commit its
-labels were checked on, so the bench rebuilds from a fresh clone:
+[`bench/boards.yaml`](bench/boards.yaml) is a bench of 53 public KiCad boards from 53 repositories
+(KiCad 7, 8, 9 and 10 files), each pinned to the commit its labels were checked on. It holds 91 defect
+labels over 12 requirement families and 68 noise or intended-design labels, every one with what was
+checked in the files and the date. 13 boards are negative controls: their owners report them
+fabricated and working, and the manifest quotes where they say so. It rebuilds from a fresh clone:
 
 ```bash
-kicadverify bench bench/boards.yaml --fetch --init   # clones the pinned boards into .bench-pool/, full mode
+kicadverify bench bench/boards.yaml --fetch --init --results docs/RESULTS.md   # full mode needs KiCad 10
 ```
 
-Full run (KiCad 10.0.9), 2026-12-22: recall over labelled defects **6/6**, known noise still
-FAILing **0/2**, no FAIL on the negative control. The report lists, per board, each labelled
-verdict caught or missed, and the unlabelled findings left for future labels.
+Full run, KiCad 10.0.9, 2026-12-22 ([docs/RESULTS.md](docs/RESULTS.md), with the commit and the rates
+per family):
 
-Eight labels on ten boards are enough to catch a regression, not to quote a recall rate: four of
-the six defects are USB pair checks, and the seeded-defect table above was measured on the
-author's own board. The bench grows before any rate is published (milestone M2 in
-[the roadmap](docs/ROADMAP.md)). Pinning the boards also removed a wrong label: smartRele's one
-"defect", silkscreen over U2's pad 8, came from a loader bug that turned the pads of rotated
-footprints twice, fixed on 2026-12-21; KiCad's own DRC finds nothing there.
+- **Noise labels still failing:** 0/42 (95% interval 0 to 8%).
+- **Negative controls with a false FAIL:** 4/13 (13 to 58%), 15 false FAILs in all, 10 of them in
+  one board's placement file.
+- **Recall over labelled defects:** 90/91 (94 to 100%).
+
+The recall is the weakest of the three. 90 of the 91 defects began as a finding kicad-verify printed
+that a person confirmed, so it measures whether the tool keeps catching what it caught. The one
+defect found without the tool, a SIM card-detect switch wired backwards that the board's owner
+documented, is missed. A recall that says what the tool misses needs defects found another way:
+owners' errata and fixes in later revisions, which is milestone M3's work. CI runs the bench in fast
+mode on every change to the checks and fails on a lost defect label or a new noise FAIL.
+
+Labelling the 37 boards added for this bench turned up more than twenty classes of false alarm, all
+fixed (see the CHANGELOG): full-speed USB pairs judged at high-speed limits, KiCad's thermal-relief
+and courtyard errors the designer had accepted, stale zone outlines in Gerber comparisons, I2C
+pull-ups to a rail name kicad-happy does not read, and more.
 
 A second, strict bench guards the noise floor: [`bench/examples.yaml`](bench/examples.yaml) labels
 by hand every FAIL kicad-verify prints on the ten public boards in [`examples/`](examples), in

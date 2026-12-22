@@ -259,3 +259,47 @@ The waivers were written with the layout and are pending the owner's review.
 
 - The board has not been manufactured, so no later defect can be compared with what the gate reported.
 - Cost: kicad-verify does not estimate it. The board's own README gives about USD 253 for 5 assembled boards, from a parts list snapshot and assumed fees, before shipping; it has not been quoted.
+
+## Public bench (milestone M2)
+
+[`bench/boards.yaml`](../bench/boards.yaml): third-party KiCad boards pinned by commit, with the ten
+`examples/` taken in. Every label carries what was checked in the files and when; negative controls
+are boards their owners report fabricated and working, quoted in the manifest. Reproduce with
+`kicadverify bench bench/boards.yaml --fetch --init --results docs/RESULTS.md` (KiCad 10 for the full
+mode). The block between the markers is written by that command.
+
+How to read it. 90 of the 91 defect labels began as a finding kicad-verify printed that a person then
+confirmed against the board files, so the recall says the tool keeps catching what it caught; it does
+not say what it misses. The one defect found without the tool, the Koppar LTE modem's SIM card-detect
+switch wired backwards (from its owner's bring-up notes), is missed. The noise rate rests on 42
+findings a person cleared, and the controls on 13 boards that work, which makes them the harder
+numbers. The fast mode (no KiCad, what CI runs) on the same commit: recall 60/61, noise 0/20, 2 of 13
+controls with a false FAIL (11 false FAILs, 10 of them on abn6502's placement file).
+
+<!-- bench:start -->
+Bench run: 2026-12-22, mode full, KiCad 10.0.9, kicad-verify commit `911d393`.
+53 boards from 53 repositories (KiCad 7, 8, 9, 10 files).
+
+| Rate | Value |
+|---|---|
+| Recall over labelled defects | 90/91 (99%, 95% CI 94-100%) |
+| Noise labels still FAILing | 0/42 (0%, 95% CI 0-8%) |
+| Negative controls with a false FAIL | 4/13 (31%, 95% CI 13-58%) |
+| False FAILs on negative controls | 15 over 13 boards |
+| Intended-design labels | 26 |
+
+| Family | Defects caught |
+|---|---|
+| FAB-BOM | 1/1 (100%, 95% CI 21-100%) |
+| FAB-DRILL | 1/1 (100%, 95% CI 21-100%) |
+| FAB-STALE | 1/1 (100%, 95% CI 21-100%) |
+| PCB-CONN | 3/3 (100%, 95% CI 44-100%) |
+| PCB-DRC | 18/18 (100%, 95% CI 82-100%) |
+| PCB-ERC | 6/6 (100%, 95% CI 61-100%) |
+| PCB-KEEPOUT | 1/1 (100%, 95% CI 21-100%) |
+| PCB-PARITY | 31/31 (100%, 95% CI 89-100%) |
+| PCB-PINMAP | 2/2 (100%, 95% CI 34-100%) |
+| PCB-PINS | 0/1 (0%, 95% CI 0-79%) |
+| PCB-SILK | 24/24 (100%, 95% CI 86-100%) |
+| PCB-USB | 2/2 (100%, 95% CI 34-100%) |
+<!-- bench:end -->

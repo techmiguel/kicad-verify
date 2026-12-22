@@ -1,6 +1,56 @@
 # Changelog
 
 ## Unreleased
+**Fixed** (false alarms found by labelling every FAIL on 37 third-party boards for the public bench)
+- A checker that crashes no longer takes the other checks of its group with it, and a missing
+  kicad-cli leaves the netlist checks not verifiable instead of failing them.
+- USB: a pair whose chips are all full-speed (CH340, CP210x, ESP32-S2/S3/C3/C6, RP2040, nRF52840,
+  STM32F0/F1/L0 and others) is judged against a full-speed budget (`params.pcb.usb_fs_skew_mm`,
+  15 mm) and warns beyond it; the December skew "defects" on four boards were all full speed.
+- Fabrication outputs: exports of other revisions (a `revisions/` folder, a file named for another
+  rev) are not compared with this board; Gerbers exported with another origin match; region
+  contours (zone fills) are left out of the freshness comparison, because their vertices move
+  between KiCad releases; an unversioned stale archive beside a matching one still fails.
+- BOM and CPL: a `Refs` column names the parts and a CSV with no designators is not a BOM; parts
+  excluded from position files are not expected in the CPL; a supplier's package name warns; a
+  grouped line listing several library footprints matches any of them; a part valued DNP, NC or
+  similar may be left out of the BOM or listed for the fab to skip.
+- PCB-PARITY-001: the same part with more said on one side ('10uF' against '10uF 25V') warns.
+- PCB-PINMAP-001: merged connector contacts and spare pads warn, each on its own line.
+- PCB-KEEPOUT-001: a track under a screw head, covered by solder mask, warns (a pad or a via there
+  still fails); tooling holes have no keep-out; ground copper under an unplated hole warns.
+- PCB-ZONE-001: a zone saved without its fill, or an island as saved in fast mode, warns; the
+  full mode's refill decides.
+- PCB-SILK-001: a pad tented on one side is not exposed on that side.
+- PCB-DRC-001 (full mode): a clearance inside one footprint, a thermal relief with fewer spokes
+  than asked but still connected, a violation within 5 µm of its rule, and an SMD part with plated
+  pegs or thermal vias that KiCad calls through-hole are warnings.
+- PCB-ERC-001 (full mode): a power symbol on a rail a connector feeds, one symbol's ground pins
+  drawn as power outputs, an input driven by an unspecified or bidirectional pin, a power symbol
+  alone on its net and two same-named hierarchical labels on one sheet are drawing hygiene.
+- Circuit: HT75xx regulators read as their volts; a bridge rectifier is not one diode; a rail
+  written A-2V5 is negative, and an LED from ground to a negative rail is not reversed.
+- kicad-happy: an SPI pair read as I2C needs no pull-up; I2C lines with a resistor to a rail
+  kicad-happy does not read are suppressed, and a bus that leaves the board through a connector
+  warns; a free pin needs no track; generic DFM limits warn.
+
+**New**
+- The public bench (milestone M2): `bench/boards.yaml` holds 43 third-party boards pinned by
+  commit, 13 of them negative controls (fabricated and reported working by their owners, with the
+  owner's words in `verdict_source`), and takes in the ten examples with `include:`. Every label
+  carries its evidence and the date it was checked; `require_evidence: true` refuses one without.
+- `kicadverify bench --results docs/RESULTS.md` writes recall over defect labels, the FAIL rate on
+  noise labels and false FAILs per negative control, each with a 95% Wilson interval, per family
+  and per KiCad version, with the bench commit and the KiCad version.
+- Negative controls count false FAILs per finding, may carry noise labels (a leaked one counts as
+  a false FAIL), and take a tolerance per mode. A defect label marked `known_miss` (found without
+  the tool, not seen by any check yet) counts in the recall as missed without failing the bench.
+- Bench manifests: `kicad:` per board, `sparse:` for a sparse clone, a full-mode run whose engine
+  produced no report is an error, not a clean board.
+- CI runs the public bench in fast mode on every change to the checks and fails on a lost defect
+  label or a new noise FAIL.
+
+### Earlier in this release
 **Fixed** (false alarms found by labelling every FAIL on the ten example boards)
 - Boards saved by KiCad 6 and 7 keep a footprint's reference and value in `fp_text`; they were read
   as "?" for every footprint (ulx3s), which broke the BOM, CPL and silkscreen checks on them.
