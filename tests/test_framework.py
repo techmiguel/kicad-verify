@@ -1225,3 +1225,15 @@ def test_cpl_skips_parts_excluded_from_position_files_and_reads_pos_x(assy_board
                  "15.08,-20,0,top,B3\n", encoding="utf-8")
     r = fab.cpl(assy_board, [f], "t", 0.5)[0]
     assert r.status == PASS, [v["text"] for v in r.violations]
+
+
+def test_happy_unrouted_unconnected_net_and_generic_dfm():
+    # rp2040-dmxsun: "Unrouted net unconnected-(U2-GPIO14-Pad19) (2 pads)" on a Pico with two pad rows;
+    # KH-DFM-001's fixed 0.1 mm "advanced minimum" warns (FAB-DFM-001 judges the fab profile)
+    kh = {"_version": "t", "pcb": {"findings": [
+        {"rule_id": "RT-001", "severity": "error", "summary": "Unrouted net unconnected-(U2-GPIO14-Pad19) (2 pads)"},
+        {"rule_id": "RT-001", "severity": "error", "summary": "Unrouted net +5V (2 pads) [A2]"},
+        {"rule_id": "DFM-001", "severity": "error", "summary": "Track width 0.09mm below advanced minimum (0.1mm)"}]}}
+    r = {x.check_id: x for x in happy.to_results(kh, "t", {})}
+    assert [v["text"].split(" (")[0] for v in r["KH-RT-001"].violations] == ["Unrouted net +5V"]
+    assert r["KH-DFM-001"].status == WARN

@@ -32,6 +32,8 @@ DEFAULT_OVERRIDES = {
     "PP-001": "warn",   # "IC power pin has no DC path to a rail": wrong on all three cases checked on
                         # real boards (a buck bootstrap pin, an LDO input fed through a resistor, an
                         # ASIC's internally generated I/O supply decoupled to ground)
+    "DFM-001": "warn",  # fixed generic limits (an "advanced minimum" of 0.1 mm track): FAB-DFM-001 checks the
+                        # board against the project's own fab profile (OpenFC-Lite ships 0.09 mm tracks)
     "VM-001": "warn",   # voltage-domain crossing: the domain is inferred from rail names and the input
                         # tolerance of each pin is not known (a PMBus regulator on a 5 V rail with 3.3 V
                         # I/O was flagged)
@@ -167,6 +169,10 @@ def to_results(data, label, params, dnp=(), cir=None):
                     continue
             except Exception:
                 pass  # a cross-check that cannot run keeps the finding
+        if rule == "RT-001" and re.search(r"Unrouted net unconnected-\(", f.get("summary") or ""):
+            # a net KiCad names unconnected-(...) is a pin the schematic leaves free; two pads of a
+            # module sharing that pin number (a Pico's castellated and through-hole rows) need no track
+            continue
         if rule == "PR-001" and _spi_not_i2c(f):
             # kicad-happy reads an SPI pair (MOSI and SCK) as an I2C bus and asks for pull-ups; SPI
             # is push-pull and needs none (OpenFC-Lite, USB-LiDAR-VL53L9)
