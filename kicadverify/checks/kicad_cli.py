@@ -79,6 +79,10 @@ PIN_ITEM_RE = re.compile(r"Symbol (\S+) (?:Hidden )?[Pp]in (\S+) \[([^,\]]*)")
 ITEM_PIN_RE = re.compile(r"Symbol (\S+) (?:Hidden )?[Pp]in (\S+) \[([^,\]]*), ([^,\]]*)")
 
 
+# a module's ground pins drawn as power outputs (a Pico's GND and AGND): one symbol's grounds tied together
+GROUND_PIN_RE = re.compile(r"(A|D|P|S)?GND\d*|VSS[AD]?|EP|PAD|GROUND", re.I)
+
+
 def _erc_hygiene_reason(v, nl):
     """Why an ERC error is drawing hygiene rather than a circuit error, or None:
     - pin_to_pin between two power outputs that are the same pin name of one symbol (a part drawn
@@ -88,7 +92,7 @@ def _erc_hygiene_reason(v, nl):
     pins = [m.groups() for m in (ITEM_PIN_RE.search(i.get("description", "")) for i in v.get("items", [])) if m]
     if v.get("type") == "pin_to_pin" and len(pins) == 2:
         (r1, _p1, n1, t1), (r2, _p2, n2, t2) = pins
-        same_pin = r1 == r2 and n1 == n2
+        same_pin = r1 == r2 and (n1 == n2 or (GROUND_PIN_RE.fullmatch(n1) and GROUND_PIN_RE.fullmatch(n2)))
         if t1 == t2 == "Power output" and (same_pin or r1.startswith("#FLG") or r2.startswith("#FLG")):
             return ("two power outputs of one rail drawn as such (one symbol's repeated pins, or a PWR_FLAG "
                     "on a rail something already drives)")

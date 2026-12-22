@@ -1547,6 +1547,7 @@ def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
             ("pin_to_pin", [pin.format("#FLG01", 1, "pwr", po), pin.format("#FLG06", 1, "pwr", po)]),
             ("pin_to_pin", [pin.format("U3", 1, "VOUT", po), pin.format("U4", 1, "VOUT", po)]),
             ("pin_to_pin", [pin.format("#FLG03", 1, "pwr", po), pin.format("U8", 2, "VO", po)]),
+            ("pin_to_pin", [pin.format("A2", 3, "GND", po), pin.format("A2", 33, "AGND", po)]),
             ("pin_not_driven", [pin.format("U4", 24, "SWCLK", "Input")])]
     report = {"sheets": [{"violations": [
         {"severity": "error", "type": t, "description": t, "items": [{"description": d} for d in items]}
@@ -1556,7 +1557,7 @@ def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
           "nets": {"unconnected-(U4-SWCLK-Pad24)": [{"ref": "U4", "pin": "24", "type": "input"}]}}
     erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
     assert [v["text"].split(":")[0] for v in erc.violations] == ["[error] pin_to_pin"]
-    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 4
+    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 5
     pcb = tmp_path / "b.kicad_pcb"
     pcb.write_text("(kicad_pcb)", encoding="utf-8")
     (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
