@@ -658,9 +658,15 @@ def test_drill_sets_are_checked_one_by_one_and_zips_extract_safely(tmp_path):
     assert sorted(p.relative_to(tmp_path).as_posix() for p in drl) == [
         "out/b.drl", "unz/out/order.zip/b.drl", "unz/out/order.zip/evil.drl"]
     r = fab.drills(b, drl[:2], "t")[0]
-    # merged, every hole counted twice; one set at a time, only the stale archive fails
+    # merged, every hole counted twice; one set at a time: the loose files match, so the stale archive
+    # beside them is one warning (an older export, or the archive someone would upload)
+    assert r.status == WARN and [v["text"].split(" (first:")[0] for v in r.violations] == [
+        "[order.zip] 1 mismatch with the PCB, while out matches it: an older export? Make sure it is "
+        "not the one uploaded"]
+    # with the loose files gone, the stale archive is the closest set and FAILs per hole
+    r = fab.drills(b, [d for d in drl[:2] if "order.zip" in str(d)], "t")[0]
     assert r.status == FAIL and [v["text"] for v in r.violations] == [
-        "[order.zip] hole Ø0.3 mm at (20.00, 10.00) on the PCB has no match in the .drl files"]
+        "hole Ø0.3 mm at (20.00, 10.00) on the PCB has no match in the .drl files"]
     assert fab.archives(tmp_path, {}) == [tmp_path / "out" / "order.zip"]
     # an archive with the same name in another folder is extracted beside it, not over it
     (tmp_path / "rev1").mkdir()

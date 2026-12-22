@@ -53,12 +53,46 @@ def output_base(root, params):
 RETIRED_DIRS = {"old", "archive", "archived", "obsolete", "deprecated", "backup", "previous"}
 
 
-def _retired(f, base):
+# a folder or archive named for a revision ("Revisions/Mitayi-Pico-RP2040-r0.4", "R0.6", "v3"):
+# when the board's title block names its own revision, exports named for another one are older
+REV_NAME_RE = re.compile(r"(?:^|[-_ .])(?:rev|r|v)[-_ .]?(\d+(?:\.\d+)*)(?=$|[-_ .])", re.I)
+
+
+def _rev_key(r):
+    k = [int(x) for x in re.findall(r"\d+", str(r))]
+    while len(k) > 1 and k[-1] == 0:  # r2 is rev 2.0
+        k.pop()
+    return tuple(k)
+
+
+def _retired(f, base, rev=None):
     try:
         parts = Path(f).relative_to(base).parts[:-1]
     except ValueError:
         parts = Path(f).parts[:-1]
-    return any(p.lower() in RETIRED_DIRS for p in parts)
+    if any(p.lower() in RETIRED_DIRS or p.lower() == "revisions" or p.lower().endswith("-backups")
+           for p in parts):
+        return True
+    if rev and _rev_key(rev):
+        names = list(parts) + [Path(f).stem] if Path(f).suffix.lower() == ".zip" else list(parts)
+        for part in names:
+            m = REV_NAME_RE.search(part)
+            if m and _rev_key(m.group(1)) != _rev_key(rev):
+                return True
+    return False
+
+
+def board_rev(root):
+    """The revision in the title block of the project's one board, or None."""
+    boards = config.discover(root)
+    if len(boards) != 1:
+        return None
+    try:
+        head = Path(boards[0]["pro"]).with_suffix(".kicad_pcb").read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return None
+    m = re.search(r'\(title_block\b.*?\(rev\s+"([^"]+)"\)', head[:200000], re.S)
+    return m.group(1).strip() if m and m.group(1).strip() else None
 
 
 def _same_package(bom, short):
@@ -80,9 +114,10 @@ def archives(root, params):
     root = Path(root)
     base = output_base(root, params)
     foreign = config.foreign_dirs(root)
+    rev = board_rev(root)
     out = []
     for f in walk(base, 4):
-        if f.suffix.lower() == ".zip" and not config.is_foreign(f, foreign) and not _retired(f, base):
+        if f.suffix.lower() == ".zip" and not config.is_foreign(f, foreign) and not _retired(f, base, rev):
             try:
                 with zipfile.ZipFile(f) as z:
                     if any(_fab_member(n) for n in z.namelist()):
@@ -190,7 +225,8 @@ def find_outputs(root, params, unzip_to=None):
     gerbers, drills, boms, cpls = [], [], [], []
     base = output_base(root, params)
     foreign = config.foreign_dirs(root)  # another board's folder holds that board's outputs
-    files = [f for f in walk(base, 4) if not config.is_foreign(f, foreign) and not _retired(f, base)]
+    rev = board_rev(root)
+    files = [f for f in walk(base, 4) if not config.is_foreign(f, foreign) and not _retired(f, base, rev)]
     if unzip_to:
         for zf in archives(root, params):
             files += _unzip(zf, unzip_to, root)
@@ -445,16 +481,36 @@ def drills(board, files, label):
     sets = output_sets(files)
     if len(sets) == 1:
         return [_drill_set(board, files, label)[0]]
-    # several exports: each is compared with the PCB on its own (merged, every hole counts twice)
+    # several exports (V2.zip, V3.zip, V5.zip of earlier revisions beside the current one): each is
+    # compared with the PCB on its own (merged, every hole counts twice). One that matches is the
+    # export of this board and the rest are older ones; with none matching, the closest set is what
+    # the mismatches are reported against, and the others are named
     res = {name: _drill_set(board, fs, label)[0] for name, fs in sets.items()}
-    viol = [{"key": vkey(name, v["key"]), "text": f"[{name}] {v['text']}"}
-            for name, r in res.items() for v in r.violations]
-    gaps = [{"key": vkey(name, u["key"]), "text": f"[{name}] {u['text']}"}
-            for name, r in res.items() for u in r.coverage["unchecked"]]
-    return [Result("FAB-DRILL-001", FAIL if viol else PASS,
-                   f"{label}: {count(len(viol), 'PCB/.drl drill mismatch')} in {count(len(sets), 'drill set')} "
-                   "(slots not compared)", violations=viol, evidence=[str(f) for f in files],
-                   coverage=coverage("drilled holes", sum(r.coverage["total"] for r in res.values()), gaps))]
+    clean = sorted(name for name, r in res.items() if not r.violations)
+    total = sum(r.coverage["total"] for r in res.values())
+    if clean:
+        # a set that differs beside one that matches is most often an earlier export kept for history,
+        # but it may also be the archive someone uploads: one warning per set, not a FAIL per hole
+        others = sorted(set(res) - set(clean))
+        viol = [{"key": vkey(name, "set"), "status": WARN,
+                 "text": f"[{name}] {count(len(res[name].violations), 'mismatch')} with the PCB, while "
+                         f"{clean[0]} matches it: an older export? Make sure it is not the one uploaded "
+                         f"(first: {res[name].violations[0]['text']})"} for name in others]
+        return [Result("FAB-DRILL-001", WARN if others else PASS,
+                       f"{label}: drill set {clean[0]} matches the PCB (slots not compared)"
+                       + (f"; {count(len(others), 'other set')} differ" if others else ""),
+                       violations=viol, evidence=[str(f) for f in files],
+                       coverage=coverage("drilled holes", total))]
+    best = min(res, key=lambda name: (len(res[name].violations), name))
+    r = res[best]
+    viol = [{"key": vkey(best, v["key"]), "text": f"[{best}] {v['text']}"} for v in r.violations]
+    gaps = [{"key": vkey(best, u["key"]), "text": f"[{best}] {u['text']}"} for u in r.coverage["unchecked"]]
+    others = sorted(set(res) - {best})
+    return [Result("FAB-DRILL-001", FAIL,
+                   f"{label}: no drill set matches the PCB; {count(len(viol), 'mismatch')} against the closest, "
+                   f"{best} (slots not compared; {count(len(others), 'other set')} further off: "
+                   f"{', '.join(others)})", violations=viol, evidence=[str(f) for f in sets[best]],
+                   coverage=coverage("drilled holes", total, gaps))]
 
 
 # ---------------------------------------------------------------- BOM / CPL
