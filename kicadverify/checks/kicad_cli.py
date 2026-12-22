@@ -60,7 +60,41 @@ def _items_text(v):
 
 def _violation(v, label):
     text = f"[{v.get('severity')}] {v.get('type')}: {v.get('description')} ({_items_text(v)})"
-    return {"key": vkey(label, v.get("type"), _items_text(v)), "text": text}
+    out = {"key": vkey(label, v.get("type"), _items_text(v)), "text": text}
+    if v.get("severity") != "error":
+        # the engine's own warning stays a warning inside a failing ERC or DRC: an unconnected
+        # wire end beside a real error is not itself a blocker
+        out["status"] = WARN
+    return out
+
+
+# pin types that can carry a supply onto a net without being a power output: a connector or a
+# ferrite (passive), a bidirectional or output pin of a module. A net holding one of these is fed;
+# ERC's power_pin_not_driven there only asks for a PWR_FLAG
+SOURCE_PIN_TYPES = {"passive", "power_out", "output", "bidirectional", "tri_state", "open_collector",
+                    "open_emitter", "unspecified"}
+PIN_ITEM_RE = re.compile(r"Symbol (\S+) (?:Hidden )?[Pp]in (\S+) \[([^,\]]*)")
+
+
+def _power_source(v, nl):
+    """For a power_pin_not_driven: the pin that can feed the net ('J1 pin 1 (passive)'), or None
+    when every pin on it is a power input (a rail nothing feeds: a mistyped label, a missing
+    regulator) or the net cannot be resolved."""
+    if not nl:
+        return None
+    for it in v.get("items", []):
+        m = PIN_ITEM_RE.search(it.get("description", ""))
+        if not m:
+            continue
+        ref, pin, pin_name = m.group(1), m.group(2), m.group(3).strip()
+        net = nl["pin_net"].get((ref, pin))
+        if net is None and pin_name in nl["nets"]:
+            net = pin_name  # a power symbol (#PWR) is not in the netlist: its net is its name
+        for node in nl["nets"].get(net) or []:
+            t = (node.get("type") or "").split("+")[0]
+            if t in SOURCE_PIN_TYPES and not str(node.get("ref", "")).startswith("#"):
+                return f"{node['ref']} pin {node['pin']} ({t})"
+    return None
 
 
 def _status(vs_raw):
@@ -104,7 +138,7 @@ def _sheet_pin_wired(sch, violation, cache):
     return cache[key]
 
 
-def erc(sch, label, evidence_dir=None, params=None):
+def erc(sch, label, evidence_dir=None, params=None, nl=None):
     cid = "PCB-ERC-001"
     if not Path(sch).exists():
         return [not_verifiable(cid, f"{label}: no schematic")]
@@ -129,12 +163,38 @@ def erc(sch, label, evidence_dir=None, params=None):
                                                 "wired on the parent sheet: drawing hygiene]"})
         elif v.get("type") in HYGIENE_TYPES | extra_hyg:
             hyg_raw.append(v)
+        elif v.get("type") == "power_pin_not_driven" and (src := _power_source(v, nl)):
+            hyg_raw.append({**v, "description": f"{v.get('description', '')} [the net is fed through "
+                                                f"{src}: a missing PWR_FLAG, drawing hygiene]"})
         else:
             raw.append(v)
     vs = [_violation(v, f"erc:{label}") for v in raw]
     ev = [str(sch)] + ([kept] if kept else [])
     return [Result(cid, _status(raw), f"{label}: {count(len(raw), 'ERC violation')}", violations=vs, evidence=ev),
             _hygiene(hyg_raw, label, "ERC", ev)]
+
+
+# DRC findings judged against the project's design rules: with no rules in the project they are
+# judged against KiCad's defaults, which are not the designer's (ulx3s ships a KiCad 7 board with
+# only a KiCad 5 .pro beside it, and DRC against defaults reports 2000 violations)
+RULE_TYPES = {"clearance", "hole_clearance", "drill_out_of_range", "track_width", "via_diameter",
+              "annular_width", "copper_edge_clearance", "hole_to_hole", "connection_width",
+              "solder_mask_bridge", "starved_thermal", "copper_sliver", "length_out_of_range",
+              "skew_out_of_range", "diff_pair_gap_out_of_range", "diff_pair_uncoupled_length_too_long",
+              "microvia_drill_out_of_range", "via_annulus"}
+
+
+def _project_rules(pcb):
+    """The design rules the project carries ({} when the .kicad_pro is missing, unreadable or a stub)."""
+    pro = Path(pcb).with_suffix(".kicad_pro")
+    try:
+        data = json.loads(pro.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return ((data.get("board") or {}).get("design_settings") or {}).get("rules") or {}
+
+
+NO_RULES_NOTE = " [the project holds no design rules: judged against KiCad's defaults, not the designer's]"
 
 
 def drc(pcb, label, evidence_dir=None, dnp=()):
@@ -161,15 +221,24 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
         data = json.loads(out.read_text(encoding="utf-8"))
         kept = _keep(out, evidence_dir, f"{label}.drc.json")
     allv = [_dnp_downgrade(v, dnp) for v in data.get("violations", []) if v.get("type") not in PARITY_TYPES]
-    drc_raw = [v for v in allv if v.get("type") not in HYGIENE_TYPES]
     unconn = data.get("unconnected_items", [])
+    no_rules = not _project_rules(pcb)
+    if no_rules:
+        allv = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}
+                if v.get("type") in RULE_TYPES and v.get("severity") == "error" else v for v in allv]
+        # zones were refilled with those default clearances too, so their connections are in doubt
+        unconn = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}
+                  for v in unconn]
+    drc_raw = [v for v in allv if v.get("type") not in HYGIENE_TYPES]
     res = [_hygiene([v for v in allv if v.get("type") in HYGIENE_TYPES], label, "DRC",
                     [str(pcb)] + ([kept] if kept else []))]
     vs = [_violation(v, f"drc:{label}") for v in drc_raw]
-    res.append(Result("PCB-DRC-001", _status(drc_raw), f"{label}: {count(len(drc_raw), 'DRC violation')}",
+    note = " (the project holds no design rules: rule checks judged against KiCad's defaults warn)" \
+        if no_rules else ""
+    res.append(Result("PCB-DRC-001", _status(drc_raw), f"{label}: {count(len(drc_raw), 'DRC violation')}{note}",
                       violations=vs, evidence=[str(pcb)] + ([kept] if kept else [])))
     vs = [_violation(v, f"unconn:{label}") for v in unconn]
-    res.append(Result("PCB-CONN-001", FAIL if unconn else PASS,
-                      f"{label}: {count(len(unconn), 'unrouted connection')}", violations=vs,
+    res.append(Result("PCB-CONN-001", (WARN if no_rules else FAIL) if unconn else PASS,
+                      f"{label}: {count(len(unconn), 'unrouted connection')}{note}", violations=vs,
                       evidence=[str(pcb)] + ([kept] if kept else [])))
     return res

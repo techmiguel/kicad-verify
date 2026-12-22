@@ -1,5 +1,8 @@
 """Unit tests that need neither KiCad nor network."""
 
+import json
+from pathlib import Path
+
 from kicadverify import cli, netlist, review, sexp, waivers
 from kicadverify.checks import circuit, fab, parity
 from kicadverify.report import FAIL, PASS, WARN, Result
@@ -1469,3 +1472,63 @@ def test_bom_package_shorthand_and_retired_export_folders(tmp_path):
     (tmp_path / "fab" / "board_bom.csv").write_text("Designator,Footprint\nR1,603\n", encoding="utf-8")
     _g, _d, boms, _c = fab.find_outputs(tmp_path, {})
     assert [b.relative_to(tmp_path).as_posix() for b in boms] == ["fab/board_bom.csv"]
+
+
+def _fake_kicad(monkeypatch, report):
+    """kicad-cli stand-in that writes `report` where the -o argument asks for it."""
+    from kicadverify.checks import kicad_cli
+
+    def run(args, timeout=900):
+        out = args[args.index("-o") + 1]
+        Path(out).write_text(json.dumps(report), encoding="utf-8")
+    monkeypatch.setattr(kicad_cli, "_run", run)
+    return kicad_cli
+
+
+def test_erc_engine_warnings_and_fed_power_pins_do_not_block(tmp_path, monkeypatch):
+    # werkzeug, sergei, blaustahl...: dozens of [warning] unconnected wire ends inside a failing ERC,
+    # and power_pin_not_driven on rails a connector feeds (a missing PWR_FLAG). A rail whose every pin
+    # is a power input stays an error: nothing feeds it
+    sch = tmp_path / "b.kicad_sch"
+    sch.write_text("(kicad_sch)", encoding="utf-8")
+    report = {"sheets": [{"violations": [
+        {"severity": "warning", "type": "unconnected_wire_endpoint", "description": "Unconnected wire endpoint",
+         "items": [{"description": "Horizontal Wire, length 2 mm"}]},
+        {"severity": "error", "type": "power_pin_not_driven", "description": "Input Power pin not driven",
+         "items": [{"description": "Symbol U1 Pin 3 [VDD, Power input, Line]"}]},
+        {"severity": "error", "type": "power_pin_not_driven", "description": "Input Power pin not driven",
+         "items": [{"description": "Symbol U2 Pin 5 [VCC, Power input, Line]"}]}]}]}
+    kc = _fake_kicad(monkeypatch, report)
+    nl = {"pin_net": {("U1", "3"): "+5V", ("J1", "1"): "+5V", ("U2", "5"): "/VRAIL"},
+          "nets": {"+5V": [{"ref": "U1", "pin": "3", "type": "power_in"}, {"ref": "J1", "pin": "1", "type": "passive"}],
+                   "/VRAIL": [{"ref": "U2", "pin": "5", "type": "power_in"}]}}
+    erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
+    assert erc.status == FAIL and len(erc.violations) == 2
+    warn = [v for v in erc.violations if v.get("status") == WARN]
+    assert len(warn) == 1 and "unconnected_wire_endpoint" in warn[0]["text"]
+    assert any("U2 Pin 5" in v["text"] and "status" not in v for v in erc.violations)
+    assert "fed through J1 pin 1 (passive)" in hyg.violations[0]["text"]
+
+
+def test_drc_without_project_rules_judges_rule_checks_as_warnings(tmp_path, monkeypatch):
+    # ulx3s: a KiCad 7 board whose .kicad_pro is a stub; DRC against KiCad's defaults reports
+    # thousands of clearance and track-width errors that are not the designer's rules
+    pcb = tmp_path / "b.kicad_pcb"
+    pcb.write_text("(kicad_pcb)", encoding="utf-8")
+    (tmp_path / "b.kicad_pro").write_text('{"meta": {"filename": "b.kicad_pro", "version": 3}}', encoding="utf-8")
+    report = {"violations": [
+        {"severity": "error", "type": "clearance", "description": "Clearance violation", "items": []},
+        {"severity": "error", "type": "courtyards_overlap", "description": "Courtyards overlap", "items": []}],
+        "unconnected_items": [{"severity": "error", "type": "unconnected_items", "description": "Missing",
+                               "items": []}]}
+    kc = _fake_kicad(monkeypatch, report)
+    res = {r.check_id: r for r in kc.drc(pcb, "t")}
+    drc = res["PCB-DRC-001"]
+    assert drc.status == FAIL and "no design rules" in drc.detail  # the courtyard overlap does not depend on rules
+    assert [v.get("status") for v in drc.violations] == [WARN, None]
+    assert res["PCB-CONN-001"].status == WARN
+    (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
+                                          encoding="utf-8")
+    res = {r.check_id: r for r in kc.drc(pcb, "t")}
+    assert [v.get("status") for v in res["PCB-DRC-001"].violations] == [None, None]
+    assert res["PCB-CONN-001"].status == FAIL
