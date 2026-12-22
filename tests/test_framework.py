@@ -1175,3 +1175,17 @@ def test_happy_outline_count_heuristic_warns():
         {"rule_id": "GR-005", "severity": "error", "confidence": "heuristic",
          "summary": "Board outline may not be closed"}]}}
     assert {r.check_id: r for r in happy.to_results(kh, "t", {})}["KH-GR-005"].status == WARN
+
+
+def test_happy_spi_pair_read_as_i2c_is_suppressed():
+    # OpenFC-Lite: kicad-happy asks for I2C pull-ups on /imu/SPI0.MOSI and /imu/SPI0.SCK. A real I2C
+    # bus without pull-ups keeps failing
+    spi = "I2C bus /imu/SPI0.MOSI//imu/SPI0.SCK: SCL missing pull-up [U9]"
+    i2c = "I2C bus /e18f/MCU_SDA//e18f/MCU_SCL: SCL missing pull-up [U16, U6]"
+    kh = {"_version": "t", "schematic": {"findings": [
+        {"rule_id": "PR-001", "severity": "error", "confidence": "deterministic", "summary": s}
+        for s in (spi, i2c)]}}
+    r = [x for x in happy.to_results(kh, "t", {}) if x.check_id == "KH-PR-001"]
+    failing = [x for x in r if x.status == FAIL]
+    assert len(failing) == 1 and [v["text"] for v in failing[0].violations] == [f"{i2c} (deterministic)"]
+    assert any(x.status == PASS and "SPI" in x.detail for x in r)
