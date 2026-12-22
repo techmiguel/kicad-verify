@@ -11,7 +11,7 @@ Items marked **(owner)** need the maintainer: a tag, a publication, a post or a 
 
 | Measure | Value | Source |
 |---|---|---|
-| Released version | 0.8.0 on PyPI since 2026-12-20; 0.9.0 prepared | PyPI, CHANGELOG |
+| Released version | 0.9.0 on PyPI since 2026-12-22 | PyPI, CHANGELOG |
 | Tests | 181 unit + 8 integration (kicad-cli 10.0.9) passing | `pytest` |
 | Labelled bench | 10 public boards, 7 defect labels, 2 noise labels | `bench/boards.yaml` |
 | Seeded defects | 21 of 23 block the fab gate, on the author's own board | `docs/RESULTS.md` |
@@ -36,6 +36,12 @@ Every FAIL kicad-verify prints on a public board is either a real defect or a fi
   `kicadverify bench bench/boards.yaml` runs from a fresh clone with no hand-made folders (today `root:` is a
   fixed `/tmp` path and the boards track their default branch).
 - Known open item: ulx3s's FAB-BOM-001 compares against a BOM under `old/plot/`, an old export.
+
+Progress, 2026-12-22: every FAIL on the ten `examples/` boards in fast mode is labelled in
+`bench/examples.yaml`, which CI runs strict; labelling them found and fixed nine classes of false
+alarm, the ulx3s item among them. Still open: the full-mode findings (ERC and DRC) of those boards,
+and commit SHAs for the six boards of `bench/boards.yaml` that are not vendored, after which
+`kicadverify bench --fetch` reproduces that bench from a fresh clone.
 
 ## M2: a public bench with published rates
 
