@@ -210,7 +210,6 @@ boards:
     kicad: 10
     role: negative_control
     verdict_source: "README: status badge 'Validated', a photo of the assembled board, and a first user who validated it (https://github.com/RemiFM/USB-LiDAR-VL53L9, read 2026-12-22)"
-    tolerated: {fast: 0, full: 1}  # a courtyard overlap KiCad reports between U5 and C13
 
   - name: explorer
     path: explorer
@@ -300,7 +299,6 @@ boards:
     kicad: 8
     role: negative_control
     verdict_source: "README: sold on Tindie; this revision fixes the first version's start-up issues (https://github.com/tjhorner/upsy-desky, read 2026-12-22)"
-    tolerated: {fast: 0, full: 3}  # U3 antenna keep-out and courtyard against a mounting hole, as KiCad reports them
     expect:
       defects:
         - check: PCB-PARITY-001
@@ -431,7 +429,6 @@ boards:
     kicad: 10
     role: negative_control
     verdict_source: "README: 'All the boards have been sent to production, tested, and verified to ensure everything works correctly' (https://github.com/Hanqaqa/Easyduino, read 2026-12-22)"
-    tolerated: {fast: 1, full: 1}  # J2, the ICSP header fitted by hand, is not in the CPL
 
   - name: air-quality-sensor
     path: air-quality-sensor
@@ -483,13 +480,16 @@ boards:
     kicad: 8
     role: negative_control
     verdict_source: "README: 'Revision 2', sold as kits with the SMD parts presoldered; copper 'ABNielsen.com 6502 SBC Rev 2' (https://github.com/AndersBNielsen/abn6502, read 2026-12-22)"
-    tolerated: {fast: 10, full: 10}  # 10 placement-file lines for parts the PCB marks DNP (the BOM leaves them out, so the fab skips them)
     expect:
       defects:
         - check: FAB-BOM-001
           match: "R14: in the BOM"
           evidence: "R14 is marked DNP on the PCB, while the JLCPCB BOM orders it (2k2, with an LCSC part number): one of the two is out of date"
           checked: 2026-12-22
+        - check: FAB-CPL-001
+          match: "R14: in the CPL"
+          evidence: "the same R14: the placement file places it and the BOM orders it, while the PCB marks it DNP"
+          checked: 2026-12-30
         - check: PCB-DRC-001
           match: "(Footprint U9)"
           mode: full

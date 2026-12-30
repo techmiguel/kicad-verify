@@ -358,6 +358,56 @@ def _refs_with_smd_pads(pcb):
         return set()
 
 
+def _bodies(pcb):
+    """Footprints by reference (a list: unnamed mounting holes share REF**), and the body-box helper."""
+    try:
+        from .board import body_box, load
+        out = {}
+        for fp in load(pcb)["footprints"]:
+            out.setdefault(fp["ref"], []).append(fp)
+        return out, body_box
+    except Exception:
+        return {}, None
+
+
+def _boxes_meet(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+FOOTPRINT_RE = re.compile(r"Footprint ([^\s;()]+)")
+
+
+def _copperless(fp):
+    return bool(fp["pads"]) and all(p["type"] == "np_thru_hole" for p in fp["pads"])
+
+
+def _placement_note(v, fps, body_box):
+    """Why a courtyard overlap or a keep-out hit does not gate, or None when it does.
+    Courtyards are the bodies plus a placement margin: when no body of one part meets a body of the
+    other, the parts fit and only the margin is shared (a decoupling capacitor tucked against its
+    regulator). A keep-out hit only by holes with no copper (a mounting hole by an antenna) puts no
+    metal there, unless a screw does."""
+    t, items = v.get("type"), [i.get("description", "") for i in v.get("items", [])]
+    if t == "courtyards_overlap" and body_box:
+        refs = [m.group(1) for d in items for m in [FOOTPRINT_RE.search(d)] if m]
+        if len(refs) == 2 and all(r in fps for r in refs):
+            boxes = [[body_box(fp) for fp in fps[r]] for r in refs]
+            if all(x for bs in boxes for x in bs) and not any(_boxes_meet(x, y) for x in boxes[0] for y in boxes[1]):
+                return (f"[the courtyards overlap but the bodies of {refs[0]} and {refs[1]} do not meet: "
+                        "a shared placement margin, check the parts clear each other]")
+    if t == "items_not_allowed" and "keepout" in v.get("description", "").lower():
+        hit = [d for d in items if "keepout" not in d.lower()]
+
+        def holes_only(d):
+            if d.startswith("NPTH pad"):
+                return True
+            m = FOOTPRINT_RE.search(d)
+            return bool(m) and m.group(1) in fps and all(_copperless(fp) for fp in fps[m.group(1)])
+        if hit and all(holes_only(d) for d in hit):
+            return "[a hole with no copper in the keep-out: no metal there, unless a screw goes in it]"
+    return None
+
+
 NEAR_MISS_RE = re.compile(r"(?:clearance|width|diameter|annular width|drill) ([\d.]+) mm; actual ([\d.]+) mm")
 
 
@@ -431,6 +481,12 @@ def drc(pcb, label, evidence_dir=None, dnp=()):
     allv = [{**v, "severity": "warning", "description": v.get("description", "") + " [within 5 µm of "
              "the rule: below any fab's resolution]"}
             if v.get("severity") == "error" and _near_miss(v) else v for v in allv]
+    if any(v.get("severity") == "error" and v.get("type") in ("courtyards_overlap", "items_not_allowed")
+           for v in allv):
+        fps, body_box = _bodies(pcb)
+        allv = [{**v, "severity": "warning", "description": v.get("description", "") + " " + note}
+                if v.get("severity") == "error" and (note := _placement_note(v, fps, body_box)) else v
+                for v in allv]
     no_rules = not _project_rules(pcb)
     if no_rules:
         allv = [{**v, "severity": "warning", "description": v.get("description", "") + NO_RULES_NOTE}
