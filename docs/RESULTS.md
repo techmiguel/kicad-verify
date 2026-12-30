@@ -295,7 +295,7 @@ Building it found two gaps in the tool, both fixed before this run: a part DNP o
 the schematic went unseen, and the CPL put through-hole parts at pin 1 instead of their middle.
 
 <!-- bench:start -->
-Bench run: 2026-12-30, mode full, KiCad 10.0.9, kicad-verify commit `f58ba4d`.
+Bench run: 2026-12-30, mode full, KiCad 10.0.9, kicad-verify commit `0fb3eb5`.
 53 boards from 53 repositories (KiCad 7, 8, 9, 10 files).
 
 | Rate | Value |
@@ -324,8 +324,8 @@ Bench run: 2026-12-30, mode full, KiCad 10.0.9, kicad-verify commit `f58ba4d`.
 <!-- bench:end -->
 
 <!-- seeded:start -->
-Seeded-defect run: 2026-12-30, kicad-verify commit `4a18806`, 13 negative-control boards, 14 operators (174 defects planted where they apply).
-(The copper-at-edge defect was planted again on commit `606c133`, after its operator was fixed to follow a real piece of the outline; the first run put the track outside openfc-lite's notched board.)
+Seeded-defect run: 2026-12-30, kicad-verify commit `0fb3eb5`, 13 negative-control boards, 14 operators (174 defects planted where they apply).
+(The copper-at-edge defect was planted again on commit `87ac5e6`, after its operator was fixed to follow a real piece of the outline; the first run put the track outside openfc-lite's notched board.)
 
 `kicadverify ship` stopped 174 of 174 (100%, 95% CI 98-100%).
 
