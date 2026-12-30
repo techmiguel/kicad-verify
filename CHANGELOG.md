@@ -1,6 +1,28 @@
 # Changelog
 
 ## Unreleased
+**New: ready to order** (milestone M2.5)
+- `kicadverify ship PATH --fab jlcpcb|pcbway [--no-assembly]` answers READY or NOT READY. It builds the
+  package from the board (Gerbers with zones refilled, Excellon drill files, a BOM of the fitted parts
+  with the fab's part number from the footprint, its symbol or the designer's BOM, a CPL with every
+  ordered part at its pad centre), runs the full verification against it, and reads the zip back
+  (FAB-PKG-001). READY needs the fab gate, a confirmed fab profile and kicad-cli; each blocker comes
+  with what to do. `ship.json` records the verdict, the sha256 of every file and what READY does not
+  cover.
+- Fab profiles for JLCPCB and PCBWay, 1-2 layers and multilayer, at the base price, read from each fab's
+  capability page on 2026-12-30. The JLCPCB 1-2 layer values change: track and spacing 0.10 mm (was
+  0.127), vias from 0.2 mm with a 0.45 mm pad (was 0.3/0.5), copper to edge 0.2 mm (was 0.3), board up
+  to 670 x 600 mm. A profile whose `checked` date is more than 183 days old is unconfirmed again.
+- `bench/seed.py` plants 14 kinds of defect, one at a time, in each negative control and counts how many
+  `ship` stops (174 of 174 on 2026-12-30, 95% interval 98 to 100%).
+
+**Fixed** (the last false FAILs on the bench's negative controls, 15 on 4 boards)
+- FAB-CPL-001: KiCad's top and bottom placement files are read as one placement file; a CPL line for a
+  part the PCB marks DNP and the BOM does not order warns, since the fab places only what the BOM orders.
+- PCB-DRC-001 (full mode): a courtyard overlap where the two parts' bodies do not meet, and a keep-out
+  hit only by holes with no copper, are warnings.
+- PCB-PARITY-001: a part DNP on the PCB but fitted in the schematic fails (the fab would leave it off).
+
 **Fixed** (false alarms found by labelling every FAIL on 37 third-party boards for the public bench)
 - A checker that crashes no longer takes the other checks of its group with it, and a missing
   kicad-cli leaves the netlist checks not verifiable instead of failing them.
