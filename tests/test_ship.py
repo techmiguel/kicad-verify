@@ -145,3 +145,11 @@ def test_parity_compares_do_not_populate():
     assert res.status == "FAIL" and [v["text"].split(":")[0] for v in res.violations] == ["C7"]
     res = parity.run({"footprints": [fp("C7", False), fp("C8", False)]}, nl, "t")[0]
     assert res.status == "WARN"  # no footprint flagged at all: a board from before the PCB had the flag
+
+
+def test_gerber_extent_follows_an_arc_past_its_end_points():
+    """open-ambient-sensor: a rounded top whose arc ends lie 30 mm below its highest point."""
+    arc = ("%FSLAX46Y46*%\n%MOMM*%\nX107172750Y-148497798D02*\nG75*\nG02*\n"
+           "X189827250Y-148497798I41327250J43497798D01*\nG01*\nX0Y0D02*\nM02*\n")
+    x0, y0, x1, y1 = ship.gerber_extent(arc)
+    assert abs(x0 - 88.5) < 0.01 and abs(x1 - 208.5) < 0.01 and abs(y1 - -45.0) < 0.01 and abs(y0 - -148.5) < 0.01

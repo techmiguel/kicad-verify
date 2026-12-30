@@ -93,11 +93,11 @@ def profile_for(fab, board, params):
     return None
 
 
-def part_number(fp, fab, sch_fields=None):
+def part_number(fp, fab, sch_fields=None, bom_pn=None):
     """The fab's part number for one footprint: from the footprint's own fields, else from its
     symbol's fields in the schematic (a board not updated from the schematic since the field was
-    added carries it only there)."""
-    for fields in (fp.get("props") or {}, sch_fields or {}):
+    added carries it only there), else from the designer's own BOM line for that part."""
+    for fields in (fp.get("props") or {}, sch_fields or {}, {FABS[fab]["part_fields"][0]: bom_pn or ""}):
         low = {k.lower().strip(): v for k, v in fields.items()}
         for f in FABS[fab]["part_fields"]:
             v = (low.get(f.lower()) or "").strip()
@@ -117,10 +117,30 @@ def _natural(ref):
     return (m.group(1), int(m.group(2) or 0), ref)
 
 
-def write_bom(board, fab, path, sch_fields=None):
+def designer_part_numbers(board, files):
+    """{ref: part number} from the designer's own BOM, the one that agrees best with the board, for
+    parts whose value it states the same. Returns ({}, None) with no usable BOM."""
+    from .checks import fab as fabmod
+    from .netlist import same_value
+    named = [f for f in files if fabmod._has_ref_column(f)]
+    if not named:
+        return {}, None
+    _, chosen, _ = fabmod._best(named, lambda f: fabmod._bom_check(board, f))
+    parts, out = bom_parts(board), {}
+    for r in fabmod._rows(chosen):
+        pns = [x.strip() for x in (fabmod._part_numbers(r) or []) if x and x.strip()]
+        val = fabmod._col(r, "value", "comment", "val") or ""
+        for d in fabmod._designators(fabmod._col(r, *fabmod.REF_COLUMNS) or ""):
+            if pns and d in parts and (not val or same_value(val, parts[d]["value"])):
+                out[d] = pns[0]
+    return out, chosen
+
+
+def write_bom(board, fab, path, sch_fields=None, bom_pns=None):
     groups = {}
     for ref, fp in bom_parts(board).items():
-        key = (fp["value"], fp["name"].split(":")[-1], part_number(fp, fab, (sch_fields or {}).get(ref)))
+        key = (fp["value"], fp["name"].split(":")[-1],
+               part_number(fp, fab, (sch_fields or {}).get(ref), (bom_pns or {}).get(ref)))
         groups.setdefault(key, []).append(ref)
     rows = sorted(((sorted(refs, key=_natural), k) for k, refs in groups.items()), key=lambda x: _natural(x[0][0]))
     buf = io.StringIO()
@@ -133,6 +153,13 @@ def write_bom(board, fab, path, sch_fields=None):
             w.writerow([value, ",".join(refs), fpname, pn])
     Path(path).write_text(buf.getvalue(), encoding="utf-8")
     return rows
+
+
+def pad_centre(fp):
+    """Middle of the box around a footprint's copper pads (unplated holes left out)."""
+    pads = [p for p in fp["pads"] if p["type"] != "np_thru_hole"] or fp["pads"]
+    xs, ys = [p["x"] for p in pads], [p["y"] for p in pads]
+    return ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2) if pads else (fp["x"], fp["y"])
 
 
 POS_EXCLUDED_RE = re.compile(r"\s+exclude_from_pos_files")
@@ -160,10 +187,18 @@ def write_cpl(pcb, board, path):
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(("Designator", "Mid X", "Mid Y", "Layer", "Rotation"))
     kept = 0
+    parts = bom_parts(board)
     for r in sorted(rows, key=lambda r: _natural(r["Ref"])):
         if r["Ref"] not in ordered:
             continue
-        w.writerow((r["Ref"], r["PosX"], r["PosY"], "Top" if r["Side"].lower().startswith("t") else "Bottom",
+        x, y = float(r["PosX"]), float(r["PosY"])
+        fp = parts[r["Ref"]]
+        # the fab places a part by its middle, and a footprint's origin is not always there (pin 1 of
+        # a through-hole part, one corner of a module): smartRele's JLCPCB order, whose boards work,
+        # puts every part at its pad centre, C1, F1, J1, K1 and the ESP-12F module U2 among them
+        cx, cy = pad_centre(fp)
+        x, y = x + (cx - fp["x"]), y - (cy - fp["y"])
+        w.writerow((r["Ref"], f"{x:.4f}", f"{y:.4f}", "Top" if r["Side"].lower().startswith("t") else "Bottom",
                     r["Rot"]))
         kept += 1
     Path(path).write_text(buf.getvalue(), encoding="utf-8")
@@ -183,7 +218,7 @@ def write_gerbers(pcb, board, gdir):
     return layers
 
 
-def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None):
+def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None, bom_pns=None, bom_source=None):
     """Writes the package. Returns {files, gerbers_zip, bom, cpl, layers, board} (paths absolute)."""
     pcb = kicad["pcb"]
     b = board_mod.load(pcb)
@@ -202,7 +237,10 @@ def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None):
     pkg = {"board": b, "layers": layers, "gerbers_dir": gdir, "gerbers_zip": zpath, "bom": None, "cpl": None}
     if assembly:
         pkg["bom"] = out / f"{stem}-{fab}-bom.csv"
-        pkg["bom_rows"] = write_bom(b, fab, pkg["bom"], sch_fields)
+        pkg["bom_rows"] = write_bom(b, fab, pkg["bom"], sch_fields, bom_pns)
+        own = {r for r, fp in bom_parts(b).items()
+               if part_number(fp, fab, (sch_fields or {}).get(r))}
+        pkg["from_bom"] = (sorted(set(bom_pns or {}) & set(bom_parts(b)) - own, key=_natural), bom_source)
         pkg["cpl"] = out / f"{stem}-{fab}-cpl.csv"
         pkg["cpl_rows"], pkg["pos_unflagged"] = write_cpl(pcb, b, pkg["cpl"])
     return pkg
@@ -210,29 +248,61 @@ def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None):
 
 # ---------------------------------------------------------------- reading the package back
 FS_RE = re.compile(r"%FSLAX(\d)(\d)Y(\d)(\d)\*%")
-OP_RE = re.compile(r"^(?:G0?[123])?(?:X(-?\d+))?(?:Y(-?\d+))?(?:I-?\d+)?(?:J-?\d+)?D0?([123])\*$")
+OP_RE = re.compile(r"^(G0?[123])?(?:X(-?\d+))?(?:Y(-?\d+))?(?:I(-?\d+))?(?:J(-?\d+))?D0?([123])\*$")
+MODE_RE = re.compile(r"^G0?([123])\*$")
+
+
+def _arc_points(sx, sy, ex, ey, cx, cy, clockwise):
+    """Start, end and every axis extreme an arc passes through (Gerber Y up: G02 is clockwise)."""
+    import math
+    r = math.hypot(sx - cx, sy - cy)
+    a0, a1 = math.atan2(sy - cy, sx - cx), math.atan2(ey - cy, ex - cx)
+    sweep = (a0 - a1) if clockwise else (a1 - a0)
+    sweep %= 2 * math.pi
+    if sweep == 0:
+        sweep = 2 * math.pi  # start = end: a full circle
+    pts = [(sx, sy), (ex, ey)]
+    for k in range(4):
+        q = k * math.pi / 2
+        d = ((a0 - q) if clockwise else (q - a0)) % (2 * math.pi)
+        if d <= sweep:
+            pts.append((cx + r * math.cos(q), cy + r * math.sin(q)))
+    return pts
 
 
 def gerber_extent(text):
-    """(xmin, ymin, xmax, ymax) in mm of what a Gerber file draws or flashes (moves alone are left out:
-    a D02 to the origin is no copper), or None. Absolute coordinates, as kicad-cli writes them."""
+    """(xmin, ymin, xmax, ymax) in mm of what a Gerber file draws or flashes, arcs by their real
+    extent (an outline's rounded top lies beyond its end points) and moves left out (a D02 to the
+    origin is no copper), or None. Absolute coordinates, as kicad-cli writes them."""
     m = FS_RE.search(text)
     if not m:
         return None
     dec = int(m.group(2))
     scale = 25.4 if "%MOIN*%" in text else 1.0
     x = y = 0
+    mode = "1"
     pts = []
     for ln in text.splitlines():
-        op = OP_RE.match(ln.strip())
+        ln = ln.strip()
+        g = MODE_RE.match(ln)
+        if g:
+            mode = g.group(1)
+            continue
+        op = OP_RE.match(ln)
         if not op:
             continue
+        if op.group(1):
+            mode = op.group(1)[-1]
         px, py = x, y
-        x = int(op.group(1)) if op.group(1) is not None else x
-        y = int(op.group(2)) if op.group(2) is not None else y
-        if op.group(3) == "1":
-            pts += [(px, py), (x, y)]
-        elif op.group(3) == "3":
+        x = int(op.group(2)) if op.group(2) is not None else x
+        y = int(op.group(3)) if op.group(3) is not None else y
+        if op.group(6) == "1":
+            if mode in ("2", "3") and (op.group(4) is not None or op.group(5) is not None):
+                cx, cy = px + int(op.group(4) or 0), py + int(op.group(5) or 0)
+                pts += _arc_points(px, py, x, y, cx, cy, mode == "2")
+            else:
+                pts += [(px, py), (x, y)]
+        elif op.group(6) == "3":
             pts.append((x, y))
     if not pts:
         return None
@@ -282,8 +352,11 @@ def check_package(pkg, fab, assembly):
         if ext:
             w_g, h_g = ext[2] - ext[0], ext[3] - ext[1]
             w_b, h_b = ob[2] - ob[0], ob[3] - ob[1]
-            # the outline is plotted with its line width: allow it on each side
-            if abs(w_g - w_b) > 0.3 or abs(h_g - h_b) > 0.3:
+            # the Gerber outline carries its line width, and the board's outline is read with its arcs
+            # as polylines (a 60 mm radius arc sampled in 17 degree steps comes 0.66 mm short): what
+            # this catches is the wrong board or a lost piece of outline, which are off by far more
+            tol = max(1.0, 0.01 * max(w_b, h_b))
+            if abs(w_g - w_b) > tol or abs(h_g - h_b) > tol:
                 viol.append(f"outline in the Gerbers {w_g:.2f} x {h_g:.2f} mm, board outline {w_b:.2f} x {h_b:.2f} mm")
             else:
                 notes.append(f"outline {w_b:.1f} x {h_b:.1f} mm in both")
@@ -297,6 +370,10 @@ def check_package(pkg, fab, assembly):
             viol.append(f"{', '.join(refs[:6])}{' ...' if len(refs) > 6 else ''}: no {FABS[fab]['part_label']} "
                         f"on the part, so {FABS[fab]['title']} cannot source it (add the field, or ship without "
                         "assembly)")
+        taken, src = pkg.get("from_bom") or ([], None)
+        if taken:
+            notes.append(f"part numbers of {count(len(taken), 'part')} taken from the designer's {Path(src).name} "
+                         "(not on the parts themselves)")
         if pkg.get("pos_unflagged"):
             notes.append(f"{count(len(pkg['pos_unflagged']), 'part')} the board excludes from position files "
                          f"placed too, because the BOM orders them: {', '.join(pkg['pos_unflagged'][:8])}")
