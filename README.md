@@ -28,6 +28,8 @@ An agent that edits a board needs a verdict it can act on, not a log to interpre
 
 Any agent that can run commands can use it. **In Claude Code**, `kicadverify install-claude` adds, for the current user, hooks and `/pcb-verify`, `/pcb-review` and `/pcb-release` skills: the fast checks run after every KiCad edit, a blocked `dev` gate goes back to the agent with the failing requirements, and the full gate runs when the agent finishes if the design changed. Existing hooks are kept, and `uninstall-claude` removes only what was added.
 
+**In KiCad**, a "Check before ordering" button in the PCB editor (KiCad 9 or later, IPC plugin) runs `ship` on the saved board and opens the answer in the browser: READY, or NOT READY with each blocker and what to do. Install `dist/kicad-verify-pcm-*.zip` (built by `python plugin/build_pcm.py`) with the Plugin and Content Manager's *Install from File*; KiCad then installs kicad-verify into the plugin's own Python environment. The fab (jlcpcb or pcbway) is set in `settings.json` in the plugin's settings folder.
+
 **Over MCP**, for any agent client (Claude Code, Claude Desktop, Cursor, the KiCad MCP servers' hosts), `kicadverify mcp` serves four tools on stdio: `verify` (gate, blockers with what to do, FAIL findings), `ship` (READY or NOT READY to order, with the package), `explain` (the chain of proof behind one verdict) and `checks` (what each verifier covers and does not). An agent that designs the board with one MCP server can then check it with another before it says the board is done:
 
 ```bash
