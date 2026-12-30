@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0 — 2026-12-30
 **New: ready to order** (milestone M2.5)
 - `kicadverify ship PATH --fab jlcpcb|pcbway [--no-assembly]` answers READY or NOT READY. It builds the
   package from the board (Gerbers with zones refilled, Excellon drill files, a BOM of the fitted parts
