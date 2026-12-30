@@ -3,32 +3,109 @@
 # checks the values against the fab's current capability page and sets `confirmed: true` (or
 # defines the profile inline in requirements.yaml: params.fab.profile: {name, source, limits...}).
 #
-# Fab capabilities change. Treat these values as a starting point, never as the authority.
+# Fab capabilities change. A profile whose `checked` date is more than 183 days old is reported as
+# unconfirmed again (and blocks `kicadverify ship`) until someone reads the page and updates it.
 profiles:
   jlcpcb-1-2-layer-standard:
-    title: JLCPCB rigid FR-4, 1-2 layers, standard process (no extra-cost options)
+    title: JLCPCB rigid FR-4, 1-2 layers, at the base price (no extra-cost options)
     source:
       kind: fab_capability
-      ref: JLCPCB PCB manufacturing capabilities
+      ref: JLCPCB PCB Manufacturing Capabilities
       url: https://jlcpcb.com/capabilities/pcb-capabilities
-      confirmed: false
+      confirmed: true
+      checked: 2026-12-30
       note: >-
-        Values collected 2026-10-06 from secondary summaries of the capability page (the page itself
-        could not be fetched); published figures differ between sources. Confirm before relying on it.
+        Read from the page on 2026-12-30. Where the page lists a smaller value at extra cost, the
+        base-price one is used: plated drill 0.2 mm ("0.1 mm (more costly!)"), via 0.2 mm with a
+        0.45 mm pad ("0.2mm or 0.25mm hole size with via diameter less than 0.45mm, will cost more").
+        Hole to hole is the via figure (0.2 mm); the page asks 0.45 mm between pad holes, which this
+        profile does not check apart. Annular ring 0.18 mm is the page's absolute minimum for 2 layers
+        at 1 oz (0.25 mm recommended). Board size: the page's 2-layer maximum.
     layers_max: 2
-    min_track_mm: 0.127
-    min_spacing_mm: 0.127
-    min_via_drill_mm: 0.3
-    min_via_diameter_mm: 0.5
-    min_via_annular_mm: 0.1
-    min_pth_drill_mm: 0.3
+    min_track_mm: 0.10
+    min_spacing_mm: 0.10
+    min_via_drill_mm: 0.2
+    min_via_diameter_mm: 0.45
+    min_via_annular_mm: 0.05
+    min_pth_drill_mm: 0.2
     min_pth_annular_mm: 0.18
     max_drill_mm: 6.3
-    min_hole_to_hole_mm: 0.5
-    min_copper_to_edge_mm: 0.3
-    board_max_mm: [400, 500]
-    board_min_mm: [6, 6]
+    min_hole_to_hole_mm: 0.2
+    min_copper_to_edge_mm: 0.2
+    board_max_mm: [670, 600]
+    board_min_mm: [3, 3]
     thickness_mm: [0.4, 2.0]
+  jlcpcb-multilayer-standard:
+    title: JLCPCB rigid FR-4, 4 to 32 layers, at the base price (no extra-cost options)
+    source:
+      kind: fab_capability
+      ref: JLCPCB PCB Manufacturing Capabilities
+      url: https://jlcpcb.com/capabilities/pcb-capabilities
+      confirmed: true
+      checked: 2026-12-30
+      note: >-
+        Read from the page on 2026-12-30: multilayer track and spacing 0.09 mm at 1 oz, annular ring
+        0.15 mm absolute minimum (0.20 mm recommended), board size the 6-layer maximum (the smallest
+        listed for multilayer). Via, drill, hole-to-hole and edge as in the 1-2 layer profile. FR-4
+        thickness options 0.4 to 2.0 mm (2.5 mm and above only from 12 layers).
+    layers_max: 32
+    min_track_mm: 0.09
+    min_spacing_mm: 0.09
+    min_via_drill_mm: 0.2
+    min_via_diameter_mm: 0.45
+    min_via_annular_mm: 0.05
+    min_pth_drill_mm: 0.2
+    min_pth_annular_mm: 0.15
+    max_drill_mm: 6.3
+    min_hole_to_hole_mm: 0.2
+    min_copper_to_edge_mm: 0.2
+    board_max_mm: [656, 586]
+    board_min_mm: [3, 3]
+    thickness_mm: [0.4, 2.0]
+  pcbway-1-2-layer-standard:
+    title: PCBWay standard PCB, 1-2 layers, without the extra-charge options
+    source:
+      kind: fab_capability
+      ref: PCBWay PCB Capabilities, Standard PCB table
+      url: https://www.pcbway.com/capabilities.html
+      confirmed: true
+      checked: 2026-12-30
+      note: >-
+        Read from the page on 2026-12-30: trace and spacing 4 mil (0.1 mm), holes from 0.2 mm without
+        extra charge ("smaller than 0.2mm will be subject to extra charges"), drill up to 6.0 mm,
+        annular ring 0.15 mm for pads with holes, 600 x 1200 mm for single and double sided, 3 x 3 mm
+        minimum, 0.2 to 3.2 mm thick. The standard table gives no via pad, hole-to-hole or
+        copper-to-edge figure: those are reported as unchecked, not assumed.
+    layers_max: 2
+    min_track_mm: 0.10
+    min_spacing_mm: 0.10
+    min_via_drill_mm: 0.2
+    min_pth_drill_mm: 0.2
+    min_pth_annular_mm: 0.15
+    max_drill_mm: 6.0
+    board_max_mm: [1200, 600]
+    board_min_mm: [3, 3]
+    thickness_mm: [0.2, 3.2]
+  pcbway-multilayer-standard:
+    title: PCBWay standard PCB, 4 to 14 layers, without the extra-charge options
+    source:
+      kind: fab_capability
+      ref: PCBWay PCB Capabilities, Standard PCB table
+      url: https://www.pcbway.com/capabilities.html
+      confirmed: true
+      checked: 2026-12-30
+      note: >-
+        As the 1-2 layer profile, with the multilayer board size (560 x 1150 mm) and up to 14 layers.
+    layers_max: 14
+    min_track_mm: 0.10
+    min_spacing_mm: 0.10
+    min_via_drill_mm: 0.2
+    min_pth_drill_mm: 0.2
+    min_pth_annular_mm: 0.15
+    max_drill_mm: 6.0
+    board_max_mm: [1150, 560]
+    board_min_mm: [3, 3]
+    thickness_mm: [0.2, 3.2]
   oshpark-4-layer:
     title: OSH Park 4-layer prototype service
     source:

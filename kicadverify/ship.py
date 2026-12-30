@@ -1,0 +1,372 @@
+"""`kicadverify ship`: is this board ready to order from a given fab, and the exact files to upload.
+
+The package is made from the board, not taken from whatever exports sit in the folder: Gerbers and
+drill files by kicad-cli (zones refilled), the placement file by kicad-cli, the BOM from the
+footprints the board fits. Then the whole verification runs against that package, and the package
+is read back on its own (FAB-PKG-001): every layer the fab needs, every file complete, the outline
+in the Gerbers the size of the board, a part number on every BOM line the fab has to source.
+
+READY means: the fab gate passes on this package, the fab profile is confirmed against the fab's
+own page, and the full mode ran (ERC, DRC, re-plot). Anything less is NOT READY, with what to do.
+READY never means the board works: see NOT_COVERED.
+"""
+import csv
+import datetime
+import hashlib
+import io
+import json
+import re
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path
+
+from . import __version__, config
+from .checks import board as board_mod
+from .checks import dfm
+from .report import FAIL, PASS, Result, count
+from .waivers import vkey
+
+PKG_CHECK = "FAB-PKG-001"
+PKG_REQUIREMENT = {
+    "id": PKG_CHECK,
+    "text": "The package to upload is complete and agrees with the board: every layer the fab needs, "
+            "every file whole, the outline the size of the board, a part number on every line to source",
+    "source": {"kind": "fab_capability", "ref": "What the fab takes: Gerber RS-274X, Excellon, BOM and CPL"},
+    "gate": "fab",
+}
+
+# what a fab takes, and where its profiles and part numbers come from
+FABS = {
+    "jlcpcb": {
+        "title": "JLCPCB",
+        "profiles": {2: "jlcpcb-1-2-layer-standard", 32: "jlcpcb-multilayer-standard"},
+        "part_fields": ("LCSC", "LCSC Part", "LCSC Part #", "LCSC#", "LCSC_PART", "LCSC Part Number",
+                        "JLCPCB Part #", "JLCPCB Part", "JLC", "JLCPCB", "JLC Part"),
+        "part_label": "LCSC Part #",
+        "bom_header": ("Comment", "Designator", "Footprint", "LCSC Part #"),
+        "upload": "Upload {gerbers} under 'Add gerber file'. For assembly, add {bom} as the BOM and {cpl} as "
+                  "the CPL, then check every part's orientation in JLCPCB's placement preview.",
+    },
+    "pcbway": {
+        "title": "PCBWay",
+        "profiles": {2: "pcbway-1-2-layer-standard", 14: "pcbway-multilayer-standard"},
+        "part_fields": ("MPN", "Manufacturer Part Number", "Manufacturer_Part_Number", "MFR Part #", "Mfr. #",
+                        "PN", "Part Number", "LCSC", "LCSC Part #", "Digikey", "DigiKey", "Mouser"),
+        "part_label": "Manufacturer Part Number",
+        "bom_header": ("Item #", "Designator", "Qty", "Manufacturer", "Manufacturer Part Number",
+                       "Description / Value", "Package/Footprint"),
+        "upload": "Upload {gerbers} in PCBWay's quote form. For assembly, send {bom} and {cpl} with the order.",
+    },
+}
+
+NOT_COVERED = [
+    "that the circuit works: no simulation, no firmware, no bring-up",
+    "thermal behaviour, EMC and RF performance",
+    "part orientation in the fab's own library (CPL rotations): check the fab's placement preview",
+    "stock and price of the parts at the fab",
+    "mechanical fit beyond the checks configured for this project",
+]
+
+
+def _sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _cli(args):
+    r = subprocess.run([config.KICAD_CLI, *args], capture_output=True, text=True, timeout=900)
+    if r.returncode != 0:
+        raise RuntimeError(f"kicad-cli {' '.join(args[:3])} failed: {(r.stderr or r.stdout).strip()[:400]}")
+    return r
+
+
+def profile_for(fab, board, params):
+    """The fab profile for this board: the project's own when it names one, else the built-in one
+    for the fab and the board's copper layer count."""
+    spec = (params.get("fab") or {}).get("profile")
+    if spec:
+        return spec
+    n = len(board["copper_layers"])
+    for layers, name in sorted(FABS[fab]["profiles"].items()):
+        if n <= layers:
+            return name
+    return None
+
+
+def part_number(fp, fab, sch_fields=None):
+    """The fab's part number for one footprint: from the footprint's own fields, else from its
+    symbol's fields in the schematic (a board not updated from the schematic since the field was
+    added carries it only there)."""
+    for fields in (fp.get("props") or {}, sch_fields or {}):
+        low = {k.lower().strip(): v for k, v in fields.items()}
+        for f in FABS[fab]["part_fields"]:
+            v = (low.get(f.lower()) or "").strip()
+            if v and v not in ("~", "-"):
+                return v
+    return ""
+
+
+def bom_parts(board):
+    """Footprints a BOM orders: fitted, in the BOM, with pads (what fab.py calls assembled)."""
+    from .checks.fab import _assembled
+    return _assembled(board)
+
+
+def _natural(ref):
+    m = re.match(r"([A-Za-z_#]*)(\d*)", ref)
+    return (m.group(1), int(m.group(2) or 0), ref)
+
+
+def write_bom(board, fab, path, sch_fields=None):
+    groups = {}
+    for ref, fp in bom_parts(board).items():
+        key = (fp["value"], fp["name"].split(":")[-1], part_number(fp, fab, (sch_fields or {}).get(ref)))
+        groups.setdefault(key, []).append(ref)
+    rows = sorted(((sorted(refs, key=_natural), k) for k, refs in groups.items()), key=lambda x: _natural(x[0][0]))
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(FABS[fab]["bom_header"])
+    for i, (refs, (value, fpname, pn)) in enumerate(rows, 1):
+        if fab == "pcbway":
+            w.writerow([i, ",".join(refs), len(refs), "", pn, value, fpname])
+        else:
+            w.writerow([value, ",".join(refs), fpname, pn])
+    Path(path).write_text(buf.getvalue(), encoding="utf-8")
+    return rows
+
+
+POS_EXCLUDED_RE = re.compile(r"\s+exclude_from_pos_files")
+
+
+def write_cpl(pcb, board, path):
+    """kicad-cli's placement export, rewritten with the column names fabs read: Designator, Mid X,
+    Mid Y, Layer, Rotation. A fab places only what the BOM orders, so the CPL holds exactly the BOM's
+    parts: DNP parts are left out, and parts the board excludes from position files but the BOM
+    orders (through-hole parts the fab fits, as on smartRele's JLCPCB order) are exported from a copy
+    of the board without that flag, in KiCad's own coordinates. Returns (rows, refs un-excluded)."""
+    ordered = set(bom_parts(board))
+    unflag = sorted(r for r, fp in bom_parts(board).items() if "exclude_from_pos_files" in fp["attr"])
+    with tempfile.TemporaryDirectory(dir="/tmp") as td:
+        src = Path(pcb)
+        if unflag:
+            copy = Path(td) / src.name
+            copy.write_text(POS_EXCLUDED_RE.sub("", src.read_text(encoding="utf-8")), encoding="utf-8")
+            src = copy
+        raw = Path(td) / "pos.csv"
+        _cli(["pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "--exclude-dnp",
+              "-o", str(raw), str(src)])
+        rows = list(csv.DictReader(raw.read_text(encoding="utf-8-sig").splitlines()))
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(("Designator", "Mid X", "Mid Y", "Layer", "Rotation"))
+    kept = 0
+    for r in sorted(rows, key=lambda r: _natural(r["Ref"])):
+        if r["Ref"] not in ordered:
+            continue
+        w.writerow((r["Ref"], r["PosX"], r["PosY"], "Top" if r["Side"].lower().startswith("t") else "Bottom",
+                    r["Rot"]))
+        kept += 1
+    Path(path).write_text(buf.getvalue(), encoding="utf-8")
+    return kept, unflag
+
+
+GERBER_LAYERS = ("F.Mask", "B.Mask", "F.Paste", "B.Paste", "F.Silkscreen", "B.Silkscreen", "Edge.Cuts")
+
+
+def write_gerbers(pcb, board, gdir):
+    gdir.mkdir(parents=True, exist_ok=True)
+    layers = list(board["copper_layers"]) + list(GERBER_LAYERS)
+    _cli(["pcb", "export", "gerbers", "--check-zones", "--layers", ",".join(layers), "-o", str(gdir) + "/", str(pcb)])
+    _cli(["pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm", "--excellon-zeros-format",
+          "decimal", "--excellon-oval-format", "alternate", "--excellon-separate-th", "--generate-map",
+          "--map-format", "gerberx2", "-o", str(gdir) + "/", str(pcb)])
+    return layers
+
+
+def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None):
+    """Writes the package. Returns {files, gerbers_zip, bom, cpl, layers, board} (paths absolute)."""
+    pcb = kicad["pcb"]
+    b = board_mod.load(pcb)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.rglob("*"):  # a package is made whole every time: nothing from an earlier run stays
+        if old.is_file():
+            old.unlink()
+    stem = Path(pcb).stem
+    gdir = out / "gerbers"
+    layers = write_gerbers(pcb, b, gdir)
+    zpath = out / f"{stem}-{fab}-gerbers.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(gdir.iterdir()):
+            z.write(f, f.name)
+    pkg = {"board": b, "layers": layers, "gerbers_dir": gdir, "gerbers_zip": zpath, "bom": None, "cpl": None}
+    if assembly:
+        pkg["bom"] = out / f"{stem}-{fab}-bom.csv"
+        pkg["bom_rows"] = write_bom(b, fab, pkg["bom"], sch_fields)
+        pkg["cpl"] = out / f"{stem}-{fab}-cpl.csv"
+        pkg["cpl_rows"], pkg["pos_unflagged"] = write_cpl(pcb, b, pkg["cpl"])
+    return pkg
+
+
+# ---------------------------------------------------------------- reading the package back
+FS_RE = re.compile(r"%FSLAX(\d)(\d)Y(\d)(\d)\*%")
+OP_RE = re.compile(r"^(?:G0?[123])?(?:X(-?\d+))?(?:Y(-?\d+))?(?:I-?\d+)?(?:J-?\d+)?D0?([123])\*$")
+
+
+def gerber_extent(text):
+    """(xmin, ymin, xmax, ymax) in mm of what a Gerber file draws or flashes (moves alone are left out:
+    a D02 to the origin is no copper), or None. Absolute coordinates, as kicad-cli writes them."""
+    m = FS_RE.search(text)
+    if not m:
+        return None
+    dec = int(m.group(2))
+    scale = 25.4 if "%MOIN*%" in text else 1.0
+    x = y = 0
+    pts = []
+    for ln in text.splitlines():
+        op = OP_RE.match(ln.strip())
+        if not op:
+            continue
+        px, py = x, y
+        x = int(op.group(1)) if op.group(1) is not None else x
+        y = int(op.group(2)) if op.group(2) is not None else y
+        if op.group(3) == "1":
+            pts += [(px, py), (x, y)]
+        elif op.group(3) == "3":
+            pts.append((x, y))
+    if not pts:
+        return None
+    k = scale / 10 ** dec
+    return (min(p[0] for p in pts) * k, min(p[1] for p in pts) * k, max(p[0] for p in pts) * k,
+            max(p[1] for p in pts) * k)
+
+
+def _function(text):
+    m = re.search(r"%TF\.FileFunction,([^*]+)\*%", text)
+    return m.group(1) if m else ""
+
+
+def check_package(pkg, fab, assembly):
+    """FAB-PKG-001: the package read back from the zip, independently of how it was written."""
+    b = pkg["board"]
+    viol, notes = [], []
+    with zipfile.ZipFile(pkg["gerbers_zip"]) as z:
+        names = z.namelist()
+        texts = {n: z.read(n).decode("ascii", errors="replace") for n in names}
+    gerbers = {n: t for n, t in texts.items() if not n.lower().endswith((".drl", ".gbrjob"))}
+    drills = [n for n in names if n.lower().endswith(".drl")]
+    funcs = {n: _function(t) for n, t in gerbers.items()}
+    ncu = len(b["copper_layers"])
+    copper = [f for f in funcs.values() if f.startswith("Copper,")]
+    if len(copper) != ncu:
+        viol.append(f"{len(copper)} copper Gerbers in the zip for a {ncu}-layer board")
+    for want, label in (("Soldermask,Top", "top solder mask"), ("Soldermask,Bot", "bottom solder mask"),
+                        ("Profile", "board outline")):
+        if not any(f.startswith(want) for f in funcs.values()):
+            viol.append(f"no {label} Gerber in the zip")
+    if not drills:
+        viol.append("no drill file in the zip")
+    for n, t in gerbers.items():
+        if "M02*" not in t[-200:]:
+            viol.append(f"{n}: the file does not end with M02 (cut short)")
+        elif not FS_RE.search(t):
+            viol.append(f"{n}: no coordinate format statement")
+    for n in drills:
+        t = texts[n]
+        if not t.lstrip().startswith("M48") or "M30" not in t[-100:]:
+            viol.append(f"{n}: not a complete Excellon file (M48 header to M30)")
+    prof = next((t for n, t in gerbers.items() if funcs[n].startswith("Profile")), None)
+    ob = b.get("outline_bbox")
+    if prof and ob:
+        ext = gerber_extent(prof)
+        if ext:
+            w_g, h_g = ext[2] - ext[0], ext[3] - ext[1]
+            w_b, h_b = ob[2] - ob[0], ob[3] - ob[1]
+            # the outline is plotted with its line width: allow it on each side
+            if abs(w_g - w_b) > 0.3 or abs(h_g - h_b) > 0.3:
+                viol.append(f"outline in the Gerbers {w_g:.2f} x {h_g:.2f} mm, board outline {w_b:.2f} x {h_b:.2f} mm")
+            else:
+                notes.append(f"outline {w_b:.1f} x {h_b:.1f} mm in both")
+    elif not ob:
+        viol.append("the board has no outline on Edge.Cuts")
+    nparts = 0
+    if assembly:
+        missing = [refs for refs, (_v, _f, pn) in pkg.get("bom_rows", []) if not pn]
+        nparts = sum(len(refs) for refs, _ in pkg.get("bom_rows", []))
+        for refs in missing:
+            viol.append(f"{', '.join(refs[:6])}{' ...' if len(refs) > 6 else ''}: no {FABS[fab]['part_label']} "
+                        f"on the part, so {FABS[fab]['title']} cannot source it (add the field, or ship without "
+                        "assembly)")
+        if pkg.get("pos_unflagged"):
+            notes.append(f"{count(len(pkg['pos_unflagged']), 'part')} the board excludes from position files "
+                         f"placed too, because the BOM orders them: {', '.join(pkg['pos_unflagged'][:8])}")
+        if pkg.get("cpl_rows", 0) != nparts:
+            viol.append(f"the CPL places {pkg.get('cpl_rows', 0)} parts, the BOM orders {nparts} (parts excluded "
+                        "from position files are placed by nobody)")
+    vs = [{"key": vkey("pkg", v[:60]), "text": v} for v in viol]
+    detail = (f"{len(names)} files in {pkg['gerbers_zip'].name}, {count(ncu, 'copper layer')}"
+              + (f", {count(nparts, 'part')} to assemble" if assembly else ", bare board") + "; "
+              + (count(len(viol), "problem") if viol else "complete") + (f" ({'; '.join(notes)})" if notes else ""))
+    return Result(PKG_CHECK, FAIL if viol else PASS, detail, violations=vs,
+                  evidence=[str(pkg["gerbers_zip"])] + [str(p) for p in (pkg.get("bom"), pkg.get("cpl")) if p])
+
+
+# ---------------------------------------------------------------- the verdict
+def verdict(rep, prof, mode):
+    """(ready, reasons): every reason is one line with what to do."""
+    reasons = []
+    if mode != "full":
+        reasons.append("kicad-cli did not run (ERC, DRC and the Gerber re-plot): install KiCad 10 or set KICAD_CLI")
+    if not prof:
+        reasons.append("no fab profile for this board: set params.fab.profile")
+    elif (prof.get("source") or {}).get("confirmed") is not True:
+        reasons.append(f"fab profile {prof['name']} is not confirmed against the fab's page: check its limits and "
+                       "set confirmed: true with the date")
+    gate = rep["verification"]["gates"]["fab"]
+    for bl in gate["blockers"]:
+        reasons.append(f"{bl['id']} {bl['status']}: {bl['reason']} -> {bl['action']}")
+    return not reasons, reasons
+
+
+def manifest(pkg, rep, fab, prof, ready, reasons, mode):
+    files = [pkg["gerbers_zip"]] + [p for p in (pkg.get("bom"), pkg.get("cpl")) if p]
+    return {
+        "schema": "kicad-verify/ship@1",
+        "tool": f"kicad-verify {__version__}",
+        "time": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "fab": fab, "profile": {"name": prof.get("name"), "source": prof.get("source")} if prof else None,
+        "mode": mode, "design_hash": rep.get("design_hash"),
+        "verdict": "READY" if ready else "NOT READY", "blocking": reasons,
+        "files": {Path(f).name: _sha(f) for f in files},
+        "upload": FABS[fab]["upload"].format(gerbers=pkg["gerbers_zip"].name,
+                                             bom=Path(pkg["bom"]).name if pkg.get("bom") else "-",
+                                             cpl=Path(pkg["cpl"]).name if pkg.get("cpl") else "-"),
+        "not_covered": NOT_COVERED,
+    }
+
+
+def text(man):
+    lines = [f"{man['verdict']}: {man['fab']} ({(man['profile'] or {}).get('name') or 'no profile'}), "
+             f"design {str(man['design_hash'])[:12]}"]
+    if man["blocking"]:
+        lines.append(f"{count(len(man['blocking']), 'thing')} to fix before ordering:")
+        lines += [f"  - {r}" for r in man["blocking"]]
+    else:
+        lines.append(man["upload"])
+    lines.append("Package: " + ", ".join(f"{n} (sha256 {h[:12]})" for n, h in man["files"].items()))
+    lines.append("Not covered by READY: " + "; ".join(man["not_covered"]))
+    return "\n".join(lines)
+
+
+def resolve(params, fab, board):
+    name = profile_for(fab, board, params)
+    if not name:
+        return None
+    prof, _err = dfm.resolve_profile({**params, "fab": {**(params.get("fab") or {}), "profile": name}})
+    return prof
+
+
+def write_manifest(out_dir, man):
+    path = Path(out_dir) / "ship.json"
+    path.write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path

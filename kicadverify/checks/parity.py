@@ -93,6 +93,15 @@ def run(board, nl, label):
             diffs.append(f"{ref}: in the schematic, missing on the PCB")
             continue
         fp = pcb[ref]
+        # KiCad 8 and later carry the schematic's do-not-populate flag onto the footprint, and the
+        # placement file and BOM follow the footprint: a part fitted in the schematic but DNP on the
+        # PCB is left off by the fab. The reverse fits a part the schematic leaves out; on a board
+        # that marks no footprint DNP at all (KiCad 7 had no PCB flag) it is only a note
+        if fp.get("dnp") and not c.get("dnp"):
+            diffs.append(f"{ref}: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)")
+        elif c.get("dnp") and not fp.get("dnp") and not fp.get("dnp_value"):
+            text = f"{ref}: do-not-populate in the schematic, fitted on the PCB (update the PCB from the schematic)"
+            (diffs if any(f.get("dnp") for f in board["footprints"]) else value_warn).append(text)
         if c["footprint"] and c["footprint"] != fp["name"]:
             diffs.append(f"{ref}: footprint {fp['name']} on PCB vs {c['footprint']} in schematic")
         if not same_value(c["value"], fp["value"]):

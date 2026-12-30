@@ -31,6 +31,8 @@ PROJECT_COMMANDS = (
                      "from the design and the datasheets"),
     ("vision-review", "verify, then a vision pass over the board renders: what the eye catches "
                       "that geometry misses (claude, any shell backend, or manual)"),
+    ("ship", "is the board ready to order? Builds the fab's package from the board, verifies the board and "
+             "the package, and answers READY or NOT READY with what to fix"),
 )
 
 
@@ -196,15 +198,18 @@ def finish(root, proj, mode, raw_results, dh=None, review_note=None, prov=None, 
     return rep, results
 
 
-def analyse(root, mode="full"):
+def analyse(root, mode="full", proj=None, extra=()):
     """Runs every deterministic check, adds the current sign-offs and the last review when it is still
-    valid for this design, and evaluates every requirement. Returns (report dict, context)."""
+    valid for this design, and evaluates every requirement. Returns (report dict, context).
+    `proj` replaces the project as loaded from disk (ship's run points params.fab at its package);
+    `extra` results join the deterministic ones."""
     root = Path(root)
-    proj = config.load_project(root)
+    proj = proj or config.load_project(root)
     dh = config.design_hash(root)
     det, designs, kh = checks(root, proj, mode)
     prov = provenance.collect(root, proj, sorted(kh))
-    raw = det + [intent_check(prov, root)] + signoff.results(root, proj["requirements"], dh, prov["policy"])
+    raw = det + list(extra) + [intent_check(prov, root)] + signoff.results(root, proj["requirements"], dh,
+                                                                           prov["policy"])
     rkey = review_key(prov, requirements.requirements_hash(proj["requirements"]))
     rev, why, rprov = review.load_current(proj, dh, rkey)
     rep, results = finish(root, proj, mode, raw + (rev or []), dh, None if rev else why, prov, rprov)
@@ -380,6 +385,13 @@ def build_parser():
             p.add_argument("--sign-key", default=os.environ.get("KICAD_VERIFY_SIGN_KEY"),
                            help="SSH private key to sign the attestation (ssh-keygen -Y sign); "
                                 "default $KICAD_VERIFY_SIGN_KEY")
+        if name == "ship":
+            from .ship import FABS
+            p.add_argument("--fab", choices=sorted(FABS), default="jlcpcb",
+                           help="the fab to order from (default jlcpcb)")
+            p.add_argument("--no-assembly", action="store_true", help="bare boards: no BOM, no CPL")
+            p.add_argument("--out", help="package folder (default verification/pcb/ship/FAB)")
+            p.add_argument("--json", action="store_true", help="print the ship manifest as JSON")
         if name == "release":
             p.add_argument("--rerun-review", action="store_true",
                            help="run the reviewer even when a review for this exact design is on record")
@@ -669,6 +681,8 @@ def main(argv=None):
         return EXIT_BLOCKED
     if a.cmd == "explain":
         return _explain(root, a.id)
+    if a.cmd == "ship":
+        return _ship(root, proj, a)
     if a.cmd in ("verify", "attest"):
         fast = getattr(a, "fast", False)
         gate = getattr(a, "gate", "fab")
@@ -711,6 +725,51 @@ def main(argv=None):
               "Run `kicadverify audit` before uploading the files to the fab.")
         return 0
     return 0
+
+
+def _ship(root, proj, a):
+    from . import ship
+    kicads = config.discover(root)
+    if len(kicads) != 1:
+        print(_ambiguous(root) if kicads else "No KiCad board found", file=sys.stderr)
+        return EXIT_CONFIG
+    k, assembly = kicads[0], not a.no_assembly
+    if not config.kicad_cli_found():
+        print(f"NOT READY: kicad-cli not found ({config.KICAD_CLI}); it builds the package and runs ERC, DRC and "
+              "the re-plot. Install KiCad 10 or set KICAD_CLI.", file=sys.stderr)
+        return EXIT_BLOCKED
+    b = board_mod.load(k["pcb"])
+    prof = ship.resolve(proj["params"], a.fab, b)
+    out = Path(a.out).resolve() if a.out else proj["dir"] / "ship" / a.fab
+    fields = {}
+    if k["sch"].exists():
+        try:
+            fields = {ref: c.get("fields") or {} for ref, c in
+                      (netlist.load(k["sch"], proj["dir"] / "reports") or {}).get("components", {}).items()}
+        except Exception:
+            fields = {}
+    try:
+        pkg = ship.build(root, k, a.fab, out, assembly, fields)
+    except RuntimeError as e:
+        print(f"NOT READY: the package could not be built: {e}", file=sys.stderr)
+        return EXIT_BLOCKED
+    run = copy.deepcopy(proj)
+    fabp = {**(run["params"].get("fab") or {}), "dir": str(out), "assembly": assembly}
+    if prof:
+        fabp["profile"] = proj["params"].get("fab", {}).get("profile") or prof["name"]
+    if assembly:
+        fabp.update(bom=str(pkg["bom"]), cpl=str(pkg["cpl"]))
+    run["params"] = {**run["params"], "fab": fabp}
+    run["requirements"] = [r for r in run["requirements"] if r["id"] != ship.PKG_CHECK] + [
+        requirements.normalize(ship.PKG_REQUIREMENT, "ship")]
+    rep, _ = analyse(root, "full", proj=run, extra=[ship.check_package(pkg, a.fab, assembly)])
+    report.write(out / "verify_report.json", rep)
+    (out / "verification_report.md").write_text(outputs.markdown(rep, "fab"), encoding="utf-8")
+    ready, reasons = ship.verdict(rep, prof, "full")
+    man = ship.manifest(pkg, rep, a.fab, prof, ready, reasons, "full")
+    path = ship.write_manifest(out, man)
+    print(json.dumps(man, indent=2, ensure_ascii=False) if a.json else ship.text(man) + f"\nManifest: {path}")
+    return EXIT_OK if ready else EXIT_BLOCKED
 
 
 def _vision_review(root, a):

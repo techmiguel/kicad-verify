@@ -38,8 +38,40 @@ def builtin_profiles():
     return (config.load_yaml(PROFILE_FILE, {}) or {}).get("profiles", {})
 
 
+PROFILE_MAX_AGE_DAYS = 183
+
+
+def _aged(prof, today=None):
+    """A profile checked against the fab's page more than six months ago is unconfirmed again: fabs
+    change their capabilities, and a stale limit passes boards the fab now refuses (or the reverse)."""
+    import datetime
+    src = dict(prof.get("source") or {})
+    checked = src.get("checked")
+    if src.get("confirmed") is True and checked:
+        try:
+            day = checked if isinstance(checked, datetime.date) else datetime.date.fromisoformat(str(checked)[:10])
+        except ValueError:
+            return prof
+        age = ((today or datetime.date.today()) - day).days
+        if age > PROFILE_MAX_AGE_DAYS:
+            src.update(confirmed=False, note=f"checked against the fab's page on {day}, {age} days ago (more than "
+                                             f"{PROFILE_MAX_AGE_DAYS}): read the page again and update `checked`")
+            return {**prof, "source": src}
+    return prof
+
+
 def resolve_profile(params):
     """(profile dict with 'name' and 'source', or None, error text)."""
+    prof, err = _resolve_profile(params)
+    if not prof:
+        return prof, err
+    prof = _aged(prof)
+    if (prof.get("source") or {}).get("checked") is not None:  # a YAML date, kept as text in reports
+        prof = {**prof, "source": {**prof["source"], "checked": str(prof["source"]["checked"])}}
+    return prof, err
+
+
+def _resolve_profile(params):
     spec = (params.get("fab") or {}).get("profile")
     if not spec:
         return None, "no target fab profile (params.fab.profile); `kicadverify profiles` lists the built-in ones"
