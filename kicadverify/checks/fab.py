@@ -615,6 +615,8 @@ def drills(board, files, label):
 
 # ---------------------------------------------------------------- BOM / CPL
 def _rows(path):
+    if isinstance(path, tuple):  # a top and a bottom placement file read as one
+        return [r for part in path for r in _rows(part)]
     raw = Path(path).read_bytes().decode("utf-8-sig", errors="ignore")
     lines = raw.splitlines()
     if any(ln.startswith("# Ref") for ln in lines[:10]):
@@ -770,13 +772,57 @@ def _bom_check(board, f):
     return diffs, warns, len(want)
 
 
+def _name(f):
+    return " + ".join(Path(x).name for x in f) if isinstance(f, tuple) else Path(f).name
+
+
+def _paths(f):
+    return [str(x) for x in f] if isinstance(f, tuple) else [str(f)]
+
+
 def _best(files, check):
     """With several candidate files, the one the board agrees with best (fewest mismatches, then
     warnings, then path), and a note naming the others."""
-    scored = sorted(((check(f), str(f)) for f in files), key=lambda x: (len(x[0][0]), len(x[0][1]), x[1]))
-    (res, chosen), others = scored[0], [Path(s).name for _, s in scored[1:]]
-    note = f"; {Path(chosen).name} checked, also found {', '.join(others)} (params.fab chooses one)" if others else ""
+    scored = sorted(((check(f), _name(f), f) for f in files), key=lambda x: (len(x[0][0]), len(x[0][1]), x[1]))
+    res, name, chosen = scored[0]
+    used = set(_paths(chosen))
+    others = [n for _, n, f in scored[1:] if not set(_paths(f)) <= used and not used <= set(_paths(f))]
+    note = f"; {name} checked, also found {', '.join(others)} (params.fab chooses one)" if others else ""
     return res, chosen, note
+
+
+SIDE_RE = re.compile(r"^(?P<a>.*?)(?P<side>top|front|bottom|back|bot)(?P<b>[-_ .].*|)$", re.I)
+TOP_SIDES = ("top", "front")
+
+
+def cpl_candidates(files):
+    """Placement files as the fab takes them: KiCad writes one file per side by default
+    (`board-top-pos.csv`, `board-bottom-pos.csv`), and the two are one placement file. Each pair
+    with the same folder and name around the side word is offered joined, next to the single files."""
+    out, by = list(files), {}
+    for f in files:
+        m = SIDE_RE.match(Path(f).name)
+        if m:
+            by.setdefault((str(Path(f).parent), m["a"].lower(), m["b"].lower()), {})[
+                "top" if m["side"].lower() in TOP_SIDES else "bottom"] = f
+    for sides in by.values():
+        if len(sides) == 2:
+            out.append((sides["top"], sides["bottom"]))
+    return out
+
+
+def bom_designators(board, files):
+    """Designators the chosen BOM orders (DNP lines left out), or None with no usable BOM: a fab
+    places a part only when the BOM orders it, whatever the placement file lists."""
+    named = [f for f in files if _has_ref_column(f)]
+    if not named:
+        return None
+    _, f, _ = _best(named, lambda f: _bom_check(board, f))
+    out = set()
+    for r in _rows(f):
+        if not _dnp_row(r):
+            out.update(_designators(_col(r, *REF_COLUMNS) or ""))
+    return out
 
 
 def bom(board, files, label):
@@ -793,7 +839,7 @@ def bom(board, files, label):
     st = FAIL if diffs else (WARN if warns else PASS)
     return [Result("FAB-BOM-001", st,
                    f"{label}: {count(len(diffs), 'BOM/PCB mismatch')}, {count(len(warns), 'warning')}{note}",
-                   violations=vs, evidence=[str(f)], coverage=coverage("assembled parts", nwant))]
+                   violations=vs, evidence=_paths(f), coverage=coverage("assembled parts", nwant))]
 
 
 def _num(s):
@@ -801,7 +847,7 @@ def _num(s):
     return float(m.group(0)) if m else None
 
 
-def _cpl_check(board, f, tol):
+def _cpl_check(board, f, tol, ordered=None):
     rows = _rows(f)
     # a part the designer excluded from position files (abn6502's solder jumpers, hand-fitted
     # headers) is not expected in the placement file
@@ -857,7 +903,13 @@ def _cpl_check(board, f, tol):
                 diffs.append(f"{d}: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)")
     for d in entries:  # a part excluded from position files may still be listed (placed by hand, or by the fab)
         if d not in assembled and d not in fitted:
-            diffs.append(f"{d}: in the CPL but not assembled according to the PCB")
+            if ordered is not None and d not in ordered:
+                # abn6502: the CPL lists parts the PCB marks DNP and the BOM leaves out; the fab
+                # places only what the BOM orders, so nothing lands there
+                warns.append(f"{d}: in the CPL but not assembled on the PCB; the BOM does not order it, "
+                             "so the fab places nothing (regenerate the CPL)")
+            else:
+                diffs.append(f"{d}: in the CPL but not assembled according to the PCB")
     if best:
         _, ox, oy, sy = best
         for d in common:
@@ -877,16 +929,16 @@ def _cpl_check(board, f, tol):
     return diffs, warns, len(want)
 
 
-def cpl(board, files, label, tol):
+def cpl(board, files, label, tol, ordered=None):
     if not files:
         return [not_verifiable("FAB-CPL-001", f"{label}: no CPL", "export the placement file (or set params.fab.cpl)")]
-    (diffs, warns, nwant), f, note = _best(files, lambda f: _cpl_check(board, f, tol))
+    (diffs, warns, nwant), f, note = _best(cpl_candidates(files), lambda f: _cpl_check(board, f, tol, ordered))
     return [Result("FAB-CPL-001", FAIL if diffs else (WARN if warns else PASS),
                    f"{label}: {count(len(diffs), 'CPL/PCB mismatch')}, {count(len(warns), 'warning')} "
                    f"(rotations NOT verified){note}",
                    violations=[{"key": vkey("cpl", d.split(':')[0], d.split(':')[1][:12]), "text": d,
                                 **({"status": WARN} if d in warns else {})} for d in diffs + warns],
-                   evidence=[str(f)], coverage=coverage("assembled parts", nwant))]
+                   evidence=_paths(f), coverage=coverage("assembled parts", nwant))]
 
 
 def run(root, pcb, board, label, params, mode):
@@ -898,5 +950,5 @@ def run(root, pcb, board, label, params, mode):
     res += drills(board, dr, label)
     if (params.get("fab") or {}).get("assembly", True):
         res += bom(board, b, label)
-        res += cpl(board, c, label, tol)
+        res += cpl(board, c, label, tol, bom_designators(board, b))
     return res

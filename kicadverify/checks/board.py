@@ -274,6 +274,15 @@ def load(pcb):
                                     "segs": segs})
         silk_text_fp = [_text_item(g, fx, fy, rot) for g in sexp.children(fp, "fp_text")]
         silk_text_fp = [it for it in silk_text_fp if it]
+        # the part's body as its library draws it on the fabrication layer: the extents a courtyard
+        # adds its placement margin to
+        body_pts = []
+        for kind in ("fp_line", "fp_arc", "fp_rect", "fp_circle", "fp_poly"):
+            for g in sexp.children(fp, kind):
+                if (sexp.child(g, "layer") or ["", ""])[1] in ("F.Fab", "B.Fab"):
+                    for (x, y), (u, v) in _outline_segments(kind, g):
+                        body_pts += [(fx + x * math.cos(a) + y * math.sin(a), fy - x * math.sin(a) + y * math.cos(a)),
+                                     (fx + u * math.cos(a) + v * math.sin(a), fy - u * math.sin(a) + v * math.cos(a))]
         edges_fp = []
         for kind in ("fp_line", "fp_arc", "fp_rect", "fp_circle", "fp_poly"):
             for g in sexp.children(fp, kind):
@@ -289,6 +298,9 @@ def load(pcb):
             "dnp_value": bool(DNP_VALUE_RE.fullmatch((_fp_field(fp, "Value") or "").strip())),
             "models": [m[1] for m in sexp.children(fp, "model") if len(m) > 1], "pads": pads,
             "silk": silk_fp, "silk_text": silk_text_fp,
+            "props": {str(c[1]): str(c[2]) for c in sexp.children(fp, "property") if len(c) > 2},
+            "body": ((min(x for x, _ in body_pts), min(y for _, y in body_pts),
+                      max(x for x, _ in body_pts), max(y for _, y in body_pts)) if body_pts else None),
         })
     tracks = []
     for kind in ("segment", "arc"):
@@ -619,6 +631,18 @@ def _text_hits(it, poly):
 
 def _poly_edges(poly):
     return [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]
+
+
+def body_box(fp):
+    """The part's outline as a box: its fabrication-layer drawing, or its pads (holes included)
+    when the library draws none (a mounting hole)."""
+    if fp.get("body"):
+        return fp["body"]
+    boxes = [(p["x"] - max(p["size"]) / 2, p["y"] - max(p["size"]) / 2, p["x"] + max(p["size"]) / 2,
+              p["y"] + max(p["size"]) / 2) for p in fp["pads"] if p.get("size")]
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
 def _silk_hits(seg, poly, sw):
