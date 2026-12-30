@@ -457,6 +457,8 @@ def build_parser():
     p.add_argument("--fail-on-blocked", action="store_true",
                    help="exit 1 when the gate does not pass (by default the bot only reports)")
     p.add_argument("--fast", action="store_true", help="skip ERC/DRC, Gerber re-plot and STEP export")
+    sub.add_parser("mcp", help="serve verify, ship, explain and checks to an AI agent over MCP (stdio); "
+                              "register with `claude mcp add kicad-verify -- kicadverify mcp`")
     sub.add_parser("setup", help="download the pinned kicad-happy engine")
     p = sub.add_parser("install-claude", help="install hooks and skills into ~/.claude")
     p.add_argument("--no-hooks", action="store_true", help="install the skills only")
@@ -472,6 +474,9 @@ def main(argv=None):
             pass
     a = build_parser().parse_args(argv)
 
+    if a.cmd == "mcp":
+        from . import mcp_server
+        return mcp_server.serve()
     if a.cmd == "setup":
         print("kicad-happy installed at", happy.install())
         return 0

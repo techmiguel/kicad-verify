@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `kicadverify mcp`: an MCP server (stdio) with the tools `verify`, `ship`, `explain` and `checks`, for agents that design boards with other MCP servers. Register it with `claude mcp add kicad-verify -- kicadverify mcp`.
+
 ## 0.10.0 — 2026-12-30
 **New: ready to order** (milestone M2.5)
 - `kicadverify ship PATH --fab jlcpcb|pcbway [--no-assembly]` answers READY or NOT READY. It builds the

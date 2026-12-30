@@ -28,6 +28,12 @@ An agent that edits a board needs a verdict it can act on, not a log to interpre
 
 Any agent that can run commands can use it. **In Claude Code**, `kicadverify install-claude` adds, for the current user, hooks and `/pcb-verify`, `/pcb-review` and `/pcb-release` skills: the fast checks run after every KiCad edit, a blocked `dev` gate goes back to the agent with the failing requirements, and the full gate runs when the agent finishes if the design changed. Existing hooks are kept, and `uninstall-claude` removes only what was added.
 
+**Over MCP**, for any agent client (Claude Code, Claude Desktop, Cursor, the KiCad MCP servers' hosts), `kicadverify mcp` serves four tools on stdio: `verify` (gate, blockers with what to do, FAIL findings), `ship` (READY or NOT READY to order, with the package), `explain` (the chain of proof behind one verdict) and `checks` (what each verifier covers and does not). An agent that designs the board with one MCP server can then check it with another before it says the board is done:
+
+```bash
+claude mcp add kicad-verify -- kicadverify mcp
+```
+
 ## Quick start
 
 Requires Python 3.10+ and KiCad 10 (`kicad-cli`, tested with 10.0.5 and 10.0.6).
@@ -238,6 +244,7 @@ kicadverify audit PATH                       # do the files still match the rele
 kicadverify explain CIR-POL-001 --path PATH  # source, evidence and coverage behind one verdict
 kicadverify requirements PATH [--lint]       # traceability table, or validate the requirement set
 kicadverify checks                           # what each verifier covers and does not
+kicadverify mcp                              # the same over MCP (stdio) for AI agents
 kicadverify tokens PATH                      # token usage of the AI sessions driving this project
 kicadverify profiles [--from FAB.kicad_dru]  # built-in fab profiles, or one made from a fab's KiCad rules
 kicadverify bench bench/boards.yaml --fetch  # the labelled bench: recall and noise over hand-verified boards
