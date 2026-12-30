@@ -264,6 +264,13 @@ checks:
     inputs: [CPL .csv, .kicad_pcb]
     covers: Missing parts, position not at the pad centre (after detecting origin and Y direction), wrong side; CSV or KiCad's ASCII position file (inches or mm); through-hole parts left out of an SMD-only file are warnings. With several placement files and none chosen in params.fab.cpl, the one the board agrees with best is checked and the others are named
     limits: Rotations - every fab house applies its own offsets (HUM-CPL-001)
+  FAB-PKG-001:
+    title: The package to upload is complete and agrees with the board (ship only)
+    layer: fab
+    modes: [full]
+    inputs: [the zip, BOM and CPL that `kicadverify ship` builds, .kicad_pcb]
+    covers: Read back from the zip itself - one copper Gerber per copper layer, both solder masks, the outline and a drill file; every Gerber ends with M02 and states its format, every Excellon file runs from M48 to M30; the outline's drawn extent matches the board's Edge.Cuts within 0.3 mm; with assembly, a fab part number on every BOM line and as many CPL lines as parts ordered
+    limits: Run only by `kicadverify ship`; CPL rotations against the fab's library are not checked (the fab's placement preview shows them); stock and price at the fab are not checked
   ASSERT:
     title: Declarative project assertion
     layer: project

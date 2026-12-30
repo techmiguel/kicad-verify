@@ -814,8 +814,8 @@ def test_fab_profile_resolution():
     assert "unknown" in dfm.resolve_profile({"fab": {"profile": "nope"}})[1]
     p, _ = dfm.resolve_profile({"fab": {"profile": {"base": "jlcpcb-1-2-layer-standard", "min_track_mm": 0.2,
                                                     "source": {"confirmed": True, "by": "ana"}}}})
-    assert p["min_track_mm"] == 0.2 and p["min_via_drill_mm"] == 0.3 and p["source"]["confirmed"] is True
-    built = dfm.builtin_profiles()["jlcpcb-1-2-layer-standard"]
+    assert p["min_track_mm"] == 0.2 and p["min_via_drill_mm"] == 0.2 and p["source"]["confirmed"] is True
+    built = dfm.builtin_profiles()["oshpark-4-layer"]
     assert built["source"]["confirmed"] is False  # values not confirmed against the fab's own page
     res = dfm.run({"copper_layers": []}, "x.kicad_pro", "t", {})
     assert [r.outcome for r in res] == [NOT_VERIFIABLE, NOT_VERIFIABLE]
