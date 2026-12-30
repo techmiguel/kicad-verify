@@ -1,0 +1,8 @@
+NOT READY: jlcpcb (jlcpcb-1-2-layer-standard), design b48682a0dbc1
+3 things to fix before ordering:
+  - PCB-DRC-001 FAILED: rele-esp12f: 10 DRC violations -> fix the findings, or waive each one in waivers.yaml with a reason
+  - PCB-CONN-001 FAILED: rele-esp12f: 2 unrouted connections -> fix the findings, or waive each one in waivers.yaml with a reason
+  - CIR-POL-001 FAILED: rele-esp12f: 1 polarity error -> fix the findings, or waive each one in waivers.yaml with a reason
+Package: rele-esp12f-jlcpcb-gerbers.zip (sha256 be5745e2e554), rele-esp12f-jlcpcb-bom.csv (sha256 451b21306cb4), rele-esp12f-jlcpcb-cpl.csv (sha256 094db6927575)
+Not covered by READY: that the circuit works: no simulation, no firmware, no bring-up; thermal behaviour, EMC and RF performance; part orientation in the fab's own library (CPL rotations): check the fab's placement preview; stock and price of the parts at the fab; mechanical fit beyond the checks configured for this project
+Manifest: /tmp/w/kicad-verify/_selftest/bad/verification/pcb/ship/jlcpcb/ship.json

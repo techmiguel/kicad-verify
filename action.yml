@@ -1,0 +1,119 @@
+name: kicad-verify
+description: Verify a KiCad board before you order it. Gate verdicts with evidence, or READY / NOT READY to order with the fab package.
+author: techmiguel
+branding:
+  icon: cpu
+  color: green
+
+inputs:
+  path:
+    description: KiCad project directory (or the folder that holds the .kicad_pro)
+    default: "."
+  command:
+    description: "verify (the gate and its report), ship (READY or NOT READY to order, with the package) or pr-comment (one self-updating comment on the PR)"
+    default: verify
+  gate:
+    description: "Gate for verify and pr-comment: dev, fab or release"
+    default: fab
+  fab:
+    description: "Fab for ship: jlcpcb or pcbway"
+    default: jlcpcb
+  assembly:
+    description: "ship only: false for bare boards (no BOM, no CPL)"
+    default: "true"
+  fast:
+    description: "verify and pr-comment: skip ERC, DRC and the Gerber re-plot (cannot pass the fab gate)"
+    default: "false"
+  fail-on-blocked:
+    description: "Fail the job when the gate is blocked or ship says NOT READY (pr-comment only reports unless this is true)"
+    default: "true"
+  kicad-image:
+    description: Docker image that provides kicad-cli
+    default: kicad/kicad:10.0
+
+outputs:
+  verdict:
+    description: "PASS or BLOCKED for verify and pr-comment; READY or NOT READY for ship"
+    value: ${{ steps.run.outputs.verdict }}
+  exit-code:
+    description: "kicad-verify's exit code: 0 passes, 1 blocked, 2 requirement errors, 3 no KiCad project"
+    value: ${{ steps.run.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: kicad-cli from the KiCad image
+      shell: bash
+      env:
+        KICAD_IMAGE: ${{ inputs.kicad-image }}
+      run: |
+        docker pull --quiet "$KICAD_IMAGE"
+        mkdir -p "$RUNNER_TEMP/kv-bin"
+        cat > "$RUNNER_TEMP/kv-bin/kicad-cli" <<SH
+        #!/bin/sh
+        exec docker run --rm -i -u 0:0 -e HOME=/home/kicad -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \\
+          -v /tmp:/tmp -w "\$PWD" "$KICAD_IMAGE" kicad-cli "\$@"
+        SH
+        chmod +x "$RUNNER_TEMP/kv-bin/kicad-cli"
+        echo "KICAD_CLI=$RUNNER_TEMP/kv-bin/kicad-cli" >> "$GITHUB_ENV"
+    - name: Install kicad-verify (the version this action is pinned to)
+      shell: bash
+      run: |
+        python -m pip install --quiet "$GITHUB_ACTION_PATH"
+        kicadverify setup
+    - name: Run kicad-verify
+      id: run
+      shell: bash
+      env:
+        KV_PATH: ${{ inputs.path }}
+        KV_CMD: ${{ inputs.command }}
+        KV_GATE: ${{ inputs.gate }}
+        KV_FAB: ${{ inputs.fab }}
+        KV_ASSEMBLY: ${{ inputs.assembly }}
+        KV_FAST: ${{ inputs.fast }}
+        KV_FAIL: ${{ inputs.fail-on-blocked }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        set +e
+        fast=(); [ "$KV_FAST" = "true" ] && fast=(--fast)
+        case "$KV_CMD" in
+          verify)
+            kicadverify verify "$KV_PATH" --gate "$KV_GATE" "${fast[@]}" \
+              --junit kicad-verify-junit.xml --markdown "$GITHUB_STEP_SUMMARY"
+            code=$?
+            [ $code -eq 0 ] && verdict=PASS || verdict=BLOCKED ;;
+          ship)
+            asm=(); [ "$KV_ASSEMBLY" = "false" ] && asm=(--no-assembly)
+            kicadverify ship "$KV_PATH" --fab "$KV_FAB" "${asm[@]}" | tee kicad-verify-ship.txt
+            code=${PIPESTATUS[0]}
+            { echo '### kicad-verify ship'; echo; echo '```'; cat kicad-verify-ship.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            [ $code -eq 0 ] && verdict=READY || verdict="NOT READY" ;;
+          pr-comment)
+            failflag=(); [ "$KV_FAIL" = "true" ] && failflag=(--fail-on-blocked)
+            kicadverify pr-comment --gate "$KV_GATE" "${fast[@]}" "${failflag[@]}"
+            code=$?
+            [ $code -eq 0 ] && verdict=PASS || verdict=BLOCKED ;;
+          *)
+            echo "::error::command must be verify, ship or pr-comment, not '$KV_CMD'"; code=2; verdict=ERROR ;;
+        esac
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ $code -ne 0 ] && { [ "$KV_FAIL" = "true" ] || [ $code -ge 2 ]; }; then
+          echo "::error::kicad-verify $KV_CMD: $verdict (exit $code)"; exit $code
+        fi
+        exit 0
+    - name: Upload the reports and the package
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: kicad-verify
+        if-no-files-found: ignore
+        path: |
+          kicad-verify-junit.xml
+          kicad-verify-ship.txt
+          ${{ inputs.path }}/verification/pcb/reports/verify_report.json
+          ${{ inputs.path }}/verification/pcb/reports/verification_report.md
+          ${{ inputs.path }}/verification/pcb/ship/

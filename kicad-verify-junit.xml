@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="kicad-verify rele-esp12f"><testsuite name="requirements.auto" tests="41" failures="2" skipped="1" errors="0"><testcase classname="rele-esp12f.auto" name="PCB-ERC-001 ERC has no errors; warnings fixed or waived one by one"><system-out>status: VERIFIED
+source: KiCad electrical rules check (kicad-cli sch erc --severity-all)
+verified by: PCB-ERC-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-DRC-001 DRC has no errors against the board design rules"><system-out>status: VERIFIED
+source: KiCad design rules check (kicad-cli pcb drc --severity-all --refill-zones)
+verified by: PCB-DRC-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-HYGIENE-001 Symbols and footprints match their installed libraries and wires end on the grid (advisory)"><system-out>status: VERIFIED
+source: KiCad ERC/DRC library and grid checks; they depend on the library tables of the machine that runs them, not on the design that is built
+verified by: PCB-HYGIENE-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-CONN-001 Every schematic connection is routed"><system-out>status: VERIFIED
+source: KiCad DRC unconnected items
+verified by: PCB-CONN-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-PARITY-001 Schematic and PCB have the same parts, values, footprints and net per pin"><system-out>status: VERIFIED
+source: Board built from the reviewed schematic (KiCad 'Update PCB from Schematic' parity)
+verified by: PCB-PARITY-001
+coverage: 32/32 schematic components</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-PINMAP-001 Every symbol pin has a pad in its footprint and no electrical pad is left without a pin"><system-out>status: VERIFIED
+source: Footprint pad renumbered: symbol pin silently without a pad (seeded bank, pinmap_pad_renumbered)
+verified by: PCB-PINMAP-001
+coverage: 95/95 symbol pins</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-FOOT-001 Only approved footprints (each checked against its datasheet)"><system-out>status: VERIFIED
+source: Footprint approval list, verification/pcb/approved_footprints.txt
+verified by: PCB-FOOT-001
+coverage: 17/17 footprints</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-MODEL-001 Every footprint has a 3D model (needed for the enclosure fit check)"><failure message="FAILED: rele-esp12f: 3 footprints without a 3D model (missing from the board STEP, so enclosure fit cannot be checked for them)" type="FAILED">PCB-MODEL-001 [63a2b77712] J3 (Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical)
+PCB-MODEL-001 [6dd645980b] C8 (Capacitor_SMD:C_0603_1608Metric)
+PCB-MODEL-001 [528ba4d1ec] C7 (Capacitor_SMD:C_0603_1608Metric)</failure><system-out>status: FAILED
+source: Mechanical fit is checked on the board STEP; parts without a model are invisible to it
+verified by: PCB-MODEL-001
+coverage: 34/34 footprints</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-PADNET-001 No electrical pad without a net unless the pin is NC (each NC pad waived with its reason)"><system-out>status: VERIFIED
+source: Unintended open pads are a common assembly-review finding
+verified by: PCB-PADNET-001
+coverage: 102/102 electrical pads</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-WIDTH-001 Power tracks are wide enough for their current (IPC-2221) or the project's min_power_width_mm"><system-out>status: VERIFIED
+source: IPC-2221 conductor sizing (I = k dT^0.44 A^0.725), currents from params.net_currents
+verified by: PCB-WIDTH-001
+coverage: 3/3 routed power nets</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-PINS-001 Critical pins match verification/pcb/pins.yaml (copied from the datasheets)"><system-out>status: VERIFIED
+source: Pin tables transcribed into verification/pcb/pins.yaml
+verified by: PCB-PINS-001
+coverage: 9/9 pins listed in pins.yaml</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-HOLE-001 Mounting holes at the expected position and diameter"><system-out>status: VERIFIED
+source: Enclosure / mechanical drawing (params.mounting_holes)
+verified by: PCB-HOLE-001
+coverage: 2/2 expected mounting holes</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-KEEPOUT-001 No track, via or pad of another net inside the mounting-hole keep-out"><system-out>status: VERIFIED
+source: Screw washer shorting copper near a mounting hole (seeded bank, track_in_MH1_keepout)
+verified by: PCB-KEEPOUT-001
+coverage: 2/2 mounting holes</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-SILK-001 No silkscreen ink over an exposed pad (each deliberate overlap accepted in params.pcb.silk_pads_ok or waived with a reason)"><system-out>status: VERIFIED
+source: Ink on a pad thins the solder joint; fabs flag silkscreen-over-pad at DFM
+verified by: PCB-SILK-001
+coverage: 271/271 silkscreen items</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-USB-001 Each USB data pair is routed as a matched set: routed length within params.pcb.usb_skew_mm, the same layer changes and the same layers"><system-out>status: VERIFIED
+source: USB D+ and D- routed with different lengths or unmatched layer changes fail enumeration or fail at speed
+verified by: PCB-USB-001
+coverage: 20/20 nets on the board</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-DIFF-001 Each differential pair is routed as a matched set: routed length within its skew budget, the same layer changes and the same layers"><system-out>status: VERIFIED
+source: The two lines of a differential pair carry one signal: skew and unmatched layer changes turn common-mode noise into differential noise at speed
+verified by: PCB-DIFF-001
+coverage: 1/1 differential pairs</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-DEC-001 Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail"><system-out>status: VERIFIED
+source: The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin
+verified by: PCB-DEC-001
+coverage: 3/3 bypass capacitors</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-GNDREF-001 Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way"><failure message="FAILED: rele-esp12f: 19 signal nets short of ground return over 11 signal nets routed" type="FAILED">PCB-GNDREF-001 [3fe4e38775] /GPIO0: 64% of its 37.8 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [245b86bbde] /GPIO0: 10.3 mm of its route without ground on an adjacent layer around (160.0, 131.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [bee232a366] /L_F: 0% of its 26.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [e9ccea4485] /L_F: 17.7 mm of its route without ground on an adjacent layer around (110.8, 125.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [346883f9d6] /L_IN: 0% of its 57.5 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [20a4cc9a78] /L_IN: 14.1 mm of its route without ground on an adjacent layer around (123.4, 133.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [7bdb68b92d] /L_OUT: 0% of its 53.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [827ed867d1] /L_OUT: 10.9 mm of its route without ground on an adjacent layer around (108.4, 135.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [fcf64dd185] /N: 0% of its 29.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [41b88ba182] /N: 20.0 mm of its route without ground on an adjacent layer around (103.3, 126.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [496d8eff7d] /RST: 69% of its 75.7 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [2bfd1d1b81] /RST: 8.0 mm of its route without ground on an adjacent layer around (160.2, 144.1) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [8e154cd6fe] /RXD: 32% of its 22.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [d715c2b28f] /RXD: 11.9 mm of its route without ground on an adjacent layer around (160.4, 133.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [7af1564af9] /TXD: 60% of its 19.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [46e688b4a6] /TXD: 5.4 mm of its route without ground on an adjacent layer around (157.4, 118.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [ade51f8a3a] Net-(D3-A): 30% of its 24.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)
+PCB-GNDREF-001 [0e12297dd4] Net-(D3-A): 6.3 mm of its route without ground on an adjacent layer around (151.4, 126.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)
+PCB-GNDREF-001 [a7c01033d8] Net-(Q1-B): 76% of its 19.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)</failure><system-out>status: FAILED
+source: Return current follows the trace on the nearest plane; a slot or an absent plane turns a quiet trace into a radiating loop
+verified by: PCB-GNDREF-001
+coverage: 11/11 signal nets</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-VIS-001 A vision pass over the board renders finds no visible defect: silkscreen over pads, broken or unconnected copper, copper where it should not be"><skipped message="NOT_VERIFIABLE: rele-esp12f: no visual review on record (run `kicadverify vision-review`)" /><system-out>status: NOT_VERIFIABLE
+source: A visual pass over the layer renders catches what geometry checks miss: ink on pads, broken traces, exposed copper
+verified by: PCB-VIS-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-DRILL-001 Every drill leaves its pad an annular ring: no hole at or wider than the pad's narrowest side, no slot wider or longer than its pad"><system-out>status: VERIFIED
+source: A drill the size of its pad etches the annulus away: no copper ring left for plating, the fab rejects the board
+verified by: PCB-DRILL-001
+coverage: 63/63 drilled holes</system-out></testcase><testcase classname="rele-esp12f.auto" name="PCB-ZONE-001 Every copper zone carries a net, is filled on each copper layer it claims, and its fill touches copper of that net"><system-out>status: VERIFIED
+source: An unfilled or netless zone vanishes on the next DRC refill: a plane the Gerbers do not have
+verified by: PCB-ZONE-001
+coverage: 5/5 copper zones and fills</system-out></testcase><testcase classname="rele-esp12f.auto" name="CIR-POL-001 LEDs, diodes, clamps and polarized capacitors are not reversed"><system-out>status: VERIFIED
+source: Reversed LED and flyback diode pass ERC and DRC (seeded bank)
+verified by: CIR-POL-001
+coverage: 4/4 polarized parts</system-out></testcase><testcase classname="rele-esp12f.auto" name="CIR-REG-001 Fixed regulators output the voltage of the rail they drive, with enough input headroom"><system-out>status: VERIFIED
+source: Regulator output voltage and dropout (from the part value and min_dropout_v)
+verified by: CIR-REG-001
+coverage: 1/1 fixed regulators recognised</system-out></testcase><testcase classname="rele-esp12f.auto" name="CIR-LED-001 LED current within led_min_ma..led_max_ma"><system-out>status: VERIFIED
+source: LED absolute maximum forward current (project limits led_min_ma/led_max_ma)
+verified by: CIR-LED-001
+coverage: 2/2 LEDs</system-out></testcase><testcase classname="rele-esp12f.auto" name="CIR-BJT-001 Bipolar transistors have a base resistor and base current within gpio_max_ma"><system-out>status: VERIFIED
+source: MCU GPIO source current limit (project limit gpio_max_ma)
+verified by: CIR-BJT-001
+coverage: 1/1 NPN transistors</system-out></testcase><testcase classname="rele-esp12f.auto" name="CIR-XTAL-001 Each crystal has its two load capacitors to ground, pins not shorted together, and load capacitance matching the declared CL"><system-out>status: VERIFIED
+source: Crystal load capacitance CL: CL = (C1 x C2)/(C1+C2) + stray (datasheet field crystal_cl)
+verified by: CIR-XTAL-001
+coverage: 0/0 crystals</system-out></testcase><testcase classname="rele-esp12f.auto" name="CIR-FLOAT-001 Enable/reset/boot pins are not floating"><system-out>status: VERIFIED
+source: Floating control inputs cause random resets and start-up failures
+verified by: CIR-FLOAT-001
+coverage: 2/2 enable/reset/boot pins</system-out></testcase><testcase classname="rele-esp12f.auto" name="KH-* kicad-happy detectors: no error-level finding"><system-out>status: VERIFIED
+source: kicad-happy v2.3.1 detectors (MIT), pinned
+verified by: KH-*
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.auto" name="FAB-RULES-001 Board design rules are at least as strict as the target fab's capabilities, so a clean DRC means manufacturable spacing"><system-out>status: VERIFIED
+source: JLCPCB PCB Manufacturing Capabilities
+verified by: FAB-RULES-001
+coverage: 6/6 clearance rules</system-out></testcase><testcase classname="rele-esp12f.auto" name="FAB-DFM-001 Measured board geometry (tracks, vias, holes, annular rings, edge distance, size, layers, thickness) within the target fab's capabilities"><system-out>status: VERIFIED
+source: JLCPCB PCB Manufacturing Capabilities
+verified by: FAB-DFM-001
+coverage: 454/454 measured items</system-out></testcase><testcase classname="rele-esp12f.auto" name="ISO-SEP-001 Copper on each side of every declared isolation barrier (mains to low voltage, between mains conductors...) is at least the required distance apart on every layer"><system-out>status: VERIFIED
+source: mains to low voltage: Designer rule 'Mains 110 VAC to low voltage' (4 mm) in rele-esp12f.kicad_dru; line to neutral: Designer rule 'Mains to mains' (2 mm) in rele-esp12f.kicad_dru
+verified by: ISO-SEP-001
+coverage: 4/4 barrier/layer pairs</system-out></testcase><testcase classname="rele-esp12f.auto" name="FAB-GERBER-001 Gerber set has every mandatory layer"><system-out>status: VERIFIED
+source: Fab order requirements: copper, mask and outline layers (Gerber X2)
+verified by: FAB-GERBER-001
+coverage: 10/10 mandatory layers</system-out></testcase><testcase classname="rele-esp12f.auto" name="FAB-STALE-001 Gerbers match the current PCB"><system-out>status: VERIFIED
+source: Gerbers exported before a track moved (seeded bank, gerbers_stale)
+verified by: FAB-STALE-001
+coverage: 12/12 Gerber layers</system-out></testcase><testcase classname="rele-esp12f.auto" name="FAB-DRILL-001 Drill diameters, counts and positions in the .drl files match the PCB"><system-out>status: VERIFIED
+source: Drill diameter changed after export on a real board revision
+verified by: FAB-DRILL-001
+coverage: 126/126 drilled holes</system-out></testcase><testcase classname="rele-esp12f.auto" name="FAB-BOM-001 BOM lists exactly the assembled parts, with matching footprints and supplier codes"><system-out>status: VERIFIED
+source: Assembly order: BOM per reference with supplier part numbers
+verified by: FAB-BOM-001
+coverage: 32/32 assembled parts</system-out></testcase><testcase classname="rele-esp12f.auto" name="FAB-CPL-001 CPL lists every assembled part at its pad centre, on the right side"><system-out>status: VERIFIED
+source: CPL at the body centre instead of the pad centre (parts offset 3.8 mm and 1.4 mm on a real board)
+verified by: FAB-CPL-001
+coverage: 24/24 assembled parts</system-out></testcase><testcase classname="rele-esp12f.auto" name="GEN-INTENT-001 The design intent the board is judged against is declared (every field of design_intent.md filled or waived)"><system-out>status: VERIFIED
+source: A board can only be judged against what it is for: supply, loads, environment, fab
+verified by: GEN-INTENT-001
+coverage: 7/7 design intent fields</system-out></testcase><testcase classname="rele-esp12f.auto" name="PRJ-PWR-001 The ESP-12F module is supplied from +3V3 on its VCC pin"><system-out>status: VERIFIED
+source: ESP-12F pin definitions, pin 8 VCC
+verified by: PRJ-PWR-001
+coverage: 1/1 pin_net items</system-out></testcase><testcase classname="rele-esp12f.auto" name="PRJ-MAINS-001 Switched load output (L_OUT, load current only) uses tracks of at least 2.5 mm, sized for 10 A"><system-out>status: VERIFIED
+source: README: 'Duplicated power path on both sides (2 x 2.5 mm, 35 um), sized for 10 A' (IPC-2221)
+verified by: PRJ-MAINS-001
+coverage: 8/8 track_width items</system-out></testcase><testcase classname="rele-esp12f.auto" name="PRJ-LAYERS-001 Two-layer board (cost target)"><system-out>status: VERIFIED
+source: Cost target: 2-layer JLCPCB standard
+verified by: PRJ-LAYERS-001
+coverage: 1/1 layer_count items</system-out></testcase><testcase classname="rele-esp12f.auto" name="GEN-TRACE-001 No verifier reports a defect outside the requirement set (untraced failures)"><system-out>status: VERIFIED
+source: Every finding is traced to a requirement or resolved
+verified by: @orphans
+coverage: -</system-out></testcase></testsuite><testsuite name="requirements.model" tests="6" failures="0" skipped="6" errors="0"><testcase classname="rele-esp12f.model" name="MOD-PINOUT-001 Every IC, module and connector pin assignment matches its datasheet pinout (supply, ground, enable, boot strapping, signal direction)"><skipped message="NOT_RUN: independent review not run for this design and requirement set (`kicadverify review`) (no review report)" /><system-out>status: NOT_RUN
+source: Component datasheets (datasheets/, Datasheet fields)
+verified by: MOD-PINOUT-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.model" name="MOD-STRAP-001 Boot/strapping, enable and reset pins sit at the levels the datasheet requires for normal start-up"><skipped message="NOT_RUN: independent review not run for this design and requirement set (`kicadverify review`) (no review report)" /><system-out>status: NOT_RUN
+source: Start-up / strapping tables of the MCU and module datasheets
+verified by: MOD-STRAP-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.model" name="MOD-POWER-001 Every rail source can supply its load and no part sees a voltage above its absolute maximum rating"><skipped message="NOT_RUN: independent review not run for this design and requirement set (`kicadverify review`) (no review report)" /><system-out>status: NOT_RUN
+source: Absolute maximum ratings and regulator current limits
+verified by: MOD-POWER-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.model" name="MOD-PROT-001 External inputs have protection sized for the application (fuse rating vs load current, surge/ESD, reverse polarity where relevant)"><skipped message="NOT_RUN: independent review not run for this design and requirement set (`kicadverify review`) (no review report)" /><system-out>status: NOT_RUN
+source: verification/pcb/design_intent.md (supply, loads, environment)
+verified by: MOD-PROT-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.model" name="MOD-VALUE-001 Component values fit their function and ratings (pull-ups, LED/base resistors, timing RCs, voltage/power ratings)"><skipped message="NOT_RUN: independent review not run for this design and requirement set (`kicadverify review`) (no review report)" /><system-out>status: NOT_RUN
+source: Component datasheets and design intent
+verified by: MOD-VALUE-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.model" name="MOD-FOOT-001 Each footprint matches the package of the ordered part (MPN or supplier code), including pin-1 orientation"><skipped message="NOT_RUN: independent review not run for this design and requirement set (`kicadverify review`) (no review report)" /><system-out>status: NOT_RUN
+source: Package drawings of the ordered parts
+verified by: MOD-FOOT-001
+coverage: -</system-out></testcase></testsuite><testsuite name="requirements.human" tests="4" failures="0" skipped="4" errors="0"><testcase classname="rele-esp12f.human" name="HUM-FIT-001 1:1 print of the board checked with the real parts"><skipped message="NOT_RUN: no sign-off for the current design (`kicadverify signoff HUM-FIT-001 --by &lt;name&gt;`)" /><system-out>status: NOT_RUN
+source: Paper fit check before ordering
+verified by: HUM-FIT-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.human" name="HUM-POL-001 Polarity and pin 1 of ICs, diodes, LEDs and connectors checked against datasheets"><skipped message="NOT_RUN: no sign-off for the current design (`kicadverify signoff HUM-POL-001 --by &lt;name&gt;`)" /><system-out>status: NOT_RUN
+source: Assembly polarity review
+verified by: HUM-POL-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.human" name="HUM-CPL-001 CPL rotations checked in the fab house viewer"><skipped message="NOT_RUN: no sign-off for the current design (`kicadverify signoff HUM-CPL-001 --by &lt;name&gt;`)" /><system-out>status: NOT_RUN
+source: Each fab house applies its own rotation offsets
+verified by: HUM-CPL-001
+coverage: -</system-out></testcase><testcase classname="rele-esp12f.human" name="HUM-PROTO-001 Prototype assembled and working to specification"><skipped message="NOT_RUN: no sign-off for the current design (`kicadverify signoff HUM-PROTO-001 --by &lt;name&gt;`)" /><system-out>status: NOT_RUN
+source: Validation on hardware; advisory for the first order of a new design
+verified by: HUM-PROTO-001
+coverage: -</system-out></testcase></testsuite></testsuites>

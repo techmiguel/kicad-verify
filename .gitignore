@@ -8,3 +8,4 @@ dist/
 tests/.fixtures/
 tests/seeded/*.log
 .bench-pool/
+_selftest/

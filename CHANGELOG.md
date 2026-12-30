@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `kicadverify mcp`: an MCP server (stdio) with the tools `verify`, `ship`, `explain` and `checks`, for agents that design boards with other MCP servers. Register it with `claude mcp add kicad-verify -- kicadverify mcp`.
+- GitHub Action (`action.yml`): `uses: techmiguel/kicad-verify@vX` runs `verify`, `ship` or `pr-comment` on a board with kicad-cli from the KiCad image, with the verdict as an output, the report in the job summary and the package as an artifact. A workflow self-tests it on the reference board (READY, NOT READY with a reversed LED, fab gate PASS).
 
 ## 0.10.0 — 2026-12-30
 **New: ready to order** (milestone M2.5)

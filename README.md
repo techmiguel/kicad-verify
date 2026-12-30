@@ -252,6 +252,19 @@ kicadverify bench bench/boards.yaml --fetch  # the labelled bench: recall and no
 
 `kicadverify --help` lists every command. `verify` writes `verification/pcb/reports/verification_report.md` and `verify_report.json`; `--junit FILE` and `--markdown FILE` write copies for CI. Exit codes: 0 the gate passes, 1 blocked, 2 the requirement set has errors, 3 no KiCad project.
 
+**As a GitHub Action.** Without running `init`, a workflow step can verify a board or ask whether it is ready to order. The action runs kicad-cli from the official KiCad image, writes the verdict to the job summary, uploads the reports and the fab package, and fails the job when the gate is blocked or the board is NOT READY:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: techmiguel/kicad-verify@v0.11.0
+  with:
+    command: ship        # or verify (default), or pr-comment
+    path: hardware/main  # the folder with the .kicad_pro
+    fab: jlcpcb
+```
+
+Inputs: `command`, `path`, `gate` (dev, fab, release), `fab` (jlcpcb, pcbway), `assembly`, `fast`, `fail-on-blocked`, `kicad-image`. Outputs: `verdict` (PASS, BLOCKED, READY, NOT READY) and `exit-code`. The action installs the kicad-verify of the tag you pin, so verdicts change only when you bump it.
+
 **In CI.** The workflow written by `init --ci github` runs the fab gate on every push with kicad-cli from the official KiCad image. It publishes the report in the job summary, a JUnit file and the evidence, and pins the kicad-verify version that wrote it.
 
 **On pull requests.** `init --ci github-pr` also writes a PR bot: on a pull request that touches a `.kicad_pcb`, kicad-verify verifies each changed board and posts the findings (gate verdict, blockers, what it could not check) as one comment that updates itself on every new push instead of piling up comments. The bot only reports; add `--fail-on-blocked` to your copy to also make the job red when the gate does not pass. It runs with the default `GITHUB_TOKEN` (`pull-requests: write`); on a fork's pull request that token cannot comment, and the bot stays quiet.
