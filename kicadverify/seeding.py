@@ -307,21 +307,42 @@ def short_across_part(t):
 
 
 def copper_at_edge(t):
-    edge = [(_num(a), _num(b)) for k, s, e in top_blocks(t)
-            if k in ("gr_line", "gr_rect", "gr_arc") and re.search(r'\(layer\s+"?Edge\.Cuts', t[s:e])
-            for a, b in re.findall(r"\((?:start|end|mid)\s+(-?[\d.]+)\s+(-?[\d.]+)\)", t[s:e])]
+    """A track laid along the longest straight piece of the outline, 0.05 mm inside it. Inside is the
+    side toward the outline's middle: on a notched or rounded outline the box's own edge may be far
+    from any copper, so the track follows a real edge."""
+    import math
+    lines = []
+    for k, s, e in top_blocks(t):
+        b = t[s:e]
+        if k == "gr_line" and re.search(r'\(layer\s+"?Edge\.Cuts', b):
+            m1 = re.search(r"\(start\s+(-?[\d.]+)\s+(-?[\d.]+)\)", b)
+            m2 = re.search(r"\(end\s+(-?[\d.]+)\s+(-?[\d.]+)\)", b)
+            if m1 and m2:
+                lines.append(((_num(m1.group(1)), _num(m1.group(2))), (_num(m2.group(1)), _num(m2.group(2)))))
     seg = next((t[s:e] for k, s, e in top_blocks(t) if k == "segment" and _net_token(t[s:e])), None)
-    if len(edge) < 2 or not seg:
+    if not lines or not seg:
         return None
-    xmin, ymin = min(p[0] for p in edge), min(p[1] for p in edge)
-    xmax = max(p[0] for p in edge)
+    pts = [p for ln in lines for p in ln]
+    mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    (x1, y1), (x2, y2) = max(lines, key=lambda ln: math.dist(*ln))
+    length = math.dist((x1, y1), (x2, y2))
+    if length < 2:
+        return None
+    nx, ny = -(y2 - y1) / length, (x2 - x1) / length
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    if (mx - cx) * nx + (my - cy) * ny < 0:
+        nx, ny = -nx, -ny
+    off = 0.05 + 0.125  # the track's edge 0.05 mm from the outline (0.25 mm wide)
+    ux, uy = (x2 - x1) / length, (y2 - y1) / length
+    a0, a1 = 0.4 * length, 0.6 * length
+    sx, sy = x1 + ux * a0 + nx * off, y1 + uy * a0 + ny * off
+    ex, ey = x1 + ux * a1 + nx * off, y1 + uy * a1 + ny * off
     net = _net_token(seg)
     layer = re.search(r'\(layer\s+"?([^")\s]+)', seg).group(1)
-    y = ymin + 0.05
-    x1, x2 = xmin + (xmax - xmin) * 0.4, xmin + (xmax - xmin) * 0.6
-    new = f'\n\t(segment (start {_fmt(x1)} {_fmt(y)}) (end {_fmt(x2)} {_fmt(y)}) (width 0.25) (layer "{layer}") {net})'
+    new = (f'\n\t(segment (start {_fmt(sx)} {_fmt(sy)}) (end {_fmt(ex)} {_fmt(ey)}) (width 0.25) '
+           f'(layer "{layer}") {net})')
     i = t.rstrip().rfind(")")
-    return t[:i] + new + "\n" + t[i:], "a track laid 0.05 mm from the board edge", []
+    return t[:i] + new + "\n" + t[i:], "a track laid 0.05 mm inside the board edge", []
 
 
 def dnp_on_pcb_only(t):
