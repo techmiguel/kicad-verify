@@ -1,0 +1,2396 @@
+{
+ "rows": [
+  {
+   "board": "smartrele-v31",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net /RST: track 0.05 mm < 0.1 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.2000 mm; actual 0.0500 mm) (Track [/RST] on F.Cu, length 16.7700 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via /RST at (154.40, 142.50): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via /RST at (154.40, 142.50): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0600 mm) (Via [/RST] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [/RST] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.5000 mm; actual 0.2000 mm) (Via [/RST] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J3: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J3.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: J3.1 and J3.2: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and J3.3: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and J3.4: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: pad J3.1: 0.000 mm from the board edge < 0.2 mm"
+   ],
+   "new_fails": 19
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J3: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J3.1: annular ring 0.040 mm < 0.18 mm (pad 1.08x1.08, drill 1.0)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0400 mm) (PTH pad 1 [GND] of J3)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "R6 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [/RELAY] on F.Cu, length 1.1314 mm; Pad 1 [/RELAY] of R6 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [Net-(Q1-B)] of R6 on F.Cu; Track [Net-(Q1-B)] on F.Cu, length 1.2065 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C2 placed on top of R6",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between R6 and C2 (4.174mm\u00b2) [C2, R6] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone 'GND_LV_F' [GND] on F.Cu, priority 0; Pad 2 [GND] of C2 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+5V] on F.Cu, length 5.7000 mm; Pad 1 [+5V] of C2 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(Q1-B) and GND) (Track [Net-(Q1-B)] on F.Cu, length 1.2200 mm; Pad 2 [GND] of C2 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +5V and /RELAY) (Pad 1 [+5V] of C2 on F.Cu; Track [/RELAY] on F.Cu, length 2.4200 mm)"
+   ],
+   "new_fails": 17
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R5's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (145.4, 119.6) covers R5.1, R5.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting R8's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and Net-(D2-K)) (Pad 2 [GND] of R8 on F.Cu; Track [Net-(D2-K)] on F.Cu, length 1.6500 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [Net-(D2-K)] on F.Cu, length 1.6500 mm; Pad 2 [GND] of R8 on F.C"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "R6: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [/RELAY] on F.Cu, length 1.6800 mm; Pad 2 [/RELAY] of R6 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [Net-(Q1-B)] of R6 on F.Cu; Track [Net-(Q1-B)] on F.Cu, length 1.2200 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(Q1-B) and /RELAY) (Track [Net-(Q1-B)] on F.Cu, length 1.2200 mm; Pad 2 [/RELAY] of R6 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(Q1-B) and /RELAY) (Pad 1 [Net-(Q1-B)] of R6 on F.Cu; Track [/RELAY] on F.Cu, length 2.4200 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(Q1-B) and /RELAY) (Pad 1 [Net-(Q1-B)] of R6 on F.Cu; Track [/RELAY] on F.Cu, length 1.5556 mm)"
+   ],
+   "new_fails": 10
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R2: value 10k changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R2: value 4M7 on PCB vs 10k in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R9 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R9: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C7 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C7: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net +5V_PROT: track 0.05 mm < 0.09 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.2000 mm; actual 0.0500 mm) (Track [+5V_PROT] on F.Cu, length 1.2000 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via +5V_PROT at (37.83, 65.08): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via +5V_PROT at (37.83, 65.08): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1500 mm; actual 0.0600 mm) (Via [+5V_PROT] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.2000 mm; actual 0.0800 mm) (Via [+5V_PROT] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.5000 mm; actual 0.2000 mm) (Via [+5V_PROT] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "TP11: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: TP11.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: TP11.1 and TP12.1: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: TP11.1 and TP8.1: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: TP11.1 and via GND: 0.000 mm hole to hole < 0.2 mm (x2)",
+    "FAB-DFM-001: TP11.1 and via /04_ESP32S3_Core/TXD0: 0.000 mm hole to hole < 0.2 mm"
+   ],
+   "new_fails": 39
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "TP11: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: TP11.1: annular ring 0.040 mm < 0.15 mm (pad 1.08x1.08, drill 1.0)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1500 mm; actual 0.0400 mm) (PTH pad 1 [/04_ESP32S3_Core/TXD0] of TP11)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C5 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [VSYS] of C5 on F.Cu; Track [VSYS] on F.Cu, length 3.7123 mm)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [GND] of C5 on F.Cu; Zone 'TOP_GND' [GND] on F.Cu, priority 2)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "R9 placed on top of C5",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between C5 and R9 (4.174mm\u00b2) [C5, R9] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [+3V3] of R9 on F.Cu; Track [+3V3] on F.Cu, length 1.7875 mm)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 31 [SDA] of U3 on F.Cu; Pad 1 [SDA] of R9 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3V3 and GND) (Pad 2 [+3V3] of R9 on F.Cu; Track [GND] on F.Cu, length 1.2500 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets SDA and VSYS) (Pad 1 [SDA] of R9 on F.Cu; Track [VSYS] on F.Cu, length 1.4142 mm)"
+   ],
+   "new_fails": 14
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across C9's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (52.3, 53.4) covers C9.1, C9.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C12's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3V3 and GND) (Pad 2 [+3V3] of C12 on F.Cu; Track [GND] on F.Cu, length 1.5500 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [GND] on F.Cu, length 1.5500 mm; Pad 2 [+3V3] of C12 on F.Cu)"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C5: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [GND] on F.Cu, length 1.1750 mm; Pad 1 [GND] of C5 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and VSYS) (Pad 1 [GND] of C5 on F.Cu; Track [VSYS] on F.Cu, length 1.4142 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets VSYS and GND) (Track [VSYS] on F.Cu, length 1.4750 mm; Pad 1 [GND] of C5 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [VSYS] on F.Cu, length 1.4750 mm; Pad 1 [GND] of C5 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [VSYS] on F.Cu, length 1.4142 mm; Pad 1 [GND] of C5 on F.Cu)"
+   ],
+   "new_fails": 8
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R15: value 100k 1% changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R15: value 4M7 on PCB vs 100k 1% in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "C17 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C17: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C15 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C15: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net +24V: track 0.05 mm < 0.1 mm",
+    "PCB-DRC-001: [error] track_width: Track width (rule 'Minimum Trace Width and Spacing' min width 0.2000 mm; actual 0.0500 mm) (Track [+24V] on B.Cu, length 42.1940 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via +24V at (165.50, 115.19): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via +24V at (165.50, 115.19): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (rule 'Minimum Via Diameter and Hole Size' min annular width 0.2000 mm; actual 0.0600 mm) (Via [+24V] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (rule 'Minimum Via Diameter and Hole Size' min hole 0.3000 mm; actual 0.0800 mm) (Via [+24V] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (rule 'Minimum Via Diameter and Hole Size' min diameter 0.7000 mm; actual 0.2000 mm) (Via [+24V] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J4: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J4.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: J4.1 and J4.2: 0.000 mm hole to hole < 0.2 mm",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /MCU/LD2410_UART_RX and /MCU/LD2410_UART_TX) (PTH pad 1 [/MCU/LD2410_UART_RX] of J4; Track [/MCU/LD2410_UA",
+    "PCB-DRC-001: [error] hole_clearance: Hole clearance violation (rule 'PTH to Track clearance' clearance 0.3300 mm; actual 0.0000 mm) (Track [/MCU/LD2410_UART_TX] on B.Cu, len",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /MCU/LD2410_UART_RX and /MCU/LD2410_OUT) (PTH pad 1 [/MCU/LD2410_UART_RX] of J4; Track [/MCU/LD2410_OUT] o"
+   ],
+   "new_fails": 19
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J4: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J4.1: annular ring 0.040 mm < 0.18 mm (pad 1.08x1.08, drill 1.0)",
+    "PCB-DRC-001: [error] annular_width: Annular width (rule 'Pad Size' min annular width 0.2500 mm; actual 0.0400 mm) (PTH pad 1 [/MCU/LD2410_UART_RX] of J4)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Circle on Edge.Cuts)",
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Arc on Edge.Cuts)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C9 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [+3V3] of C9 on F.Cu; Track [+3V3] on F.Cu, length 1.5729 mm)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (PTH pad 2 [GND] of C1; Pad 2 [GND] of C9 on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C17 placed on top of C9",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between C9 and C17 (4.205mm\u00b2) [C17, C9] (deterministic)",
+    "PCB-DRC-001: [error] courtyards_overlap: Courtyards overlap (Footprint C9; Footprint C17)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R6's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (161.7, 72.5) covers R6.1, R6.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting R7's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3V3 and /MCU/WS2812_DIN) (Track [+3V3] on F.Cu, length 1.6500 mm; Pad 2 [/MCU/WS2812_DIN] of R7 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3V3] on F.Cu, length 1.6500 mm; Pad 2 [/MCU/WS2812_DIN] of R7 "
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C9: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [+3V3] of C9 on F.Cu; Track [+3V3] on F.Cu, length 16.9639 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3V3 and GND) (Track [+3V3] on F.Cu, length 2.4199 mm; Pad 1 [GND] of C9 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3V3 and GND) (Track [+3V3] on F.Cu, length 1.5286 mm; Pad 1 [GND] of C9 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3V3] on F.Cu, length 1.5286 mm; Pad 1 [GND] of C9 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3V3] on F.Cu, length 2.4199 mm; Pad 1 [GND] of C9 on F.Cu)"
+   ],
+   "new_fails": 7
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R7: value 10k changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R7: value 4M7 on PCB vs 10k 1% in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R5 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R5: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C5 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C5: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net +3V3: track 0.05 mm < 0.09 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.1000 mm; actual 0.0500 mm) (Track [+3V3] on F.Cu, length 1.0253 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via +3V3 at (154.80, 89.88): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via +3V3 at (154.80, 89.88): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0600 mm) (Via [+3V3] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [+3V3] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.5000 mm; actual 0.2000 mm) (Via [+3V3] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J3: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J3.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: J3.1 and J3.2: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and J3.3: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and J3.4: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and via GND: 0.000 mm hole to hole < 0.2 mm (x5)"
+   ],
+   "new_fails": 124
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J3: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J3.1: annular ring 0.040 mm < 0.15 mm (pad 0.73x0.73, drill 0.65)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0400 mm) (PTH pad 1 [+3V3] of J3)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Arc on Edge.Cuts)",
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (gap 6.1500 mm) (Segment on Edge.Cuts; Arc on Edge.Cuts)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C21 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [GND] of C21 on F.Cu; Zone 'GND_L1' [GND] on F.Cu, priority 2)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [/Microcontroller/~{RESET}] of C21 on F.Cu; Teardrop [/Microcontroller/~{RESET}] on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C11 placed on top of C21",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between C11 and J3 (1.066mm\u00b2) [C11, J3] [DNP: J3] (deterministic)",
+    "KH-PM-001: Courtyard overlap between C21 and C11 (2.132mm\u00b2) [C11, C21] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [+1V2] of C11 on F.Cu; Track [+1V2] on F.Cu, length 0.9225 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +1V2) (Track [GND] on F.Cu, length 1.2200 mm; Pad 1 [+1V2] of C11 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and /LiDAR Sensor/SCL_1V8) (Pad 2 [GND] of C11 on F.Cu; Track [/LiDAR Sensor/SCL_1V8] on F.Cu, length "
+   ],
+   "new_fails": 18
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R16's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: B.SilkS line at (142.7, 104.0) covers R16.1, R16.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C2's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3V3 and GND) (Track [+3V3] on B.Cu, length 1.5500 mm; Pad 2 [GND] of C2 on B.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Rear solder mask aperture bridges items with different nets (Track [+3V3] on B.Cu, length 1.5500 mm; Pad 2 [GND] of C2 on B.Cu)"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C21: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Teardrop [/Microcontroller/~{RESET}] on F.Cu; Pad 2 [/Microcontroller/~{RESET}] of C21 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and /Microcontroller/~{RESET}) (Pad 1 [GND] of C21 on F.Cu; Track [/Microcontroller/~{RESET}] on F.Cu,",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /Microcontroller/~{RESET} and GND) (Pad 2 [/Microcontroller/~{RESET}] of C21 on F.Cu; Track [GND] on F.Cu,",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [GND] on F.Cu, length 1.2200 mm; Pad 2 [/Microcontroller/~{RESET",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [/Microcontroller/~{RESET}] on F.Cu, length 1.5000 mm; Pad 1 [GN"
+   ],
+   "new_fails": 7
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R1: value 200k changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R1: value 4M7 on PCB vs 200k in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R23 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R23: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C25 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C25: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "explorer",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net Net-(BT1-+): track 0.05 mm < 0.1 mm"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "explorer",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via Net-(BT1-+) at (133.15, 100.25): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via Net-(BT1-+) at (133.15, 100.25): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0600 mm) (Via [Net-(BT1-+)] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [Net-(BT1-+)] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.5000 mm; actual 0.2000 mm) (Via [Net-(BT1-+)] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "explorer",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J8: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J8.0: drill 7.0 mm > 6.3 mm",
+    "PCB-SILK-001: J8: F.SilkS line covers J8.0 [confirmed by kicad-cli DRC]"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "explorer",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J8: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J8.0: annular ring 0.040 mm < 0.18 mm (pad 3.28x3.28, drill 3.2)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0400 mm) (PTH pad 0 [GNDD] of J8)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "explorer",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "explorer",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "R60 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [Net-(C59-Pad1)] of R60 on F.Cu; Teardrop [Net-(C59-Pad1)] on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [/Sensors/EHN_BP] of R60 on F.Cu; Teardrop [/Sensors/EHN_BP] on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "explorer",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "R4 placed on top of R60",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between R60 and R4 (3.884mm\u00b2) [R4, R60] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [Net-(D3-A)] on F.Cu, length 3.5775 mm; Pad 2 [Net-(D3-A)] of R4 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [Net-(U1-VSENSE)] of R4 on F.Cu; Pad 4 [Net-(U1-VSENSE)] of U1 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(D3-A) and Net-(C59-Pad1)) (Pad 2 [Net-(D3-A)] of R4 on F.Cu; Track [Net-(C59-Pad1)] on F.Cu, length 0",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(C59-Pad1) and Net-(D3-A)) (Track [Net-(C59-Pad1)] on F.Cu, length 1.2728 mm; Pad 2 [Net-(D3-A)] of R4"
+   ],
+   "new_fails": 16
+  },
+  {
+   "board": "explorer",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R58's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (78.1, 142.0) covers R58.1, R58.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "explorer",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting R43's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GNDA and Net-(U13A--)) (Pad 2 [GNDA] of R43 on F.Cu; Track [Net-(U13A--)] on F.Cu, length 1.6500 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [Net-(U13A--)] on F.Cu, length 1.6500 mm; Pad 2 [GNDA] of R43 on"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "explorer",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "R60: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [Net-(C59-Pad1)] on F.Cu, length 0.6200 mm; Pad 2 [Net-(C59-Pad1)] of R60 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [/Sensors/EHN_BP] on F.Cu, length 2.0700 mm; Pad 1 [/Sensors/EHN_BP] of R60 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /Sensors/EHN_BP and Net-(C59-Pad1)) (Pad 1 [/Sensors/EHN_BP] of R60 on F.Cu; Track [Net-(C59-Pad1)] on F.C",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.0950 mm) (Track [Net-(C59-Pad1)] on F.Cu, length 1.2728 mm; Pad 1 [/Sensors/EHN_BP] of R6",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /Sensors/EHN_BP and Net-(C59-Pad1)) (Track [/Sensors/EHN_BP] on F.Cu, length 2.0700 mm; Pad 2 [Net-(C59-Pa"
+   ],
+   "new_fails": 11
+  },
+  {
+   "board": "explorer",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R29: value 10k changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "FAB-PKG-001: R29: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+    "PCB-PARITY-001: R29: value 4M7 on PCB vs 10k in schematic"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "explorer",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R66 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R66: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "explorer",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C75 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C75: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "megadesk",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net +5V: track 0.05 mm < 0.1 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.2500 mm; actual 0.0500 mm) (Track [+5V] on F.Cu, length 2.9698 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "megadesk",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via +5V at (120.79, 123.59): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via +5V at (120.79, 123.59): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [+5V] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.4500 mm; actual 0.2000 mm) (Via [+5V] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "megadesk",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J3: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J3.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: J3.1 and J3.3: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and via B10: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and via Net-(U4-CS): 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J3.1 and J3.2: 0.000 mm hole to hole < 0.2 mm"
+   ],
+   "new_fails": 99
+  },
+  {
+   "board": "megadesk",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J3: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J3.1: annular ring 0.040 mm < 0.18 mm (pad 1.08x1.08, drill 1.0)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.0500 mm; actual 0.0400 mm) (PTH pad 1 [/MISO] of J3)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "megadesk",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (gap 32.0500 mm) (Segment on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "megadesk",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "R3 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+5V] on F.Cu, length 2.0060 mm; Pad 1 [+5V] of R3 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [Net-(U3-PA2)] of R3 on F.Cu; Track [Net-(U3-PA2)] on B.Cu, length 5.7673 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "megadesk",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C1 placed on top of R3",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between R3 and C1 (2.132mm\u00b2) [C1, R3] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [GND] on F.Cu and B.Cu, priority 0; Pad 2 [GND] of C1 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+24V] on F.Cu, length 3.6580 mm; Pad 1 [+24V] of C1 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(U3-PA2) and GND) (Track [Net-(U3-PA2)] on F.Cu, length 2.1774 mm; Pad 2 [GND] of C1 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets Net-(U3-PA2) and GND) (Pad 2 [Net-(U3-PA2)] of R3 on F.Cu; Pad 2 [GND] of C1 on F.Cu)"
+   ],
+   "new_fails": 13
+  },
+  {
+   "board": "megadesk",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R2's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (118.9, 121.3) covers R2.1, R2.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "megadesk",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C2's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [GND] of C2 on F.Cu; Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +12V) (Pad 2 [GND] of C2 on F.Cu; Track [+12V] on F.Cu, length 1.5500 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+12V] on F.Cu, length 1.5500 mm; Pad 2 [GND] of C2 on F.Cu)"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "megadesk",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "R3: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+5V] on F.Cu, length 2.9698 mm; Pad 2 [+5V] of R3 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [Net-(U3-PA2)] of R3 on F.Cu; Track [Net-(U3-PA2)] on F.Cu, length 2.1774 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +5V and Net-(U3-PA2)) (Track [+5V] on F.Cu, length 2.9698 mm; Pad 1 [Net-(U3-PA2)] of R3 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +5V and Net-(U3-PA2)) (Pad 2 [+5V] of R3 on F.Cu; Track [Net-(U3-PA2)] on F.Cu, length 2.1774 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+5V] on F.Cu, length 2.9698 mm; Pad 1 [Net-(U3-PA2)] of R3 on F"
+   ],
+   "new_fails": 8
+  },
+  {
+   "board": "megadesk",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R7: value 1k changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R7: value 4M7 on PCB vs 1k in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "megadesk",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R5 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R5: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "megadesk",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "R7 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R7: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "upsy-desky",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net GND: track 0.05 mm < 0.1 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.2000 mm; actual 0.0500 mm) (Track [GND] on F.Cu, length 1.5450 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "upsy-desky",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via GND at (165.61, 85.34): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via GND at (165.61, 85.34): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.4000 mm; actual 0.2000 mm) (Via [GND] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "upsy-desky",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J1: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J1.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: J1.1 and J1.2: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J1.1 and J1.3: 0.000 mm hole to hole < 0.2 mm",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (PTH pad S1 [GND] of J1; PTH pad 3 [GND] of J1)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +5V and /DESK_1) (Track [+5V] on F.Cu, length 0.7184 mm; PTH pad 1 [/DESK_1] of J1)"
+   ],
+   "new_fails": 28
+  },
+  {
+   "board": "upsy-desky",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J1: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J1.1: annular ring 0.040 mm < 0.18 mm (pad 0.98x0.98, drill 0.9)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.0500 mm; actual 0.0400 mm) (PTH pad 1 [/DESK_1] of J1)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "upsy-desky",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": false
+  },
+  {
+   "board": "upsy-desky",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C6 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [GND] of C6 on F.Cu; Zone [GND] on F.Cu and B.Cu, priority 0)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+3V3] on B.Cu, length 3.3020 mm; Pad 1 [+3V3] of C6 on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "upsy-desky",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "R14 placed on top of C6",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [GND] on F.Cu and B.Cu, priority 0; Pad 2 [GND] of C6 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+3V3] on F.Cu, length 0.5640 mm; Pad 2 [+3V3] of R14 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [/GPIO21] of R14 on F.Cu; Track [/GPIO21] on F.Cu, length 1.1625 mm)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.0444 mm) (Track [+3V3] on F.Cu, length 0.5640 mm; Pad 1 [/GPIO21] of R14 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /GPIO21 and GND) (Pad 1 [/GPIO21] of R14 on F.Cu; Pad 2 [GND] of C6 on F.Cu)"
+   ],
+   "new_fails": 12
+  },
+  {
+   "board": "upsy-desky",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R4's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (141.0, 103.5) covers R4.1, R4.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "upsy-desky",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting R3's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /RTS and Net-(Q1-Pad1)) (Track [/RTS] on F.Cu, length 1.0200 mm; Pad 2 [Net-(Q1-Pad1)] of R3 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [/RTS] on F.Cu, length 1.0200 mm; Pad 2 [Net-(Q1-Pad1)] of R3 on"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "upsy-desky",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C6: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [GND] on F.Cu, length 1.2100 mm; Pad 1 [GND] of C6 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [+3V3] of C6 on F.Cu; Track [+3V3] on F.Cu, length 0.5640 mm)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1590 mm) (Pad 1 [GND] of C6 on F.Cu; Track [+3V3] on F.Cu, length 0.4122 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +3V3) (Pad 1 [GND] of C6 on F.Cu; Track [+3V3] on F.Cu, length 0.5640 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3V3] on F.Cu, length 0.5640 mm; Pad 1 [GND] of C6 on F.Cu)"
+   ],
+   "new_fails": 7
+  },
+  {
+   "board": "upsy-desky",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R15: value 10k changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R15: value 4M7 on PCB vs 10k in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "upsy-desky",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R8 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R8: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "upsy-desky",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "R6 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R6: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "doorman",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net /EN: track 0.05 mm < 0.09 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.1016 mm; actual 0.0500 mm) (Track [/EN] on F.Cu, length 0.0071 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "doorman",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via /EN at (137.78, 86.88): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via /EN at (137.78, 86.88): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1016 mm; actual 0.0600 mm) (Via [/EN] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.2000 mm; actual 0.0800 mm) (Via [/EN] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.5000 mm; actual 0.2000 mm) (Via [/EN] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "doorman",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J2: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J2.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: J2.1 and J2.2: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J2.1 and via GND: 0.000 mm hole to hole < 0.2 mm (x3)",
+    "FAB-DFM-001: pad J2.1: 0.000 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets VCC and Net-(D1-K)) (PTH pad 1 [VCC] of J2; Track [Net-(D1-K)] on F.Cu, length 1.2000 mm)"
+   ],
+   "new_fails": 33
+  },
+  {
+   "board": "doorman",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J2: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J2.1: annular ring 0.040 mm < 0.15 mm (pad 1.38x1.38, drill 1.300023)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1016 mm; actual 0.0400 mm) (PTH pad 1 [VCC] of J2)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "doorman",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (gap 3.1000 mm) (Segment on Edge.Cuts; Arc on Edge.Cuts)",
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "doorman",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C1 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [/EN] on B.Cu, length 1.9233 mm; Pad 1 [/EN] of C1 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [GND] of C1 on F.Cu; Zone 'GND' [GND] on F.Cu, priority 0)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "doorman",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C5 placed on top of C1",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between C1 and C5 (2.132mm\u00b2) [C1, C5] (deterministic)",
+    "KH-PM-001: Courtyard overlap between SW1 and C5 (0.55mm\u00b2) [C5, SW1] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [Net-(U2-BST)] of C5 on F.Cu; Track [Net-(U2-BST)] on F.Cu, length 0.0200 mm)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [Net-(U2-SW)] on F.Cu, priority 6; Pad 2 [Net-(U2-SW)] of C5 on F.Cu)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.1900 mm; actual 0.1669 mm) (Pad 1 [Net-(U2-BST)] of C5 on F.Cu; Track [GND] on F.Cu, length 0.0354 mm)"
+   ],
+   "new_fails": 14
+  },
+  {
+   "board": "doorman",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R10's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (128.5, 97.9) covers R10.1, R10.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "doorman",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C6's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3.3V and GND) (Track [+3.3V] on F.Cu, length 1.5500 mm; Pad 2 [GND] of C6 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3.3V] on F.Cu, length 1.5500 mm; Pad 2 [GND] of C6 on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "doorman",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C1: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Via [GND] on F.Cu - B.Cu; Pad 1 [GND] of C1 on F.Cu)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.1900 mm; actual 0.1550 mm) (Pad 2 [/EN] of C1 on F.Cu; Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /EN and GND) (Track [/EN] on F.Cu, length 0.0495 mm; Pad 1 [GND] of C1 on F.Cu)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.1900 mm; actual 0.0150 mm) (Via [/EN] on F.Cu - B.Cu; Pad 1 [GND] of C1 on F.Cu)",
+    "PCB-DRC-001: [error] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2540 mm; actual 0.1650 mm) (Pad 1 [GND] of C1 on F.Cu; Via [/EN] on F"
+   ],
+   "new_fails": 13
+  },
+  {
+   "board": "doorman",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R6: value 147K changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R6: value 4M7 on PCB vs 147K in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "doorman",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "C7 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C7: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "doorman",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "R2 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R2: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "openfc-lite",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net +10V: track 0.05 mm < 0.09 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.0900 mm; actual 0.0500 mm) (Track [+10V] on F.Cu, length 0.2121 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "openfc-lite",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via +10V at (158.46, 102.57): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via +10V at (158.46, 102.57): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.0750 mm; actual 0.0600 mm) (Via [+10V] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.2000 mm; actual 0.0800 mm) (Via [+10V] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.3500 mm; actual 0.2000 mm) (Via [+10V] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "openfc-lite",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": false
+  },
+  {
+   "board": "openfc-lite",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": false
+  },
+  {
+   "board": "openfc-lite",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)",
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Segment on Edge.Cuts; Arc on Edge.Cuts)"
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "openfc-lite",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C22 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [GND] on B.Cu, priority 0; Pad 2 [GND] of C22 on B.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [+BATT] of C22 on B.Cu; Zone [+BATT] on B.Cu, priority 11)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "openfc-lite",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C2 placed on top of C22",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+1.1V] on F.Cu, length 0.4200 mm; Pad 1 [+1.1V] of C2 on B.Cu)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.0900 mm; actual 0.0751 mm) (Pad 1 [+1.1V] of C2 on B.Cu; Via [+BATT] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1501 mm) (Pad 1 [+1.1V] of C2 on B.Cu; Via [+BATT] ",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +1.1V and +BATT) (Pad 1 [+1.1V] of C2 on B.Cu; Pad 1 [+BATT] of C22 on B.Cu)"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "openfc-lite",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across C26's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: B.SilkS line at (145.3, 103.1) covers C26.1, C26.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "openfc-lite",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C38's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /OSD/VID_FILT and /OSD/VID_DC) (Track [/OSD/VID_FILT] on B.Cu, length 0.9600 mm; Pad 2 [/OSD/VID_DC] of C3"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "openfc-lite",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C22: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+BATT] on In3.Cu, length 1.1738 mm; Pad 2 [+BATT] of C22 on B.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +BATT and GND) (Via [+BATT] on F.Cu - B.Cu; Pad 1 [GND] of C22 on B.Cu)",
+    "PCB-DRC-001: [error] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm) (Pad 1 [GND] of C22 on B.Cu; Via [+BATT] o",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.0900 mm; actual 0.0250 mm) (Pad 2 [+BATT] of C22 on B.Cu; Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0904 mm) (Pad 2 [+BATT] of C22 on B.Cu; Via [GND] o"
+   ],
+   "new_fails": 8
+  },
+  {
+   "board": "openfc-lite",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "C32: value 4.7uF changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C32: value 4M7 on PCB vs 4.7uF in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "openfc-lite",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "C23 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C23: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "openfc-lite",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C45 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C45: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "easyduino",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net /XTAL1: track 0.05 mm < 0.09 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.1280 mm; actual 0.0500 mm) (Track [/XTAL1] on F.Cu, length 0.3192 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "easyduino",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via GND at (179.30, 101.10): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via GND at (179.30, 101.10): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0600 mm) (Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.5000 mm; actual 0.2000 mm) (Via [GND] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "easyduino",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "A1: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: A1.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: A1. and A1.1: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: A1.1 and A1.2: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: A1.1 and via GND: 0.000 mm hole to hole < 0.2 mm (x2)",
+    "FAB-DFM-001: pad A1.1: 0.000 mm from the board edge < 0.2 mm"
+   ],
+   "new_fails": 42
+  },
+  {
+   "board": "easyduino",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "A1: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: A1.1: annular ring 0.040 mm < 0.15 mm (pad 1.08x1.08, drill 1.0)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0400 mm) (PTH pad 1 [/PD1] of A1)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "easyduino",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": false
+  },
+  {
+   "board": "easyduino",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "R2 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [GND] of R2 on F.Cu; Track [GND] on F.Cu, length 1.3150 mm)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [/CC2] on F.Cu, length 1.7800 mm; Pad 1 [/CC2] of R2 on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "easyduino",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C7 placed on top of R2",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between C7 and C1 (0.208mm\u00b2) [C1, C7] (deterministic)",
+    "KH-PM-001: Courtyard overlap between J1 and C7 (0.004mm\u00b2) [C7, J1] (deterministic)",
+    "KH-PM-001: Courtyard overlap between R2 and C7 (1.008mm\u00b2) [C7, R2] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [+5V] of C7 on F.Cu; Track [+5V] on F.Cu, length 1.3472 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /CC2 and +5V) (Track [/CC2] on F.Cu, length 1.7800 mm; Pad 2 [+5V] of C7 on F.Cu)"
+   ],
+   "new_fails": 12
+  },
+  {
+   "board": "easyduino",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across C9's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (171.1, 93.9) covers C9.1, C9.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "easyduino",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C1's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and /Vbus_f) (Pad 2 [GND] of C1 on F.Cu; Track [/Vbus_f] on F.Cu, length 0.9600 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [/Vbus_f] on F.Cu, length 0.9600 mm; Pad 2 [GND] of C1 on F.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "easyduino",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "R2: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [GND] of R2 on F.Cu; Track [GND] on F.Cu, length 0.9300 mm)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [/CC2] of R2 on F.Cu; Track [/CC2] on F.Cu, length 1.7800 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /CC2 and GND) (Track [/CC2] on F.Cu, length 1.7800 mm; Pad 1 [GND] of R2 on F.Cu)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.1280 mm; actual 0.0615 mm) (Pad 2 [/CC2] of R2 on F.Cu; Track [GND] on F.Cu, length 1.2800 mm)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.1280 mm; actual 0.0615 mm) (Pad 2 [/CC2] of R2 on F.Cu; Track [GND] on F.Cu, length 0.7354 mm)"
+   ],
+   "new_fails": 10
+  },
+  {
+   "board": "easyduino",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R1: value 5.1k changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R1: value 4M7 on PCB vs 5.1k in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "easyduino",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R5 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R5: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "easyduino",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C8 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C8: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net +3V3_SENS: track 0.05 mm < 0.09 mm"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via +3V3_SENS at (110.24, 112.43): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via +3V3_SENS at (110.24, 112.43): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0600 mm) (Via [+3V3_SENS] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.2000 mm; actual 0.0800 mm) (Via [+3V3_SENS] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.4000 mm; actual 0.2000 mm) (Via [+3V3_SENS] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "H4: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: H4.1: drill 7.0 mm > 6.3 mm"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "H4: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: H4.1: annular ring 0.040 mm < 0.15 mm (pad 2.78x2.78, drill 2.7)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0400 mm) (PTH pad 1 [<no net>] of H4)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C24 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 1 [+3V3_SENS] of C24 on F.Cu; Track [+3V3_SENS] on B.Cu, length 0.7600 mm)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 2 [GND] of C24 on F.Cu; Zone [GND] on F.Cu, B.Cu and In1.Cu, priority 0)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C33 placed on top of C24",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between C24 and C33 (2.132mm\u00b2) [C24, C33] (deterministic)",
+    "KH-PM-001: Courtyard overlap between C33 and FB3 (0.631mm\u00b2) [C33, FB3] (deterministic)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+3V3] on F.Cu, length 0.0462 mm; Pad 1 [+3V3] of C33 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3V3 and GND) (Pad 1 [+3V3] of C33 on F.Cu; Pad 2 [GND] of C24 on F.Cu)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.1000 mm; actual 0.0783 mm) (Pad 1 [+3V3] of C33 on F.Cu; Pad 1 [Net-(U7-OUT)] of FB3 on F.Cu)"
+   ],
+   "new_fails": 10
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across C32's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (109.2, 98.8) covers C32.1, C32.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C9's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /USB_D- and GND) (Track [/USB_D-] on F.Cu, length 0.9600 mm; Pad 2 [GND] of C9 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [/USB_D-] on F.Cu, length 0.9600 mm; Pad 2 [GND] of C9 on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C24: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+3V3_SENS] on F.Cu, length 0.8417 mm; Pad 2 [+3V3_SENS] of C24 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +3V3_SENS) (Pad 1 [GND] of C24 on F.Cu; Via [+3V3_SENS] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.1900 mm; actual 0.0000 mm) (Pad 1 [GND] of C24 on F.Cu; Via [+3V3_SEN",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +3V3_SENS) (Pad 1 [GND] of C24 on F.Cu; Track [+3V3_SENS] on F.Cu, length 0.8417 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3V3_SENS] on F.Cu, length 0.8417 mm; Pad 1 [GND] of C24 on F.C"
+   ],
+   "new_fails": 8
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R2: value 4.7k/1% changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "FAB-PKG-001: R2: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+    "PCB-PARITY-001: R2: value 4M7 on PCB vs 4.7k/1% in schematic"
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "C17 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C17: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C12 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C12: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "abn6502",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net GND: track 0.05 mm < 0.1 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.1300 mm; actual 0.0500 mm) (Track [GND] on F.Cu, length 2.4835 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "abn6502",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via GND at (121.79, 97.26): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via GND at (121.79, 97.26): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.6000 mm; actual 0.2000 mm) (Via [GND] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 4
+  },
+  {
+   "board": "abn6502",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": true,
+   "what": "J4: a plated hole drilled 7 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J4.1: drill 7.0 mm > 6.3 mm",
+    "FAB-DFM-001: J4.1 and J3.2: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J4.1 and via SDA_VGA: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J4.1 and J4.2: 0.000 mm hole to hole < 0.2 mm",
+    "FAB-DFM-001: J4.1 and U3.19: 0.000 mm hole to hole < 0.2 mm"
+   ],
+   "new_fails": 57
+  },
+  {
+   "board": "abn6502",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "J4: a plated hole with a 0.04 mm annular ring",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: J4.1: annular ring 0.040 mm < 0.18 mm (pad 1.08x1.08, drill 1.0)",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.0500 mm; actual 0.0400 mm) (PTH pad 1 [CB1] of J4)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "abn6502",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Segment on Edge.Cuts; Arc on Edge.Cuts)",
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "abn6502",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C23 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [GND] on F.Cu, priority 0; Pad 2 [GND] of C23 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+5V] on F.Cu, length 1.0160 mm; Pad 1 [+5V] of C23 on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "abn6502",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "R52 placed on top of C23",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [GND] on F.Cu, priority 0; Pad 2 [GND] of C23 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [Net-(DCTRL5-K)] on F.Cu, length 0.8700 mm; Pad 2 [Net-(DCTRL5-K)] of R52 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +5V) (Pad 1 [GND] of R52 on F.Cu; Track [+5V] on F.Cu, length 1.0776 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +5V) (Pad 1 [GND] of R52 on F.Cu; Track [+5V] on F.Cu, length 1.3586 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and Net-(DCTRL5-K)) (Pad 2 [GND] of C23 on F.Cu; Pad 2 [Net-(DCTRL5-K)] of R52 on F.Cu)"
+   ],
+   "new_fails": 11
+  },
+  {
+   "board": "abn6502",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across R58's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (183.5, 63.0) covers R58.1, R58.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "abn6502",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting R53's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and Net-(DCTRL4-K)) (Track [GND] on F.Cu, length 1.8250 mm; Pad 2 [Net-(DCTRL4-K)] of R53 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [GND] on F.Cu, length 1.8250 mm; Pad 2 [Net-(DCTRL4-K)] of R53 o"
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "abn6502",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C23: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+5V] on F.Cu, length 1.0776 mm; Pad 2 [+5V] of C23 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets GND and +5V) (Pad 1 [GND] of C23 on F.Cu; Track [+5V] on F.Cu, length 1.0776 mm)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+5V] on F.Cu, length 1.0776 mm; Pad 1 [GND] of C23 on F.Cu)",
+    "PCB-PARITY-001: C23.2: net +5V on PCB vs GND in schematic",
+    "PCB-PARITY-001: C23.1: net GND on PCB vs +5V in schematic"
+   ],
+   "new_fails": 6
+  },
+  {
+   "board": "abn6502",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "R48: value 0R changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R48: value 4M7 on PCB vs 0R in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "abn6502",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "R56 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R56: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "abn6502",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "R51 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: R51: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "takto-one",
+   "op": "track_too_thin",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track narrowed to 0.05 mm",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: net +3.3V: track 0.05 mm < 0.1 mm",
+    "PCB-DRC-001: [error] track_width: Track width (board setup constraints min width 0.2000 mm; actual 0.0500 mm) (Track [+3.3V] on F.Cu, length 3.7350 mm)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "takto-one",
+   "op": "via_drill_tiny",
+   "family": "geometry",
+   "applied": true,
+   "what": "a via drilled 0.08 mm with a 0.2 mm pad",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: via GND at (161.40, 77.90): drill 0.08 mm < 0.2 mm",
+    "FAB-DFM-001: via GND at (161.40, 77.90): diameter 0.2 mm < 0.45 mm",
+    "PCB-DRC-001: [error] annular_width: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0600 mm) (Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] drill_out_of_range: Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.0800 mm) (Via [GND] on F.Cu - B.Cu)",
+    "PCB-DRC-001: [error] via_diameter: Via diameter (board setup constraints min diameter 0.5000 mm; actual 0.2000 mm) (Via [GND] on F.Cu - B.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "takto-one",
+   "op": "pth_drill_huge",
+   "family": "geometry",
+   "applied": false
+  },
+  {
+   "board": "takto-one",
+   "op": "annular_thin",
+   "family": "geometry",
+   "applied": false
+  },
+  {
+   "board": "takto-one",
+   "op": "outline_gap",
+   "family": "outline",
+   "applied": true,
+   "what": "one edge of the board outline deleted",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] invalid_outline: Board has malformed outline (not a closed shape) (Arc on Edge.Cuts; Segment on Edge.Cuts)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "takto-one",
+   "op": "footprint_off_board",
+   "family": "placement",
+   "applied": true,
+   "what": "C2 moved 300 mm, off the board",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [+3.3V] on F.Cu, length 3.0000 mm; Pad 1 [+3.3V] of C2 on F.Cu)",
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [GND] on F.Cu, priority 1; Pad 2 [GND] of C2 on F.Cu)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "takto-one",
+   "op": "parts_stacked",
+   "family": "placement",
+   "applied": true,
+   "what": "C1 placed on top of C2",
+   "caught": true,
+   "hits": [
+    "KH-PM-001: Courtyard overlap between C1 and C2 (5.644mm\u00b2) [C1, C2] (deterministic)",
+    "PCB-DRC-001: [error] courtyards_overlap: Courtyards overlap (Footprint C1; Footprint C2)"
+   ],
+   "new_fails": 2
+  },
+  {
+   "board": "takto-one",
+   "op": "silk_over_pad",
+   "family": "silkscreen",
+   "applied": true,
+   "what": "a silkscreen line drawn across C1's pads",
+   "caught": true,
+   "hits": [
+    "PCB-SILK-001: F.SilkS line at (160.2, 76.0) covers C1.1, C1.2"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "takto-one",
+   "op": "short_across_part",
+   "family": "connectivity",
+   "applied": true,
+   "what": "a track shorting C2's two pads",
+   "caught": true,
+   "hits": [
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3.3V and GND) (Track [+3.3V] on F.Cu, length 1.9000 mm; Pad 2 [GND] of C2 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3.3V] on F.Cu, length 1.9000 mm; Pad 2 [GND] of C2 on F.Cu)"
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "takto-one",
+   "op": "pad_nets_swapped",
+   "family": "parity",
+   "applied": true,
+   "what": "C2: the nets of its two pads swapped on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Zone [GND] on F.Cu, priority 1; Pad 1 [GND] of C2 on F.Cu)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +3.3V and GND) (Track [+3.3V] on F.Cu, length 3.0000 mm; Pad 1 [GND] of C2 on F.Cu)",
+    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [+3.3V] on F.Cu, length 3.0000 mm; Pad 1 [GND] of C2 on F.Cu)",
+    "PCB-PARITY-001: C2.2: net +3.3V on PCB vs GND in schematic",
+    "PCB-PARITY-001: C2.1: net GND on PCB vs +3.3V in schematic"
+   ],
+   "new_fails": 6
+  },
+  {
+   "board": "takto-one",
+   "op": "value_changed",
+   "family": "parity",
+   "applied": true,
+   "what": "C2: value 100nF changed to 4M7 on the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C2: value 4M7 on PCB vs 100nF in schematic"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "takto-one",
+   "op": "footprint_removed",
+   "family": "parity",
+   "applied": true,
+   "what": "C2 deleted from the PCB",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C2: in the schematic, missing on the PCB"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "takto-one",
+   "op": "dnp_on_pcb_only",
+   "family": "parity",
+   "applied": true,
+   "what": "C1 marked do-not-populate on the PCB only",
+   "caught": true,
+   "hits": [
+    "PCB-PARITY-001: C1: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)"
+   ],
+   "new_fails": 1
+  },
+  {
+   "board": "smartrele-v31",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track /RST (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] clearance: Clearance violation (rule 'Mains 110 VAC to low voltage' clearance 4.0000 mm; actual 3.3921 mm) (Track [/L_IN] on F.Cu, length 4.6000 mm; Tra",
+    "PCB-DRC-001: [error] clearance: Clearance violation (rule 'Mains 110 VAC to low voltage' clearance 4.0000 mm; actual 3.3921 mm) (Track [/L_IN] on F.Cu, length 8.4000 mm; Tra",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "esp32s3-plant-monitor",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track +5V_PROT (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "open-ambient-sensor",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track +24V (B.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (rule 'Trace to Outline' clearance 0.3000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track [+24V"
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "usb-lidar-vl53l9",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track +3V3 (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "explorer",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track Net-(BT1-+) (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "megadesk",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track +5V (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.0750 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "upsy-desky",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": false
+  },
+  {
+   "board": "doorman",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track /EN (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "openfc-lite",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track +10V (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +10V and +4v5) (Track [+10V] on F.Cu, length 2.0748 mm; Pad 1 [+4v5] of J5 on F.Cu)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.0900 mm; actual 0.0562 mm) (Track [+10V] on F.Cu, length 2.0748 mm; Track [GND] on F.Cu, length 0.4276 mm)",
+    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets +10V and GND) (Track [+10V] on F.Cu, length 2.0748 mm; Pad 1 [GND] of J14 on F.Cu)"
+   ],
+   "new_fails": 5
+  },
+  {
+   "board": "easyduino",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": false
+  },
+  {
+   "board": "air-quality-sensor",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track +3V3_SENS (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 3
+  },
+  {
+   "board": "abn6502",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track Net-(C1-Pad1) (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1200 mm) (Track [Net-(C1-Pad1)] on F.Cu, length 25.9080 mm; PTH pad 7 [GND] of J14)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1200 mm) (Track [Net-(C1-Pad1)] on F.Cu, length 25.9080 mm; PTH pad 9 [+3V3] of J14)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1200 mm) (Track [Net-(C1-Pad1)] on F.Cu, length 25.9080 mm; PTH pad 11 [+3V3] of J14)",
+    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1200 mm) (PTH pad 1 [+5V] of J14; Track [Net-(C1-Pad1)] on F.Cu, length 25.9080 mm)"
+   ],
+   "new_fails": 8
+  },
+  {
+   "board": "takto-one",
+   "op": "copper_at_edge",
+   "family": "geometry",
+   "applied": true,
+   "what": "a track laid 0.05 mm inside the board edge",
+   "caught": true,
+   "hits": [
+    "FAB-DFM-001: track +3.3V (F.Cu): 0.050 mm from the board edge < 0.2 mm",
+    "PCB-DRC-001: [error] copper_edge_clearance: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.0500 mm) (Segment on Edge.Cuts; Track "
+   ],
+   "new_fails": 3
+  }
+ ]
+}

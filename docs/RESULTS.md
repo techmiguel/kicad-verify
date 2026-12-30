@@ -31,7 +31,7 @@ Requirement-level run: the fixture is configured with the reference verification
 | cpl_missing_K1 | FAB-CPL-001 | caught | blocked | FAB-CPL-001 | - |
 | bom_missing_C9 | FAB-BOM-001 | caught | blocked | FAB-BOM-001 | - |
 | rules_clearance_relaxed | FAB-RULES-001 | caught | blocked | FAB-RULES-001 | - |
-| track_0.1mm | FAB-DFM-001 | caught | blocked | FAB-DFM-001, PCB-DRC-001 | KH-CC-002, KH-DFM-001, PCB-DRC-001 |
+| track_0.08mm | FAB-DFM-001 | caught | blocked | FAB-DFM-001, PCB-DRC-001 | KH-CC-002, KH-DFM-001, PCB-DRC-001 |
 
 ## Circuit
 
@@ -268,29 +268,48 @@ are boards their owners report fabricated and working, quoted in the manifest. R
 `kicadverify bench bench/boards.yaml --fetch --init --results docs/RESULTS.md` (KiCad 10 for the full
 mode). The block between the markers is written by that command.
 
-How to read it. 90 of the 91 defect labels began as a finding kicad-verify printed that a person then
+How to read it. 91 of the 92 defect labels began as a finding kicad-verify printed that a person then
 confirmed against the board files, so the recall says the tool keeps catching what it caught; it does
 not say what it misses. The one defect found without the tool, the Koppar LTE modem's SIM card-detect
 switch wired backwards (from its owner's bring-up notes), is missed. The noise rate rests on 42
 findings a person cleared, and the controls on 13 boards that work, which makes them the harder
-numbers. The fast mode (no KiCad, what CI runs) on the same commit: recall 60/61, noise 0/20, 2 of 13
-controls with a false FAIL (11 false FAILs, 10 of them on abn6502's placement file).
+numbers. The fast mode (no KiCad, what CI runs) on the same commit: recall 61/62, noise 0/20, no
+control with a false FAIL (on 2026-12-22, before the four fixes of 2026-12-30: 2 of 13, 11 false FAILs).
+The 92nd label is abn6502's R14 line in the placement file, the same out-of-date DNP mark as its BOM line.
+
+## Defects planted in working boards (milestone M2.5)
+
+[`bench/seed.py`](../bench/seed.py) takes each negative control, ships it clean with
+`kicadverify ship`, then plants one defect at a time with the operators of
+[`kicadverify/seeding.py`](../kicadverify/seeding.py) and ships each copy. A defect counts as stopped
+when the copy has a new FAIL, under a requirement that blocks the fab gate, that names the part the
+operator changed (or comes from the checks that own that kind of defect, for one that changes no part).
+An operator with nothing to change on a board (no plated hole, an outline drawn as one rectangle) is not
+scored there. Reproduce with `python bench/seed.py bench/boards.yaml --results docs/RESULTS.md`
+(KiCad 10, about 40 minutes with four jobs). Every planted defect, with the findings that stopped it, is in [`bench/seeded-results.json`](../bench/seeded-results.json).
+
+How to read it. None of these defects came from the tool, which is what the labelled recall lacks; but
+they are planted by rule, one at a time, and blunt (a 0.05 mm track, a part 300 mm off the board), so
+they show that whole classes of error stop an order, not how often a designer's real mistake is caught.
+Building it found two gaps in the tool, both fixed before this run: a part DNP on the PCB but fitted in
+the schematic went unseen, and the CPL put through-hole parts at pin 1 instead of their middle.
 
 <!-- bench:start -->
-Bench run: 2026-12-22, mode full, KiCad 10.0.9, kicad-verify commit `911d393`.
+Bench run: 2026-12-30, mode full, KiCad 10.0.9, kicad-verify commit `f58ba4d`.
 53 boards from 53 repositories (KiCad 7, 8, 9, 10 files).
 
 | Rate | Value |
 |---|---|
-| Recall over labelled defects | 90/91 (99%, 95% CI 94-100%) |
+| Recall over labelled defects | 91/92 (99%, 95% CI 94-100%) |
 | Noise labels still FAILing | 0/42 (0%, 95% CI 0-8%) |
-| Negative controls with a false FAIL | 4/13 (31%, 95% CI 13-58%) |
-| False FAILs on negative controls | 15 over 13 boards |
+| Negative controls with a false FAIL | 0/13 (0%, 95% CI 0-23%) |
+| False FAILs on negative controls | 0 over 13 boards |
 | Intended-design labels | 26 |
 
 | Family | Defects caught |
 |---|---|
 | FAB-BOM | 1/1 (100%, 95% CI 21-100%) |
+| FAB-CPL | 1/1 (100%, 95% CI 21-100%) |
 | FAB-DRILL | 1/1 (100%, 95% CI 21-100%) |
 | FAB-STALE | 1/1 (100%, 95% CI 21-100%) |
 | PCB-CONN | 3/3 (100%, 95% CI 44-100%) |
@@ -303,3 +322,27 @@ Bench run: 2026-12-22, mode full, KiCad 10.0.9, kicad-verify commit `911d393`.
 | PCB-SILK | 24/24 (100%, 95% CI 86-100%) |
 | PCB-USB | 2/2 (100%, 95% CI 34-100%) |
 <!-- bench:end -->
+
+<!-- seeded:start -->
+Seeded-defect run: 2026-12-30, kicad-verify commit `4a18806`, 13 negative-control boards, 14 operators (174 defects planted where they apply).
+(The copper-at-edge defect was planted again on commit `606c133`, after its operator was fixed to follow a real piece of the outline; the first run put the track outside openfc-lite's notched board.)
+
+`kicadverify ship` stopped 174 of 174 (100%, 95% CI 98-100%).
+
+| Defect planted | Stopped |
+|---|---|
+| track too thin | 13/13 |
+| via drill tiny | 13/13 |
+| pth drill huge | 11/11 |
+| annular thin | 11/11 |
+| outline gap | 11/11 |
+| footprint off board | 13/13 |
+| parts stacked | 13/13 |
+| silk over pad | 13/13 |
+| short across part | 13/13 |
+| pad nets swapped | 13/13 |
+| value changed | 13/13 |
+| footprint removed | 13/13 |
+| dnp on pcb only | 13/13 |
+| copper at edge | 11/11 |
+<!-- seeded:end -->
