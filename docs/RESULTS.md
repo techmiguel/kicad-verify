@@ -351,16 +351,16 @@ Seeded-defect run: 2026-12-30, kicad-verify commit `0fb3eb5`, 13 negative-contro
 
 <!-- errata:start -->
 
-Errata bench (`bench/errata.yaml`), 58 public errata from 53 KiCad repositories, each board shipped at the last commit before its report, kicad-verify 91cf98b, 2026-12-30.
+Errata bench (`bench/errata.yaml`), 57 public errata from 52 KiCad repositories, each board shipped at the last commit before its report, kicad-verify a80e28f, 2026-12-31.
 
 | Set | Caught (95% CI) |
 |---|---|
-| All errata | 5/58 (4-19%) |
-| In kicad-verify's stated coverage (pre-registered) | 5/20 (11-47%) |
-| Outside it | 0/38 (0-9%) |
-| Found on a fabricated board | 1/27 (1-18%) |
+| All errata | 18/57 (21-44%) |
+| In kicad-verify's stated coverage (pre-registered) | 13/19 (46-85%) |
+| Outside it | 5/38 (6-27%) |
+| Found on a fabricated board | 5/27 (8-37%) |
 
-2 more were named only in a warning, which does not stop the order. 58 of 58 boards came out NOT READY for some reason; only a FAIL that names the reported defect counts as caught.
+0 more were named only in a warning, which does not stop the order. 57 of 57 boards came out NOT READY for some reason; only a FAIL that names the reported defect counts as caught.
 
 | Family | Caught |
 |---|---|
@@ -372,13 +372,24 @@ Errata bench (`bench/errata.yaml`), 58 public errata from 53 KiCad repositories,
 | npth-clearance | 0/1 (0-79%) |
 | orientation | 0/1 (0-79%) |
 | pcb-sch-mismatch | 1/1 (21-100%) |
-| pin-swap | 0/8 (0-32%) |
-| polarity | 0/8 (0-32%) |
+| pin-swap | 3/8 (14-69%) |
+| polarity | 6/8 (41-93%) |
 | silk-label | 0/2 (0-66%) |
-| symbol-pinout | 0/2 (0-66%) |
+| symbol-pinout | 2/2 (34-100%) |
 | unconnected | 4/6 (30-90%) |
-| usb-cc | 0/3 (0-56%) |
+| usb-cc | 2/2 (34-100%) |
 | value | 0/1 (0-79%) |
 | wrong-io | 0/2 (0-66%) |
 
 <!-- errata:end -->
+
+### Held-out errata
+
+Each time checks are written from errata, the next figure that counts comes from errata the code has not seen: a set chosen from public issues before kicad-verify ran on any of its boards, labelled by a reviewer that did not read kicad-verify's code, with its scope rule fixed beforehand, and run once with the checks frozen. After that run the set's misses become in-sample, and the next set takes its place.
+
+| Set | First run (independent) | Code | Re-run after its misses were worked on (not independent) |
+|---|---|---|---|
+| `errata-heldout.yaml`, 35 errata | 3/34 (3 of 16 in coverage) | 0f43384 | 14/34 (12 of 16 in coverage) at a80e28f |
+| `errata-heldout3.yaml`, 36 errata | 1/36 (1 of 16 in coverage) | a80e28f | 8/36 (7 of 16 in coverage) at the next commit |
+
+The first-run column is the honest one, and it stays low: 3 of 34, then 1 of 36. Each new set brings families the checks before it did not cover. The second set's misses were pin orders (SPICE BJT symbols on SOT-23, a 7805 symbol on SOT-89, op-amp inputs) and crossed bus lines (QSPI, SDRAM, an SPI peripheral, an FTDI header); the third set's were pins left open (a regulator enable, a CH340T's crystal), a 510 ohm USB-C CC pull-down, a D-sub of the wrong gender, ICs on the back copper not mirrored, an ADC on a pin without one, and 20 of 36 out of coverage (hole sizes, silkscreen, values). On the 57 errata of the first bench the newer code still catches 18, none lost. Both sets and their rules are in `bench/errata-heldout.md` and `bench/errata-heldout3.md`.

@@ -1,0 +1,485 @@
+# Third held-out errata set: chosen from public issues before the checker ran on them, by a reviewer that did not read its code.
+# Scope rule (fixed before the run): see bench/errata-heldout3.md.
+schema: errata@1
+root: ../.bench-pool/errata
+errata:
+- id: bms-c1-34
+  issue: https://github.com/LibreSolar/bms-c1/issues/34
+  reported: '2022-09-24'
+  family: unconnected
+  scope: in
+  found_on: unknown
+  note: The ESP32-C3 BOOT strap pin (U5 pin 23, GPIO9, net /ESP32-C3 MCU/BOOT) connects to nothing else, so the serial bootloader cannot be entered by hand.
+  commit: 37b6131d27f22cf01d04de9d3e0c540cea8562fd
+  board: kicad/bms-c1.kicad_pro
+  repo_dir: LibreSolar__bms-c1
+  match:
+  - \bBOOT\b
+  - GPIO9
+  confirmed: {caught: false, warned: true, note: "KH-NT-001 warns that the BOOT net reaches only U5 pin 23 (GPIO9): the reported defect, as a warning only"}
+- id: krake-171
+  issue: https://github.com/PubInv/krake/issues/171
+  reported: '2025-04-09'
+  family: unconnected
+  scope: in
+  found_on: fabricated
+  note: 'The CH340T USB-serial bridge U501 has no 12 MHz crystal: its XI (pin 9) and XO (pin 10) are left unconnected, so USB does not enumerate.'
+  commit: cd4b126f5d5c91ea695d9fd6005dfffb3163c2ef
+  board: PCBa_KRAKE/PCBa_KRAKE.kicad_pro
+  repo_dir: PubInv__krake
+  match:
+  - \bU501\b
+  - U501-X[IO]
+  confirmed: {caught: true, check: "CIR-PIN-001", note: "CH340T XI/XO both open: the reported defect (caught after the first run, by checks written from it)"}
+- id: echoplayer-11
+  issue: https://github.com/amachronic/echoplayer/issues/11
+  reported: '2026-02-12'
+  family: wrong-io
+  scope: in
+  found_on: fabricated
+  note: The power-hold signal cpu_power_on is on STM32 U6 pin PA2, which the ST DFU bootloader drives as an output, so the player cannot power down while in DFU mode.
+  commit: a56003d41b6ad8ab3e973db3e336a7f56e4549cd
+  board: r1-rev1/pcb/echo-r1.kicad_pro
+  repo_dir: amachronic__echoplayer
+  match:
+  - cpu_power_on
+  - \bPA2\b
+- id: bonanzadisplay-9
+  issue: https://github.com/bitaxeorg/bonanzaDisplay/issues/9
+  reported: '2026-10-14'
+  family: other
+  scope: out
+  found_on: unknown
+  note: The BOOT button SW2 ties the RP2354 QSPI_SS net (U1 pin 60) straight to ground with no series resistor, so pressing it can short an actively driven chip-select.
+  commit: d51a256bdda7661b864952f55b1ab4bec2572547
+  board: bonanzaDisplay.kicad_pro
+  repo_dir: bitaxeorg__bonanzaDisplay
+  match:
+  - \bSW2\b
+  - QSPI_SS
+- id: capsicum-5
+  issue: https://github.com/hutscape/capsicum/issues/5
+  reported: '2024-04-11'
+  family: wrong-io
+  scope: in
+  found_on: fabricated
+  note: The battery-voltage divider net /BATT goes to ESP32-C3 module U1 GPIO5, an ADC2 channel that the ESP32-C3 cannot use for ADC reads.
+  commit: 97cd3e28931094a4fa9842f2dc5cdf9673e63485
+  board: pcb/capsicum.kicad_pro
+  repo_dir: hutscape__capsicum
+  match:
+  - \bBATT\b
+  - GPIO5
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "BATT divider on the ESP32-C3's GPIO5/ADC2: the reported defect (caught after the first run)"}
+- id: nanofoc-devkit-2
+  issue: https://github.com/katbinaris/nanofoc_devkit/issues/2
+  reported: '2024-05-31'
+  family: unconnected
+  scope: in
+  found_on: fabricated
+  note: The enable pin (pin 1, EN) of the ST1L05CPU33R LDO IC1 is left unconnected, so the 3.3 V output stays off.
+  commit: d66b87cf6bfac0949333537147dacf95c36747db
+  board: KiCAD PCB/BinNanoFOC.kicad_pro
+  repo_dir: katbinaris__nanofoc_devkit
+  match:
+  - \bIC1\b
+  - IC1-EN
+  confirmed: {caught: true, check: "CIR-PIN-001", note: "ST1L05 enable pin left open: the reported defect (caught after the first run)"}
+- id: mygenwashy-20
+  issue: https://github.com/mayermakes/MyGenWashy/issues/20
+  reported: '2026-06-06'
+  family: wrong-io
+  scope: in
+  found_on: fabricated
+  note: The NTC divider (J17, R7, net /MCU/7) goes to ATtiny3226 U1 pin PB2, which has no ADC input, so the thermistor cannot be read.
+  commit: e975abb0ede6406679db807f17f88b97e2d9e210
+  board: mr_washi/mr_washi.kicad_pro
+  repo_dir: mayermakes__MyGenWashy
+  match:
+  - MCU/7\b
+  - \bJ17\b
+  - \bPB2\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number on J17"}
+- id: ikoka-pro-8
+  issue: https://github.com/ndoo/ikoka-pro-meshtastic-device/issues/8
+  reported: '2025-08-29'
+  family: usb-cc
+  scope: in
+  found_on: unknown
+  note: The USB-C sink pull-downs R20 (CC1) and R21 (CC2) on J8 are 510 ohm instead of 5.1 kohm.
+  commit: 28157c0912ccc7711b9c746cffcb988e8ef8c913
+  board: ikoka-pro-meshtastic-device.kicad_pro
+  repo_dir: ndoo__ikoka-pro-meshtastic-device
+  match:
+  - \bR2[01]\b
+  - J8-CC
+  confirmed: {caught: true, check: "CIR-PIN-001", note: "510 ohm CC pull-downs R20/R21: the reported defect (caught after the first run)"}
+- id: calcite-1
+  issue: https://github.com/siderakb/calcite/issues/1
+  reported: '2024-04-16'
+  family: footprint-package
+  scope: in
+  found_on: unknown
+  note: The BOOT and RESET switches SW1 and SW2 specify part TS-1064S-A1B2-D4 but use the incompatible SW_SPST_B3U-1000P footprint.
+  commit: 28b723f499e1dae8346ff1c014603248fe7b9607
+  board: Calcite60/pcb/Calcite60.kicad_pro
+  repo_dir: siderakb__calcite
+  match:
+  - \bSW[12]\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: spinvert-boost-3
+  issue: https://github.com/spinvert/spinvert-boost-4820/issues/3
+  reported: '2026-12-28'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: 'The LM74680 U2 bottom-gate outputs are swapped: BG1 drives Q6 on the IN1 leg and BG2 drives Q8 on the IN2 leg, while each BG output must drive the bottom FET of the opposite leg.'
+  commit: a497b3395b9f4f5b1a03f7ca935474874faecec4
+  board: kicad/spinvert-boost-4820.kicad_pro
+  repo_dir: spinvert__spinvert-boost-4820
+  match:
+  - \bBG[12]\b
+  - \bQ6\b|\bQ8\b
+  - \bU2\b
+- id: marathon-19
+  issue: https://github.com/spudger/marathon/issues/19
+  reported: '2026-11-06'
+  family: footprint-mirrored
+  scope: out
+  found_on: unknown
+  note: U2 (PCM5102A, TSSOP-20) and U3 (PAM8403, SOIC-16) sit on B.Cu with unmirrored front-side pad layouts, so their pins land on the wrong pads.
+  commit: d6cca0b9d8398c192424fd986c156d974edbfc58
+  board: pcb/marathon.kicad_pro
+  repo_dir: spudger__marathon
+  match:
+  - \bU2\b
+  - \bU3\b
+  confirmed: {caught: true, check: "PART-PKG-001", note: "U2 and U3 on the back with front-side pad order: the reported defect (caught after the first run)"}
+- id: bloenk-1
+  issue: https://github.com/jabertwo/bloenk-hardware/issues/1
+  reported: '2025-03-28'
+  family: footprint-package
+  scope: in
+  found_on: unknown
+  note: The ATtiny85 U1 uses the 3.9 mm SOIC-8 footprint while its symbol is the ATTINY85-20SU, which comes in the 5.3 mm (208 mil) SOIC package.
+  commit: 2f9be8263f414bf2833f46c396e293b961c809a8
+  board: Schematics/kicad/bloenk-mini/bloenk-mini.kicad_pro
+  repo_dir: jabertwo__bloenk-hardware
+  match:
+  - \bU1\b
+  confirmed: {caught: false, warned: true, note: "PART-PKG-001 warns that the library draws the ATtiny85-20S in the 5.3 mm SOIC: the reported defect, as a warning (after the first run)"}
+- id: amiga-2000-eatx-38
+  issue: https://github.com/jasonsbeer/Amiga-2000-EATX/issues/38
+  reported: '2023-11-12'
+  family: other
+  scope: out
+  found_on: unknown
+  note: The RC termination C675 (with R605I1) is placed on Zorro II slot pin 96 (_EINT1) instead of pin 95 (_GBG) as in the original A2000 schematic.
+  commit: e2284015a1546f4ee371c1b1991b98b08ff752aa
+  board: 2000EATX-KiCAD-R30/2000ATX.kicad_pro
+  repo_dir: jasonsbeer__Amiga-2000-EATX
+  match:
+  - \bC675\b
+  - _EINT1|_GBG
+- id: amiga-2000-eatx-45
+  issue: https://github.com/jasonsbeer/Amiga-2000-EATX/issues/45
+  reported: '2026-02-11'
+  family: footprint-geometry
+  scope: out
+  found_on: unknown
+  note: The ISA slot footprints CN700, CN701 and CN702 space their two pin rows 4.85 mm apart instead of the 5.08 mm in the slot datasheet.
+  commit: dfde4574396919e9cc51f5079ef054e4de3b9a07
+  board: 2000EATX-KiCAD-R31/2000ATX.kicad_pro
+  repo_dir: jasonsbeer__Amiga-2000-EATX
+  match:
+  - \bCN70[012]\b
+  confirmed: {caught: false, note: "the hits are a missing LCSC number and thermal reliefs"}
+- id: cdfr2027-1
+  issue: https://github.com/robotronik/CDFR2027-Carte-Arduino/issues/1
+  reported: '2026-11-22'
+  family: footprint-pinout
+  scope: in
+  found_on: unknown
+  note: The TPS5450 footprint used by U3 to U8 has eight thermal-via pads numbered 10 to 17 that match no symbol pin, so they get no net instead of joining the GND exposed pad 9.
+  commit: 595af92d7c0ace581d5b77ff0d3e08c9e656afa0
+  board: CDFR2027-Carte-Arduino.kicad_pro
+  repo_dir: robotronik__CDFR2027-Carte-Arduino
+  match:
+  - \bU[3-8]\b
+  - TPS5450
+  confirmed: {caught: true, check: "PART-PKG-001", note: "thermal-via pads 10-17 inside pad 9 with no net: the reported defect (caught after the first run)"}
+- id: adf4158-11
+  issue: https://github.com/daniestevez/ADF4158_PCB/issues/11
+  reported: '2025-07-06'
+  family: footprint-geometry
+  scope: out
+  found_on: fabricated
+  note: The SMA footprints of J2 (RF out) and J3 (10 MHz reference) place their ground tabs too close together for the specified edge-mount SMA connectors.
+  commit: b81546f553be015072fd85489cc68834bc920a96
+  board: ADF4158_PCB.kicad_pro
+  repo_dir: daniestevez__ADF4158_PCB
+  match:
+  - \bJ[23]\b
+  confirmed: {caught: false, note: "the hits are pads at the board edge and a missing LCSC number"}
+- id: piano-lights-13
+  issue: https://github.com/ddribin/piano-lights-hw/issues/13
+  reported: '2023-07-28'
+  family: silk-label
+  scope: out
+  found_on: unknown
+  note: The + and - silkscreen marks beside LED D1 are swapped, so + does not sit on the +5 V side.
+  commit: f614f52f6ef30deba60466c0b984eab7aec30db8
+  board: pcb/piano-lights.kicad_pro
+  repo_dir: ddribin__piano-lights-hw
+  match:
+  - \bD1\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: msp-debugger-8
+  issue: https://github.com/jdbaptista/MSP-Debugger/issues/8
+  reported: '2024-07-04'
+  family: footprint-geometry
+  scope: out
+  found_on: fabricated
+  note: The 222ADVBA button footprints SW1 to SW6 are rotated 90 degrees relative to the rectangular part pinout, so the pins do not fit without bending.
+  commit: 2b93f8a2cdd23562e39531db04586f3715364284
+  board: Hardware/msp-debugger/msp-debugger.kicad_pro
+  repo_dir: jdbaptista__MSP-Debugger
+  match:
+  - \bSW[1-6]\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: lc-conio-1
+  issue: https://github.com/myriadrf/lc-conio/issues/1
+  reported: '2022-09-15'
+  family: footprint-pinout
+  scope: in
+  found_on: unknown
+  note: The front-panel female DB9 console connector J8 uses the male DB9 footprint, so its pin numbering is mirrored.
+  commit: bb312d54e363da5bbd4f0f31667c9a88fd132c61
+  board: hardware/conio-a/KiCAD/CONIO-A.kicad_pro
+  repo_dir: myriadrf__lc-conio
+  match:
+  - \bJ8\b
+  confirmed: {caught: true, check: "PART-PKG-001", note: "female DB9 symbol on a male footprint: the reported defect (caught after the first run)"}
+- id: easyduino-5
+  issue: https://github.com/Hanqaqa/Easyduino/issues/5
+  reported: '2026-11-22'
+  family: other
+  scope: out
+  found_on: fabricated
+  note: A 100 nF capacitor C10 on the ESP32 GPIO0 strapping pin keeps it low at power-up, so the board boots into download mode.
+  commit: 53b14b66d64f25c55f88971c1c1b51656126bd30
+  board: ESP32/Easyduino_ESP32.kicad_pro
+  repo_dir: Hanqaqa__Easyduino
+  match:
+  - \bC10\b
+  - GPIO0
+- id: masters-thesis-4
+  issue: https://github.com/SAndras01/Masters-thesis/issues/4
+  reported: '2026-06-12'
+  family: footprint-geometry
+  scope: out
+  found_on: unknown
+  note: The SIP3 footprints of regulators U1 and U2 on the motherboard have 0.7 mm drills, too small for the P7805 module pins.
+  commit: aa3067f803952f3f4c382d039d3130b24a75e2e0
+  board: KiCad/motherboard/motherboard.kicad_pro
+  repo_dir: SAndras01__Masters-thesis
+  match:
+  - \bU[12]\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: micro-inverter-34
+  issue: https://github.com/owntech-foundation/micro-inverter/issues/34
+  reported: '2026-05-04'
+  family: footprint-geometry
+  scope: out
+  found_on: unknown
+  note: The common-mode choke FL1 (XRSQ1515-5MH-V-1013) footprint has 0.7 mm drills for 0.7 mm pins; at least 0.9 mm is needed.
+  commit: 48eb2441b65fe9000cb78982615a0c8ae376f57b
+  board: KiCAD_Files/uVerter.kicad_pro
+  repo_dir: owntech-foundation__micro-inverter
+  match:
+  - \bFL1\b
+- id: tetrodeboards-2
+  issue: https://github.com/bernerus/TetrodeBoards/issues/2
+  reported: '2024-04-04'
+  family: footprint-geometry
+  scope: out
+  found_on: fabricated
+  note: The BY228 diodes D101 to D104 on the G1-ALC board use DO-15 footprints with 1.2 mm drills, too small for their 1.35 mm leads.
+  commit: 665fc92b3f7a07e9ec138905a43f10add4f278e5
+  board: G1-ALC.kicad_pro
+  repo_dir: bernerus__TetrodeBoards
+  match:
+  - \bD10[1-4]\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: hactar-472
+  issue: https://github.com/Quicr/hactar/issues/472
+  reported: '2026-04-07'
+  family: footprint-geometry
+  scope: out
+  found_on: unknown
+  note: The EV17 audio debug pins J12 to J21 and J23 use a PinHole footprint with 0.5 mm drills, too small for a 0.1 inch header pin or 22 AWG wire.
+  commit: e2f03c0f05496db4d4a8232c048e40a41e32a707
+  board: hardware/ev17/ev17.kicad_pro
+  repo_dir: Quicr__hactar
+  match:
+  - \bJ(1[2-9]|2[0-3])\b
+- id: open-retro-storage-frontpanel-11
+  issue: https://github.com/polpo/open-retro-storage-frontpanel/issues/11
+  reported: '2026-08-12'
+  family: silk-label
+  scope: out
+  found_on: fabricated
+  note: 'The silkscreen reference labels of R1 and R2 are swapped: the R1 label sits by the R2 footprint and the other way round.'
+  commit: 0b27e8bc7c19fdea84fc5e6ad0be0025607879a7
+  board: hw-frontpanel-3.5/frontpanel-3.5.kicad_pro
+  repo_dir: polpo__open-retro-storage-frontpanel
+  match:
+  - \bR[12]\b
+  confirmed: {caught: false, note: "the hits are courtyard overlaps"}
+- id: zudo-led-lamp-143
+  issue: https://github.com/Takazudo/_old_zudo-led-lamp/issues/143
+  reported: '2026-10-05'
+  family: silk-label
+  scope: out
+  found_on: fabricated
+  note: 'On Board P the pogo-pad silkscreen labels do not match the copper: J2 pad 4 (RESET) is printed NC and J3 pad 5 (GND) is printed RST.'
+  commit: 1fc399e29a4f53970ad9687816308cebac20b174
+  board: boards/board-p/board-p.kicad_pro
+  repo_dir: Takazudo___old_zudo-led-lamp
+  match:
+  - \bJ[23]\b
+- id: flexypin-adapters-6
+  issue: https://github.com/solderparty/flexypin_adapters_hw/issues/6
+  reported: '2023-03-30'
+  family: silk-label
+  scope: out
+  found_on: fabricated
+  note: 'The ESP32-S3-WROOM-1 adapter silkscreen pin labels are wrong on the right side: it prints IO48 and IO34 where the module has IO21 and IO48.'
+  commit: c17c7bb02d0bda5683565a8f52bd3a8312388ba7
+  board: ESP32-S2_S3-WROOM_flexypin/ESP32-S2_S3-WROOM_flexypin.kicad_pro
+  repo_dir: solderparty__flexypin_adapters_hw
+  match:
+  - IO34
+  - IO48
+  - IO21
+- id: 14segments-2
+  issue: https://github.com/cawapy/14Segments/issues/2
+  reported: '2024-01-22'
+  family: silk-label
+  scope: out
+  found_on: unknown
+  note: 'The back silkscreen I2C address note assigns weights 4, 2, 1 to resistors R2/R5 and R4/R7 the wrong way round: R2 and R5 add 1 and R4 and R7 add 4.'
+  commit: 22c25ff2f47d48c2f5802bee0f6fc50c772743c7
+  board: 16SegLed.kicad_pro
+  repo_dir: cawapy__14Segments
+  match:
+  - \bR[2-7]\b
+  - I2C
+- id: hybrid25-ecu-1
+  issue: https://github.com/UC-Aerospace/Hybrid25_ECU/issues/1
+  reported: '2025-09-13'
+  family: pin-swap
+  scope: in
+  found_on: fabricated
+  note: On the ADC board the TCAN1046 U2 has TXD1 (pin 1) on /CAN1_RX (MCU PB8, FDCAN1_RX) and RXD1 (pin 4) on /CAN1_TX, so CAN TX and RX are swapped at the MCU side.
+  commit: b009a88ab8cff221db762ab96bdd47b76f477656
+  board: Boards/ADC_Board/ADC_Board.kicad_pro
+  repo_dir: UC-Aerospace__Hybrid25_ECU
+  match:
+  - CAN1_(RX|TX)
+  - \bU2\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "CAN TXD1/RXD1 of the TCAN1046 on the MCU's FDCAN RX/TX: the reported defect"}
+- id: led-output-board-1
+  issue: https://github.com/eelstretching/led-output-board/issues/1
+  reported: '2026-10-24'
+  family: orientation
+  scope: out
+  found_on: fabricated
+  note: The 12 V input barrier terminal J1 (DBT50G-9.5-2P) footprint is rotated 180 degrees, so its screws face into the board instead of toward the edge.
+  commit: 5c74eaf797eeee0d665f90c8e66aec24443a5cd1
+  board: led-output-board.kicad_pro
+  repo_dir: eelstretching__led-output-board
+  match:
+  - \bJ1\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: opendiag-hardware-4
+  issue: https://github.com/OpenDiagOBD2/opendiag-hardware/issues/4
+  reported: '2026-11-09'
+  family: missing-pullup
+  scope: in
+  found_on: unknown
+  note: The K_LINE net (OBD connector J5 pin 7, TJA1027 U16) has no master pull-up resistor; only the transceiver slave termination is present.
+  commit: cbda164b290d27ed5aae2cbf50932c8d63feed39
+  board: kicad/opendiag.kicad_pro
+  repo_dir: OpenDiagOBD2__opendiag-hardware
+  match:
+  - K_LINE\b
+  - \bU16\b
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: sisuassistant-216
+  issue: https://github.com/Cadburies/SisuAssistant/issues/216
+  reported: '2026-10-20'
+  family: other
+  scope: out
+  found_on: fabricated
+  note: On the Marine Board v1.00 the TPS5430 U3 enable pin (pin 5, ENA) is tied to its 12 V VIN net (pin 7), above the 7 V absolute maximum of the enable pin.
+  commit: 2d0ab2ac67036cc513069fd8920615be0abe2bae
+  board: MarineBoard/Documentation/PCBWay delivery 2026-08-15/Design Files/MarineBoard.kicad_pro
+  repo_dir: Cadburies__SisuAssistant
+  match:
+  - \bU3\b
+  - U3-EN
+  confirmed: {caught: false, note: "the hit flags the enable tied to the regulator's own input as a circular dependency, not the 12 V above the pin's 7 V rating"}
+- id: granit-43
+  issue: https://github.com/laenzlinger/granit/issues/43
+  reported: '2026-11-23'
+  family: value
+  scope: out
+  found_on: fabricated
+  note: The ASM1061 U3 PHY reference resistors R5 (SREXT, pin 18) and R9 (PREXT, pin 37) are 750 ohm instead of the 12.1 kohm in the datasheet.
+  commit: ad01eea14e4104f41885c3b810726b269e6c1fbc
+  board: hardware/granit.kicad_pro
+  repo_dir: laenzlinger__granit
+  match:
+  - \bR[59]\b
+  - SREXT|PREXT
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}
+- id: digits-313
+  issue: https://github.com/justinlindh/digits/issues/313
+  reported: '2026-04-26'
+  family: missing-pullup
+  scope: in
+  found_on: fabricated
+  note: On the V2 board the UART_TX_PI line (RP2040 U3 pin 41 to J1 pin 8) has no pull-up to +3V3, so it floats when the RP2040 is unflashed or in reset.
+  commit: 6e4860abf3f559758ce4ef74027c19305135af99
+  board: hardware/pcb/v2/kicad/digits-pcb.kicad_pro
+  repo_dir: justinlindh__digits
+  match:
+  - UART_TX_PI
+- id: bms-c1-26
+  issue: https://github.com/LibreSolar/bms-c1/issues/26
+  reported: '2022-04-12'
+  family: missing-pullup
+  scope: in
+  found_on: fabricated
+  note: The button net /BTN_1 on the bq76952 U4 TS2/WAKE pin (S1, TP15, J1 pin 3) has no external pull-up, so the button cannot be read during operation.
+  commit: 024bcb4447ccc4ceea661f24889288afa5fc69a2
+  board: kicad/bms-control-16s.kicad_pro
+  repo_dir: LibreSolar__bms-c1
+  match:
+  - BTN_1
+  - \bTS2\b
+- id: stm32mp257f-ev1-1
+  issue: https://github.com/creopus/stm32mp257f-ev1-kicad/issues/1
+  reported: '2026-11-21'
+  family: silk-label
+  scope: out
+  found_on: unknown
+  note: The reference designator of bottom-side capacitor C235 is printed on F.SilkS inside the top BGA outline instead of on B.SilkS.
+  commit: d7dc4d62add44b61d5fc114aca0ac44340989e04
+  board: MB1936.kicad_pro
+  repo_dir: creopus__stm32mp257f-ev1-kicad
+  match:
+  - \bC235\b
+
+  confirmed: {caught: false, note: "the hit is a missing LCSC number"}

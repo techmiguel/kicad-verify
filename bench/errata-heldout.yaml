@@ -1,0 +1,433 @@
+# Held-out errata: chosen from public issue titles before kicad-verify ran on them, labelled by a reviewer
+# that did not read kicad-verify's code, and run once, after the checks they test were frozen.
+# Scope rule (fixed before the run): see bench/errata-heldout.md.
+schema: errata@1
+root: ../.bench-pool/errata
+errata:
+- id: amp-rcv2-2
+  issue: https://github.com/Autonomous-Motorsports-Purdue/AMP_RCv2/issues/2
+  reported: '2024-04-13'
+  family: footprint-package
+  scope: out
+  found_on: unknown
+  note: Inductor L1 (470nH) uses the Wurth MAPI-4030 footprint, which is too small for the part.
+  commit: 91df27cc3966a00e2f36048946e2e7d3c3f98bbb
+  board: hardware/AMP_RCv2.kicad_pro
+  match:
+  - \bL1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: bouncestop-1
+  issue: https://github.com/Ccecil/BounceStop/issues/1
+  reported: '2023-11-18'
+  family: connector-pinout
+  scope: out
+  found_on: unknown
+  note: The 10-pin 1.27 mm connector J10 has its pin order wrong against the mating cable/board.
+  commit: 9e938a20531446382ea9933614efd57284226b78
+  board: BounceStop0.2/Bouncestop_x1.kicad_pro
+  match:
+  - \bJ10\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: macropad-hw-3
+  issue: https://github.com/CodeOnSunday/MacroPad-HW/issues/3
+  reported: '2025-05-13'
+  family: symbol-pinout
+  scope: in
+  found_on: unknown
+  note: Q1 uses the Simulation_SPICE BJT symbol (1=C,2=B,3=E) on a SOT-23 footprint (1=B,2=E,3=C), so base, emitter and collector land on the wrong pads.
+  commit: fe14b2bb705b87514eac1c494e13c288ce72de2e
+  board: macropad.kicad_pro
+  match:
+  - \bQ1\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "Q1's simulation symbol (1=C 2=B 3=E) against every SOT-23 transistor in KiCad's library (1=B 2=E 3=C): the reported defect"}
+- id: ion-concentration-biomod-1
+  issue: https://github.com/GeneralCybernetics/Ion-Concentration-Biomodulator/issues/1
+  reported: '2024-08-12'
+  family: connector-pinout
+  scope: out
+  found_on: review
+  note: The 4-pin CO2 sensor connector J5 (GND,SCL,SDA,3V3) does not match the SEK-SCD41 cable pinout.
+  commit: 67ab7d03792f2e056a57650eb03f3ba00dc0542f
+  board: EDA_designs/microfluidics-chip.kicad_pro
+  match:
+  - \bJ5\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: dsp-tu-pcb-2
+  issue: https://github.com/HaroldHallikainen/DSP_TU_PCB/issues/2
+  reported: '2024-01-30'
+  family: connector-pinout
+  scope: out
+  found_on: unknown
+  note: Display header J1 is numbered end-to-end backwards, so the display cannot plug in vertically above the board.
+  commit: 1a6b2d1e62a01cbaa0a1f2ce3a2d9b123056c182
+  board: DSP_TU.kicad_pro
+  match:
+  - \bJ1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: g3-mb-tester-interface-p-1
+  issue: https://github.com/INTenX/g3-mb-tester-Interface-pcb/issues/1
+  reported: '2025-11-06'
+  family: connector-pinout
+  scope: out
+  found_on: unknown
+  note: STLink STDC14 connector J9 needs odd/even pins swapped to mate when the SMT connector is used.
+  commit: 29db4defa1d154f33d53aea89688635a5474b153
+  board: dut-tester-interface-board.kicad_pro
+  match:
+  - \bJ9\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: eurorackvco-3
+  issue: https://github.com/a-lange/EurorackVCO/issues/3
+  reported: '2026-02-03'
+  family: footprint-pinout
+  scope: out
+  found_on: unknown
+  note: Transistors U2, U4, U5 and U8 have base and collector swapped between symbol and TO-92 footprint pads.
+  commit: 993b45cc6c2801a348fdd1c3c16db197ddae441d
+  board: ProPrj_evenVCO_2026-01-29-22-26-46/ProPrj_evenVCO_2026-01-29-22-26-46.kicad_pro
+  match:
+  - \bU[2458]\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "U2's E/B/C numbering against SOT-23 transistors: the reported defect on U2 (U4, U5, U8 not named)"}
+- id: owr-215
+  issue: https://github.com/bluesatunsw/owr/issues/215
+  reported: '2026-10-24'
+  family: pin-swap
+  scope: in
+  found_on: fabricated
+  note: SPI MISO (PC11) drives the DRV8301 (U201) SDI input and MOSI (PC12) goes to its SDO output, so MOSI/MISO are crossed.
+  commit: 4469f80beb04046189b5ab0cb349c0d87d26d259
+  board: src/besc_elec/vesc2.kicad_pro
+  match:
+  - \bSD[IO]\b
+  - PC1[12]
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "MCU MISO on the DRV8301's SDI and MOSI on its SDO: the reported defect"}
+- id: bobbycar-led-board-1
+  issue: https://github.com/bobbycar-graz/bobbycar-led-board/issues/1
+  reported: '2023-06-27'
+  family: wrong-io
+  scope: in
+  found_on: unknown
+  note: The LED strip data output LED_Data is driven from ESP32-WROOM-32 IO34, which is input-only.
+  commit: f73013336e7c0c9dac6571a02161d1713911646e
+  board: hardware/led-board.kicad_pro
+  match:
+  - \bLED_Data\b
+  - \bIO34\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "IO34 is input-only and drives LED_Data through R16 into the level shifter Q3: the reported defect"}
+- id: dbgc-9
+  issue: https://github.com/deltabeard/DBGC/issues/9
+  reported: '2021-09-29'
+  family: pin-swap
+  scope: in
+  found_on: fabricated
+  note: QSPI_SD2 and QSPI_SD3 are crossed at the NOR flash U5 (SD2 on /HOLD-IO3, SD3 on /WP-IO2), breaking quad-mode access; the USB D+/D- erratum in the same issue was already fixed before the issue date.
+  commit: e2fcedee733851e6ebea77278d25e9054e9e62d8
+  board: hw/gb_rp2040_cart.kicad_pro
+  match:
+  - QSPI_SD[23]
+  - \bU5\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "QSPI_SD2/SD3 on the flash's IO3/IO2: the reported defect"}
+- id: eez-bb3plus-35
+  issue: https://github.com/eez-open/eez-bb3plus/issues/35
+  reported: '2026-11-19'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: 'The nets on relay K3 unit C pins 21 and 22 are swapped (fixed by rewiring power_coupling.kicad_sch in the commit titled #35).'
+  commit: 08bfe4cf24e9948ea8d8b5f30c5e92da02d9d610
+  board: KiCad/BB3plus mainboard/BB3plus mainboard.kicad_pro
+  match:
+  - \bK3\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "K3's two poles wired to different contacts for the two halves of the pair: the reported defect"}
+- id: grippyboi-5
+  issue: https://github.com/gabbla/grippyboi/issues/5
+  reported: '2025-05-25'
+  family: footprint-pinout
+  scope: out
+  found_on: unknown
+  note: The USB common-mode filter L5 footprint has its pad numbering wrong against the part datasheet.
+  commit: 156cb53bc17ba8beacb58f608726c3bddbcd88d3
+  board: grippyboi.kicad_pro
+  match:
+  - \bL5\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: gardengatepcb-1
+  issue: https://github.com/henrikkoch/GardenGatePCB/issues/1
+  reported: '2022-08-04'
+  family: connector-pinout
+  scope: out
+  found_on: unknown
+  note: The 6-pin ICSP header J3 order (VDD, DAT, VPP, GND, CLK, NC) does not match the PICkit pinout (VPP, VDD, GND, DAT, CLK, NC).
+  commit: 57451737cbc670be57644351ec3cec9dbb7bfcc4
+  board: GardenGate.kicad_pro
+  match:
+  - \bJ3\b
+- id: ulx5m-gs-1
+  issue: https://github.com/intergalaktik/ulx5m-gs/issues/1
+  reported: '2025-07-19'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: SDRAM_D14 connects to the SDRAM U10 DQ15 ball (A2) and SDRAM_D15 to the DQ14 ball (B1).
+  commit: 293484fc2bf64d6b70f4ddc9f31a7bfa9faad2f3
+  board: hardware/ulx5m-gs.kicad_pro
+  match:
+  - SDRAM_D1[45]\b
+  - \bDQ1[45]\b
+  confirmed: {caught: false, warned: true, note: "CIR-ROLE-001 warns that SDRAM_D14/D15 sit on DQ15/DQ14 (a swap inside one byte lane, which SDRAM tolerates)"}
+- id: openhornet-700
+  issue: https://github.com/jrsteensen/OpenHornet/issues/700
+  reported: '2023-04-17'
+  family: missing-pullup
+  scope: in
+  found_on: fabricated
+  note: The throttle controller I2C bus (SDA/SCL to TCA9554 U2) has no pull-up resistors.
+  commit: 9c8aeaeb3006d594d7c983ad68169620d485f6bb
+  board: ECAD/PCBs/Functional PCBs/CONTROLLER_Throttle/CONTROLLER_Throttle.kicad_pro
+  match:
+  - \bSDA\b
+  - SCL\b
+  confirmed: {caught: false, warned: true, note: "CIR-ROLE-001 and KH-PU-001 warn that SDA and SCL have no pull-up on this board; the bus also leaves through J4"}
+- id: openhornet-1159
+  issue: https://github.com/jrsteensen/OpenHornet/issues/1159
+  reported: '2025-07-19'
+  family: polarity
+  scope: in
+  found_on: fabricated
+  note: The +5V status LED D1 on the EWI boards has its cathode (pad 1) on +5V, so it is reversed.
+  commit: 0f71da82e586d1abadb6cd2b35f37175cd062c73
+  board: ECAD/PCBs/Functional PCBs/EYEBROW WARNING INDICATOR_LEFT/EYEBROW WARNING INDICATOR_LEFT.kicad_pro
+  match:
+  - \bD1\b
+  confirmed: {caught: true, check: "CIR-POL-001", note: "D1 (PWR) LED reversed between +5V and its resistor: the reported reversed status LED (left board)"}
+- id: drill-controller-1
+  issue: https://github.com/jtlemon/drill_controller/issues/1
+  reported: '2026-07-25'
+  family: value
+  scope: out
+  found_on: unknown
+  note: The 24 V input TVS D1 is the unidirectional SD24 instead of the bidirectional SD24C.
+  commit: 80ee67130a0a17d966637c154efe5b6bdb35431d
+  board: mega_shield/mega_shield.kicad_pro
+  match:
+  - \bD1\b
+- id: amiga-2000-eatx-41
+  issue: https://github.com/jasonsbeer/Amiga-2000-EATX/issues/41
+  reported: '2025-02-13'
+  family: symbol-pinout
+  scope: in
+  found_on: review
+  note: The LF347 symbol units B and D of U204 label pins 5/6 and 12/13 with the inputs inverted against the datasheet, although the netlist by pin number is correct.
+  commit: dfde4574396919e9cc51f5079ef054e4de3b9a07
+  board: 2000EATX-KiCAD-R31/2000ATX.kicad_pro
+  match:
+  - \bU204[A-E]?\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "LF347 units B and D with + and - swapped against every quad op-amp in KiCad's library: the reported defect"}
+- id: arx-control-board-3
+  issue: https://github.com/lwa-project/arx_control_board/issues/3
+  reported: '2024-08-27'
+  family: connector-pinout
+  scope: out
+  found_on: unknown
+  note: The SPI header J3 pin order does not match the mating ARX board connector.
+  commit: 1e87e8f94e91e311b09cac9afbdecd8a75abdbcb
+  board: ARXCarrierBoard/ARXCarrierBoard.kicad_pro
+  match:
+  - \bJ3\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: rocketclock-2
+  issue: https://github.com/maxsimmonds1337/RocketClock/issues/2
+  reported: '2026-03-23'
+  family: usb-cc
+  scope: in
+  found_on: review
+  note: USB-C P1 uses a plug symbol on a receptacle footprint, so B5 (CC2) is left unconnected without its 5.1k pull-down.
+  commit: d3d2807bd1a7403f9202e534de85d803ebfa58a8
+  board: design/RocketClock.kicad_pro
+  match:
+  - \bP1\b
+  - VCONN|CC2
+  confirmed: {caught: true, check: "KH-UC-003", note: "CC2 (and CC1) without a 5.1k pull-down at P1: the reported plug symbol leaves CC2 unterminated"}
+- id: nixieclock-zm1000-1
+  issue: https://github.com/norconn/nixieClock_ZM1000/issues/1
+  reported: '2026-05-12'
+  family: footprint-package
+  scope: out
+  found_on: unknown
+  note: The HV drive MOSFET Q8 (IRF740, TO-220) has a TO-92S footprint.
+  commit: 084bb251ac3220cb77f95f64249051516cc8fee8
+  board: nixieClock_ZM1000.kicad_pro
+  match:
+  - \bQ8\b
+  confirmed: {caught: true, check: "PART-PKG-001", note: "IRF740, a TO-220 part, on a TO-92S footprint: the reported defect"}
+- id: oresat-endcaps-10
+  issue: https://github.com/oresat/oresat-endcaps/issues/10
+  reported: '2026-06-13'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: On the OreSat1 +Z and -Z end caps MAG-SCL goes to the RM3100 MOSI/SDA pin and MAG-SDA to its SCLK pin.
+  commit: 215a71a9c39e03552e1cb7c5af874e5473f5825f
+  board: oresat1-plusz-end-cap/oresat1-plusz-end-cap.kicad_pro
+  match:
+  - MAG-S(DA|CL)
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "MAG-SCL on the RM3100's SDA pin and MAG-SDA on its SCLK, leaving the board on J1: the reported defect"}
+- id: link-106
+  issue: https://github.com/oro-os/link/issues/106
+  reported: '2025-12-17'
+  family: missing-pullup
+  scope: out
+  found_on: unknown
+  note: The SD card power switch U11 enable net SD_EN has no pull-up, so it floats until the MCU drives it.
+  commit: 5253d14b49e6ef5d985b0e9f486e53cfdad8f34c
+  board: pcb_new/link.kicad_pro
+  match:
+  - \bSD_EN\b
+  - \bU11\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: trigger-output-fmc-2
+  issue: https://github.com/osprey-dcs/trigger-output-fmc/issues/2
+  reported: '2026-08-21'
+  family: missing-pullup
+  scope: out
+  found_on: fabricated
+  note: The level shifter U26 output-enable net OE_Digital_Outputs from the FMC has no pull-down resistor.
+  commit: 4a1325b70e50b683c6296d6a1da6ec0e84361aa6
+  board: trigger-output-fmc.kicad_pro
+  match:
+  - OE_Digital_Outputs
+  - \bU26\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: dead-time-insertion-pcb-4
+  issue: https://github.com/powermax555/Dead-Time-Insertion-PCB/issues/4
+  reported: '2024-11-23'
+  family: symbol-pinout
+  scope: in
+  found_on: unknown
+  note: Regulator U2 uses the L7805 symbol (1=IN, 3=OUT) on a SOT-89-3 footprint whose part pinout has VIN and VOUT the other way round.
+  commit: 14395ee6f74e3831005f740cebd66526bcaa1b36
+  board: Dead-Time-Insertion-PCB.kicad_pro
+  match:
+  - \bU2\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "L7805 symbol on SOT-89, where the 78L05 is 1=OUT 3=IN: the reported defect"}
+- id: rfchameleon-hw-4
+  issue: https://github.com/rfchameleon/rfchameleon-hw/issues/4
+  reported: '2024-01-21'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: UART_RXD is on STM32 PA2 (USART2_TX) and UART_TXD on PA3 (USART2_RX), so RX and TX are crossed at the FTDI header J103.
+  commit: c6eb4b6b763badcefb098e8357d187e9fddac9fe
+  board: cc1101/cc1quack.kicad_pro
+  match:
+  - UART_[RT]XD
+  - \bJ103\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "FTDI header J103 pins 4 and 5 on the STM32's TX and RX the wrong way round: the reported defect"}
+- id: dses-interferometer-cont-9
+  issue: https://github.com/sailedeer/dses-interferometer-controller/issues/9
+  reported: '2023-07-03'
+  family: footprint-pinout
+  scope: out
+  found_on: fabricated
+  note: The custom footprint of the 25 MHz TCXO X1 (ECS-TXO53-S3) is upside down, so its pads map to the wrong pins.
+  commit: 0df0f5fa9ccb8354417c66e9aacfc2429f57a2ba
+  board: Hardware/reference-25mhz/reference-25mhz.kicad_pro
+  match:
+  - \bX1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: avionics-board-6
+  issue: https://github.com/silver-sat/Avionics_Board/issues/6
+  reported: '2024-06-11'
+  family: footprint-package
+  scope: out
+  found_on: unknown
+  note: U1 (CY15B256J-SXA, 150-mil SOIC-8) has a 208-mil wide SOP-8 footprint.
+  commit: 4c411103f5b83c9e4f2868e7572c87cbbbbd5311
+  board: Avionics_Board.kicad_pro
+  match:
+  - \bU1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: stathat-1
+  issue: https://github.com/skot/stathat/issues/1
+  reported: '2026-05-07'
+  family: footprint-package
+  scope: out
+  found_on: unknown
+  note: Optoisolator U1 (LTV-844S, 2.54 mm pitch SMD DIP-16) has a 1.27 mm SOIC-16W footprint.
+  commit: 342acae523acc31cbda1c61e707198bf99b93da5
+  board: stathat.kicad_pro
+  match:
+  - \bU1\b
+- id: opengammakit-9
+  issue: https://github.com/vikulin/OpenGammaKit/issues/9
+  reported: '2026-09-13'
+  family: symbol-pinout
+  scope: in
+  found_on: fabricated
+  note: Q3 and Q4 (MMBT5088) use the Simulation_SPICE NPN symbol (1=C,2=B,3=E) on a SOT-23 footprint (1=B,2=E,3=C), mis-mapping the transistor pins.
+  commit: 5929b4a23fa20ecc775860b59f74b8aa16dd28a5
+  board: gamma-spectrometer.kicad_pro
+  match:
+  - \bQ[34]\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "Q3 and Q4, simulation NPN symbol on SOT-23: the reported defect"}
+- id: pcie3-hub-2
+  issue: https://github.com/will127534/PCIe3_Hub/issues/2
+  reported: '2025-07-17'
+  family: symbol-pinout
+  scope: in
+  found_on: review
+  note: The ASM2806 symbol of U4 swaps pins 33 and 73 (VDD105P vs VDD105) against the datasheet.
+  commit: 267218109236a03b6e4b5e1a542b499a629a2cb4
+  board: ASM2806_Breakout.kicad_pro
+  match:
+  - \bU4\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: rear-distribution-1
+  issue: https://github.com/york-fs/rear-distribution/issues/1
+  reported: '2026-08-01'
+  family: polarity
+  scope: in
+  found_on: unknown
+  note: Coin cell holder BT1 symbol and footprint disagree, so the cell is connected with reversed polarity.
+  commit: c54d7bbfedfd8a18d6a3c624b7a9ec56fe9b81ea
+  board: rear_distribution.kicad_pro
+  match:
+  - \bBT1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: magna-34
+  issue: https://github.com/Jaxc/Magna/issues/34
+  reported: '2025-11-04'
+  family: other
+  scope: out
+  found_on: fabricated
+  note: USB_C_VBUS_MCU goes to STM32F730 PA9, which has no ADC, so the USB-C VBUS voltage cannot be measured.
+  commit: 912de961fb12a3bf087c070c9fbac08311e38471
+  board: PCB/Magna/Magna.kicad_pro
+  match:
+  - USB_C_VBUS_MCU
+- id: amiga-n2630-27
+  issue: https://github.com/jasonsbeer/Amiga-N2630/issues/27
+  reported: '2024-08-21'
+  family: value
+  scope: out
+  found_on: unknown
+  note: 'Oscillator values are swapped: X1 is marked 25MHz and X2 50MHz, but X1 must be 50MHz and X2 25MHz.'
+  commit: 5de29a4fced46184afb2e5406206ce2f19058e33
+  board: KiCAD/A2630-New-KiCAD-Rev410-PGA/N2360.kicad_pro
+  match:
+  - \bX[12]\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
+- id: photon-ultra-controller-2
+  issue: https://github.com/openMLA/photon-ultra-controller/issues/2
+  reported: '2024-04-15'
+  family: connector-pinout
+  scope: out
+  found_on: review
+  note: The grayscale pixel-data bits P0-P7 are pairwise swapped (0<->1, 2<->3, ...) on projector connector J4.
+  commit: 8bb7409a6996fefd0316fdc7e39611355caaa40d
+  board: PCB/micromirror-board-controller.kicad_pro
+  match:
+  - \bJ4\b
+  - \bP[0-7]\b
+
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}

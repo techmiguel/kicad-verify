@@ -8,16 +8,18 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
+   "CIR-ROLE-001: net /Project Architecture/Peripherals/USB.D_N is named D- but goes to X1401.D+, X1401.D+ (D+); firmware or a reader following the name wires the bus crossed",
+   "CIR-ROLE-001: net /Project Architecture/Peripherals/USB.D_P is named D+ but goes to X1401.D-, X1401.D- (D-); firmware or a reader following the name wires the bus crossed",
    "FAB-PKG-001: X1401: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
   ],
   "warned": true,
   "warns": [
    "FAB-BOM-001: X1401: no supplier or manufacturer part number",
-   "PCB-HYGIENE-001: [warning] lib_footprint_issues: The current configuration does not include the footprint library 'GCT' (Footprint X1401)",
-   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'GCT' (Symbol X1401 [USB4110-GF-A])",
-   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library 'partdb' (Symbol X1401 [USB4110-GF-A])"
+   "KH-PM-002: X1401 courtyard overhangs board edge by 0.48mm (deterministic)",
+   "KH-TV-001: Thermal vias: X1401 none (0/5 min) (deterministic)",
+   "KH-UC-001: No decoupling capacitor on VBUS at X1401 (deterministic)"
   ],
-  "fails": 125
+  "fails": 127
  },
  {
   "id": "foxboard-6",
@@ -29,7 +31,7 @@
   "auto_caught": true,
   "hits": [
    "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 48 [+3.3V] of U1 on F.Cu; Pad 49 [+3.3V] of U1 on F.Cu)",
-   "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 48 [+3.3V] of U1 on F.Cu; Track [+3.3V] on F.Cu, length 0.4900 mm)"
+   "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 48 [+3.3V] of U1 on F.Cu; Pad 44 [+3.3V] of U1 on F.Cu)"
   ],
   "warned": false,
   "warns": [],
@@ -49,6 +51,7 @@
   "warned": true,
   "warns": [
    "FAB-BOM-001: R2: no supplier or manufacturer part number",
+   "KH-TV-001: Thermal vias: R2 insufficient (0/18 min) (deterministic)",
    "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'TO-252-2' does not match copy in library 'Package_TO_SOT_SMD' (Footprint R2)",
    "PCB-HYGIENE-001: [warning] lib_symbol_mismatch: Symbol 'R_Potentiometer_Trim' doesn't match copy in library 'Device' (Symbol R2 [R_Potentiometer_Trim])"
   ],
@@ -63,15 +66,17 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
-   "FAB-PKG-001: Q12: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+   "FAB-PKG-001: Q12: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PART-PINOUT-001: Q12 (ZXMP10A17GTA): the footprint's tab is pad 2, which the symbol makes S; a drain tab is what this package has, and the symbol puts D on pin 3 (pin order GSD/GDS or BCE/BEC does not match the part)"
   ],
   "warned": true,
   "warns": [
    "FAB-BOM-001: Q12: no supplier or manufacturer part number",
-   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'SOT-223-3_TabPin2' does not match copy in library 'Package_TO_SOT_SMD' (Footprint Q12)",
-   "PCB-HYGIENE-001: [warning] lib_symbol_issues: Symbol 'Q_PMOS_GSD' not found in symbol library 'Device' (Symbol Q12 [Q_PMOS_GSD])"
+   "KH-PM-002: Q12 is 0.8mm from board edge (deterministic)",
+   "PCB-GNDREF-001: Net-(Q12-Pad3): 0% of its 70.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: Net-(Q12-Pad3): 31.1 mm of its route without ground on an adjacent layer around (80.8, 62.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
   ],
-  "fails": 74
+  "fails": 75
  },
  {
   "id": "bms-c1-55",
@@ -118,7 +123,9 @@
   "warned": true,
   "warns": [
    "FAB-BOM-001: U1: no supplier or manufacturer part number",
-   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library 'carrier' (Symbol U1 [CARAVEL])"
+   "KH-KO-001: Keepout violation: U1 inside keepout zone  (heuristic)",
+   "PCB-DEC-001: C16: 6.0 mm from its nearest supply pin (U1.F10 on vdda; limit 5 mm, params.pcb.dec_max_mm)",
+   "PCB-HYGIENE-001: [error] power_pin_not_driven: Input Power pin not driven by any Output Power pins [the net is fed through C9 pin 1 (passive): a missing PWR_FLAG, drawing hygiene] (Symbol U1 Pin C4 [vddio, Power input, Line])"
   ],
   "fails": 46
  },
@@ -133,17 +140,17 @@
   "hits": [
    "PCB-PARITY-001: U1: footprint RF_Module:nRF24L01_Breakout on PCB vs Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm in schematic",
    "PCB-PARITY-001: U1: value NRF24L01 on PCB vs STM32F411CEUx in schematic",
-   "PCB-PINMAP-001: U1: symbol pin 43 (PB7) has no pad in RF_Module:nRF24L01_Breakout",
-   "PCB-PINMAP-001: U1: symbol pin 37 (PA14) has no pad in RF_Module:nRF24L01_Breakout",
-   "PCB-PINMAP-001: U1: symbol pin 40 (PB4) has no pad in RF_Module:nRF24L01_Breakout",
-   "PCB-PINMAP-001: U1: symbol pin 13 (PA3) has no pad in RF_Module:nRF24L01_Breakout"
+   "PCB-PINMAP-001: U1: symbol pin 35 (VSS) has no pad in RF_Module:nRF24L01_Breakout",
+   "PCB-PINMAP-001: U1: symbol pin 14 (PA4) has no pad in RF_Module:nRF24L01_Breakout",
+   "PCB-PINMAP-001: U1: symbol pin 16 (PA6) has no pad in RF_Module:nRF24L01_Breakout",
+   "PCB-PINMAP-001: U1: symbol pin 34 (PA13) has no pad in RF_Module:nRF24L01_Breakout"
   ],
   "warned": true,
   "warns": [
+   "PCB-PINMAP-001: U1: symbol pin 20 (PB2) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
+   "PCB-PINMAP-001: U1: symbol pin 28 (PB15) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
    "PCB-PINMAP-001: U1: symbol pin 41 (PB5) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
-   "PCB-PINMAP-001: U1: symbol pin 22 (VCAP1) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
-   "PCB-PINMAP-001: U1: symbol pin 38 (PA15) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
-   "PCB-PINMAP-001: U1: symbol pin 28 (PB15) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)"
+   "PCB-PINMAP-001: U1: symbol pin 26 (PB13) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)"
   ],
   "fails": 168
  },
@@ -168,7 +175,7 @@
    "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1403 mm) (Segment of Y1 on F.Silkscreen; Pad 1 [GND] of Y1 on F.Cu)",
    "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1403 mm) (Segment of Y1 on F.Silkscreen; Pad 2 [GND] of Y1 on F.Cu)"
   ],
-  "fails": 378
+  "fails": 409
  },
  {
   "id": "scout-radio-1",
@@ -177,11 +184,17 @@
   "scope": "out",
   "found_on": "unknown",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
-  "warned": false,
-  "warns": [],
-  "fails": 37
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: net /SD: A1.GPIO19 (SCL) is wired to U6.SDIO (SDA), which cannot work together (an RP2040 pin's hardware function; only a PIO program could swap it)"
+  ],
+  "warned": true,
+  "warns": [
+   "PCB-GNDREF-001: /SCL: 64% of its 21.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: /SCL: 7.2 mm of its route without ground on an adjacent layer around (106.2, 89.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)",
+   "PCB-GNDREF-001: /SDA: 55% of its 20.3 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+  ],
+  "fails": 38
  },
  {
   "id": "breakout-pcb-7",
@@ -192,8 +205,13 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "CIR-ROLE-001: I2C line /c_sel_inc (U2.SCL) has no pull-up resistor on this board; it also goes to CON1, J1, so it is fine only if the other side pulls it up",
+   "CIR-ROLE-001: I2C line /hd_c_rst_n (U2.SDA) has no pull-up resistor on this board; it also goes to CON1, J1, so it is fine only if the other side pulls it up",
+   "KH-PR-001: I2C bus hd_c_rst_n/c_sel_inc: SCL missing pull-up [U2] [SCL leaves through CON1/J1, SDA leaves through CON1/J1: the pull-ups may be on the board at the other end] (deterministic)",
+   "KH-PR-001: I2C bus hd_c_rst_n/c_sel_inc: SDA missing pull-up [U2] [SCL leaves through CON1/J1, SDA leaves through CON1/J1: the pull-ups may be on the board at the other end] (deterministic)"
+  ],
   "fails": 9
  },
  {
@@ -205,9 +223,14 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
-  "fails": 34
+  "warned": true,
+  "warns": [
+   "PCB-GNDREF-001: RXD: 71% of its 90.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: TXD: 6.0 mm of its route without ground on an adjacent layer around (116.2, 113.7) (limit 5 mm, params.pcb.gnd_gap_max_mm)",
+   "PCB-SILK-002: 'TxD->' (F.SilkS) covers J111.3",
+   "PCB-SILK-002: 'RxD<-' (F.SilkS) covers J111.4"
+  ],
+  "fails": 36
  },
  {
   "id": "drone-current-sensor-boa-3",
@@ -231,8 +254,11 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "PCB-GNDREF-001: RTC_INT: 0% of its 23.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: RTC_INT: 8.6 mm of its route without ground on an adjacent layer around (140.4, 101.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+  ],
   "fails": 203
  },
  {
@@ -244,6 +270,8 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
+   "CIR-POL-001: D25 (SMBJ18A): clamp cathode on GND, anode on LVL1_PROT - forward-biased by any positive voltage on the line; the cathode goes on the line",
+   "CIR-POL-001: D26 (SMBJ18A): clamp cathode on GND, anode on LVL2_PROT - forward-biased by any positive voltage on the line; the cathode goes on the line",
    "PCB-PARITY-001: D23: in the schematic, missing on the PCB",
    "PCB-PARITY-001: D24: in the schematic, missing on the PCB",
    "PCB-PARITY-001: D25: in the schematic, missing on the PCB",
@@ -254,7 +282,7 @@
    "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library '' (Symbol D25 [SMBJ18A_C152104])",
    "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library '' (Symbol D26 [SMBJ18A_C152104])"
   ],
-  "fails": 34
+  "fails": 36
  },
  {
   "id": "librecom-9",
@@ -268,7 +296,9 @@
   "warned": true,
   "warns": [
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Power input are connected (Symbol U2 Pin 1 [GND/MIC, Unspecified, Line]; Symbol #PWR028 Pin 1 [Power input, Line])",
-   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Passive are connected (Symbol U2 Pin 4 [GND/MIC, Unspecified, Line]; Symbol R26 Pin 1 [Passive, Line])"
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Passive are connected (Symbol U2 Pin 4 [GND/MIC, Unspecified, Line]; Symbol R26 Pin 1 [Passive, Line])",
+   "PCB-GNDREF-001: I^{2}S_MIC_DATA: 35% of its 10.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: MIC: 0% of its 41.9 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
   ],
   "fails": 1
  },
@@ -321,7 +351,7 @@
    "PCB-ERC-001: [warning] net_not_bus_member: Net /MCU/CH340 prog/UART_PROG.RST is graphically connected to bus /MCU/CH340 prog/UART_PROG{RX TX RST BOOT} but is not a member of that bus (Bus to wire entry; Vertical Bus, length 3.81 mm)",
    "PCB-ERC-001: [warning] net_not_bus_member: Net /MCU/CH340 prog/UART_PROG.Boot0 is graphically connected to bus /MCU/CH340 prog/UART_PROG{RX TX RST BOOT} but is not a member of that bus (Bus to wire entry; Vertical Bus, length 3.81 mm"
   ],
-  "fails": 27
+  "fails": 29
  },
  {
   "id": "ayab-hardware-58",
@@ -339,7 +369,8 @@
   ],
   "warned": true,
   "warns": [
-   "FAB-BOM-001: JP7A: no supplier or manufacturer part number"
+   "FAB-BOM-001: JP7A: no supplier or manufacturer part number",
+   "KH-XV-001: 10 component(s) in schematic but not PCB [JP2, JP2A0, JP3, JP3A0, JP4, JP4A0] (deterministic)"
   ],
   "fails": 68
  },
@@ -352,11 +383,14 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
+   "CIR-POL-001: D40 (SMBJ58A): clamp cathode on the negative rail /Ethernet Connector/POE_V-, anode on PGND - reversed; the cathode goes on the more positive side",
    "PCB-PARITY-001: D40: in the schematic, missing on the PCB"
   ],
-  "warned": false,
-  "warns": [],
-  "fails": 760
+  "warned": true,
+  "warns": [
+   "KH-XV-001: 22 component(s) in schematic but not PCB [C270, C271, D40, FB1, FB2, Q10] (deterministic)"
+  ],
+  "fails": 761
  },
  {
   "id": "netdaq-7",
@@ -377,22 +411,10 @@
   "warned": true,
   "warns": [
    "FAB-BOM-001: J3: no supplier or manufacturer part number",
+   "KH-PM-002: J3 is 0.48mm from board edge (deterministic)",
    "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'PinHeader_1x06_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm' (Footprint J3)"
   ],
-  "fails": 760
- },
- {
-  "id": "bled-42",
-  "issue": "https://github.com/DanNixon/bled/issues/42",
-  "family": "usb-cc",
-  "scope": "in",
-  "found_on": "unknown",
-  "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
-  "warned": false,
-  "warns": [],
-  "fails": 3
+  "fails": 761
  },
  {
   "id": "kicad-tools-11694",
@@ -419,7 +441,9 @@
   "warned": true,
   "warns": [
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Passive are connected (Symbol U10 Pin 1 [B2, Unspecified, Line]; Symbol TP1 Pin 1 [1, Passive, Line])",
-   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'TestPoint' (Footprint TP1)"
+   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'TestPoint' (Footprint TP1)",
+   "PCB-SILK-002: 'TP1' (B.SilkS) covers U14.4",
+   "PCB-SILK-002: 'RP1' (B.SilkS) covers U14.3, U14.4"
   ],
   "fails": 37
  },
@@ -504,6 +528,7 @@
   "warned": true,
   "warns": [
    "PCB-DRC-001: [warning] mirrored_text_on_front_layer: Mirrored text on front layer (Value field of J1 (USB_C_Receptacle_USB2.0))",
+   "PCB-FOOT-001: Molex USB C:Molex-2169890001-MFG",
    "PCB-HYGIENE-001: [warning] lib_symbol_issues: Symbol 'USB_C_Receptacle_USB2.0' not found in symbol library 'Connector' (Symbol J1 [USB_C_Receptacle_USB2.0])"
   ],
   "fails": 112
@@ -522,8 +547,9 @@
   "warned": true,
   "warns": [
    "FAB-BOM-001: U54: no supplier or manufacturer part number",
-   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'antmicro-footprints' (Symbol U54 [AT24CS01_SOIC8])",
-   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library 'antmicroMemory' (Symbol U54 [AT24CS01_SOIC8])"
+   "KH-PR-001: I2C bus /peripherals/I2C_{SYS}.SDA//peripherals/I2C_{SYS}.SCL: SCL missing pull-up [U54] [SCL leaves through J18, SDA leaves through J18: the pull-ups may be on the board at the other end] (deterministic)",
+   "KH-PR-001: I2C bus /peripherals/I2C_{SYS}.SDA//peripherals/I2C_{SYS}.SCL: SDA missing pull-up [U54] [SCL leaves through J18, SDA leaves through J18: the pull-ups may be on the board at the other end] (deterministic)",
+   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'antmicro-footprints' (Symbol U54 [AT24CS01_SOIC8])"
   ],
   "fails": 209
  },
@@ -541,10 +567,11 @@
   "warned": true,
   "warns": [
    "FAB-BOM-001: U10: no supplier or manufacturer part number",
-   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'antmicro-footprints' (Symbol U10 [TUSB1046-DCIRNQ])",
-   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library 'antmicroInterfaceControllers' (Symbol U10 [TUSB1046-DCIRNQ])"
+   "KH-KO-001: Keepout violation: U10 inside keepout zone CLR (heuristic)",
+   "KH-PU-001: U10 pin CTL0/SDA (USBC0_CTL0) missing pull-up resistor (heuristic)",
+   "KH-PU-001: U10 pin FLIP/SCL (USBC0_FLIP) missing pull-up resistor (heuristic)"
   ],
-  "fails": 200
+  "fails": 202
  },
  {
   "id": "espion-8",
@@ -555,8 +582,13 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "KH-KO-001: Keepout violation: via at (158.8, 126.9) inside keepout U1 MDI escape (heuristic)",
+   "KH-NT-001: Single-pin net: /ethernet/MDC only connects to U1.22 (MDC) (input) (deterministic)",
+   "KH-NT-001: Single-pin net: /ethernet/RMII_CRS_DV only connects to U1.19 (RXDV/CRS_DV/FX_HEN) (bidirectional) (deterministic)",
+   "KH-NT-001: Single-pin net: /ethernet/RMII_RXD0 only connects to U1.18 (RXD0) (output) (deterministic)"
+  ],
   "fails": 5
  },
  {
@@ -568,13 +600,14 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
+   "PART-PINOUT-001: Udrv (LM358): pin 4 is VCC, pin 8 is GND on the symbol; in the KiCad library symbol Amplifier_Operational:LM358 VCC is pin 8, GND is pin 4",
    "PCB-PARITY-001: Udrv: footprint SOIC-8_3.9x4.9mm_P1.27mm on PCB vs Package_SO:SOIC-8_3.9x4.9mm_P1.27mm in schematic"
   ],
   "warned": true,
   "warns": [
    "PCB-HYGIENE-001: [warning] endpoint_off_grid: Symbol pin or wire end off connection grid (Symbol Udrv Pin 1 [OUTA, Output, Line])"
   ],
-  "fails": 199
+  "fails": 200
  },
  {
   "id": "pi-pico-boards-1",
@@ -585,8 +618,13 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "PCB-GNDREF-001: /RP2350A/~{USB_BOOT}: 49% of its 12.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: /RP2350A/~{USB_BOOT}: 6.6 mm of its route without ground on an adjacent layer around (209.8, 94.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)",
+   "PCB-SILK-002: 'RESET' (F.SilkS) covers U6.7, U6.8",
+   "PCB-SILK-002: 'BOOT' (F.SilkS) covers S4.1"
+  ],
   "fails": 11
  },
  {
@@ -596,11 +634,14 @@
   "scope": "in",
   "found_on": "unknown",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "KH-UC-003: CC1 missing 5.1k pull-down at P1 (deterministic)",
+   "KH-UC-003: CC2 missing 5.1k pull-down at P1 (deterministic)"
+  ],
   "warned": false,
   "warns": [],
-  "fails": 8
+  "fails": 10
  },
  {
   "id": "superups-11",
@@ -609,8 +650,11 @@
   "scope": "in",
   "found_on": "fabricated",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: net I2C_SCL is named SCL but goes to J8.SDA/GPIO2 (SDA); firmware or a reader following the name wires the bus crossed",
+   "CIR-ROLE-001: net I2C_SDA is named SDA but goes to J8.SCL/GPIO3 (SCL); firmware or a reader following the name wires the bus crossed"
+  ],
   "warned": true,
   "warns": [
    "PCB-DRC-001: [warning] text_height: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm) (PCB text 'SDA' on B.Silkscreen)",
@@ -618,7 +662,7 @@
    "PCB-DRC-001: [warning] text_height: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm) (PCB text 'SCL' on F.Silkscreen)",
    "PCB-DRC-001: [warning] text_height: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm) (PCB text 'SDA' on F.Silkscreen)"
   ],
-  "fails": 9
+  "fails": 11
  },
  {
   "id": "drill-controller-74",
@@ -642,8 +686,11 @@
   "scope": "in",
   "found_on": "review",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-POL-001: D2 (SS34): anode on /5V_SW (5.0 V), cathode on GND - forward short across the supply",
+   "PCB-PARITY-001: D2: in the schematic, missing on the PCB"
+  ],
   "warned": false,
   "warns": [],
   "fails": 117
@@ -659,7 +706,10 @@
   "hits": [
    "FAB-PKG-001: D3: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
    "FAB-PKG-001: D4: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
-   "FAB-PKG-001: D5: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+   "FAB-PKG-001: D5: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PCB-POLPAD-001: D1 (SS14): symbol pin 1 is the anode, but Diode_SMD:D_SMA has the cathode on pad 1 (the bar on its silkscreen): the part is placed reversed. Use a symbol with K on pin 1 (Device:D, Device:LED) or swap its pin numbers",
+   "PCB-POLPAD-001: D2 (SS14): symbol pin 1 is the anode, but Diode_SMD:D_SMA has the cathode on pad 1 (the bar on its silkscreen): the part is placed reversed. Use a symbol with K on pin 1 (Device:D, Device:LED) or swap its pin numbers",
+   "PCB-POLPAD-001: D3 (LED_RED): symbol pin 1 is the anode, but LED_SMD:LED_0603_1608Metric has the cathode on pad 1 (the bar on its silkscreen): the part is placed reversed. Use a symbol with K on pin 1 (Device:D, Device:LED) or swap its "
   ],
   "warned": true,
   "warns": [
@@ -668,7 +718,7 @@
    "FAB-BOM-001: D5: no supplier or manufacturer part number",
    "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (PCB text 'PWR' on F.Silkscreen; Reference field of D2)"
   ],
-  "fails": 18
+  "fails": 23
  },
  {
   "id": "amiga-2000-eatx-39",
@@ -677,13 +727,16 @@
   "scope": "in",
   "found_on": "fabricated",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-POL-001: C408 (47uF): polarized capacitor reversed (+ on -12V=-12.0 V, - on GND=0.0 V)"
+  ],
   "warned": true,
   "warns": [
-   "FAB-BOM-001: C408: no supplier or manufacturer part number"
+   "FAB-BOM-001: C408: no supplier or manufacturer part number",
+   "PCB-SILK-002: C408: 'C408' (F.SilkS) covers C408.2"
   ],
-  "fails": 149
+  "fails": 151
  },
  {
   "id": "gemini-airio-7",
@@ -701,8 +754,10 @@
    "PCB-DRC-001: [error] shorting_items: Items shorting two nets (nets /Power & Solar/VSYS and unconnected-(C2-Pad1)) (Track [/Power & Solar/VSYS] on F.Cu, length 1.7293 mm; Pad 1 [unconnected-(C2-Pad1)] of C2 on F.Cu)",
    "PCB-DRC-001: [error] solder_mask_bridge: Front solder mask aperture bridges items with different nets (Track [/Power & Solar/VSYS] on F.Cu, length 1.7293 mm; Pad 1 [unconnected-(C2-Pad1)] of C2 on F.Cu)"
   ],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "KH-PM-002: C2 placed off-board (20.7 mm outside outline) (deterministic)"
+  ],
   "fails": 335
  },
  {
@@ -712,11 +767,18 @@
   "scope": "in",
   "found_on": "fabricated",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: D10: its anode is on U2.DIG_0, which sinks cathodes - the LED is reversed",
+   "CIR-ROLE-001: D18: its anode is on U2.DIG_0, which sinks cathodes - the LED is reversed",
+   "CIR-ROLE-001: D2: its anode is on U2.DIG_0, which sinks cathodes - the LED is reversed",
+   "CIR-ROLE-001: D26: its anode is on U2.DIG_0, which sinks cathodes - the LED is reversed",
+   "CIR-ROLE-001: D34: its anode is on U2.DIG_0, which sinks cathodes - the LED is reversed",
+   "CIR-ROLE-001: D42: its anode is on U2.DIG_0, which sinks cathodes - the LED is reversed"
+  ],
   "warned": false,
   "warns": [],
-  "fails": 63
+  "fails": 129
  },
  {
   "id": "usb2can-hw-2",
@@ -727,6 +789,8 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
+   "KH-UC-003: CC1 missing 5.1k pull-down at J1 (deterministic)",
+   "KH-UC-003: CC2 missing 5.1k pull-down at J1 (deterministic)",
    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (PTH pad A5 [unconnected-(J1-CC1-PadA5)] of J1; Track [+5V] on B.Cu, length 1.3500 mm)",
    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (PTH pad B5 [unconnected-(J1-CC2-PadB5)] of J1; Track [+5V] on B.Cu, length 1.3500 mm)",
    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (Track [+5V] on B.Cu, length 1.4240 mm; PTH pad B5 [unconnected-(J1-CC2-PadB5)] of J1)"
@@ -738,7 +802,7 @@
    "PCB-DRC-001: [warning] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm) [both items belong to J1: the footprint's own geometry] (PTH pad A5 [unconnected-(J1-CC1-PadA5)] of J1; PTH pad A6 [/USB_D+] of J1)",
    "PCB-DRC-001: [warning] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm) [both items belong to J1: the footprint's own geometry] (PTH pad A5 [unconnected-(J1-CC1-PadA5)] of J1; PTH pad A4 [+5V] of J1)"
   ],
-  "fails": 40
+  "fails": 42
  },
  {
   "id": "piano-lights-hw-3",
@@ -764,8 +828,10 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "PCB-DEC-001: C1: 7.4 mm from its nearest supply pin (U1.9 on VIN; limit 5 mm, params.pcb.dec_max_mm)"
+  ],
   "fails": 15
  },
  {
@@ -786,12 +852,12 @@
   ],
   "warned": true,
   "warns": [
-   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The symbol library 'petfilter' was not found at '/tmp/w/kicad-verify/.bench-pool/errata/work/pet-filter-16/hardware/pcb/libraries/petfilter.kicad_sym' (Symbol U1 [MP1584EN])",
-   "PCB-HYGIENE-001: [warning] lib_symbol_mismatch: Symbol 'AMS1117-3.3' doesn't match copy in library 'Regulator_Linear' (Symbol U2 [AMS1117-3.3])",
-   "PCB-HYGIENE-001: [warning] endpoint_off_grid: Symbol pin or wire end off connection grid (Symbol U2 Pin 1 [GND, Power input, Line])",
-   "PCB-HYGIENE-001: [warning] endpoint_off_grid: Symbol pin or wire end off connection grid (Symbol U1 Pin 1 [SW, Output, Line])"
+   "CIR-FLOAT-001: U1.EN (pin 5) is not connected",
+   "KH-NT-001: Single-pin net: U1.IN only connects to U1.2 (IN) (power_in) (deterministic)",
+   "KH-NT-001: Single-pin net: U1.GND only connects to U1.3 (GND) (power_in) (deterministic)",
+   "KH-NT-001: Single-pin net: U1.EN only connects to U1.5 (EN) (input) (deterministic)"
   ],
-  "fails": 192
+  "fails": 194
  },
  {
   "id": "nano-328p-1",
@@ -802,8 +868,13 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "PCB-GNDREF-001: Net-(J1-D+): 56% of its 13.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: Net-(J1-D-): 36% of its 11.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: Net-(RN2D-R4.1): 14% of its 13.1 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: Net-(RN2D-R4.1): 10.4 mm of its route without ground on an adjacent layer around (79.8, 78.5) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+  ],
   "fails": 56
  },
  {
@@ -820,7 +891,8 @@
   "warned": true,
   "warns": [
    "FAB-BOM-001: J1: no supplier or manufacturer part number",
-   "PCB-SILK-001: J1: F.SilkS line covers J1.2 (ink edge only, 0.05 mm onto the copper edge: the fab clips it)"
+   "PCB-SILK-001: J1: F.SilkS line covers J1.2 (ink edge only, 0.05 mm onto the copper edge: the fab clips it)",
+   "PCB-SILK-002: '-n+' (F.SilkS) covers C1.2, J1.1"
   ],
   "fails": 29
  },
@@ -838,7 +910,10 @@
   ],
   "warned": true,
   "warns": [
-   "PCB-PARITY-001: J3: value JST SM06B-GHS-TB (SEN66 connector) on PCB vs JST SM06B-GHS-TB (SEN66-SIN-T, MPN 3.001.030; TME/Mouser) in schematic (the same part; one side says more)"
+   "PCB-PARITY-001: J3: value JST SM06B-GHS-TB (SEN66 connector) on PCB vs JST SM06B-GHS-TB (SEN66-SIN-T, MPN 3.001.030; TME/Mouser) in schematic (the same part; one side says more)",
+   "KH-XV-002: J3: value mismatch \u2014 \"JST SM06B-GHS-TB (SEN66-SIN-T, MPN 3.001.030; TME/Mouser)\" vs \"JST SM06B-GHS-TB (SEN66 connector)\" (deterministic)",
+   "KH-XV-002: J6: value mismatch \u2014 \"1x15 P2.54 mm female socket (ESP32 J3 USB-side row)\" vs \"ESP32 row B (pins 16..30, USB-side row)\" (deterministic)",
+   "KH-XV-002: J8: value mismatch \u2014 \"1x8 P2.54 mm female socket (MIKROE-2462 mikroBUS pins 9..16 \u2014 PWM/INT/RX/TX/SCL/SDA/+5V/GND)\" vs \"MIKROE mikroBUS pins 9..16 (PWM/INT/RX/TX/SCL/SDA/+5V/GND)\" (deterministic)"
   ],
   "fails": 19
  },
@@ -859,7 +934,7 @@
    "FAB-BOM-001: C9: no supplier or manufacturer part number",
    "FAB-BOM-001: C11: no supplier or manufacturer part number",
    "FAB-BOM-001: C14: no supplier or manufacturer part number",
-   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'C_1206_3216Metric_Pad1.33x1.80mm_HandSolder' does not match copy in library 'Capacitor_SMD' (Footprint C9)"
+   "KH-SS-001: Sourcing blocker: BOM has <50% MPN coverage (0/29 unique parts). Board is not pre-fab ready. [BZ1, C1, C10, C11, C12, C13] (deterministic)"
   ],
   "fails": 37
  },
@@ -878,8 +953,8 @@
   "warns": [
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Bidirectional are connected (Symbol U5 Pin 3 [3, Unspecified, Line]; Symbol U7 Pin 7 [A, Bidirectional, Line])",
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Bidirectional are connected (Symbol U5 Pin 4 [4, Unspecified, Line]; Symbol U7 Pin 8 [B, Bidirectional, Line])",
-   "PCB-DRC-001: [warning] text_thickness: Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm) (Footprint text of U7 (G))",
-   "PCB-DRC-001: [warning] text_height: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm) (Footprint text of U7 (G))"
+   "KH-VM-001: Net RxD_B+: 24.0V / 3.3V domain crossing without level shifter [U2, U3, U4, U5, U7] (heuristic)",
+   "KH-VM-001: Net TxD_A-: 24.0V / 3.3V domain crossing without level shifter [U2, U3, U4, U5, U7] (heuristic)"
   ],
   "fails": 14
  },
@@ -917,14 +992,19 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
-   "KH-PR-001: I2C bus I2C_SDA/I2C_SCL: SCL missing pull-up [U103] (deterministic)",
-   "KH-PR-001: I2C bus I2C_SDA/I2C_SCL: SDA missing pull-up [U103] (deterministic)"
+   "CIR-ROLE-001: U101 pin 51 is drawn as PA15-I2C_SDA but its I2C function on STM32G474R_B-C-E_Tx is SCL (KiCad library symbol)",
+   "CIR-ROLE-001: U101 pin 60 is drawn as PB7-I2C_SCL but its I2C function on STM32G474R_B-C-E_Tx is SDA (KiCad library symbol)",
+   "CIR-ROLE-001: net /I2C_SCL: U101.PB7-I2C_SCL (RX/SDA) is wired to U103.SCL (SCL), which cannot work together",
+   "CIR-ROLE-001: net /I2C_SDA: U101.PA15-I2C_SDA (RX/SCL/TX/WS) is wired to U103.SDA (SDA), which cannot work together",
+   "CIR-ROLE-001: I2C line /I2C_SCL (U103.SCL) has no pull-up resistor: SDA and SCL are open-drain and stay low without one",
+   "CIR-ROLE-001: I2C line /I2C_SDA (U103.SDA) has no pull-up resistor: SDA and SCL are open-drain and stay low without one"
   ],
   "warned": true,
   "warns": [
+   "KH-CC-002: Narrow signal: /I2C_SDA min 0.095mm (deterministic)",
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Bidirectional are connected (Symbol U101 Pin 51 [PA15-I2C_SDA, Unspecified, Line]; Symbol U103 Pin 5 [SDA, Bidirectional, Line])"
   ],
-  "fails": 68
+  "fails": 74
  },
  {
   "id": "split-flap-fae-pcb-1",
@@ -937,8 +1017,10 @@
   "hits": [
    "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol U4 Pin 13 [MOSI, Bidirectional, Line])"
   ],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "KH-NT-001: Single-pin net: U4.MOSI only connects to U4.13 (MOSI) (bidirectional) (deterministic)"
+  ],
   "fails": 26
  },
  {
@@ -956,7 +1038,7 @@
   "warns": [
    "FAB-BOM-001: J6: no supplier or manufacturer part number"
   ],
-  "fails": 97
+  "fails": 99
  },
  {
   "id": "bitaxeaura-1",
@@ -978,7 +1060,7 @@
    "FAB-BOM-001: C19: no supplier or manufacturer part number",
    "FAB-BOM-001: C36: no supplier or manufacturer part number"
   ],
-  "fails": 423
+  "fails": 425
  },
  {
   "id": "sharpikeebo-10",
@@ -998,10 +1080,10 @@
   ],
   "warned": true,
   "warns": [
-   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1773 mm) [both items belong to J111: the footprint's own geometry] (Pad A4 [/VBUS5v] of J111 on B.Cu; NPTH pa",
+   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1401 mm) [both items belong to J111: the footprint's own geometry] (Pad B12 [GND] of J111 on B.Cu; NPTH pad o",
    "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2339 mm) [both items belong to J111: the footprint's own geometry] (Pad A12 [GND] of J111 on B.Cu; NPTH pad o",
    "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2339 mm) [both items belong to J111: the footprint's own geometry] (Pad A1 [GND] of J111 on B.Cu; NPTH pad of",
-   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1401 mm) [both items belong to J111: the footprint's own geometry] (Pad B12 [GND] of J111 on B.Cu; NPTH pad o"
+   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1773 mm) [both items belong to J111: the footprint's own geometry] (Pad A4 [/VBUS5v] of J111 on B.Cu; NPTH pa"
   ],
   "fails": 156
  }

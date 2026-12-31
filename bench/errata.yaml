@@ -17,7 +17,7 @@ errata:
     commit: 891f3a340dd6f2efc36d0e7dcc5c332a9a46558c
     board: "gateway/Gateway.kicad_pro"
     match: ["\\bX1401\\b", "\\bX1701\\b"]
-    confirmed: {caught: false, note: "only a missing LCSC number on X1401"}
+    confirmed: {caught: true, check: CIR-ROLE-001, note: "nets named D- and D+ reach the receptacle's D+ and D- pins: the reported crossing"}
   - id: foxboard-6
     issue: https://github.com/Lunarequest/foxboard/issues/6
     reported: 2026-08-29
@@ -50,7 +50,7 @@ errata:
     commit: 38f8fdfac9c8476ee90d9cb917620c2c593cd5ac
     board: "kicad/bms-c1.kicad_pro"
     match: ["\\bQ12\\b"]
-    confirmed: {caught: false, note: "only a missing LCSC number on Q12"}
+    confirmed: {caught: true, check: PART-PINOUT-001, note: "Q12's SOT-223 tab is pad 2, which the GSD symbol makes S: the reported GSD/GDS error"}
   - id: bms-c1-55
     issue: https://github.com/LibreSolar/bms-c1/issues/55
     reported: 2024-03-06
@@ -115,6 +115,8 @@ errata:
     commit: 9c520c3eb9aa84cec372869d3c46dd201e854969
     board: "Kicad/Scout_radio/ScoutAM.kicad_pro"
     match: ["SDA|SCL"]
+    confirmed: {caught: true, check: CIR-ROLE-001, note: "the Pico's GPIO19 (I2C1 SCL) wired to the Si4732's SDIO: the reported SDA/SCL crossing"}
+
   - id: breakout-pcb-7
     issue: https://github.com/TinyTapeout/breakout-pcb/issues/7
     reported: 2024-11-04
@@ -165,7 +167,7 @@ errata:
     commit: 2dbfb9a6bbc2766a455173b7b707c0b2c0b61e17
     board: "MarineBoard/v2.0/daughter-levels/daughter-levels.kicad_pro"
     match: ["\\bD2[3-6]\\b"]
-    confirmed: {caught: false, note: "D23 to D26 not yet on the PCB; their polarity is not flagged in the schematic"}
+    confirmed: {caught: true, check: CIR-POL-001, note: "TVS D25/D26 with the cathode on GND: the reported reversed TVS diodes"}
   - id: librecom-9
     issue: https://github.com/PKCubed/LibreCom/issues/9
     reported: 2026-11-30
@@ -228,7 +230,7 @@ errata:
     commit: 2f4c7210b37796d05599280667a4dcbeaa8c4341
     board: "netdaq.kicad_pro"
     match: ["\\bD40\\b"]
-    confirmed: {caught: false, note: "D40 not yet on the PCB; its polarity is not flagged in the schematic"}
+    confirmed: {caught: true, check: CIR-POL-001, note: "TVS D40 with the cathode on POE_V- and the anode on PGND: the reported reversed TVS"}
   - id: netdaq-7
     issue: https://github.com/Gherkin/netdaq/issues/7
     reported: 2026-09-04
@@ -240,16 +242,6 @@ errata:
     board: "netdaq.kicad_pro"
     match: ["\\bJ3\\b"]
     confirmed: {caught: false, note: "missing LCSC number and unrouted-net claims that KiCad's DRC contradicts"}
-  - id: bled-42
-    issue: https://github.com/DanNixon/bled/issues/42
-    reported: 2026-11-23
-    family: usb-cc
-    scope: in
-    found_on: unknown
-    note: "USB-C receptacle without CC pull-downs"
-    commit: dcbcd4997a800838c0f3dff54a8c79d893064c80
-    board: "pcb/bled-pico-w-backpack/bled-pico-w-backpack.kicad_pro"
-    match: ["CC1|CC2|\\bCC\\b"]
   - id: kicad-tools-11694
     issue: https://github.com/2AMLogic/kicad-tools/issues/11694
     reported: 2026-12-13
@@ -364,7 +356,7 @@ errata:
     commit: 7e58c1028551a06596883e3304598312bb47756f
     board: "hardware/pcb/qssc-grad.kicad_pro"
     match: ["LM358|Udrv"]
-    confirmed: {caught: false, note: "a footprint library name difference on Udrv"}
+    confirmed: {caught: true, check: PART-PINOUT-001, note: "the LM358 symbol puts VCC on pin 4 and GND on pin 8: the reported swapped power pins"}
   - id: pi-pico-boards-1
     issue: https://github.com/arlaneenalra/pi-pico-boards/issues/1
     reported: 2026-10-21
@@ -385,7 +377,7 @@ errata:
     commit: ecf0455f3f97c6720f79ffb7d6741f2f6246e7a5
     board: "004_Peripherals/001_BreadboostC/PCB_PRH0001/Breadboost-C.kicad_pro"
     match: ["CC1|CC2|\\bCC\\b"]
-    confirmed: {caught: false, warned: true, note: "the missing CC pull-downs are only a warning (KH-UC-003)"}
+    confirmed: {caught: true, check: KH-UC-003, note: "CC1 and CC2 without 5.1k pull-downs at P1, now a FAIL (KH-UC-003 promoted in 0.11.0; post-hoc)"}
   - id: superups-11
     issue: https://github.com/akuker/SuperUPS/issues/11
     reported: 2022-09-08
@@ -416,7 +408,9 @@ errata:
     note: "catch diode reversed on the watermaker daughter"
     commit: b174e8ccb19052ba1955e41e33b00a4541b2fc04
     board: "MarineBoard/v2.0/daughter-watermaker/daughter-watermaker.kicad_pro"
-    match: ["\\bD\\d+\\b.*(revers|catch|flyback)|(revers|catch|flyback).*\\bD\\d+\\b"]
+    match: ["\\bD2\\b"]
+    confirmed: {caught: true, check: CIR-POL-001, note: "D2 SS34 with the anode on 5V_SW and the cathode on GND: the reported reversed catch diode (caught by 91cf98b too; the first pattern did not match the finding's words)"}
+
   - id: pocketune-88-1
     issue: https://github.com/edanteuu/pocketune-88/issues/1
     reported: 2026-12-25
@@ -427,7 +421,7 @@ errata:
     commit: 403fd16c7aa3bf29cee14bfa124f81eceaa44825
     board: "hardware/pocketune88.kicad_pro"
     match: ["\\bD[1-5]\\b"]
-    confirmed: {caught: false, note: "only missing LCSC numbers on D3 to D5; the reversed diodes are not flagged"}
+    confirmed: {caught: true, check: PCB-POLPAD-001, note: "D1/D2 SS14 with the anode on pin 1 of a Diode_SMD footprint: the reported reversed diode-OR (post-hoc, 0.11.0)"}
   - id: amiga-2000-eatx-39
     issue: https://github.com/jasonsbeer/Amiga-2000-EATX/issues/39
     reported: 2024-01-05
@@ -438,6 +432,8 @@ errata:
     commit: e2284015a1546f4ee371c1b1991b98b08ff752aa
     board: "2000EATX-KiCAD-R30/2000ATX.kicad_pro"
     match: ["\\bC408\\b"]
+    confirmed: {caught: true, check: CIR-POL-001, note: "C408 with + on -12V and - on GND: the reported reversed electrolytic"}
+
   - id: gemini-airio-7
     issue: https://github.com/keenedge/gemini-airio/issues/7
     reported: 2026-12-20
@@ -459,6 +455,8 @@ errata:
     commit: e2aaee8199230ee08511a884221f02a4c43cf6b5
     board: "design/RocketClock.kicad_pro"
     match: ["\\bD\\d+\\b.*(revers|anode|cathode)|(revers|anode|cathode).*\\bD\\d+\\b"]
+    confirmed: {caught: true, check: CIR-ROLE-001, note: "the matrix LEDs' anodes on the MAX7219's DIG pins: the reported reversed LEDs"}
+
   - id: usb2can-hw-2
     issue: https://github.com/corygrant/USB2CAN_HW/issues/2
     reported: 2025-04-28
@@ -469,7 +467,7 @@ errata:
     commit: b687a59f45ae33d20cf56d362371a416d3fed0a0
     board: "USB2CAN/USB2CAN.kicad_pro"
     match: ["CC1|CC2|\\bCC\\b"]
-    confirmed: {caught: false, warned: true, note: "a clearance error on the CC pads; the missing CC pull-downs are only a warning (KH-UC-003)"}
+    confirmed: {caught: true, check: KH-UC-003, note: "CC1 and CC2 without 5.1k pull-downs at J1, now a FAIL (KH-UC-003 promoted in 0.11.0; post-hoc)"}
   - id: piano-lights-hw-3
     issue: https://github.com/ddribin/piano-lights-hw/issues/3
     reported: 2022-07-16
@@ -576,7 +574,7 @@ errata:
     commit: ac57be245597e792b82b034a84f9489694ebc174
     board: "src/computing_power_hub_elec/computing-power-hub.kicad_pro"
     match: ["SDA|SCL"]
-    confirmed: {caught: false, note: "a different defect: I2C pull-ups missing; the swap is not checked"}
+    confirmed: {caught: true, check: CIR-ROLE-001, note: "PB7 drawn as SCL and PA15 as SDA, opposite to their I2C functions on the STM32G474: the reported swap"}
   - id: split-flap-fae-pcb-1
     issue: https://github.com/codingcatgirl/split-flap-fae-pcb/issues/1
     reported: 2024-05-14
@@ -622,6 +620,7 @@ errata:
     match: ["\\bJ\\d+\\b"]
     confirmed: {caught: false, note: "courtyard overlap and unrouted-net claims that KiCad's DRC contradicts"}
 excluded:
+  - {issue: https://github.com/DanNixon/bled/issues/42, reason: "the bled-stamp board the issue is about is not in the repo at that commit (only the Pico W backpack); counted by mistake in the first run"}
   - {issue: https://github.com/MEGA65/mega65-r3-expansion-board/issues/2, reason: "no .kicad_pro at that commit"}
   - {issue: https://github.com/Severson-Group/AMDC-Hardware/issues/244, reason: "no .kicad_pro at that commit"}
   - {issue: https://github.com/Anthilla/AnthC/issues/10, reason: "no .kicad_pro at that commit"}
