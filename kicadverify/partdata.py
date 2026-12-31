@@ -287,7 +287,7 @@ def pdf_text(path):
     """Text of a PDF with its columns kept (pdftotext -layout), cached next to the PDF's hash."""
     path = Path(path)
     h = hashlib.sha1(path.read_bytes()).hexdigest()[:20]
-    cache = cache_dir() / "datasheets" / f"{h}.txt"
+    cache = cache_dir() / "datasheets" / f"{h}-all.txt"
     if cache.exists():
         return cache.read_text(encoding="utf-8", errors="replace")
     text = ""

@@ -52,6 +52,20 @@ def _series_suggestion(cir, ref, a, kk, vf, logic_v, target_ma):
             f"≈{target_ma:g} mA from {va:g} V (Vf≈{vf:g} V)")
 
 
+# a net named as the negative side of a supply: V-, VEE, POE_V-, VNEG, -12V
+NEG_NET = re.compile(r"(?:^|[/_.\s])(?:V-|VEE|VNEG|V_NEG|NEG|-\d+(?:V\d*|\.\d+V)?)$|(?:^|/)-\d", re.I)
+
+
+def ONE_WAY(c):  # noqa: N802
+    """A clamp known to conduct one way: a zener or unidirectional TVS symbol, or a TVS part number without
+    the bidirectional C (SMBJ18A, P6KE6.8A)."""
+    part, val = c["part"].lower(), c["value"].upper().strip()
+    if "bidir" in part or re.search(r"\d(?:\.\d+)?CA$", val):
+        return False
+    return "zener" in part or part.startswith("d_tvs") or bool(
+        re.match(r"^(SMAJ|SMBJ|SMCJ|SMDJ|P4SMA|P6SMB|1\.5SMC|P6KE|1\.5KE|SMF|SMLJ|5KP|15KP)\d+(?:\.\d+)?A$", val))
+
+
 def net_voltage_from_name(name):
     n = (name or "").split("/")[-1].strip()
     if not n:
@@ -119,7 +133,12 @@ def _kind(c):
         return "bridge"
     if ref.startswith("D") or part.startswith("d_") or part in ("d", "diode") or "diode" in lib:
         return "diode"
-    if ref.startswith(("C", "CP")) and ("polar" in part or part in ("cp", "c_polarized", "cp_small") or "elec" in val):
+    # rescued symbols carry their library after a dash (CP_Small-Device); CP_ footprints are polarized
+    base = re.sub(r"-(device|pspice|power)$", "", part)
+    fp = c.get("footprint", "").split(":")[-1].lower()
+    if ref.startswith(("C", "CP")) and ("polar" in base or base in ("cp", "c_polarized", "cp_small", "cp1", "cp1_small")
+                                        or "elec" in val or fp.startswith(("cp_elec", "cp_tantalum", "cp_radial",
+                                                                            "cp_axial"))):
         return "ecap"
     if ref.startswith("Q") and ("npn" in part or "npn" in val or "_bec" in part or "nbjt" in part):
         return "npn"
@@ -323,7 +342,9 @@ def run(nl, label, params):
             pol_total += 1
         if k in ("led", "diode", "clamp") and not bidir:
             chans = cir.led_channels(r) if k == "led" else \
-                [("", cir.pin_by_name(r, "A", "ANODE", "+"), cir.pin_by_name(r, "K", "CATHODE", "-"))]
+                [("", cir.pin_by_name(r, "A", "ANODE", "+"), cir.pin_by_name(r, "K", "CATHODE", "-")
+                  or (cir.pin_by_name(r, "C") if {nm.upper() for nm, _ in cir.pins(r).values()} == {"A", "C"}
+                      else None))]
             if not chans or not all(a and kk for _, a, kk in chans):
                 pol_gap.append({"key": vkey("polgap", r), "text": f"{r} ({c['value']}): pins not named A/K"})
                 continue
@@ -368,6 +389,17 @@ def run(nl, label, params):
                 elif k == "clamp":
                     if va and va > 0 and vk == 0:
                         pol.append(f"{name} ({c['value']}): clamp/zener forward-biased (anode {a}={va} V, cathode GND)")
+                    elif not ONE_WAY(c):
+                        pass  # an ESD part drawn as a plain diode may be bidirectional: no polarity to judge
+                    elif vk == 0 and va is None and not NEG_NET.search(a or "") and not GND_RE.match(
+                            (a or "").split("/")[-1]):
+                        # a one-way TVS or zener with its cathode on ground conducts as soon as the line it
+                        # guards goes 0.7 V above ground: on any positive signal it is a short, not a clamp
+                        pol.append(f"{name} ({c['value']}): clamp cathode on GND, anode on {a} - forward-biased "
+                                   "by any positive voltage on the line; the cathode goes on the line")
+                    elif NEG_NET.search(kk or "") and not NEG_NET.search(a or "") and (va is None or va >= 0):
+                        pol.append(f"{name} ({c['value']}): clamp cathode on the negative rail {kk}, anode on {a} - "
+                                   "reversed; the cathode goes on the more positive side")
         elif k == "ecap":
             pins = cir.pins(r)
             plus = next((net for num, (nm, net) in pins.items() if nm == "+" or (not nm and num == "1")), None)
