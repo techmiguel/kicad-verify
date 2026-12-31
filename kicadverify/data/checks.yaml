@@ -122,7 +122,7 @@ checks:
     layer: kicad
     modes: [fast, full]
     inputs: [.kicad_sch]
-    covers: Pins named for a bus role (SDA, SCL, D+, D-, MOSI, MISO, SCK, TX, RX, with alternates like PB7/I2C1_SDA) wired to a role that cannot work with them, also through one small series resistor; RP2040 and Pico GPIOs by their fixed I2C and UART functions; nets named for one signal that only reach pins of its partner (a warning when every pin agrees and only the name is wrong); loads on the ESP32's input-only pins
+    covers: Pins named for a bus role (SDA, SCL, D+, D-, MOSI, MISO, SCK, TX, RX, with alternates like PB7/I2C1_SDA) wired to a role that cannot work with them, also through one small series resistor; RP2040 and Pico GPIOs by their fixed I2C and UART functions; nets named for one signal that only reach pins of its partner (a warning when every pin agrees and only the name is wrong); loads on the ESP32's input-only pins; MCU pins checked against the I2C, SPI, UART, CAN, I2S and USB functions KiCad's library symbol gives them (also when the board draws its own symbol of the chip); LEDs on a MAX7219/MAX7221 matrix with the anode on a DIG pin or the cathode on a SEG pin
     limits: Pins named only by port (PB4, IO21) state no role unless the chip's function table is known; UART names on connectors are not judged, since a header may be named from the cable's side
   PCB-FOOT-001:
     title: Approved footprints

@@ -449,6 +449,35 @@ def roles(nl, lib=None):
     return findings, checked
 
 
+# ---------------------------------------------------------------------------------- LED drivers
+
+def led_drivers(nl):
+    """LEDs on a MAX7219/MAX7221 matrix: DIG pins sink the cathodes, SEG pins drive the anodes."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    for ref, c in comps.items():
+        if not re.search(r"MAX72(19|21)|AS1100|AS1106|AS1107", (c["value"] + c["part"]).upper()):
+            continue
+        for num, p in c["pins"].items():
+            nm = pd.canon(p.get("name"))
+            net = nl["pin_net"].get((ref, num))
+            if not net or not re.fullmatch(r"DIG\d|SEG[A-G]|SEGDP|DP", nm):
+                continue
+            want = "K" if nm.startswith("DIG") else "A"
+            for nd in nl["nets"].get(net, []):
+                if nd["ref"] == ref or not nd["ref"].upper().startswith(("D", "LED")):
+                    continue
+                side = pd.canon(nd["name"])
+                if side in ("A", "K", "ANODE", "CATHODE"):
+                    checked += 1
+                    if side[0] != want and not any(f["key"] == vkey("drv", ref, nd["ref"]) for f in findings):
+                        findings.append({"key": vkey("drv", ref, nd["ref"]),
+                                         "text": f"{nd['ref']}: its "
+                                         f"{'anode' if side[0] == 'A' else 'cathode'} is on {ref}.{p['name']}, which "
+                                         f"{'sinks cathodes' if want == 'K' else 'drives anodes'} - the LED is reversed"})
+    return findings, checked
+
+
 # ---------------------------------------------------------------------------------- results
 
 def run(nl, board, label, params, root=None):
@@ -471,7 +500,10 @@ def run(nl, board, label, params, root=None):
     res.append(Result("PART-PKG-001", FAIL if any(f.get("status") != WARN for f in kf) else WARN if kf else PASS,
                       f"{label}: {count(len(kf), 'footprint')} against the part's package", violations=kf,
                       coverage=coverage("parts whose package is known (part number or library)", k_checked)))
+    lf, l2 = led_drivers(nl)
     rf, r_checked = roles(nl, lib)
+    rf += lf
+    r_checked += l2
     res.append(Result("CIR-ROLE-001", FAIL if any(f.get("status") != WARN for f in rf) else WARN if rf else PASS,
                       f"{label}: {count(len(rf), 'crossed signal')}", violations=rf,
                       coverage=coverage("nets with pins named for a bus role", r_checked)))
