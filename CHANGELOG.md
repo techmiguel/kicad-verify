@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Part data for any board (`kicadverify/partdata.py`): KiCad's own symbol libraries are indexed once per KiCad version (pins, alternate pin functions, default footprint, datasheet link), and each part's datasheet is found by its Datasheet field, the library symbol's link, a PDF shipped in the project or its LCSC number, downloaded once and cached across boards (`parts.fetch: false` turns downloads off). The datasheet's pin tables and pinout drawings are read from `pdftotext -layout` text.
+- Datasheet extraction agent (`kicadverify/partfacts.py`): where the table reader cannot settle a part, `claude -p` reads the datasheet and returns each package's pins, each with a verbatim quote; a pin whose quote is not in the PDF's text, or does not hold its number and name, is dropped, so a misreading cannot reach a verdict. Facts are cached per datasheet and part (`parts.agent: off|auto|all`). Standing in for the agent on 10 datasheets shipped in bench projects: no pin kept wrong, 11 of 20 seeded pin swaps caught; five datasheets had no numbered pin table to read.
+- PART-PINOUT-001 (new requirement, fab gate): an IC whose symbol numbers its pins differently from the KiCad library symbol of the same part number or from its datasheet's pin table (a swap or rotation among pins both name), or a transistor on a SOT-223, SOT-89, DPAK or D2PAK footprint whose tab pad is not the drain or collector.
+- PART-PKG-001 (new requirement, fab gate): a chip resistor or capacitor whose part number codes another case size than its footprint, in any part-number field.
+- CIR-ROLE-001 (new requirement, fab gate): bus signals wired to their partner (SDA to SCL, D+ to D-, MOSI to MISO, TX to TX), also through one small series resistor; MCU pins judged by the functions KiCad's library symbol lists for them, found even when the board draws its own symbol of the chip; RP2040 and Pico GPIOs by their fixed I2C and UART functions; nets named for one signal that reach only its partner; loads on the ESP32's input-only pins; LEDs reversed on a MAX7219 matrix.
+- CIR-POL-001 also finds a one-way TVS or zener with its cathode on ground or on a negative rail, and polarized capacitors drawn with rescued (CP_Small-Device) symbols or on CP_ footprints.
+- KiCad 10 netlists write a pin's number after its name ("SDA_5"); kicad-verify now reads the name alone.
+- `ship` on a project without a board file says so instead of crashing.
+- The GitHub Action copies KiCad's symbol libraries out of the KiCad image for the part checks.
+- Errata bench, re-run with these checks: 18 of 57 (13 of 19 in the stated coverage). Two corrections to the first run: bled#42 is excluded (the board it reports is not in the repository at that commit) and sisuassistant#279 was already caught by 0.11.0 but its pattern did not match the finding's words. The 18 are not independent of the errata the checks were written from. On 35 held-out errata chosen and labelled before the run, the same code catches 3 of 34 (3 of 16 in coverage); that is the honest figure. On the 53 public bench boards nothing changes (recall 61 of 62, noise 0 of 20, 0 of 13 controls with a false FAIL) except two unlabelled FAILs that are real: 55 capacitors on 0805 pads whose part numbers are 0603 and 0402 parts, and a net named BME280_SDA on the sensor's clock pin.
+
 ## 0.11.0 — 2026-12-31
 
 - `kicadverify mcp`: an MCP server (stdio) with the tools `verify`, `ship`, `explain` and `checks`, for agents that design boards with other MCP servers. Register it with `claude mcp add kicad-verify -- kicadverify mcp`.
