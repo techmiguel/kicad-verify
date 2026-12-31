@@ -54,7 +54,9 @@ def test_unconfigured_board_is_not_ready(tmp_path):
     config.init_project(d)
     rep, _ = analyse(d, "fast")
     st = _status(rep)
-    assert st["PCB-PINS-001"] == st["FAB-DFM-001"] == "NOT_VERIFIABLE"
+    assert st["FAB-DFM-001"] == "NOT_VERIFIABLE"
+    # with no pins.yaml the critical-pin list is listed as not checked (PART-PINOUT-001 covers pinouts)
+    assert "PCB-PINS-001" not in st and any(e["id"] == "PCB-PINS-001" for e in rep["verification"]["excluded"])
     assert st["PCB-ERC-001"] == "NOT_RUN"  # fast mode
     assert not rep["verification"]["gates"]["fab"]["pass"]
 

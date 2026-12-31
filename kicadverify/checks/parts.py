@@ -622,6 +622,53 @@ def mcu_functions(nl, lib):
     return out, which
 
 
+_CTL = {"CS": re.compile(r"^(N?CS\d?|CSN|NSS|NCS|CSB|SS\d?|NSS\d)$"),
+        "IRQ": re.compile(r"^(N?IRQ\d?|IRQN|N?INT\d?|INTN|DIO\d|GDO\d|DRDY|N?ALERT)$"),
+        "RESET": re.compile(r"^(N?RST|NRESET|RESET|RESETN|RSTN|N?MCLR)$")}
+_CTL_NET = {"CS": re.compile(r"^(N?CS\d?|CSN|NSS|SS)$"), "IRQ": re.compile(r"^(N?IRQ\d?|IRQN|N?INT\d?|INTN)$"),
+            "RESET": re.compile(r"^(N?RST|NRESET|RESET|RESETN|RSTN)$")}
+_CTL_SAY = {"CS": "chip select", "IRQ": "interrupt", "RESET": "reset"}
+
+
+def _ctl_role(name, table):
+    n = pd.canon(name).replace("#", "").lstrip("~")
+    return next((r for r, rx in table.items() if rx.match(n)), None)
+
+
+def control_names(nl):
+    """A net named for one control signal (chip select, interrupt, reset) that reaches a peripheral's pin
+    of another (LORA_IRQ on a radio's NSS): the radio is selected by its interrupt line, and the signal
+    the name promises reaches nothing. Microcontroller pins are not judged: any GPIO can be either."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    for net, nodes in sorted(nl["nets"].items()):
+        last = re.split(r"[_.\s/]", net.upper().replace("~{", "").replace("}", ""))[-1]
+        want = _ctl_role(last, _CTL_NET)
+        if not want:
+            continue
+        periph = [nd for nd in nodes if IC_REF.match(nd["ref"]) and not _is_mcu(comps.get(nd["ref"]) or {})
+                  and not CONN_REF.match(nd["ref"])]
+        roles_on = [(nd, _ctl_role(nd.get("name"), _CTL)) for nd in periph]
+        roles_on = [(nd, r) for nd, r in roles_on if r]
+        if not roles_on:
+            continue
+        checked += 1
+        if any(r == want for _, r in roles_on):
+            continue
+        wrong = [f"{nd['ref']}.{nd['name']}" for nd, r in roles_on]
+        # another chip on the net drives it: the line is real, and the name says what it carries
+        mine = {nd["ref"] for nd, _ in roles_on}
+        host = any(IC_REF.match(nd["ref"]) and nd["ref"] not in mine and len((comps.get(nd["ref"]) or {}).get("pins", {})) >= 8
+                   for nd in nodes)
+        item = {"key": vkey("ctl", net), "text": f"net {net} is named for {'an' if want == 'IRQ' else 'a'} "
+                f"{_CTL_SAY[want]} but reaches {', '.join(wrong)} ({_CTL_SAY[roles_on[0][1]]}), and no pin "
+                f"of that function: the {_CTL_SAY[want]} line goes nowhere on this part"}
+        if not host:
+            item["status"] = WARN
+        findings.append(item)
+    return findings, checked
+
+
 def roles(nl, lib=None):
     findings, checked = [], 0
     comps = nl["components"]
@@ -948,6 +995,42 @@ def must_connect(nl):
                     break
     from .circuit import GND_RE
     from ..netlist import parse_value
+    # a supply pin left open while its twin is connected: one of a chip's GND or VDD pins forgotten.
+    # On a module the pins are joined inside it, so that is a warning; on a bare chip each one matters
+    sup = re.compile(r"^((?:A|D|P)?GND|VSS|VSSA|VDD|VDDA|VCC|VCCA|VDDIO|VBAT|3V3|5V)\d?$")
+    for ref, c in sorted(comps.items()):
+        if ref.startswith("#") or c.get("dnp") or not IC_REF.match(ref) or ref.upper().startswith("Q"):
+            continue
+        groups = {}
+        for num, p in c["pins"].items():
+            nm = pd.canon(p.get("name"))
+            if sup.match(nm) and (p.get("type") or "") != "no_connect":
+                groups.setdefault(nm, []).append(num)
+        for nm, nums in sorted(groups.items()):
+            if len(nums) < 2:
+                continue
+            checked += 1
+            open_ = [n for n in nums if _floating(nl, ref, n)]
+            tied = [n for n in nums if n not in open_]
+            if open_ and tied:
+                module = bool(re.search(r"MODULE|TEENSY|DEVKIT|PICO|ARDUINO|NANO|XIAO|WROOM|WROVER|FEATHER|"
+                                        r"BLUEPILL|ESP-?\d\d|_BOARD|BREAKOUT",
+                                        (c["value"] + " " + c["part"] + " " + c["footprint"] + " " + (c.get("lib") or "")).upper()))
+                item = {"key": vkey("pin", ref, nm), "text": f"{ref} ({c['value']}): {nm} pin"
+                        f"{'s' if len(open_) > 1 else ''} {', '.join(open_)} left open while pin {tied[0]} is on "
+                        f"{nl['pin_net'].get((ref, tied[0]))}" + (" (a module joins its own pins inside, check "
+                                                                    "that this one is)" if module else
+                                                                    ": every supply pin of a chip must be connected")}
+                if module:
+                    item["status"] = WARN
+                findings.append(item)
+    from . import circuit as cmod
+    try:
+        fg, n_fg = cmod.floating_gates(cmod.Circuit(nl, {}))
+    except Exception:
+        fg, n_fg = [], 0
+    checked += n_fg
+    findings += [{"key": vkey("pin", ref, "gate"), "text": t} for ref, t in fg]
     for ref, c in sorted(comps.items()):  # USB-C receptacle CC pull-downs
         if not CONN_REF.match(ref) or "USB" not in (c["value"] + c["part"]).upper() or c.get("dnp"):
             continue
@@ -1253,6 +1336,17 @@ def led_drivers(nl):
 
 # ---------------------------------------------------------------------------------- results
 
+def _role_detail(rf):
+    """'2 crossed signals, 1 bus pin to confirm': errors and warnings counted apart, so a warning
+    about a pull-up on another board is not announced as a crossed signal"""
+    hard = sum(1 for f in rf if f.get("status") != WARN)
+    soft = len(rf) - hard
+    if not rf:
+        return "0 crossed signals"
+    parts = ([count(hard, "crossed signal")] if hard else []) + ([count(soft, "bus signal") + " to confirm"] if soft else [])
+    return ", ".join(parts)
+
+
 def run(nl, board, label, params, root=None):
     if nl is None:
         return [Result(c, SKIP, f"{label}: no schematic netlist", outcome=NOT_VERIFIABLE)
@@ -1288,10 +1382,11 @@ def run(nl, board, label, params, root=None):
     bf += pf2 + kf2 + ef
     b2 += p2 + k2 + e2
     ff, f2 = ftdi_headers(nl, mcu_functions(nl, lib)[0])
-    rf += lf + bf + ff
-    r_checked += l2 + b2 + f2
+    cf, c2 = control_names(nl)
+    rf += lf + bf + ff + cf
+    r_checked += l2 + b2 + f2 + c2
     res.append(Result("CIR-ROLE-001", FAIL if any(f.get("status") != WARN for f in rf) else WARN if rf else PASS,
-                      f"{label}: {count(len(rf), 'crossed signal')}", violations=rf,
+                      f"{label}: " + _role_detail(rf), violations=rf,
                       coverage=coverage("nets with pins named for a bus role", r_checked)))
     mf, m_checked = must_connect(nl)
     res.append(Result("CIR-PIN-001", FAIL if any(f.get("status") != WARN for f in mf) else WARN if mf else PASS,

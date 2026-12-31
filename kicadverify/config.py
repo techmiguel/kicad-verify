@@ -210,6 +210,18 @@ def load_project(root):
     if not params.get("interconnects") and reqs.pop("BRD-LINK-001", None):
         excluded.append({"id": "BRD-LINK-001",
                          "reason": "no board-to-board connection declared (params.interconnects)"})
+    # requirements that only check what the designer declares: with nothing declared they have
+    # nothing to compare against, and asking every new board for it buries the real findings.
+    # Each one is listed as excluded with the reason, so the report says what was not checked
+    pins = load_yaml(vd / "pins.yaml", {}) or {}
+    if not pins and reqs.pop("PCB-PINS-001", None):
+        excluded.append({"id": "PCB-PINS-001", "auto": True,
+                         "reason": "no critical pins listed in verification/pcb/pins.yaml; every IC's pinout is "
+                                   "still checked against KiCad's library and its datasheet (PART-PINOUT-001)"})
+    if not params.get("mounting_holes") and reqs.pop("PCB-HOLE-001", None):
+        excluded.append({"id": "PCB-HOLE-001", "auto": True,
+                         "reason": "no enclosure drawing given (params.mounting_holes): hole positions are not "
+                                   "checked against an enclosure; set it to check them"})
     if (params.get("fab") or {}).get("assembly", True) is False:
         for rid in ("FAB-BOM-001", "FAB-CPL-001", "HUM-CPL-001"):
             if reqs.pop(rid, None):

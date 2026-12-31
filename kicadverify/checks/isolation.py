@@ -181,11 +181,54 @@ def has_cutouts(board):
     return len(outline_loops(board.get("edge_segments") or [])) > 1
 
 
+HV_NET_TOKENS = {"AC", "VAC", "MAINS", "NEUTRAL", "LIVE", "PHASE", "L", "L1", "L2", "L3", "N", "PE", "EARTH",
+                 "HV", "HVDC", "HVAC", "DCBUS", "ACL", "ACN"}
+VOLT_RE = re.compile(r"(\d{2,4})(?:[.,]\d+)?\s*V(?:AC|DC|RMS)?\b", re.I)
+HV_PART_RE = re.compile(r"HLK-?\d|HLK-PM|IRM-\d|RAC\d|AC-?DC|TRIAC|BT13\d|BTA\d|BTB\d|MOC30\d\d|MOC3\d|"
+                        r"VARISTOR|\bMOV\b|S\d{2}K\d{2,3}|\d{2}D\d{3}K?|TRANSFORMER|\bX2\b|\bY[12]\b|"
+                        r"RELAY|TNY\d|LNK\d|VIPER|TOP2\d\d|IGBT", re.I)
+
+
+def hazard_signs(board):
+    """What on the board points to a voltage above 60 V: net names (mains, a voltage over 60 V), parts
+    that sit on mains (relays, triacs, AC-DC modules, varistors, X/Y capacitors, transformers,
+    offline converters) and terminal blocks of mains pitch. Empty when nothing does."""
+    signs = []
+    nets = sorted({p["net"] for fp in board["footprints"] for p in fp["pads"] if p["net"]})
+    for n in nets:
+        if n.startswith(("Net-(", "unconnected-")):
+            continue
+        volts = [int(v) for v in VOLT_RE.findall(n)]
+        first = re.split(r"[_\-.~{}() ]", n.split("/")[-1].lstrip("+"))[0].upper()
+        if first in HV_NET_TOKENS or any(v > 60 for v in volts):
+            signs.append(f"net {n}")
+    for fp in board["footprints"]:
+        what = f"{fp['value'] or ''} {fp['name']}"
+        lib = fp["name"].split(":")[0]
+        if fp["ref"].startswith(("D", "LED")):
+            continue
+        if (HV_PART_RE.search(what) or lib.startswith("Relay") or fp["ref"][:1] == "K" and fp["ref"][1:].isdigit()
+                or re.search(r"TerminalBlock.*_P(7\.5|7\.62|10\.0|9\.52)mm", fp["name"])):
+            signs.append(f"{fp['ref']} ({fp['value'] or fp['name'].split(':')[-1]})")
+    return signs
+
+
 def run(board, pro, label, params, pcb=None):
     cid = "ISO-SEP-001"
     barriers = (params.get("isolation") or {}).get("barriers") or []
     if not barriers:
-        return [not_verifiable(cid, f"{label}: no isolation barriers declared (params.isolation.barriers)",
+        signs = hazard_signs(board)
+        if not signs:
+            # nothing to separate: a board whose nets and parts show no voltage above 60 V needs no
+            # barrier. The reason says how that was decided, so a mains board named in another way
+            # can still declare its barriers
+            return [Result(cid, PASS, f"{label}: no barrier needed: no net named for mains or a voltage above "
+                                      "60 V, and no part that sits on mains (relay, triac, AC-DC module, varistor, "
+                                      "X/Y capacitor, transformer, offline converter); declare "
+                                      "params.isolation.barriers if the board carries one anyway")]
+        return [not_verifiable(cid, f"{label}: no isolation barriers declared (params.isolation.barriers), and "
+                                    f"the board may carry more than 60 V: {', '.join(signs[:6])}"
+                                    + (f" and {len(signs) - 6} more" if len(signs) > 6 else ""),
                                "declare each barrier with its required distance and source, or exclude the "
                                "requirement with a reason (e.g. no hazardous voltage on the board)")]
     explicit, patterns = netclasses(pro)

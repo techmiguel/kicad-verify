@@ -366,10 +366,18 @@ def check_package(pkg, fab, assembly):
     if assembly:
         missing = [refs for refs, (_v, _f, pn) in pkg.get("bom_rows", []) if not pn]
         nparts = sum(len(refs) for refs, _ in pkg.get("bom_rows", []))
+        n_missing = sum(len(refs) for refs in missing)
+        if missing and n_missing == nparts:
+            # no line carries a part number: the board was not prepared for this fab's assembly. One
+            # decision, not a line per part: add the numbers, or order bare boards
+            viol.append(f"none of the {count(nparts, 'part')} carries a {FABS[fab]['part_label']}, so "
+                        f"{FABS[fab]['title']} cannot assemble the board: add the field to each part, or order "
+                        "bare boards with `kicadverify ship --no-assembly`")
+            missing = []
         for refs in missing:
             viol.append(f"{', '.join(refs[:6])}{' ...' if len(refs) > 6 else ''}: no {FABS[fab]['part_label']} "
                         f"on the part, so {FABS[fab]['title']} cannot source it (add the field, or ship without "
-                        "assembly)")
+                        "assembly; a part you solder yourself is excluded from the BOM in its properties)")
         taken, src = pkg.get("from_bom") or ([], None)
         if taken:
             notes.append(f"part numbers of {count(len(taken), 'part')} taken from the designer's {Path(src).name} "
@@ -383,7 +391,7 @@ def check_package(pkg, fab, assembly):
     vs = [{"key": vkey("pkg", v[:60]), "text": v} for v in viol]
     detail = (f"{len(names)} files in {pkg['gerbers_zip'].name}, {count(ncu, 'copper layer')}"
               + (f", {count(nparts, 'part')} to assemble" if assembly else ", bare board") + "; "
-              + (count(len(viol), "problem") if viol else "complete") + (f" ({'; '.join(notes)})" if notes else ""))
+              + (count(len(viol), "problem") if viol else "complete") + (f". Notes: {'; '.join(notes)}" if notes else ""))
     return Result(PKG_CHECK, FAIL if viol else PASS, detail, violations=vs,
                   evidence=[str(pkg["gerbers_zip"])] + [str(p) for p in (pkg.get("bom"), pkg.get("cpl")) if p])
 
@@ -391,7 +399,22 @@ def check_package(pkg, fab, assembly):
 # ---------------------------------------------------------------- the verdict
 def verdict(rep, prof, mode):
     """(ready, reasons): every reason is one line with what to do."""
-    reasons = []
+    ready, reasons, _ = verdict_items(rep, prof, mode)
+    return ready, reasons
+
+
+def _kind(v):
+    if v["status"] == "FAILED":
+        return "defect" if v.get("severity") == "error" else "warning"
+    return "input"
+
+
+def verdict_items(rep, prof, mode):
+    """(ready, reasons, blockers). A blocker is {id, status, kind, reason, action, findings}: kind is
+    defect (a FAIL), warning (findings below FAIL that the requirement still asks to see, one by one)
+    or input (a check that could not decide). Each finding carries the key `kicadverify accept`
+    waives it by."""
+    reasons, items = [], []
     if mode != "full":
         reasons.append("kicad-cli did not run (ERC, DRC and the Gerber re-plot): install KiCad 10 or set KICAD_CLI")
     if not prof:
@@ -399,46 +422,87 @@ def verdict(rep, prof, mode):
     elif (prof.get("source") or {}).get("confirmed") is not True:
         reasons.append(f"fab profile {prof['name']} is not confirmed against the fab's page: check its limits and "
                        "set confirmed: true with the date")
+    by_id = {v["id"]: v for v in rep["verification"].get("requirements") or []}
     gate = rep["verification"]["gates"]["fab"]
     for bl in gate["blockers"]:
         reasons.append(f"{bl['id']} {bl['status']}: {bl['reason']} -> {bl['action']}")
-    return not reasons, reasons
+        v = by_id.get(bl["id"], {})
+        found = [{"check": f.get("check") or bl["id"], "key": f.get("key"), "text": f.get("text", ""),
+                  "status": f.get("status") or "FAIL"} for f in v.get("findings") or [] if f.get("key")]
+        keys = {f["key"] for f in found}
+        found += [{"check": bl["id"], "key": u["key"], "text": u["text"], "status": "UNCHECKED"}
+                  for u in ((v.get("coverage") or {}).get("unchecked") or []) if u.get("key") not in keys]
+        items.append({"id": bl["id"], "status": bl["status"], "kind": _kind(v or bl), "reason": bl["reason"],
+                      "action": bl["action"], "findings": found})
+    return not reasons, reasons, items
 
 
 def manifest(pkg, rep, fab, prof, ready, reasons, mode):
     files = [pkg["gerbers_zip"]] + [p for p in (pkg.get("bom"), pkg.get("cpl")) if p]
+    blockers = verdict_items(rep, prof, mode)[2]
     return {
         "schema": "kicad-verify/ship@1",
         "tool": f"kicad-verify {__version__}",
         "time": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "fab": fab, "profile": {"name": prof.get("name"), "source": prof.get("source")} if prof else None,
         "mode": mode, "design_hash": rep.get("design_hash"),
-        "verdict": "READY" if ready else "NOT READY", "blocking": reasons,
+        "verdict": "READY" if ready else "NOT READY", "blocking": reasons, "blockers": blockers,
         "files": {Path(f).name: _sha(f) for f in files},
         "upload": FABS[fab]["upload"].format(gerbers=pkg["gerbers_zip"].name,
                                              bom=Path(pkg["bom"]).name if pkg.get("bom") else "-",
                                              cpl=Path(pkg["cpl"]).name if pkg.get("cpl") else "-"),
         "not_covered": NOT_COVERED,
+        "not_checked": [{"id": e["id"], "reason": e.get("reason")} for e in rep["verification"].get("excluded") or []],
     }
+
+
+SHOW = 6  # findings shown under each blocker; the rest are in the report
+
+
+def _finding_lines(b):
+    out = []
+    rank = {"FAIL": 0, "WARN": 1, "UNCHECKED": 2}
+    for f in sorted(b["findings"], key=lambda f: rank.get(f["status"], 1))[:SHOW]:
+        mark = "unchecked: " if f["status"] == "UNCHECKED" else ""
+        out.append(f"      - {mark}{f['text'][:220]}  [{f['key']}]")
+    if len(b["findings"]) > SHOW:
+        out.append(f"      ... and {len(b['findings']) - SHOW} more in verification_report.md")
+    return out
 
 
 def text(man):
     lines = [f"{man['verdict']}: {man['fab']} ({(man['profile'] or {}).get('name') or 'no profile'}), "
              f"design {str(man['design_hash'])[:12]}"]
-    if man["blocking"]:
-        found = [r for r in man["blocking"] if " FAILED" in r.split(":")[0]]
-        decide = [r for r in man["blocking"] if r not in found]
-        if found:
-            lines.append(f"{count(len(found), 'defect')} found (fix, or waive each with a reason):")
-            lines += [f"  - {r}" for r in found]
-        if decide:
-            lines.append(f"{count(len(decide), 'check')} that could not decide, waiting on an input or a decision of "
-                         "yours (supply it, or `kicadverify exclude ID --reason ... --by ...` when it does not "
-                         "apply to this board):")
-            lines += [f"  - {r}" for r in decide]
-    else:
+    blockers = man.get("blockers")
+    if blockers is None:  # a manifest written before blockers were recorded
+        blockers = [{"id": r.split(" ")[0], "kind": "defect" if " FAILED" in r.split(":")[0] else "input",
+                     "reason": r, "findings": []} for r in man["blocking"]]
+    other = [r for r in man["blocking"] if not any(r.startswith(b["id"] + " ") for b in blockers)]
+    groups = (("defect", "to fix", "fix each one, or accept it with a reason: `kicadverify accept KEY --reason ... "
+                                   "--by NAME`"),
+              ("warning", "to review", "fix them, or accept the ones that are fine: `kicadverify accept KEY ... "
+                                       "--reason ... --by NAME` (`--warnings` accepts every warning listed here)"),
+              ("input", "waiting on an input or a decision of yours",
+               "supply the input, accept each unchecked item you checked by hand (`kicadverify accept KEY`), or "
+               "`kicadverify exclude ID --reason ... --by NAME` when the check does not apply to this board"))
+    for kind, what, how in groups:
+        sel = [b for b in blockers if b["kind"] == kind]
+        if not sel:
+            continue
+        noun = {"defect": "failed requirement", "warning": "requirement", "input": "check"}[kind]
+        tail = " with warnings" if kind == "warning" else ""
+        lines.append(f"{count(len(sel), noun)}{tail} {what} ({how}):")
+        for b in sel:
+            lines.append(f"  {b['id']}: {b['reason']}")
+            lines += _finding_lines(b)
+    for r in other:
+        lines.append(f"  - {r}")
+    if not man["blocking"]:
         lines.append(man["upload"])
     lines.append("Package: " + ", ".join(f"{n} (sha256 {h[:12]})" for n, h in man["files"].items()))
+    if man.get("not_checked"):
+        lines.append("Not checked on this board: " + "; ".join(f"{e['id']} ({e['reason'] or 'excluded'})"
+                                                              for e in man["not_checked"]))
     lines.append("Not covered by READY: " + "; ".join(man["not_covered"]))
     return "\n".join(lines)
 

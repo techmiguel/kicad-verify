@@ -248,8 +248,8 @@ def _fp(ref, name, pads, attr=(), value=""):
 
 def test_foot_001_ships_kicad_library_defaults(tmp_path):
     from kicadverify.checks import board
-    b = {"footprints": [_fp("R1", "Resistor_SMD:R_0603_1608Metric", []),
-                        _fp("U2", "Vendor:X_Custom_Pack", [])], "tracks": [], "vias": []}
+    b = {"footprints": [_fp("R1", "Resistor_SMD:R_0603_1608Metric", [("1", "A", "smd")]),
+                        _fp("U2", "Vendor:X_Custom_Pack", [("1", "A", "smd")])], "tracks": [], "vias": []}
     res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
     foot = res["PCB-FOOT-001"]
     assert foot.status == WARN  # only the footprint beyond the shipped KiCad defaults is left
@@ -764,11 +764,11 @@ def test_silk_crossing_a_pad_between_its_corners_and_edge_grazes(tmp_path):
     res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
     silk = res["PCB-SILK-001"]
     texts = [v["text"] for v in silk.violations]
-    assert silk.status == FAIL and texts[0] == "J1: 3 F.SilkS lines cover J1.S1", texts
-    assert texts[1].startswith("SW1: F.SilkS line covers SW1.1 (ink edge only, 0.06 mm"), texts
+    assert silk.status == FAIL and texts == ["J1: 3 F.SilkS lines cover J1.S1"], texts
+    assert "SW1: F.SilkS line covers SW1.1" in silk.detail and "which the fab clips" in silk.detail
     b["footprints"] = [fp for fp in b["footprints"] if fp["ref"] == "SW1"]
     res = {r.check_id: r for r in board.run(b, "t", {"root": tmp_path, "params": {}, "pins": {}})}
-    assert res["PCB-SILK-001"].status == WARN and "only grazing a pad edge" in res["PCB-SILK-001"].detail
+    assert res["PCB-SILK-001"].status == PASS and "only grazing a pad edge" in res["PCB-SILK-001"].detail
 
 USB_PCB = """(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
  (general (thickness 1.6))
