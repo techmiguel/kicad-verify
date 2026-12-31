@@ -140,17 +140,17 @@
   "hits": [
    "PCB-PARITY-001: U1: footprint RF_Module:nRF24L01_Breakout on PCB vs Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm in schematic",
    "PCB-PARITY-001: U1: value NRF24L01 on PCB vs STM32F411CEUx in schematic",
-   "PCB-PINMAP-001: U1: symbol pin 43 (PB7) has no pad in RF_Module:nRF24L01_Breakout",
-   "PCB-PINMAP-001: U1: symbol pin 15 (PA5) has no pad in RF_Module:nRF24L01_Breakout",
    "PCB-PINMAP-001: U1: symbol pin 35 (VSS) has no pad in RF_Module:nRF24L01_Breakout",
+   "PCB-PINMAP-001: U1: symbol pin 14 (PA4) has no pad in RF_Module:nRF24L01_Breakout",
+   "PCB-PINMAP-001: U1: symbol pin 16 (PA6) has no pad in RF_Module:nRF24L01_Breakout",
    "PCB-PINMAP-001: U1: symbol pin 34 (PA13) has no pad in RF_Module:nRF24L01_Breakout"
   ],
   "warned": true,
   "warns": [
-   "PCB-PINMAP-001: U1: symbol pin 22 (VCAP1) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
-   "PCB-PINMAP-001: U1: symbol pin 26 (PB13) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
-   "PCB-PINMAP-001: U1: symbol pin 38 (PA15) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
-   "PCB-PINMAP-001: U1: symbol pin 44 (BOOT0) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)"
+   "PCB-PINMAP-001: U1: symbol pin 20 (PB2) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
+   "PCB-PINMAP-001: U1: symbol pin 28 (PB15) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
+   "PCB-PINMAP-001: U1: symbol pin 41 (PB5) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)",
+   "PCB-PINMAP-001: U1: symbol pin 26 (PB13) has no pad in RF_Module:nRF24L01_Breakout (the pin is unconnected in the schematic)"
   ],
   "fails": 168
  },
@@ -207,10 +207,10 @@
   "hits": [],
   "warned": true,
   "warns": [
+   "CIR-ROLE-001: I2C line /c_sel_inc (U2.SCL) has no pull-up resistor on this board; it also goes to CON1, J1, so it is fine only if the other side pulls it up",
+   "CIR-ROLE-001: I2C line /hd_c_rst_n (U2.SDA) has no pull-up resistor on this board; it also goes to CON1, J1, so it is fine only if the other side pulls it up",
    "KH-PR-001: I2C bus hd_c_rst_n/c_sel_inc: SCL missing pull-up [U2] [SCL leaves through CON1/J1, SDA leaves through CON1/J1: the pull-ups may be on the board at the other end] (deterministic)",
-   "KH-PR-001: I2C bus hd_c_rst_n/c_sel_inc: SDA missing pull-up [U2] [SCL leaves through CON1/J1, SDA leaves through CON1/J1: the pull-ups may be on the board at the other end] (deterministic)",
-   "KH-PU-001: U2 pin SDA (hd_c_rst_n) missing pull-up resistor (heuristic)",
-   "PCB-GNDREF-001: /c_sel_inc: 62% of its 53.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+   "KH-PR-001: I2C bus hd_c_rst_n/c_sel_inc: SDA missing pull-up [U2] [SCL leaves through CON1/J1, SDA leaves through CON1/J1: the pull-ups may be on the board at the other end] (deterministic)"
   ],
   "fails": 9
  },
@@ -351,7 +351,7 @@
    "PCB-ERC-001: [warning] net_not_bus_member: Net /MCU/CH340 prog/UART_PROG.RST is graphically connected to bus /MCU/CH340 prog/UART_PROG{RX TX RST BOOT} but is not a member of that bus (Bus to wire entry; Vertical Bus, length 3.81 mm)",
    "PCB-ERC-001: [warning] net_not_bus_member: Net /MCU/CH340 prog/UART_PROG.Boot0 is graphically connected to bus /MCU/CH340 prog/UART_PROG{RX TX RST BOOT} but is not a member of that bus (Bus to wire entry; Vertical Bus, length 3.81 mm"
   ],
-  "fails": 27
+  "fails": 29
  },
  {
   "id": "ayab-hardware-58",
@@ -571,7 +571,7 @@
    "KH-PU-001: U10 pin CTL0/SDA (USBC0_CTL0) missing pull-up resistor (heuristic)",
    "KH-PU-001: U10 pin FLIP/SCL (USBC0_FLIP) missing pull-up resistor (heuristic)"
   ],
-  "fails": 200
+  "fails": 202
  },
  {
   "id": "espion-8",
@@ -600,7 +600,7 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
-   "PART-PINOUT-001: Udrv (LM358): pin 4 is VCC on the symbol, VCC is pin 8 in the KiCad library symbol Amplifier_Operational:LM358, pin 8 is GND on the symbol, GND is pin 4 in the KiCad library symbol Amplifier_Operational:LM358",
+   "PART-PINOUT-001: Udrv (LM358): pin 4 is VCC, pin 8 is GND on the symbol; in the KiCad library symbol Amplifier_Operational:LM358 VCC is pin 8, GND is pin 4",
    "PCB-PARITY-001: Udrv: footprint SOIC-8_3.9x4.9mm_P1.27mm on PCB vs Package_SO:SOIC-8_3.9x4.9mm_P1.27mm in schematic"
   ],
   "warned": true,
@@ -736,7 +736,7 @@
    "FAB-BOM-001: C408: no supplier or manufacturer part number",
    "PCB-SILK-002: C408: 'C408' (F.SilkS) covers C408.2"
   ],
-  "fails": 150
+  "fails": 151
  },
  {
   "id": "gemini-airio-7",
@@ -791,9 +791,9 @@
   "hits": [
    "KH-UC-003: CC1 missing 5.1k pull-down at J1 (deterministic)",
    "KH-UC-003: CC2 missing 5.1k pull-down at J1 (deterministic)",
+   "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (PTH pad A5 [unconnected-(J1-CC1-PadA5)] of J1; Track [+5V] on B.Cu, length 1.3500 mm)",
    "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (PTH pad B5 [unconnected-(J1-CC2-PadB5)] of J1; Track [+5V] on B.Cu, length 1.3500 mm)",
-   "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (Track [+5V] on B.Cu, length 1.4240 mm; PTH pad B5 [unconnected-(J1-CC2-PadB5)] of J1)",
-   "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (PTH pad A5 [unconnected-(J1-CC1-PadA5)] of J1; Track [+5V] on B.Cu, length 1.3500 mm)"
+   "PCB-DRC-001: [error] clearance: Clearance violation ( clearance 0.2000 mm; actual 0.1825 mm) (Track [+5V] on B.Cu, length 1.4240 mm; PTH pad B5 [unconnected-(J1-CC2-PadB5)] of J1)"
   ],
   "warned": true,
   "warns": [
@@ -996,15 +996,15 @@
    "CIR-ROLE-001: U101 pin 60 is drawn as PB7-I2C_SCL but its I2C function on STM32G474R_B-C-E_Tx is SDA (KiCad library symbol)",
    "CIR-ROLE-001: net /I2C_SCL: U101.PB7-I2C_SCL (RX/SDA) is wired to U103.SCL (SCL), which cannot work together",
    "CIR-ROLE-001: net /I2C_SDA: U101.PA15-I2C_SDA (RX/SCL/TX/WS) is wired to U103.SDA (SDA), which cannot work together",
-   "KH-PR-001: I2C bus I2C_SDA/I2C_SCL: SCL missing pull-up [U103] (deterministic)",
-   "KH-PR-001: I2C bus I2C_SDA/I2C_SCL: SDA missing pull-up [U103] (deterministic)"
+   "CIR-ROLE-001: I2C line /I2C_SCL (U103.SCL) has no pull-up resistor: SDA and SCL are open-drain and stay low without one",
+   "CIR-ROLE-001: I2C line /I2C_SDA (U103.SDA) has no pull-up resistor: SDA and SCL are open-drain and stay low without one"
   ],
   "warned": true,
   "warns": [
    "KH-CC-002: Narrow signal: /I2C_SDA min 0.095mm (deterministic)",
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Bidirectional are connected (Symbol U101 Pin 51 [PA15-I2C_SDA, Unspecified, Line]; Symbol U103 Pin 5 [SDA, Bidirectional, Line])"
   ],
-  "fails": 72
+  "fails": 74
  },
  {
   "id": "split-flap-fae-pcb-1",
@@ -1080,10 +1080,10 @@
   ],
   "warned": true,
   "warns": [
-   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2339 mm) [both items belong to J111: the footprint's own geometry] (Pad A1 [GND] of J111 on B.Cu; NPTH pad of",
    "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1401 mm) [both items belong to J111: the footprint's own geometry] (Pad B12 [GND] of J111 on B.Cu; NPTH pad o",
-   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1773 mm) [both items belong to J111: the footprint's own geometry] (Pad A9 [/VBUS5v] of J111 on B.Cu; NPTH pa",
-   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1401 mm) [both items belong to J111: the footprint's own geometry] (Pad B1 [GND] of J111 on B.Cu; NPTH pad of"
+   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2339 mm) [both items belong to J111: the footprint's own geometry] (Pad A12 [GND] of J111 on B.Cu; NPTH pad o",
+   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2339 mm) [both items belong to J111: the footprint's own geometry] (Pad A1 [GND] of J111 on B.Cu; NPTH pad of",
+   "PCB-DRC-001: [warning] hole_clearance: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1773 mm) [both items belong to J111: the footprint's own geometry] (Pad A4 [/VBUS5v] of J111 on B.Cu; NPTH pa"
   ],
   "fails": 156
  }

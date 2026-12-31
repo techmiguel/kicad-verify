@@ -351,7 +351,7 @@ Seeded-defect run: 2026-12-30, kicad-verify commit `0fb3eb5`, 13 negative-contro
 
 <!-- errata:start -->
 
-Errata bench (`bench/errata.yaml`), 57 public errata from 52 KiCad repositories, each board shipped at the last commit before its report, kicad-verify 0f43384, 2026-12-31.
+Errata bench (`bench/errata.yaml`), 57 public errata from 52 KiCad repositories, each board shipped at the last commit before its report, kicad-verify a80e28f, 2026-12-31.
 
 | Set | Caught (95% CI) |
 |---|---|
@@ -385,14 +385,11 @@ Errata bench (`bench/errata.yaml`), 57 public errata from 52 KiCad repositories,
 
 ### Held-out errata
 
-`bench/errata-heldout.yaml`: 35 more public errata, chosen from issue titles before kicad-verify ran on any of them, labelled by a reviewer that did not read kicad-verify's code, with the scope rule fixed beforehand (`bench/errata-heldout.md`), and run once, after the checks above were frozen (kicad-verify 0f43384, 2026-12-31). One board could not be shipped (its project has no board file; `ship` crashed on it and now says so).
+Each time checks are written from errata, the next figure that counts comes from errata the code has not seen: a set chosen from public issues before kicad-verify ran on any of its boards, labelled by a reviewer that did not read kicad-verify's code, with its scope rule fixed beforehand, and run once with the checks frozen. After that run the set's misses become in-sample, and the next set takes its place.
 
-| Set | Caught (95% CI) |
-|---|---|
-| All held-out errata | 3/34 (3-23%) |
-| In the stated coverage | 3/16 (7-43%) |
-| Outside it | 0/18 (0-18%) |
-| Found on a fabricated board | 1/8 (2-47%) |
+| Set | First run (independent) | Code | Re-run after its misses were worked on (not independent) |
+|---|---|---|---|
+| `errata-heldout.yaml`, 35 errata | 3/34 (3 of 16 in coverage) | 0f43384 | 14/34 (12 of 16 in coverage) at a80e28f |
+| `errata-heldout3.yaml`, 36 errata | 1/36 (1 of 16 in coverage) | a80e28f | 8/36 (7 of 16 in coverage) at the next commit |
 
-One more is named only in a warning (I2C lines without pull-ups). Caught: an LED data line on an ESP32 input-only pin, a USB-C plug symbol that leaves CC2 without its pull-down, and a reversed status LED. This is the figure that is independent of the errata the checks were written from: on the 57 errata above the same code catches 18, on errata it had not seen it catches 3 of 34. The missed in-scope errata are BJTs drawn with a SPICE pin order on SOT-23 footprints, a 7805 symbol on a SOT-89 regulator with VIN and VOUT swapped, op-amp inputs swapped inside a unit, bus signals crossed between pins named only by port (QSPI, SDRAM, an STM32 UART), net names with a prefix (MAG-SDA) the name check does not split, a coin cell holder's polarity and an I2C bus without pull-ups.
-
+The first-run column is the honest one, and it stays low: 3 of 34, then 1 of 36. Each new set brings families the checks before it did not cover. The second set's misses were pin orders (SPICE BJT symbols on SOT-23, a 7805 symbol on SOT-89, op-amp inputs) and crossed bus lines (QSPI, SDRAM, an SPI peripheral, an FTDI header); the third set's were pins left open (a regulator enable, a CH340T's crystal), a 510 ohm USB-C CC pull-down, a D-sub of the wrong gender, ICs on the back copper not mirrored, an ADC on a pin without one, and 20 of 36 out of coverage (hole sizes, silkscreen, values). On the 57 errata of the first bench the newer code still catches 18, none lost. Both sets and their rules are in `bench/errata-heldout.md` and `bench/errata-heldout3.md`.
