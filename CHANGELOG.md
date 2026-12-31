@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — 2026-12-31
 
 - `kicadverify mcp`: an MCP server (stdio) with the tools `verify`, `ship`, `explain` and `checks`, for agents that design boards with other MCP servers. Register it with `claude mcp add kicad-verify -- kicadverify mcp`.
 - `ship` separates what it found from what it could not decide: "N defects found" (FAILED) and "N checks waiting on an input or a decision of yours" (NOT_VERIFIABLE). On the 58 errata boards, shipped with no configuration, the median board had 5 of the first and 6.5 of the second, and three of the second (critical pins, mounting holes, isolation barriers) on every board.
