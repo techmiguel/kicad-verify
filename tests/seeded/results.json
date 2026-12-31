@@ -382,7 +382,7 @@
       "fab_gate_blocked": true
     },
     {
-      "mutation": "track_0.1mm",
+      "mutation": "track_0.08mm",
       "group": "fab",
       "expected": "FAB-DFM-001",
       "applied": true,

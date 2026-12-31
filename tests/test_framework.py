@@ -1,6 +1,7 @@
 """Unit tests of the requirements framework (no KiCad, no network)."""
 import argparse
 import json
+import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -658,9 +659,24 @@ def test_drill_sets_are_checked_one_by_one_and_zips_extract_safely(tmp_path):
     assert sorted(p.relative_to(tmp_path).as_posix() for p in drl) == [
         "out/b.drl", "unz/out/order.zip/b.drl", "unz/out/order.zip/evil.drl"]
     r = fab.drills(b, drl[:2], "t")[0]
-    # merged, every hole counted twice; one set at a time, only the stale archive fails
+    # merged, every hole counted twice; one set at a time, only the stale archive fails: its name says
+    # no version, so it may be the archive that gets uploaded
     assert r.status == FAIL and [v["text"] for v in r.violations] == [
         "[order.zip] hole Ø0.3 mm at (20.00, 10.00) on the PCB has no match in the .drl files"]
+    # an archive named for an earlier version (V2.zip) beside the matching export is one warning
+    v2 = [Path(str(d).replace("order.zip", "V2.zip")) for d in drl[:2]]
+    for src, dst in zip(drl[:2], v2, strict=True):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(Path(src).read_text())
+    r = fab.drills(b, v2, "t")[0]
+    assert r.status == WARN and r.violations[0]["text"].startswith("[V2.zip] 1 mismatch with the PCB, while out")
+    # with no export matching, the mismatches are those of the closest set
+    r = fab.drills(b, [d for d in v2 if "V2.zip" in str(d)], "t")[0]
+    assert r.status == FAIL and [v["text"] for v in r.violations] == [
+        "hole Ø0.3 mm at (20.00, 10.00) on the PCB has no match in the .drl files"]
+    for d in v2:
+        if "V2.zip" in str(d):
+            shutil.rmtree(d.parent)
     assert fab.archives(tmp_path, {}) == [tmp_path / "out" / "order.zip"]
     # an archive with the same name in another folder is extracted beside it, not over it
     (tmp_path / "rev1").mkdir()
@@ -798,8 +814,8 @@ def test_fab_profile_resolution():
     assert "unknown" in dfm.resolve_profile({"fab": {"profile": "nope"}})[1]
     p, _ = dfm.resolve_profile({"fab": {"profile": {"base": "jlcpcb-1-2-layer-standard", "min_track_mm": 0.2,
                                                     "source": {"confirmed": True, "by": "ana"}}}})
-    assert p["min_track_mm"] == 0.2 and p["min_via_drill_mm"] == 0.3 and p["source"]["confirmed"] is True
-    built = dfm.builtin_profiles()["jlcpcb-1-2-layer-standard"]
+    assert p["min_track_mm"] == 0.2 and p["min_via_drill_mm"] == 0.2 and p["source"]["confirmed"] is True
+    built = dfm.builtin_profiles()["oshpark-4-layer"]
     assert built["source"]["confirmed"] is False  # values not confirmed against the fab's own page
     res = dfm.run({"copper_layers": []}, "x.kicad_pro", "t", {})
     assert [r.outcome for r in res] == [NOT_VERIFIABLE, NOT_VERIFIABLE]
@@ -1169,3 +1185,68 @@ def test_happy_outline_count_heuristic_warns():
         {"rule_id": "GR-005", "severity": "error", "confidence": "heuristic",
          "summary": "Board outline may not be closed"}]}}
     assert {r.check_id: r for r in happy.to_results(kh, "t", {})}["KH-GR-005"].status == WARN
+
+
+def test_happy_spi_pair_read_as_i2c_is_suppressed():
+    # OpenFC-Lite: kicad-happy asks for I2C pull-ups on /imu/SPI0.MOSI and /imu/SPI0.SCK. A real I2C
+    # bus without pull-ups keeps failing
+    spi = "I2C bus /imu/SPI0.MOSI//imu/SPI0.SCK: SCL missing pull-up [U9]"
+    i2c = "I2C bus /e18f/MCU_SDA//e18f/MCU_SCL: SCL missing pull-up [U16, U6]"
+    kh = {"_version": "t", "schematic": {"findings": [
+        {"rule_id": "PR-001", "severity": "error", "confidence": "deterministic", "summary": s}
+        for s in (spi, i2c)]}}
+    r = [x for x in happy.to_results(kh, "t", {}) if x.check_id == "KH-PR-001"]
+    failing = [x for x in r if x.status == FAIL]
+    assert len(failing) == 1 and [v["text"] for v in failing[0].violations] == [f"{i2c} (deterministic)"]
+    assert any(x.status == PASS and "SPI" in x.detail for x in r)
+
+
+def test_bom_refs_column_and_a_cost_sheet_is_not_a_bom(assy_board, tmp_path):
+    # SkySweep32 heads its designators "Refs"; Meko's BOM.csv is a cost sheet (Item, Cost, Note, Link)
+    f = tmp_path / "bom.csv"
+    f.write_text('"Refs","Value","Footprint"\n"B1-B3","1k","R:R"\n"C1","100n","R:R"\n"J1","hdr","Conn:J"\n'
+                 '"HS1","Heatsink","Mech:Heatsink"\n', encoding="utf-8")
+    assert fab.bom(assy_board, [f], "t")[0].status == PASS
+    cost = tmp_path / "BOM.csv"
+    cost.write_text("Item, Cost, Note, Link\nMain PCB + PCBA, $690, three boards, \n", encoding="utf-8")
+    r = fab.bom(assy_board, [cost], "t")[0]
+    assert r.outcome == report.NOT_VERIFIABLE and "lists no reference designators" in r.detail
+    assert fab.bom(assy_board, [cost, f], "t")[0].status == PASS  # the real BOM is picked
+
+
+def test_cpl_skips_parts_excluded_from_position_files_and_reads_pos_x(assy_board, tmp_path):
+    # abn6502's solder jumpers carry "exclude from position files": not expected in the CPL.
+    # MbFredys' placement files head their columns pos_x, pos_y, designator
+    for fp in assy_board["footprints"]:
+        if fp["ref"] in ("C1", "J1"):
+            fp["attr"] = fp["attr"] + ["exclude_from_pos_files"]
+    f = tmp_path / "positions.csv"
+    f.write_text("pos_x,pos_y,rotation,side,designator\n10,-20,0,top,B1\n12.54,-20,0,top,B2\n"
+                 "15.08,-20,0,top,B3\n", encoding="utf-8")
+    r = fab.cpl(assy_board, [f], "t", 0.5)[0]
+    assert r.status == PASS, [v["text"] for v in r.violations]
+
+
+def test_happy_unrouted_unconnected_net_and_generic_dfm():
+    # rp2040-dmxsun: "Unrouted net unconnected-(U2-GPIO14-Pad19) (2 pads)" on a Pico with two pad rows;
+    # KH-DFM-001's fixed 0.1 mm "advanced minimum" warns (FAB-DFM-001 judges the fab profile)
+    kh = {"_version": "t", "pcb": {"findings": [
+        {"rule_id": "RT-001", "severity": "error", "summary": "Unrouted net unconnected-(U2-GPIO14-Pad19) (2 pads)"},
+        {"rule_id": "RT-001", "severity": "error", "summary": "Unrouted net +5V (2 pads) [A2]"},
+        {"rule_id": "DFM-001", "severity": "error", "summary": "Track width 0.09mm below advanced minimum (0.1mm)"}]}}
+    r = {x.check_id: x for x in happy.to_results(kh, "t", {})}
+    assert [v["text"].split(" (")[0] for v in r["KH-RT-001"].violations] == ["Unrouted net +5V"]
+    assert r["KH-DFM-001"].status == WARN
+
+
+def test_bom_supplier_package_name_warns(assy_board, tmp_path):
+    # GuitarPedalSTM32's JLCPCB BOM writes "SMD,D6.3xL7.7mm" for a CP_Elec_6.3x7.7 footprint: text cannot
+    # tell, so it is a warning; a KiCad footprint name that differs is still a mismatch
+    f = tmp_path / "bom.csv"
+    f.write_text('"Reference","Value","Footprint"\n"B1-B3","1k","SMD,D6.3xL7.7mm"\n"C1","100n","R_0805_2012Metric"\n'
+                 '"J1","hdr","Conn:J"\n"HS1","Heatsink","Mech:Heatsink"\n', encoding="utf-8")
+    r = fab.bom(assy_board, [f], "t")[0]
+    assert r.status == FAIL
+    texts = [v["text"] for v in r.violations]
+    assert "C1: footprint R_0805_2012Metric in BOM vs R on PCB" in texts
+    assert any(t.startswith("B1: package SMD,D6.3xL7.7mm in the BOM") for t in texts)

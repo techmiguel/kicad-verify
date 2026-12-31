@@ -66,6 +66,7 @@ def test_fixed_regulator_vout():
     f = circuit.fixed_regulator_vout
     assert f("AMS1117-3.3") == 3.3 and f("AMS1117-1.8") == 1.8 and f("LM7805") == 5
     assert f("XC6206P332MR") == 3.3 and f("HT7333") == 3.3 and f("ESP-12F") is None
+    assert f("HT7550-1") == 5.0 and f("HT7136") == 3.6  # megadesk: HT75 series, 50 = 5.0 V
 
 
 def _nl(comps, nets):
@@ -426,7 +427,13 @@ def test_kicad9_track_nets_resolve_through_the_net_table(tmp_path):
     assert [v["text"] for v in res["PCB-WIDTH-001"].violations] == ["+5V: 0.15 mm (thin tracks reach R1.1)"]
     # the In1.Cu track under the screw head is not in the keep-out; the B.Cu track and the via are
     assert sorted(v["text"] for v in res["PCB-KEEPOUT-001"].violations) == [
-        "H1: track +5V (B.Cu) inside the Ø6.0 mm keep-out", "H1: via GND inside the Ø6.0 mm keep-out"]
+        "H1: track +5V (B.Cu) inside the Ø6.0 mm keep-out [a track, under solder mask]",
+        "H1: via GND inside the Ø6.0 mm keep-out"]
+    # the GND via under the head of an unplated hole's screw warns; so does the +5V track, which the
+    # solder mask covers: a review note, not a short until the mask wears through
+    assert {v["text"].split(": ")[1].split()[1]: v.get("status", FAIL)
+            for v in res["PCB-KEEPOUT-001"].violations} == {"+5V": WARN, "GND": WARN}
+    assert res["PCB-KEEPOUT-001"].status == WARN
 
 
 def test_padnet_leaves_pads_without_a_symbol_pin_to_pinmap():
@@ -791,10 +798,19 @@ def _usb_run(tmp_path, text, params=None):
                 if r.check_id == "PCB-USB-001")
 
 
+USB_CHIP = (' (footprint "P:QFN" (layer "F.Cu") (at 40 15) (property "Reference" "U1") (property "Value" "BRIDGE")\n'
+            '  (pad "1" smd rect (at 0 -5) (size 0.3 0.3) (layers "F.Cu") (net 1 "USB_DP"))\n'
+            '  (pad "2" smd rect (at 0 5) (size 0.3 0.3) (layers "F.Cu") (net 2 "USB_DM")))\n')
+
+
 def test_usb_pair_skew_is_flagged(tmp_path):
-    res = _usb_run(tmp_path, USB_PCB)
+    # a chip on the pair whose speed is not known: judged at high speed
+    res = _usb_run(tmp_path, USB_PCB.replace(" (segment", USB_CHIP + " (segment", 1))
     assert res.status == FAIL, res.violations
     assert any("6.00 mm apart (limit 1.5 mm" in v["text"] for v in res.violations), res.violations
+    # no chip at all (a socket to a DevKit's header): the speed is set on another board, a warning
+    res = _usb_run(tmp_path, USB_PCB)
+    assert res.status == WARN and any("no chip on the pair" in v["text"] for v in res.violations), res.violations
 
 
 def test_usb_pair_matched_passes(tmp_path):
@@ -983,7 +999,7 @@ def test_zone_net_fill_and_islands():
     island = board.zone_planes(_mini_board(
         zones=[{"net": "GND", "layers": ["F.Cu"], "keepout": False}],
         fills=[{"net": "GND", "layer": "F.Cu", "pts": [(20, 20), (30, 20), (30, 30), (20, 30)]}]), "t")
-    assert island.status == FAIL and "unconnected island" in island.violations[0]["text"]
+    assert island.status == WARN and "unconnected island" in island.violations[0]["text"]
     ok = board.zone_planes(_mini_board(
         fp_pads=[{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
                   "net": "GND", "x": 5, "y": 5}],
@@ -1014,7 +1030,7 @@ def test_zone_island_reached_by_a_via_ring_a_track_edge_or_a_sibling_fill():
     assert edge.status == PASS, edge.violations
     other_layer = board.zone_planes(_mini_board(zones=zones, fills=[sq], tracks=[
         {"net": "GND", "start": (0.5, -1), "end": (0.5, 2), "width": 0.25, "layer": "B.Cu"}]), "t")
-    assert other_layer.status == FAIL  # a track on another layer does not reach an F.Cu pour
+    assert other_layer.status == WARN and other_layer.violations  # another layer does not reach an F.Cu pour
     sibling = {"net": "GND", "layer": "F.Cu", "pts": [(1, 0), (5, 0), (5, 1), (1, 1)]}
     pad = [{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (0.5, 0.5),
             "shape": "rect", "net": "GND", "x": 4, "y": 0.5, "layers": ["F.Cu"]}]
@@ -1041,9 +1057,9 @@ def test_zone_refill_verdicts():
                               refilled=_mini_board(zones=zones, fills=[]))
     assert stale.status == PASS and stale.violations == []
     assert "refill clears" in stale.detail
-    # without a refill the finding stands as drawn
+    # without a refill the finding stands as drawn, as a warning the full mode decides
     plain = board.zone_planes(_mini_board(zones=zones, fills=[isl]), "t")
-    assert plain.status == FAIL
+    assert plain.status == WARN and "full mode" in plain.violations[0]["text"]
 
 
 def test_zone_refill_match_consumes():
@@ -1546,6 +1562,7 @@ def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
             ("pin_to_pin", [pin.format("#FLG01", 1, "pwr", po), pin.format("#FLG06", 1, "pwr", po)]),
             ("pin_to_pin", [pin.format("U3", 1, "VOUT", po), pin.format("U4", 1, "VOUT", po)]),
             ("pin_to_pin", [pin.format("#FLG03", 1, "pwr", po), pin.format("U8", 2, "VO", po)]),
+            ("pin_to_pin", [pin.format("A2", 3, "GND", po), pin.format("A2", 33, "AGND", po)]),
             ("pin_not_driven", [pin.format("U4", 24, "SWCLK", "Input")])]
     report = {"sheets": [{"violations": [
         {"severity": "error", "type": t, "description": t, "items": [{"description": d} for d in items]}
@@ -1555,7 +1572,7 @@ def test_erc_and_drc_self_conflicts_are_hygiene(tmp_path, monkeypatch):
           "nets": {"unconnected-(U4-SWCLK-Pad24)": [{"ref": "U4", "pin": "24", "type": "input"}]}}
     erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
     assert [v["text"].split(":")[0] for v in erc.violations] == ["[error] pin_to_pin"]
-    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 4
+    assert "U3 Pin 1" in erc.violations[0]["text"] and len(hyg.violations) == 5
     pcb = tmp_path / "b.kicad_pcb"
     pcb.write_text("(kicad_pcb)", encoding="utf-8")
     (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
@@ -1601,3 +1618,158 @@ def test_orphan_sheet_pin_is_hygiene_but_a_labelled_one_is_not(tmp_path, monkeyp
     erc, hyg = kc.erc(sch, "t", params={}, nl={"pin_net": {}, "nets": {}})
     assert len(erc.violations) == 1 and "ADC_IN" in erc.violations[0]["text"]
     assert len(hyg.violations) == 2 and all("+3V0_AREF" in v["text"] for v in hyg.violations)
+
+
+def _usb_chip(text, value):
+    # a chip on both lines of the pair, as the USB controller of the board
+    chip = (f' (footprint "Package_DFN_QFN:QFN-24" (layer "F.Cu") (at 5 15) (property "Reference" "U1")'
+            f' (property "Value" "{value}")'
+            ' (pad "1" smd rect (at 0 0) (size 0.3 0.3) (layers "F.Cu") (net 1 "USB_DP"))'
+            ' (pad "2" smd rect (at 0 1) (size 0.3 0.3) (layers "F.Cu") (net 2 "USB_DM")))\n'
+            ' (segment (start 10 10)')
+    return text.replace(" (segment (start 10 10)", chip, 1)
+
+
+def test_usb_skew_on_a_full_speed_pair_is_judged_at_full_speed(tmp_path):
+    # ups-to-esp32 ships with 24 mm of skew on the ESP32-S3's pair: at 12 Mb/s that is harmless. The
+    # same 6 mm on a CH340C passes, 30 mm warns, and a high-speed hub still fails at 1.5 mm
+    res = _usb_run(tmp_path, _usb_chip(USB_PCB, "CH340C"))
+    assert res.status != FAIL and not any("apart" in v["text"] for v in res.violations), res.violations
+    far = _usb_chip(USB_PCB, "ESP32-S3-WROOM-1").replace("(end 40 10)", "(end 64 10)")
+    res = _usb_run(tmp_path, far)
+    assert res.status == WARN and any("30.00 mm apart on a full-speed pair" in v["text"] for v in res.violations)
+    res = _usb_run(tmp_path, _usb_chip(USB_PCB, "USB2514B"))
+    assert res.status == FAIL and any("6.00 mm apart (limit 1.5 mm" in v["text"] for v in res.violations)
+    # a design that sets its own budget gets it, whatever the chip
+    res = _usb_run(tmp_path, _usb_chip(USB_PCB, "CH340C"), {"pcb": {"usb_skew_mm": 2}})
+    assert res.status == FAIL
+
+
+def test_zone_saved_without_fill_warns_and_the_refill_decides():
+    # megadesk and upsy-desky ship with their GND zones saved unfilled: the plotted Gerbers are
+    # refilled. Fast mode warns; with the engine's refill, a zone that fills is a warning and one that
+    # still fills nothing is a FAIL
+    from kicadverify.checks import board
+    pad = [{"number": "1", "type": "smd", "drill": None, "drill2": None, "size": (1, 1),
+            "net": "GND", "x": 5, "y": 5}]
+    zones = [{"net": "GND", "layers": ["F.Cu"], "keepout": False}]
+    saved = _mini_board(fp_pads=pad, zones=zones, fills=[])
+    r = board.zone_planes(saved, "t")
+    assert r.status == WARN and "saved without its fill" in r.violations[0]["text"]
+    assert r.violations[0]["status"] == WARN
+    filled = _mini_board(fp_pads=pad, zones=zones,
+                         fills=[{"net": "GND", "layer": "F.Cu", "pts": [(0, 0), (10, 0), (10, 10), (0, 10)]}])
+    assert board.zone_planes(saved, "t", refilled=filled).status == WARN
+    r = board.zone_planes(saved, "t", refilled=saved)
+    assert r.status == FAIL and "even after KiCad's refill" in r.violations[0]["text"]
+
+
+def test_zone_on_f_and_b_cu_is_read_on_both_layers(tmp_path):
+    # megadesk's planes are saved on "F&B.Cu": the fills on F.Cu and B.Cu belong to them
+    from kicadverify.checks import board
+    f = tmp_path / "z.kicad_pcb"
+    f.write_text("""(kicad_pcb (version 20240108) (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+ (net 0 "") (net 1 "GND")
+ (zone (net 1) (net_name "GND") (layers "F&B.Cu")
+  (filled_polygon (layer "F.Cu") (pts (xy 0 0) (xy 1 0) (xy 1 1)))
+  (filled_polygon (layer "B.Cu") (pts (xy 0 0) (xy 1 0) (xy 1 1)))))""", encoding="utf-8")
+    b = board.load(f)
+    assert b["zones"][0]["layers"] == ["F.Cu", "B.Cu"]
+    assert not any("saved without its fill" in v["text"] for v in board.zone_planes(b, "t").violations)
+
+
+def test_power_symbol_on_a_rail_fed_by_a_connector_is_hygiene(tmp_path, monkeypatch):
+    # KiCad 10 writes "Symbol #PWR02 Pin 1 [Power input, Line]" with no pin name: the rail is the power
+    # symbol's Value, read from the schematic. GND fed by the connector's pin is a missing PWR_FLAG;
+    # +3V3 with nothing that can feed it stays an error
+    sch = tmp_path / "b.kicad_sch"
+    sch.write_text('(kicad_sch (symbol (lib_id "power:GND") (at 1 1 0) (property "Reference" "#PWR02" (at 0 0 0))'
+                   ' (property "Value" "GND" (at 0 0 0)))'
+                   ' (symbol (lib_id "power:+3V3") (at 2 2 0) (property "Reference" "#PWR05" (at 0 0 0))'
+                   ' (property "Value" "+3V3" (at 0 0 0))))', encoding="utf-8")
+    item = "Symbol {} Pin 1 [Power input, Line]"
+    kc = _fake_kicad(monkeypatch, {"sheets": [{"violations": [
+        {"severity": "error", "type": "power_pin_not_driven", "description": "Input Power pin not driven",
+         "items": [{"description": item.format(r)}]} for r in ("#PWR02", "#PWR05")]}]})
+    nl = {"pin_net": {("J1", "2"): "GND", ("U1", "1"): "+3V3"},
+          "nets": {"GND": [{"ref": "J1", "pin": "2", "type": "passive"}],
+                   "+3V3": [{"ref": "U1", "pin": "1", "type": "power_in"}]}}
+    erc, hyg = kc.erc(sch, "t", params={}, nl=nl)
+    assert len(erc.violations) == 1 and "#PWR05" in erc.violations[0]["text"]
+    assert len(hyg.violations) == 1 and "fed through J1 pin 2" in hyg.violations[0]["text"]
+
+
+def test_drc_inside_one_footprint_warns(tmp_path, monkeypatch):
+    # upsy-desky's USB-C receptacle: its pads sit 0.18 mm from its own NPTH pegs, under KiCad's 0.25 mm
+    # hole clearance. Between two footprints, or a track and a footprint, the error stays
+    pcb = tmp_path / "b.kicad_pcb"
+    pcb.write_text("(kicad_pcb)", encoding="utf-8")
+    (tmp_path / "b.kicad_pro").write_text('{"board": {"design_settings": {"rules": {"min_clearance": 0.1}}}}',
+                                          encoding="utf-8")
+    hc = "Hole clearance violation"
+    kc = _fake_kicad(monkeypatch, {"violations": [
+        {"severity": "error", "type": "hole_clearance", "description": hc,
+         "items": [{"description": "Pad A1 [GND] of J3 on F.Cu"}, {"description": "NPTH pad of J3"}]},
+        {"severity": "error", "type": "hole_clearance", "description": hc,
+         "items": [{"description": "Pad 2 [Net-(D35-A)] of SW41 on F.Cu"}, {"description": "NPTH pad of SW34"}]}],
+        "unconnected_items": []})
+    res = {r.check_id: r for r in kc.drc(pcb, "t")}
+    drc = res["PCB-DRC-001"]
+    assert drc.status == FAIL and [v.get("status", FAIL) for v in drc.violations] == [WARN, FAIL]
+    assert "the footprint's own geometry" in drc.violations[0]["text"]
+
+
+def test_bridge_rectifier_is_not_a_reversed_diode():
+    # Doorman's MB6S: its + output on +24V and its - output on GND is how a bridge is used
+    comps = {"D2": {"value": "MB6S", "part": "D_Bridge_+-AA", "pins": {
+        "1": {"name": "+", "type": "passive"}, "2": {"name": "-", "type": "passive"},
+        "3": {"name": "~", "type": "passive"}, "4": {"name": "~", "type": "passive"}}}}
+    nets = {"+24V": [{"ref": "D2", "pin": "1", "name": "+", "type": "passive"}],
+            "GND": [{"ref": "D2", "pin": "2", "name": "-", "type": "passive"}],
+            "/AC1": [{"ref": "D2", "pin": "3", "name": "~", "type": "passive"}],
+            "/AC2": [{"ref": "D2", "pin": "4", "name": "~", "type": "passive"}]}
+    res, _ = circuit.run(_nl(comps, nets), "t", {})
+    assert _status(res, "CIR-POL-001") == PASS
+
+
+def test_pinmap_merged_connector_contacts_and_unused_pads_warn():
+    # a 16-pin USB-C receptacle: VBUS on pads A4 and A9, the 24-pin symbol's B4 and B9 have no pad of
+    # their own; a tactile switch's second pad pair (3, 4) has no symbol pin and no net. Both warn,
+    # each line carrying its own status, beside a lost connection that still fails
+    vb = {"name": "VBUS", "type": "passive"}
+    pins = {"A4": vb, "A9": vb, "B4": vb, "B9": vb}
+    nl = {"components": {"J1": {"value": "USB_C", "footprint": "C:USB16", "pins": pins},
+                         "SW1": {"value": "SW", "footprint": "B:TACT", "pins": {
+                             "1": {"name": "1", "type": "passive"}, "2": {"name": "2", "type": "passive"}}},
+                         "U1": {"value": "MCU", "footprint": "Q:QFN", "pins": {
+                             "1": {"name": "GND", "type": "power_in"}, "33": {"name": "GND", "type": "power_in"}}}},
+          "pin_net": {**{("J1", p): "VBUS" for p in pins}, ("SW1", "1"): "/EN", ("SW1", "2"): "GND",
+                      ("U1", "1"): "GND", ("U1", "33"): "GND"}}
+    b = {"footprints": [_fp("J1", "C:USB16", [("A4", "VBUS", "smd"), ("A9", "VBUS", "smd")], value="USB_C"),
+                        _fp("SW1", "B:TACT", [("1", "/EN", "smd"), ("2", "GND", "smd"), ("3", "", "smd"),
+                                               ("4", "", "smd")], value="SW"),
+                        _fp("U1", "Q:QFN", [("1", "GND", "smd")], value="MCU")]}
+    r = parity.run(b, nl, "t")[1]
+    st = {v["text"].split(":")[0] + ":" + v["text"].split("pin ")[-1][:3]: v.get("status", FAIL) for v in r.violations}
+    assert r.status == FAIL
+    assert [v.get("status", FAIL) for v in r.violations if v["text"].startswith("U1")] == [FAIL]
+    assert all(v.get("status") == WARN for v in r.violations if v["text"].startswith(("J1", "SW1"))), st
+    assert any("contacts merged in the footprint" in v["text"] for v in r.violations)
+
+
+def test_silk_over_a_pad_tented_on_that_side_is_not_flagged(tmp_path):
+    # Doorman's back-side logo over the ESP32-S3 module's thermal-via pads (pad 41: *.Cu and F.Mask only,
+    # tented on the back): ink on solder mask, not on copper. The same pad opened on both sides is flagged
+    from kicadverify.checks import board
+    def run(layers):
+        f = tmp_path / "t.kicad_pcb"
+        f.write_text(f"""(kicad_pcb (version 20241229) (general (thickness 1.6))
+ (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (37 "F.SilkS" user) (36 "B.SilkS" user))
+ (net 0 "") (net 1 "GND")
+ (footprint "RF_Module:ESP32-S3-WROOM-1" (layer "F.Cu") (at 10 10) (property "Reference" "U1")
+  (pad "41" thru_hole circle (at 0 0) (size 0.6 0.6) (drill 0.3) (layers {layers}) (net 1 "GND")))
+ (gr_line (start 8 10) (end 12 10) (stroke (width 0.2) (type solid)) (layer "B.SilkS")))""", encoding="utf-8")
+        return board.silk_over_pads(board.load(f), {})[0]
+    assert run('"*.Cu" "F.Mask"') == []
+    assert run('"*.Cu" "*.Mask"')

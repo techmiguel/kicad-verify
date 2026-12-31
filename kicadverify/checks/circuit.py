@@ -62,6 +62,11 @@ def net_voltage_from_name(name):
     for k, v in NAMED_V.items():
         if u == k or u.endswith("_" + k):
             return v
+    # an analog or digital negative rail written with a one-letter prefix: A-2V5, D-5V, AVSS_-5V
+    # (AnyShake Explorer's A-2V5 was read as +2.5 V and its LED to it as reversed)
+    m = re.fullmatch(r"(?:[AD]|[A-Z0-9]+_)-(\d+)(?:V(\d+)|(?:\.(\d+))?V)", u)
+    if m:
+        return -float(m.group(1) + "." + (m.group(2) or m.group(3) or "0"))
     # a minus sign right before the number is a negative rail: -12V, -3V3, V-12V (it was read as +12 V)
     m = re.search(r"(?:^|[_/])(?:VCC|VDD|VIN|V)_?(-?)(\d+)V(\d+)?$", u)  # VCC_3V3, V-12V, VDD_-5V
     if m:
@@ -79,7 +84,7 @@ REG_PATTERNS = [
     re.compile(r"(?:AMS|LM|LD|AP|TLV|MIC|NCP|SPX|RT|ME|HT|XC|LP|MCP|TPS|L)\w*?[-_](\d{1,2})\.(\d{1,2})\b", re.I),
     re.compile(r"(?:AMS|LM|LD|AP|TLV|MIC|NCP|SPX|RT|ME|LP|TPS)\w*?[-_](\d{1,2})(\d)\b", re.I),  # -33 -> 3.3, -50 -> 5.0
     re.compile(r"^(?:L|LM|MC)?78(?:L|M)?(\d{2})", re.I),                                      # 7805 -> 5
-    re.compile(r"^HT7(\d)(\d)\d?", re.I),                                                     # HT7333 -> 3.3
+    re.compile(r"^HT7\d(\d)(\d)", re.I),  # HT7333 -> 3.3, HT7550 -> 5.0: HT7, the series digit, volts x 10
     re.compile(r"^XC62\d{2}[A-Z](\d)(\d)\d", re.I),                                          # XC6206P332 -> 3.3
 ]
 VOUT_PIN = re.compile(r"^(VO|VOUT|OUT|OUTPUT|V_?OUT)$", re.I)
@@ -109,6 +114,9 @@ def _kind(c):
     if any(k in part for k in ("zener", "tvs", "d_tvs", "esd")) or \
             any(k in val for k in ("zener", "tvs", "smaj", "smbj", "esd")):
         return "clamp"
+    # a bridge rectifier (Doorman's MB6S) has + and - outputs and two AC inputs: not one diode
+    if "bridge" in part or "bridge" in lib or re.match(r"^(mb\d+[sf]|db\d+|df\d+[ms]|abs\d+|kbp|gbu|kbu|w0\d)", val):
+        return "bridge"
     if ref.startswith("D") or part.startswith("d_") or part in ("d", "diode") or "diode" in lib:
         return "diode"
     if ref.startswith(("C", "CP")) and ("polar" in part or part in ("cp", "c_polarized", "cp_small") or "elec" in val):
@@ -339,7 +347,10 @@ def run(nl, label, params):
                     # anode pulled to GND (directly or through its series resistor) => reversed / never lights
                     a_low = va == 0 or any(cir.v.get(f) == 0 for _, _, f in cir.through_resistor(a, r))
                     k_high = (vk or 0) > 0 or any((cir.v.get(f) or 0) > 0 for _, _, f in cir.through_resistor(kk, r))
-                    if a_low or (k_high and (va == 0 or a_low)):
+                    # an anode on ground lights when its cathode returns to a negative rail (A-2V5)
+                    k_neg = (vk is not None and vk < 0) or any((cir.v.get(f) or 0) < 0
+                                                              for _, _, f in cir.through_resistor(kk, r))
+                    if (a_low or (k_high and (va == 0 or a_low))) and not k_neg:
                         pol.append(f"{name} ({c['value']}): LED anode on {a} resolves to GND - reversed, "
                                    "it will never light")
                     elif va is not None and vk is not None and va < vk:

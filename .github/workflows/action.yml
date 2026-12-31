@@ -1,0 +1,56 @@
+name: action
+
+on:
+  push:
+    branches: [main]
+    paths: ["action.yml", "kicadverify/**", ".github/workflows/action.yml"]
+  pull_request:
+    paths: ["action.yml", "kicadverify/**", ".github/workflows/action.yml"]
+  workflow_dispatch:
+
+# The action as a user would call it, on the reference board: ship must say READY, and NOT READY
+# once an LED is reversed.
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reference board and a copy with a reversed LED
+        run: |
+          python - <<'PY'
+          import shutil, sys
+          from pathlib import Path
+          sys.path[:0] = ["tests", "tests/seeded"]
+          import fixtures, run_seeded
+          for name in ("good", "bad"):
+              d = fixtures.copy_of(fixtures.rele_board(), Path("_selftest") / name)
+              shutil.copytree("tests/reference/rele/verification", d / "verification")
+          assert run_seeded.apply(Path("_selftest/bad"), run_seeded.MUTATIONS["led_D2_reversed"][0])
+          PY
+      - id: good
+        uses: ./
+        with:
+          command: ship
+          path: _selftest/good
+      - id: bad
+        uses: ./
+        with:
+          command: ship
+          path: _selftest/bad
+          fail-on-blocked: "false"
+      - id: verify
+        uses: ./
+        with:
+          path: _selftest/good
+          gate: fab
+      - name: Verdicts
+        env:
+          GOOD: ${{ steps.good.outputs.verdict }}
+          BAD: ${{ steps.bad.outputs.verdict }}
+          VERIFY: ${{ steps.verify.outputs.verdict }}
+        run: |
+          echo "good=$GOOD bad=$BAD verify=$VERIFY"
+          test "$GOOD" = READY && test "$BAD" = "NOT READY" && test "$VERIFY" = PASS

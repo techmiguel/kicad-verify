@@ -15,167 +15,291 @@ boards:
   - name: blaustahl
     path: blaustahl
     source: https://github.com/machdyne/blaustahl
+    kicad: 8
     expect:
       defects:
-        # the schematic says MB85RS64 (64 kbit FRAM), the PCB still MB85RS16: a BOM or CPL built
-        # from the PCB orders the wrong part
         - check: PCB-PARITY-001
           match: "U3: value MB85RS16 on PCB vs MB85RS64"
+          evidence: "the schematic says MB85RS64 (64 kbit FRAM), the PCB still MB85RS16: a BOM or CPL built from the PCB orders the wrong part"
+          checked: 2026-12-22
       intended:
-        # RP2040 pins left free without a no-connect flag: SWCLK and SWD (flashed over USB) and
-        # GPIO0-25 not used by the design, 23 pins
-        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
+        - check: PCB-ERC-001
+          match: "pin_not_connected"
+          mode: full
+          evidence: "RP2040 pins left free without a no-connect flag: SWCLK and SWD (flashed over USB) and GPIO0-25 not used by the design, 23 pins"
+          checked: 2026-12-22
 
   - name: dsp-adau1452
     path: dsp-adau1452
     source: https://github.com/ohdsp/DSP-ADAU1452
+    kicad: 9
     expect:
       defects:
-        # P511 pin 10 carries /Connectors/GPIO in the schematic and no net on the PCB
         - check: PCB-PARITY-001
           match: "P511.10: pad has no net"
-        # a fiducial and a mounting-hole symbol never annotated in the schematic
+          evidence: "P511 pin 10 carries /Connectors/GPIO in the schematic and no net on the PCB"
+          checked: 2026-12-22
         - check: PCB-PARITY-001
           match: "FID?:"
+          evidence: "a fiducial and a mounting-hole symbol never annotated in the schematic"
+          checked: 2026-12-22
         - check: PCB-PARITY-001
           match: "MNT?:"
-        # project-library body outlines drawn across the pads: the stroke's centre line runs
-        # 0.2 to 0.3 mm inside each pad (SOT-23-6, SOIC-14, SOIC-8)
-        - {check: PCB-SILK-001, match: "U301:"}
-        - {check: PCB-SILK-001, match: "U404:"}
-        - {check: PCB-SILK-001, match: "U202:"}
-        - {check: PCB-SILK-001, match: "U501:"}
-        - {check: PCB-SILK-001, match: "U502:"}
-        # the SPI master reset label reaches no sheet: SPI_M_RST floats at both ends
-        - {check: PCB-ERC-001, match: "Label 'SPI_M_RST'", mode: full}
-        - {check: PCB-ERC-001, match: "SPI_M_RST has no matching", mode: full}
-        # GNDD thermal reliefs on In2.Cu with one spoke where the zone asks for two (C251, C403,
-        # CN401...): KiCad's own error under the project's rules
-        - {check: PCB-DRC-001, match: starved_thermal, mode: full}
+          evidence: "a fiducial and a mounting-hole symbol never annotated in the schematic"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U301:"
+          evidence: "project-library body outlines drawn across the pads: the stroke's centre line runs 0.2 to 0.3 mm inside each pad (SOT-23-6, SOIC-14, SOIC-8)"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U404:"
+          evidence: "project-library body outlines drawn across the pads: the stroke's centre line runs 0.2 to 0.3 mm inside each pad (SOT-23-6, SOIC-14, SOIC-8)"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U202:"
+          evidence: "project-library body outlines drawn across the pads: the stroke's centre line runs 0.2 to 0.3 mm inside each pad (SOT-23-6, SOIC-14, SOIC-8)"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U501:"
+          evidence: "project-library body outlines drawn across the pads: the stroke's centre line runs 0.2 to 0.3 mm inside each pad (SOT-23-6, SOIC-14, SOIC-8)"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U502:"
+          evidence: "project-library body outlines drawn across the pads: the stroke's centre line runs 0.2 to 0.3 mm inside each pad (SOT-23-6, SOIC-14, SOIC-8)"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "Label 'SPI_M_RST'"
+          mode: full
+          evidence: "the SPI master reset label reaches no sheet: SPI_M_RST floats at both ends"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "SPI_M_RST has no matching"
+          mode: full
+          evidence: "the SPI master reset label reaches no sheet: SPI_M_RST floats at both ends"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "starved_thermal"
+          mode: full
+          evidence: "GNDD thermal reliefs on In2.Cu with one spoke where the zone asks for two (C251, C403, CN401...): KiCad's own error under the project's rules"
+          checked: 2026-12-22
       intended:
-        # 74HC04 pin 6 is the 3Y output; the project's symbol types it as an input, so ERC sees four
-        # inputs on the net that ties the unused gates' inputs to gate 3's output
-        - {check: PCB-ERC-001, match: "U404 Pin 6", mode: full}
+        - check: PCB-ERC-001
+          match: "U404 Pin 6"
+          mode: full
+          evidence: "74HC04 pin 6 is the 3Y output; the project's symbol types it as an input, so ERC sees four inputs on the net that ties the unused gates' inputs to gate 3's output"
+          checked: 2026-12-22
 
   - name: einszeit
     path: einszeit
     source: https://github.com/machdyne/einszeit
+    kicad: 10
     ignore_checks: [PCB-NETLIST]
     expect:
       defects:
-        # the microSD footprint's outline rectangle crosses pad 6 (centre line 0.06 mm inside)
-        - {check: PCB-SILK-001, match: "J2.6"}
-        # RN1 is 20K in the schematic and 4K7 on the PCB (the full run's netlist; fast mode has none)
-        - {check: PCB-PARITY-001, match: "RN1: value 4K7", mode: full}
+        - check: PCB-SILK-001
+          match: "J2.6"
+          evidence: "the microSD footprint's outline rectangle crosses pad 6 (centre line 0.06 mm inside)"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "RN1: value 4K7"
+          mode: full
+          evidence: "RN1 is 20K in the schematic and 4K7 on the PCB (the full run's netlist; fast mode has none)"
+          checked: 2026-12-22
       intended:
-        # RP2040 SWCLK/SWD and free GPIOs, the microSD card's DAT1/DAT2 (SPI mode) and two passive
-        # pins of U5, 26 pins without a no-connect flag
-        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
+        - check: PCB-ERC-001
+          match: "pin_not_connected"
+          mode: full
+          evidence: "RP2040 SWCLK/SWD and free GPIOs, the microSD card's DAT1/DAT2 (SPI mode) and two passive pins of U5, 26 pins without a no-connect flag"
+          checked: 2026-12-22
 
   - name: eurorack-pmod
     path: eurorack-pmod
     source: https://github.com/apfaudio/eurorack-pmod
+    kicad: 9
     expect:
       defects:
-        # U5 (24AA025UIDT) sits on a 5-pin symbol: SOT-23-6 pad 6 has no net and the VDD track
-        # touches it (the December issue draft); KiCad reports the short and the mask bridge
-        - {check: PCB-DRC-001, match: shorting_items, mode: full}
-        - {check: PCB-DRC-001, match: solder_mask_bridge, mode: full}
-        # U1 is marked through-hole with SMD pads: a CPL export leaves it out
-        - {check: PCB-DRC-001, match: "footprint_type_mismatch", mode: full}
+        - check: PCB-DRC-001
+          match: "shorting_items"
+          mode: full
+          evidence: "U5 (24AA025UIDT) sits on a 5-pin symbol: SOT-23-6 pad 6 has no net and the VDD track touches it (the December issue draft); KiCad reports the short and the mask bridge"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "solder_mask_bridge"
+          mode: full
+          evidence: "U5 (24AA025UIDT) sits on a 5-pin symbol: SOT-23-6 pad 6 has no net and the VDD track touches it (the December issue draft); KiCad reports the short and the mask bridge"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "footprint_type_mismatch"
+          mode: full
+          evidence: "U1 is marked through-hole with SMD pads: a CPL export leaves it out"
+          checked: 2026-12-22
       noise:
-        # the +3V0_AREF sheet pin is wired to nothing on the parent sheet: drawing hygiene
-        - {check: PCB-ERC-001, match: "+3V0_AREF", mode: full}
+        - check: PCB-ERC-001
+          match: "+3V0_AREF"
+          mode: full
+          evidence: "the +3V0_AREF sheet pin is wired to nothing on the parent sheet: drawing hygiene"
+          checked: 2026-12-22
       intended:
-        # tightly packed parts (LED and jack rows), 35 courtyard overlaps on a board sold assembled
-        - {check: PCB-DRC-001, match: courtyards_overlap, mode: full}
-        # unused channels CS0-CS4, CS14, CS15 of the touch controller U7
-        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
+        - check: PCB-DRC-001
+          match: "courtyards_overlap"
+          mode: full
+          evidence: "tightly packed parts (LED and jack rows), 35 courtyard overlaps on a board sold assembled"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "pin_not_connected"
+          mode: full
+          evidence: "unused channels CS0-CS4, CS14, CS15 of the touch controller U7"
+          checked: 2026-12-22
 
   - name: floptini
     path: floptini
     source: https://github.com/lynchaj/floptini
+    kicad: 10
     ignore_checks: [PCB-NETLIST]
     expect:
       defects:
-        # symbol and footprint of the barrel jack disagree: the symbol's mounting pin MP is tied to
-        # GND (which pin 2 also carries), the Wuerth footprint has no MP and leaves its pad 3 without
-        # a net. Electrically GND still reaches the jack; the pin map does not hold
-        - {check: PCB-PINMAP-001, match: "J1:", mode: full}
+        - check: PCB-PINMAP-001
+          match: "J1:"
+          mode: full
+          evidence: "symbol and footprint of the barrel jack disagree: the symbol's mounting pin MP is tied to GND (which pin 2 also carries), the Wuerth footprint has no MP and leaves its pad 3 without a net. Electrically GND still reaches the jack; the pin map does not hold"
+          checked: 2026-12-22
 
   - name: ohmyomi
     path: ohmyomi
     source: https://github.com/acidvegas/OhMyOmi
+    kicad: 9
     expect:
-      defects:
-        # 34 tracks of 0.09 mm in the file, under JLCPCB's 0.1 mm advanced minimum
-        - {check: KH-DFM-001, match: "Track width 0.09mm"}
-        # USB pair lengths hand-measured from the file (the December bench label)
-        - {check: PCB-USB-001, match: "USB_DP and USB_DN"}
+      noise:
+        - check: PCB-USB-001
+          match: "USB_DP and USB_DN"
+          evidence: "the pair is 4.11 mm out of match on the nRF52840 module's full-speed USB (ISP1807): at 12 Mb/s that is about 25 ps, nothing the receiver sees; the December bench called it a defect against a high-speed budget (relabelled 2026-12-22)"
+          checked: 2026-12-22
       intended:
-        # tighter than JLCPCB's standard process, inside its advanced one: a cost, not a defect
-        - {check: KH-DFM-001, match: "requires advanced process"}
+        - check: KH-DFM-001
+          match: "requires advanced process"
+          evidence: "tighter than JLCPCB's standard process, inside its advanced one: a cost, not a defect"
+          checked: 2026-12-22
+        - check: KH-DFM-001
+          match: "Track width 0.09mm"
+          evidence: "34 tracks of 0.09 mm on a 6-layer board: JLCPCB builds 0.09/0.09 mm on multilayer boards (capabilities page, 1 oz, read 2026-12-22). The M1 label called this a defect against the 2-layer minimum (relabelled 2026-12-22)"
+          checked: 2026-12-22
 
   - name: openevse
     path: openevse
     source: https://github.com/OpenEVSE/OpenEVSE_PLUS
+    kicad: 8
     expect:
       defects:
-        # schematic and PCB of the Eagle import do not match (C9 confirmed by hand in December)
-        - {check: PCB-PARITY-001, match: "C9: in the schematic, missing"}
-        - {check: PCB-PARITY-001, match: "footprint"}
-        - {check: PCB-PARITY-001, match: "value (empty) on PCB"}
-        - {check: PCB-PARITY-001, match: "JP2.2: pad has no net"}
-        - {check: PCB-PARITY-001, match: "U1.1: net +5V on PCB vs unconnected"}
-        # the schematic leaves U1's FB pin unconnected while the PCB ties it to +5V
-        - {check: PCB-ERC-001, match: "U1 Pin 1 [FB", mode: full}
-        # a GND label wired to nothing
-        - {check: PCB-ERC-001, match: "Label 'GND'", mode: full}
+        - check: PCB-PARITY-001
+          match: "C9: in the schematic, missing"
+          evidence: "schematic and PCB of the Eagle import do not match (C9 confirmed by hand in December)"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "footprint"
+          evidence: "schematic and PCB of the Eagle import do not match (C9 confirmed by hand in December)"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "value (empty) on PCB"
+          evidence: "schematic and PCB of the Eagle import do not match (C9 confirmed by hand in December)"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "JP2.2: pad has no net"
+          evidence: "schematic and PCB of the Eagle import do not match (C9 confirmed by hand in December)"
+          checked: 2026-12-22
+        - check: PCB-PARITY-001
+          match: "U1.1: net +5V on PCB vs unconnected"
+          evidence: "schematic and PCB of the Eagle import do not match (C9 confirmed by hand in December)"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "U1 Pin 1 [FB"
+          mode: full
+          evidence: "the schematic leaves U1's FB pin unconnected while the PCB ties it to +5V"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "Label 'GND'"
+          mode: full
+          evidence: "a GND label wired to nothing"
+          checked: 2026-12-22
       intended:
-        # spare pins of D1, D11, IC4 and IC7 left free without a no-connect flag
-        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
+        - check: PCB-ERC-001
+          match: "pin_not_connected"
+          mode: full
+          evidence: "spare pins of D1, D11, IC4 and IC7 left free without a no-connect flag"
+          checked: 2026-12-22
 
   - name: sergei
     path: sergei
     source: https://github.com/machdyne/sergei
+    kicad: 8
     expect:
       defects:
-        # the HDMI shell outline runs 0.68 mm into the shell pads; the USB-C outline 0.03 mm
-        # into the enlarged shell pads of this BIG-PADS variant
-        - {check: PCB-SILK-001, match: "J8:"}
-        - {check: PCB-SILK-001, match: "J1.S1"}
+        - check: PCB-SILK-001
+          match: "J8:"
+          evidence: "the HDMI shell outline runs 0.68 mm into the shell pads; the USB-C outline 0.03 mm into the enlarged shell pads of this BIG-PADS variant"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "J1.S1"
+          evidence: "the HDMI shell outline runs 0.68 mm into the shell pads; the USB-C outline 0.03 mm into the enlarged shell pads of this BIG-PADS variant"
+          checked: 2026-12-22
       intended:
-        # USB-C SBU1/SBU2, free RP2040 GPIOs and one element of RN2, 20 pins without a no-connect flag
-        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
+        - check: PCB-ERC-001
+          match: "pin_not_connected"
+          mode: full
+          evidence: "USB-C SBU1/SBU2, free RP2040 GPIOs and one element of RN2, 20 pins without a no-connect flag"
+          checked: 2026-12-22
 
   - name: ulx3s
     path: ulx3s
     source: https://github.com/emard/ulx3s
+    kicad: 7
     expect:
       defects:
-        # the committed plot/ drill files hold ten 0.4 mm holes, the PCB nine: exports of
-        # another revision (the full run's Gerber comparison agrees)
-        - {check: FAB-DRILL-001, match: "0.4 mm: 9 on the PCB vs 10"}
-        # SM8 outline 0.14 mm inside pad 1
-        - {check: PCB-SILK-001, match: "U11:"}
-        # the committed plot/ Gerbers are another revision's: 14 layers differ from the PCB
-        - {check: FAB-STALE-001, mode: full}
-        # copper polygons of RP3 and D51 without a net touch the +3V3 and +5V tracks
-        - {check: PCB-DRC-001, match: shorting_items, mode: full}
+        - check: FAB-DRILL-001
+          match: "0.4 mm: 9 on the PCB vs 10"
+          evidence: "the committed plot/ drill files hold ten 0.4 mm holes, the PCB nine: exports of another revision (the full run's Gerber comparison agrees)"
+          checked: 2026-12-22
+        - check: PCB-SILK-001
+          match: "U11:"
+          evidence: "SM8 outline 0.14 mm inside pad 1"
+          checked: 2026-12-22
+        - check: FAB-STALE-001
+          mode: full
+          evidence: "the committed plot/ Gerbers are another revision's: 14 layers differ from the PCB"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "shorting_items"
+          mode: full
+          evidence: "copper polygons of RP3 and D51 without a net touch the +3V3 and +5V tracks"
+          checked: 2026-12-22
       intended:
-        # dense placement of a board made in volume: courtyards touching by under 1 mm^2
-        # between passives, and BAT1's holder over two parts it clears in height
-        - {check: KH-PM-001, match: "Courtyard overlap"}
-        - {check: PCB-DRC-001, match: courtyards_overlap, mode: full}
+        - check: KH-PM-001
+          match: "Courtyard overlap"
+          evidence: "dense placement of a board made in volume: courtyards touching by under 1 mm^2 between passives, and BAT1's holder over two parts it clears in height"
+          checked: 2026-12-22
+        - check: PCB-DRC-001
+          match: "courtyards_overlap"
+          mode: full
+          evidence: "dense placement of a board made in volume: courtyards touching by under 1 mm^2 between passives, and BAT1's holder over two parts it clears in height"
+          checked: 2026-12-22
 
   - name: werkzeug
     path: werkzeug
     source: https://github.com/machdyne/werkzeug
+    kicad: 8
     expect:
       defects:
-        - {check: PCB-SILK-001, match: "J1.S1"}
-        # a 0.254 mm wire stub connected to nothing
-        - {check: PCB-ERC-001, match: wire_dangling, mode: full}
+        - check: PCB-SILK-001
+          match: "J1.S1"
+          evidence: "four F.SilkS strokes of the USB-C footprint J1 run over its shell pad S1; KiCad's own DRC reports the same silk over copper"
+          checked: 2026-12-22
+        - check: PCB-ERC-001
+          match: "wire_dangling"
+          mode: full
+          evidence: "a 0.254 mm wire stub connected to nothing"
+          checked: 2026-12-22
       intended:
-        # USB-C SBU1/SBU2 and one pin of SW1 without a no-connect flag
-        - {check: PCB-ERC-001, match: pin_not_connected, mode: full}
+        - check: PCB-ERC-001
+          match: "pin_not_connected"
+          mode: full
+          evidence: "USB-C SBU1/SBU2 and one pin of SW1 without a no-connect flag"
+          checked: 2026-12-22

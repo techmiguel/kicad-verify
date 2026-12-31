@@ -1,0 +1,22 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "com.github.techmiguel.kicad-verify",
+  "name": "kicad-verify",
+  "description": "Check before ordering: READY or NOT READY for JLCPCB or PCBWay, with what to fix and the fab package",
+  "runtime": {
+    "type": "python",
+    "min_version": "3.10"
+  },
+  "actions": [
+    {
+      "identifier": "check-before-ordering",
+      "name": "Check before ordering",
+      "description": "Runs kicad-verify ship on the saved board and opens READY or NOT READY with what to fix",
+      "show-button": true,
+      "scopes": ["pcb"],
+      "entrypoint": "check_before_ordering.py",
+      "icons-light": ["icon-24.png"],
+      "icons-dark": ["icon-24-dark.png"]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -31,6 +32,8 @@ PROJECT_COMMANDS = (
                      "from the design and the datasheets"),
     ("vision-review", "verify, then a vision pass over the board renders: what the eye catches "
                       "that geometry misses (claude, any shell backend, or manual)"),
+    ("ship", "is the board ready to order? Builds the fab's package from the board, verifies the board and "
+             "the package, and answers READY or NOT READY with what to fix"),
 )
 
 
@@ -76,6 +79,12 @@ def checks(root, proj, mode):
         if k["sch"].exists():
             try:
                 nl = netlist.load(k["sch"], cache)
+            except FileNotFoundError as e:
+                # no kicad-cli on this machine says nothing about the design: the checks that need a
+                # netlist are not run, which the report shows, but nothing FAILs for it
+                results.append(Result("PCB-NETLIST", WARN, f"{label}: no netlist, kicad-cli is not installed "
+                                      f"here ({e.filename or e}); the checks that need one are not run",
+                                      outcome=report.NOT_VERIFIABLE))
             except Exception as e:
                 results.append(Result("PCB-NETLIST", FAIL, f"{label}: netlist export failed: {e}"))
         designs[label] = nl
@@ -93,14 +102,22 @@ def checks(root, proj, mode):
         if k["pcb"].exists():
             try:
                 b = board_mod.load(k["pcb"])
-                results += board_mod.run(b, label, proj, k["pcb"], nl, refill=(mode == "full"))
-                results += parity.run(b, nl, label)
-                results += dfm.run(b, k["pro"], label, params, k["pcb"])
-                results += isolation.run(b, k["pro"], label, params, k["pcb"])
-                results += fab.run(root, k["pcb"], b, label, params, mode)
-                results.append(ercset.run(k["pro"], label))
             except Exception as e:
-                results.append(Result("PCB-PARSE", FAIL, f"{label}: could not parse or check the PCB: {e}"))
+                results.append(Result("PCB-PARSE", FAIL, f"{label}: could not parse the PCB: {e}"))
+            # one checker that crashes must not take the others with it: each group reports its
+            # own crash and the rest still run (open-ambient-sensor lost parity, DFM and fab
+            # checks to a crash in the decoupling check)
+            steps = (("board checks", board_mod.run, (b, label, proj, k["pcb"], nl), {"refill": mode == "full"}),
+                     ("parity", parity.run, (b, nl, label), {}),
+                     ("DFM", dfm.run, (b, k["pro"], label, params, k["pcb"]), {}),
+                     ("isolation", isolation.run, (b, k["pro"], label, params, k["pcb"]), {}),
+                     ("fab outputs", fab.run, (root, k["pcb"], b, label, params, mode), {}),
+                     ("ERC settings", lambda *a: [ercset.run(*a)], (k["pro"], label), {}))
+            for what, step, args, kw in steps if b else ():
+                try:
+                    results += step(*args, **kw)
+                except Exception as e:
+                    results.append(Result("PCB-PARSE", FAIL, f"{label}: {what} crashed: {e}"))
         dnp = {fp["ref"] for fp in b["footprints"] if fp["dnp"]} if b else set()
         try:
             results += assertions.run(proj["requirements"], nl, b, label)
@@ -110,7 +127,8 @@ def checks(root, proj, mode):
             try:
                 kh = happy.analyze(k, gerber_dir if mode == "full" else None, cache / "kicad_happy" / label, params)
                 results += happy.to_results(kh, label, params, dnp,
-                                            circuit.Circuit(nl, params) if nl else None)
+                                            circuit.Circuit(nl, params) if nl else None,
+                                            happy.project_severities(k.get("pro")))
                 kh_summaries[label] = happy.summary_for_review(kh)
             except Exception as e:
                 results.append(Result("KH-ENGINE", WARN, f"{label}: kicad-happy failed: {e}",
@@ -181,15 +199,18 @@ def finish(root, proj, mode, raw_results, dh=None, review_note=None, prov=None, 
     return rep, results
 
 
-def analyse(root, mode="full"):
+def analyse(root, mode="full", proj=None, extra=()):
     """Runs every deterministic check, adds the current sign-offs and the last review when it is still
-    valid for this design, and evaluates every requirement. Returns (report dict, context)."""
+    valid for this design, and evaluates every requirement. Returns (report dict, context).
+    `proj` replaces the project as loaded from disk (ship's run points params.fab at its package);
+    `extra` results join the deterministic ones."""
     root = Path(root)
-    proj = config.load_project(root)
+    proj = proj or config.load_project(root)
     dh = config.design_hash(root)
     det, designs, kh = checks(root, proj, mode)
     prov = provenance.collect(root, proj, sorted(kh))
-    raw = det + [intent_check(prov, root)] + signoff.results(root, proj["requirements"], dh, prov["policy"])
+    raw = det + list(extra) + [intent_check(prov, root)] + signoff.results(root, proj["requirements"], dh,
+                                                                           prov["policy"])
     rkey = review_key(prov, requirements.requirements_hash(proj["requirements"]))
     rev, why, rprov = review.load_current(proj, dh, rkey)
     rep, results = finish(root, proj, mode, raw + (rev or []), dh, None if rev else why, prov, rprov)
@@ -365,6 +386,13 @@ def build_parser():
             p.add_argument("--sign-key", default=os.environ.get("KICAD_VERIFY_SIGN_KEY"),
                            help="SSH private key to sign the attestation (ssh-keygen -Y sign); "
                                 "default $KICAD_VERIFY_SIGN_KEY")
+        if name == "ship":
+            from .ship import FABS
+            p.add_argument("--fab", choices=sorted(FABS), default="jlcpcb",
+                           help="the fab to order from (default jlcpcb)")
+            p.add_argument("--no-assembly", action="store_true", help="bare boards: no BOM, no CPL")
+            p.add_argument("--out", help="package folder (default verification/pcb/ship/FAB)")
+            p.add_argument("--json", action="store_true", help="print the ship manifest as JSON")
         if name == "release":
             p.add_argument("--rerun-review", action="store_true",
                            help="run the reviewer even when a review for this exact design is on record")
@@ -391,6 +419,12 @@ def build_parser():
     p.add_argument("--note", default="", help="what was checked and how")
     p.add_argument("--fail", action="store_true", help="record that the check found the requirement NOT met")
     p.add_argument("--path", default=".", help="project path (default: current directory)")
+    p = sub.add_parser("exclude", help="record that a requirement does not apply to this board, with the reason "
+                                       "(written to verification/pcb/requirements.yaml, shown in every report)")
+    p.add_argument("id", help="requirement, e.g. ISO-SEP-001")
+    p.add_argument("--reason", required=True, help="why it does not apply, e.g. 'No hazardous voltage: 5 V USB only'")
+    p.add_argument("--by", required=True, help="who decided it")
+    p.add_argument("--path", default=".", help="project path (default: current directory)")
     p = sub.add_parser("check-attestation", help="re-check an attestation against the files on disk")
     p.add_argument("attestation", help="the .intoto.json file")
     p.add_argument("--path", default=".")
@@ -414,6 +448,9 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="print the JSON summary")
     p.add_argument("--fetch", action="store_true",
                    help="first clone each board's source at its pinned commit under the manifest's root")
+    p.add_argument("--results", metavar="FILE",
+                   help="write the rates (Wilson 95%% intervals, per family) into FILE between its "
+                        "<!-- bench:start --> and <!-- bench:end --> markers (docs/RESULTS.md)")
     p = sub.add_parser("profiles", help="list the built-in fab capability profiles, or make one from a fab's "
                                         "KiCad rules (--from)")
     p.add_argument("--from", dest="from_file", metavar="FILE",
@@ -427,6 +464,8 @@ def build_parser():
     p.add_argument("--fail-on-blocked", action="store_true",
                    help="exit 1 when the gate does not pass (by default the bot only reports)")
     p.add_argument("--fast", action="store_true", help="skip ERC/DRC, Gerber re-plot and STEP export")
+    sub.add_parser("mcp", help="serve verify, ship, explain and checks to an AI agent over MCP (stdio); "
+                              "register with `claude mcp add kicad-verify -- kicadverify mcp`")
     sub.add_parser("setup", help="download the pinned kicad-happy engine")
     p = sub.add_parser("install-claude", help="install hooks and skills into ~/.claude")
     p.add_argument("--no-hooks", action="store_true", help="install the skills only")
@@ -442,6 +481,9 @@ def main(argv=None):
             pass
     a = build_parser().parse_args(argv)
 
+    if a.cmd == "mcp":
+        from . import mcp_server
+        return mcp_server.serve()
     if a.cmd == "setup":
         print("kicad-happy installed at", happy.install())
         return 0
@@ -513,6 +555,15 @@ def main(argv=None):
             print(str(e), file=sys.stderr)
             return EXIT_CONFIG
         md = bench.write_report(a.out, s)
+        if a.results:
+            import datetime
+            import subprocess
+            head = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short",
+                                   "HEAD"], capture_output=True, text=True).stdout.strip() or None
+            kv = provenance._kicad_cli_version(config.KICAD_CLI) if a.mode == "full" else None
+            bench.write_results(a.results, bench.results_markdown(
+                s, a.mode, commit=head, date=datetime.date.today().isoformat(), kicad_version=kv))
+            print(f"rates written to {a.results}")
         if a.json:
             print(json.dumps({"recall": s["recall"], "leak": s["leak"], "extras": s["extras"],
                               "failed": s["failed"]}, ensure_ascii=False))
@@ -597,6 +648,8 @@ def main(argv=None):
                                            "gates": {k: v["pass"] for k, v in rep["verification"]["gates"].items()}}
         print(json.dumps(st, indent=2, default=str))
         return 0
+    if a.cmd == "exclude":
+        return _exclude(proj, a)
     if a.cmd == "signoff":
         ids = {r["id"] for r in proj["requirements"] if r.get("method") == "human"}
         if a.id not in ids:
@@ -642,6 +695,8 @@ def main(argv=None):
         return EXIT_BLOCKED
     if a.cmd == "explain":
         return _explain(root, a.id)
+    if a.cmd == "ship":
+        return _ship(root, proj, a)
     if a.cmd in ("verify", "attest"):
         fast = getattr(a, "fast", False)
         gate = getattr(a, "gate", "fab")
@@ -684,6 +739,53 @@ def main(argv=None):
               "Run `kicadverify audit` before uploading the files to the fab.")
         return 0
     return 0
+
+
+def _ship(root, proj, a):
+    from . import ship
+    kicads = config.discover(root)
+    if len(kicads) != 1:
+        print(_ambiguous(root) if kicads else "No KiCad board found", file=sys.stderr)
+        return EXIT_CONFIG
+    k, assembly = kicads[0], not a.no_assembly
+    if not config.kicad_cli_found():
+        print(f"NOT READY: kicad-cli not found ({config.KICAD_CLI}); it builds the package and runs ERC, DRC and "
+              "the re-plot. Install KiCad 10 or set KICAD_CLI.", file=sys.stderr)
+        return EXIT_BLOCKED
+    b = board_mod.load(k["pcb"])
+    prof = ship.resolve(proj["params"], a.fab, b)
+    out = Path(a.out).resolve() if a.out else proj["dir"] / "ship" / a.fab
+    fields = {}
+    if k["sch"].exists():
+        try:
+            fields = {ref: c.get("fields") or {} for ref, c in
+                      (netlist.load(k["sch"], proj["dir"] / "reports") or {}).get("components", {}).items()}
+        except Exception:
+            fields = {}
+    boms = [f for f in fab.find_outputs(root, proj["params"])[2] if out not in f.parents]
+    bom_pns, bom_src = ship.designer_part_numbers(b, boms) if assembly else ({}, None)
+    try:
+        pkg = ship.build(root, k, a.fab, out, assembly, fields, bom_pns, bom_src)
+    except RuntimeError as e:
+        print(f"NOT READY: the package could not be built: {e}", file=sys.stderr)
+        return EXIT_BLOCKED
+    run = copy.deepcopy(proj)
+    fabp = {**(run["params"].get("fab") or {}), "dir": str(out), "assembly": assembly}
+    if prof:
+        fabp["profile"] = proj["params"].get("fab", {}).get("profile") or prof["name"]
+    if assembly:
+        fabp.update(bom=str(pkg["bom"]), cpl=str(pkg["cpl"]))
+    run["params"] = {**run["params"], "fab": fabp}
+    run["requirements"] = [r for r in run["requirements"] if r["id"] != ship.PKG_CHECK] + [
+        requirements.normalize(ship.PKG_REQUIREMENT, "ship")]
+    rep, _ = analyse(root, "full", proj=run, extra=[ship.check_package(pkg, a.fab, assembly)])
+    report.write(out / "verify_report.json", rep)
+    (out / "verification_report.md").write_text(outputs.markdown(rep, "fab"), encoding="utf-8")
+    ready, reasons = ship.verdict(rep, prof, "full")
+    man = ship.manifest(pkg, rep, a.fab, prof, ready, reasons, "full")
+    path = ship.write_manifest(out, man)
+    print(json.dumps(man, indent=2, ensure_ascii=False) if a.json else ship.text(man) + f"\nManifest: {path}")
+    return EXIT_OK if ready else EXIT_BLOCKED
 
 
 def _vision_review(root, a):
@@ -836,6 +938,45 @@ def _check_attestation(a):
     print("The attestation " + ("HOLDS for the files on disk." if res["holds"] else
                                 "does NOT hold for the files on disk (see above)."))
     return 0 if res["holds"] else EXIT_BLOCKED
+
+
+def _exclude(proj, a):
+    """Append {id, reason, by, date} to the project's `disable:` list, keeping the file's comments."""
+    import datetime
+    known = {r["id"] for r in proj["requirements"]}
+    if a.id not in known:
+        why = " (already excluded)" if a.id in proj["disabled"] else ""
+        print(f"{a.id}: not a requirement of this project{why}", file=sys.stderr)
+        return EXIT_CONFIG
+    if not a.reason.strip() or not a.by.strip():
+        print("--reason and --by must say something", file=sys.stderr)
+        return EXIT_CONFIG
+    f = Path(proj["dir"]) / "requirements.yaml"
+    text = f.read_text(encoding="utf-8") if f.exists() else "requirements: []\ndisable: []\n"
+    entry = "  - " + json.dumps({"id": a.id, "reason": a.reason.strip(), "by": a.by.strip(),
+                                 "date": datetime.date.today().isoformat()}, ensure_ascii=False)
+    lines = text.splitlines()
+    i = next((k for k, ln in enumerate(lines) if re.match(r"^disable:", ln)), None)
+    if i is None:
+        lines += ["disable:", entry]
+    elif lines[i].strip() == "disable: []":
+        lines[i:i + 1] = ["disable:", entry]
+    else:  # after the block's last list item (its commented examples stay where they are)
+        j = i + 1
+        last = i
+        while j < len(lines) and (lines[j].startswith(" ") or not lines[j].strip()):
+            if lines[j].lstrip().startswith("- "):
+                last = j
+            j += 1
+        lines.insert(last + 1, entry)
+    new = "\n".join(lines) + "\n"
+    got = (yaml.safe_load(new) or {}).get("disable") or []
+    if not any((d.get("id") if isinstance(d, dict) else d) == a.id for d in got):
+        print(f"could not add {a.id} to {f}: edit its disable: list by hand", file=sys.stderr)
+        return EXIT_CONFIG
+    f.write_text(new, encoding="utf-8")
+    print(f"{a.id} excluded: {a.reason.strip()} ({a.by.strip()}). Recorded in {f}; every report lists it.")
+    return 0
 
 
 def _explain(root, rid):

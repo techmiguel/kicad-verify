@@ -1,0 +1,2 @@
+kicad-verify>=0.11.0
+kicad-python>=0.4

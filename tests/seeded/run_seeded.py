@@ -129,17 +129,18 @@ def add_segment(t):
 
 
 def relax_rules(t):
-    """Board rules below the fab's minimum spacing: the DRC stays clean, it just stops guaranteeing it."""
+    """Board rules below the fab's minimum spacing (JLCPCB's page: 0.10 mm on two layers): the DRC
+    stays clean, it just stops guaranteeing it."""
     data = json.loads(t)
-    data["board"]["design_settings"]["rules"]["min_clearance"] = 0.1
+    data["board"]["design_settings"]["rules"]["min_clearance"] = 0.08
     for c in data["net_settings"]["classes"]:
         if c["name"] == "Default":
-            c["clearance"] = 0.1
+            c["clearance"] = 0.08
     return json.dumps(data, indent=2)
 
 
 def thin_track(t):
-    return t.replace("(width 0.25)", "(width 0.1)", 1)
+    return t.replace("(width 0.25)", "(width 0.08)", 1)  # below JLCPCB's 0.10 mm
 
 
 def gnd_near_mains(t):
@@ -285,7 +286,7 @@ MUTATIONS = {
     "cpl_body_centre_U2": (csv_edit("CPL_JLCPCB.csv", cpl_offset), "FAB-CPL-001", "fab"),
     "cpl_missing_K1": (csv_edit("CPL_JLCPCB.csv", drop_line("K1,")), "FAB-CPL-001", "fab"),
     "rules_clearance_relaxed": ({PRO: relax_rules}, "FAB-RULES-001", "fab"),
-    "track_0.1mm": ({PCB: thin_track}, "FAB-DFM-001", "fab"),
+    "track_0.08mm": ({PCB: thin_track}, "FAB-DFM-001", "fab"),
     "gnd_track_near_mains": ({PCB: gnd_near_mains}, "ISO-SEP-001", "layout"),
     # the same track on a board whose .kicad_dru has no mains rule (the usual case): DRC is clean
     "gnd_near_mains_no_dru_rule": ({PCB: gnd_near_mains, "rele-esp12f.kicad_dru": lambda t: "(version 1)\n"},

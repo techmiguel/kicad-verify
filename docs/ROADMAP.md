@@ -7,14 +7,16 @@ criterion is met, not when its code is merged.
 
 Items marked **(owner)** need the maintainer: a tag, a publication, a post or a message to another project.
 
-## Where it stands (2026-12-22)
+## Where it stands (2026-12-30)
 
 | Measure | Value | Source |
 |---|---|---|
 | Released version | 0.9.0 on PyPI since 2026-12-22 | PyPI, CHANGELOG |
-| Tests | 181 unit + 8 integration (kicad-cli 10.0.9) passing | `pytest` |
-| Labelled bench | 10 public boards, 7 defect labels, 2 noise labels | `bench/boards.yaml` |
-| Seeded defects | 21 of 23 block the fab gate, on the author's own board | `docs/RESULTS.md` |
+| Tests | 250 unit + 9 integration (kicad-cli 10.0.9) passing | `pytest` |
+| Labelled bench | 53 public boards, 92 defect labels, 68 noise or intended labels, 13 negative controls | `bench/boards.yaml` |
+| False FAILs on working boards | 0 of 13 negative controls, full mode | `docs/RESULTS.md` |
+| Defects planted in working boards | 174 of 174 stop `ship` (95% interval 98 to 100%) | `docs/RESULTS.md` |
+| Seeded defects on the author's board | 21 of 23 block the fab gate | `docs/RESULTS.md` |
 | External users | none visible: 0 stars, 0 forks, 0 issues or pull requests from anyone else | GitHub |
 | Repository traffic, 14 days | 140 views from 2 unique visitors | GitHub traffic API |
 | PyPI downloads | not yet measured | to fill in from pypistats.org |
@@ -58,6 +60,49 @@ Left for M2: the full-mode bench runs by hand, not in CI, and the DRC findings o
 - CI runs the bench in fast mode on every pull request that touches `kicadverify/checks/` and fails on a lost
   defect label or a new noise FAIL.
 - No rate goes in the README before this milestone is met.
+
+Progress, 2026-12-22: met. `bench/boards.yaml` holds 53 boards from 53 repositories (KiCad 7 to 10),
+91 defect labels over 12 families, 42 noise and 26 intended-design labels, each with its evidence and
+date, and 13 negative controls quoted from their owners' READMEs (none confirmed with an owner in
+person yet: smartRele is the maintainer's own). `docs/RESULTS.md` carries the rates with Wilson
+intervals and the commit; the bench workflow runs fast mode in CI. Recall is 90/91, but 90 of those
+labels began as the tool's own findings: the one defect found without it is missed. M3's upstream
+reports are the way to defects found another way.
+
+## M2.5: "check my board; if it says OK, send it to the fab"
+
+The user's question before an order is one question, so the tool answers it with one command:
+`kicadverify ship PATH --fab jlcpcb|pcbway` says READY or NOT READY and leaves the files to upload. The
+milestone is met when all six hold, each measured from the repository:
+
+1. **One verdict.** READY only when the fab gate passes (no FAILED requirement; every fab-gate
+   requirement VERIFIED, waived with a reason or excluded with a reason), the fab profile is confirmed
+   and the full mode ran. Every NOT READY names each blocker and what to do.
+2. **The package is built and read back.** Gerbers, drill files, BOM and CPL are made from the board
+   for the chosen fab, verified against the board, read back from the zip (FAB-PKG-001) and recorded
+   with their sha256 in `ship.json`.
+3. **No false alarm on working boards.** No unlabelled FAIL on the 13 negative controls in full mode,
+   and no noise label failing.
+4. **Defects the tool never saw are stopped.** Defects planted by `bench/seed.py` in the negative
+   controls, every kind of operator: at least 95% stop the order, with the Wilson interval published
+   in `docs/RESULTS.md`; the labelled recall does not drop.
+5. **Fab profiles from the fab's page.** JLCPCB and PCBWay, 1-2 layers and multilayer, confirmed with
+   the page and the date; older than six months reads as unconfirmed again.
+6. **Honest docs.** CI green, and the README says what READY does not cover.
+
+Progress, 2026-12-30: met. `ship` builds and reads back the package for JLCPCB and PCBWay and says READY on
+smartRele's reference configuration, NOT READY with a reversed LED (integration test). Full-mode bench:
+0 of 13 negative controls with a false FAIL (0 to 23%), noise 0/42, labelled recall 91/92. Planted
+defects: 174 of 174 stopped (98 to 100%). Four fab profiles read from the fabs' pages on 2026-12-30.
+Checked against a real order: smartRele v3.1's JLCPCB BOM and CPL match `ship`'s for all 32 parts'
+part numbers and positions (one rotation differs, from JLCPCB's library).
+
+What it leaves open: a negative control is NOT READY under `ship` until its owner's choices are written
+down (the approved footprints, the isolation barriers of a mains board, waivers for DFM rules the
+designer broke on purpose, such as copper closer to the edge than JLCPCB asks). That is the design: READY
+means nothing was left to chance, so a board the tool knows nothing about cannot be READY on its first
+run. And the planted defects say which classes of error stop an order, not how often a real
+designer's mistake is caught; M3's errata are the way to that number.
 
 ## M3: external users
 

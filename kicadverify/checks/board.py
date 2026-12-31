@@ -223,6 +223,12 @@ def _reached_pads(board, net, points):
     return sorted(set(hit))
 
 
+# a part whose value says it is not fitted (koppar-lte-modem's four capacitors valued DNP, with no
+# DNP attribute): a BOM or CPL may leave it out (koppar) or list it with no part number for the fab
+# to skip (abn6502's NC lines); either is consistent
+DNP_VALUE_RE = re.compile(r"DNP|DNF|DNI|NF|NP|N/?C|NOPOP|NO ?POP|DO ?NOT ?(PLACE|POPULATE|FIT|MOUNT)", re.I)
+
+
 def load(pcb):
     tree = sexp.parse(Path(pcb).read_text(encoding="utf-8"))
     names = {n[1]: n[2] for n in sexp.children(tree, "net") if len(n) > 2}  # KiCad <= 9 net table
@@ -268,6 +274,15 @@ def load(pcb):
                                     "segs": segs})
         silk_text_fp = [_text_item(g, fx, fy, rot) for g in sexp.children(fp, "fp_text")]
         silk_text_fp = [it for it in silk_text_fp if it]
+        # the part's body as its library draws it on the fabrication layer: the extents a courtyard
+        # adds its placement margin to
+        body_pts = []
+        for kind in ("fp_line", "fp_arc", "fp_rect", "fp_circle", "fp_poly"):
+            for g in sexp.children(fp, kind):
+                if (sexp.child(g, "layer") or ["", ""])[1] in ("F.Fab", "B.Fab"):
+                    for (x, y), (u, v) in _outline_segments(kind, g):
+                        body_pts += [(fx + x * math.cos(a) + y * math.sin(a), fy - x * math.sin(a) + y * math.cos(a)),
+                                     (fx + u * math.cos(a) + v * math.sin(a), fy - u * math.sin(a) + v * math.cos(a))]
         edges_fp = []
         for kind in ("fp_line", "fp_arc", "fp_rect", "fp_circle", "fp_poly"):
             for g in sexp.children(fp, kind):
@@ -280,8 +295,12 @@ def load(pcb):
             "name": fp[1] if len(fp) > 1 else "", "ref": _fp_field(fp, "Reference") or "?",
             "value": _fp_field(fp, "Value") or "", "layer": (sexp.child(fp, "layer") or ["", "F.Cu"])[1],
             "x": fx, "y": fy, "rot": rot, "attr": attr, "dnp": "dnp" in attr,
+            "dnp_value": bool(DNP_VALUE_RE.fullmatch((_fp_field(fp, "Value") or "").strip())),
             "models": [m[1] for m in sexp.children(fp, "model") if len(m) > 1], "pads": pads,
             "silk": silk_fp, "silk_text": silk_text_fp,
+            "props": {str(c[1]): str(c[2]) for c in sexp.children(fp, "property") if len(c) > 2},
+            "body": ((min(x for x, _ in body_pts), min(y for _, y in body_pts),
+                      max(x for x, _ in body_pts), max(y for _, y in body_pts)) if body_pts else None),
         })
     tracks = []
     for kind in ("segment", "arc"):
@@ -357,6 +376,12 @@ def load(pcb):
             er = sexp.child(ly, "epsilon_r")
             stackup.append({"kind": "dielectric", "thickness": sexp.num(th[1]) if th else None,
                             "er": sexp.num(er[1]) if er else None})
+    copper = [ly[1] for ly in layers[1:] if isinstance(ly, list) and len(ly) > 2 and str(ly[1]).endswith(".Cu")]
+    for z in zones:  # KiCad writes a zone on both outer layers as "F&B.Cu", and on every layer as "*.Cu"
+        out = []
+        for ly in z["layers"]:
+            out += (["F.Cu", "B.Cu"] if ly == "F&B.Cu" else copper if ly == "*.Cu" and copper else [ly])
+        z["layers"] = list(dict.fromkeys(out))
     return {"footprints": fps, "tracks": tracks, "vias": vias, "zones": zones, "silk": silk,
             "pours": pours,
             "edge_segments": edge_segments, "zone_fills": zone_fills,
@@ -421,7 +446,10 @@ def mounting_holes(board, params):
     refs = set(params.get("mounting_refs") or [])
     out = []
     for fp in board["footprints"]:
-        if fp["ref"] in refs or "mountinghole" in fp["name"].lower():
+        # a tooling hole (MountingHole:ToolingHole_1.152mm) locates the panel on the assembly line:
+        # no screw, washer or standoff sits in it, so it has no keep-out
+        tooling = "toolinghole" in fp["name"].split(":")[-1].lower()
+        if fp["ref"] in refs or ("mountinghole" in fp["name"].lower() and not tooling):
             holes = [p for p in fp["pads"] if p["drill"]]
             if holes:
                 h = max(holes, key=lambda p: p["drill"])
@@ -605,6 +633,18 @@ def _poly_edges(poly):
     return [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]
 
 
+def body_box(fp):
+    """The part's outline as a box: its fabrication-layer drawing, or its pads (holes included)
+    when the library draws none (a mounting hole)."""
+    if fp.get("body"):
+        return fp["body"]
+    boxes = [(p["x"] - max(p["size"]) / 2, p["y"] - max(p["size"]) / 2, p["x"] + max(p["size"]) / 2,
+              p["y"] + max(p["size"]) / 2) for p in fp["pads"] if p.get("size")]
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
 def _silk_hits(seg, poly, sw):
     """A silkscreen segment touches a pad when its ink reaches the copper (see _silk_overlap)."""
     return _silk_overlap(seg, poly, sw) > 1e-9
@@ -661,7 +701,13 @@ def _exposed_pads(board):
                 continue
             lys = set(p.get("layers") or [])
             for side in ("F", "B"):
-                if any(cu in lys for cu in (side + ".Cu", "*.Cu", "*")):
+                # copper on that side AND a mask opening there: a module's thermal-via pads (pad 41 of
+                # an ESP32-S3 module) carry *.Cu and F.Mask only, tented on the back where a logo sits
+                # (an SMD pad listing no mask layer at all is taken as exposed, as KiCad plots it)
+                no_mask = not any(str(m).endswith(".Mask") or m == "*" for m in lys)
+                if (any(cu in lys for cu in (side + ".Cu", "*.Cu", "*"))
+                        and (any(m in lys for m in (side + ".Mask", "*.Mask", "*"))
+                             or (no_mask and p.get("type") == "smd"))):
                     exposed[side].append((name, poly))
     return exposed, gaps
 
@@ -804,15 +850,54 @@ def _usb_route(board, net):
             bool(segs))
 
 
+# the chip on a USB pair sets its speed. Full-speed-only parts (12 Mb/s): MCUs with a built-in FS
+# PHY and the common USB-serial bridges. High-speed parts (480 Mb/s): hubs, ULPI PHYs, HS bridges
+# and SoCs. Protection arrays, connectors and passives say nothing about the speed
+USB_FS_PART_RE = re.compile(
+    r"ESP32-(S2|S3|C3|C5|C6|C61|H2)|RP20[34]0|RP2350|ATMEGA\d+U\d|AT90USB|ATSAMD|SAMD\d\d|"
+    r"NRF52840|NRF5340|ISP18\d\d|MDBT50Q|CH340|CH341|CH343|CH9102|CH552|CH554|CP210\d|CP2102N|"
+    r"FT23[0-4]X|FT232R|FT201X|MCP2200|MCP2221|PIC1[68]F\d+K50|STM32(F0|F1|F3|L0|L1|L4|G0|G4|C0|U0|WB)|"
+    r"GD32F[13]|CH32V[012]0[0-3]|CH32X|ATTINY\d+|PL2303", re.I)
+USB_HS_PART_RE = re.compile(
+    r"USB25\d\d|USB24\d\d|USB26\d\d|USB57\d\d|USB33\d\d|CH33[4-9]|FE1\.1|GL85\d|SL2\.1|"
+    r"FT2232H|FT4232H|FT232H|FT600|FT601|CYUSB|CY7C680|TUSB|CM\d{4}|ESP32-P4|SAMA[57]|IMX|AM335|"
+    r"STM32(F72[23]|F73[23]|U5[9A]|H7R|N6)|CH32V30[57]|RK3\d{3}|ALLWINNER|A13|H3\b|CM[45]\b|CM5|"
+    r"RTL815\d|AR9331|LAN95\d\d|LAN78\d\d", re.I)
+USB_PASSIVE_RE = re.compile(r"USBLC|TPD\d|ESD|PRTR|SRV05|IP4220|RCLAMP|TVS|SP05|PESD", re.I)
+
+
+def _usb_speed(board, nets):
+    """'high', 'full', 'offboard' or None for the chips on a USB pair: high when any is a high-speed
+    part, full when every chip on it is full-speed only, offboard when no chip is on it, None when a
+    chip is not known either way."""
+    chips = []
+    for fp in board["footprints"]:
+        if not any(p["net"] in nets for p in fp["pads"]):
+            continue
+        if not re.match(r"(U|IC|MOD|M)\d", fp["ref"]) or USB_PASSIVE_RE.search(fp["value"] or ""):
+            continue
+        chips.append(f"{fp['value']} {fp['name']}")
+    if any(USB_HS_PART_RE.search(c) for c in chips):
+        return "high"
+    if chips and all(USB_FS_PART_RE.search(c) for c in chips):
+        return "full"
+    # no chip at all: the pair runs between connectors (a USB socket and a DevKit's header), and the
+    # device that sets its speed sits on another board
+    return "offboard" if not chips else None
+
+
 def usb_skew(board, label, params):
     """PCB-USB-001. The two lines of a USB data pair reach the receiver as a matched set: the same
     routed length within the skew budget, the same layer changes (a via on one line only adds skew
-    and a stub) and the same layers. The budget defaults to 1.5 mm, which leaves full-speed and
-    low-speed USB alone and asks a high-speed (480 Mbps) design to set params.pcb.usb_skew_mm to its
-    own budget (0.5 mm or tighter). Pairs are matched by name; a pair named another way is declared
-    in params.pcb.usb_pairs."""
+    and a stub) and the same layers. The budget is 1.5 mm (params.pcb.usb_skew_mm) for a high-speed
+    pair or one whose chip is not known. A pair whose chips are all full-speed only (ESP32-S3,
+    RP2040, CH340, CP2102N...) gets 15 mm (params.pcb.usb_fs_skew_mm, about 100 ps, the pair skew
+    USB 2.0 allows a cable), and beyond that a warning, not a FAIL: at 12 Mb/s a few centimetres of
+    skew change nothing the receiver sees, as boards shipping with 24 mm show. Pairs are matched by
+    name; a pair named another way is declared in params.pcb.usb_pairs."""
     pcb = params.get("pcb") or {}
     tol = float(pcb.get("usb_skew_mm", 1.5))
+    fs_tol = float(pcb.get("usb_fs_skew_mm", 15))
     declared, found, lone = usb_pairs(board, params)
     bad, warn = [], []
     checked = 0
@@ -826,10 +911,24 @@ def usb_skew(board, label, params):
                         "text": f"{plus} and {minus}: {missing} not routed on the board"})
             continue
         skew = abs(lp - lm)
-        if skew > tol:
+        speed = None if "usb_skew_mm" in pcb else _usb_speed(board, {plus, minus})
+        if speed == "full":
+            if skew > fs_tol:
+                warn.append({"key": vkey("usb", plus, minus, "skew"),
+                             "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart on a full-speed "
+                                     f"pair (guideline {fs_tol:g} mm, params.pcb.usb_fs_skew_mm; harmless at "
+                                     "12 Mb/s, it would matter at high speed)"})
+        elif speed == "offboard" and skew > tol:
+            warn.append({"key": vkey("usb", plus, minus, "skew"),
+                         "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart; no chip on the pair "
+                                 "(it runs between connectors), so its speed is set on another board: within "
+                                 f"{tol:g} mm if that is high speed (params.pcb.usb_skew_mm)"})
+        elif skew > tol:
             bad.append({"key": vkey("usb", plus, minus, "skew"),
                         "text": f"{plus} and {minus}: routed lengths {skew:.2f} mm apart (limit {tol:g} mm, "
-                                "params.pcb.usb_skew_mm)"})
+                                "params.pcb.usb_skew_mm)"
+                                + ("" if speed == "high" else "; the chip on the pair is not known as "
+                                   "full-speed only")})
         if vp != vm:
             warn.append({"key": vkey("usb", plus, minus, "via"),
                          "text": f"{plus} and {minus}: {count(vp, 'via')} against {count(vm, 'via')} "
@@ -1061,6 +1160,7 @@ def zone_planes(board, label, refilled=None):
     committed fill. Without a refill the findings stand as drawn."""
     zones, fills = board.get("zones") or [], board.get("zone_fills") or []
     issues, keys, total, gaps, islands = [], [], 0, [], []
+    unfilled, ukeys = [], []
     for z in zones:
         if z.get("keepout"):
             continue
@@ -1075,8 +1175,21 @@ def zone_planes(board, label, refilled=None):
         total += len(layers)
         for lay in layers:
             if not any(f["net"] == net and f["layer"] == lay for f in fills):
-                issues.append(f"zone for {net} on {lay} has no copper fill (refill the zones)")
-                keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+                # saved without its fill (megadesk, upsy-desky: boards that ship): the Gerbers
+                # KiCad plots refill it, so this is a warning; with the engine's refill at hand, a
+                # zone that still fills nothing is a FAIL
+                if refilled is not None:
+                    if any(f["net"] == net and f["layer"] == lay for f in refilled.get("zone_fills") or []):
+                        unfilled.append(f"zone for {net} on {lay} is saved without its fill; KiCad's "
+                                        "refill fills it (refill and save before exporting)")
+                        ukeys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+                        continue
+                    issues.append(f"zone for {net} on {lay} has no copper fill, even after KiCad's refill")
+                    keys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
+                    continue
+                unfilled.append(f"zone for {net} on {lay} is saved without its fill (refill and save "
+                                "before exporting; the full mode refills it to check)")
+                ukeys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
     floating = set(_floating_fills(board))
     for i, f in enumerate(fills):
         pts = f.get("pts") or []
@@ -1099,7 +1212,7 @@ def zone_planes(board, label, refilled=None):
             else:
                 stale += 1
         drawn = []
-    n_zone = len(issues) + len(drawn) + len(kept)  # islands are zone problems too
+    n_zone = len(issues) + len(drawn) + len(kept) + len(unfilled)  # islands are zone problems too
     detail = (f"{label}: {count(n_zone, 'zone problem')} (net assigned and filled on every layer "
               "it claims, no unconnected fill island)")
     if kept or stale:
@@ -1111,14 +1224,36 @@ def zone_planes(board, label, refilled=None):
             parts.append(f"{count(stale, 'stale fill finding')} a refill clears")
         detail += "; " + ", ".join(parts)
     violations = [{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)]
-    violations += [{"key": vkey("zone", isl["key"]), "text": isl["text"]} for isl in drawn]
+    violations += [{"key": vkey("zone", k), "text": x, "status": WARN}
+                   for x, k in zip(unfilled, ukeys, strict=False)]
+    # without the engine's refill an island as drawn may be stale fill a refill clears or one the
+    # board's island-removal setting keeps (five public boards: every fast-mode island was one or the
+    # other): a warning, and the full mode's refill decides
+    violations += [{"key": vkey("zone", isl["key"]), "status": WARN,
+                    "text": isl["text"] + " [as saved; the full mode's refill decides]"} for isl in drawn]
     violations += [{"key": vkey("zone", isl["key"]),
                     "text": isl["text"] + " [KiCad refill keeps it: island removal allows it]"}
                    for isl in kept]
     return Result("PCB-ZONE-001",
-                  FAIL if issues or drawn else (WARN if kept else PASS), detail,
+                  FAIL if issues else (WARN if drawn or kept or unfilled else PASS), detail,
                   violations=violations, coverage=coverage("copper zones and fills", total, gaps))
 
+
+
+GROUND_NET_RE = re.compile(r"^(.*[/_\-])?(A|D|P|S|SIG)?GND(A|D|PWR|\d)?$|^/?(VSS|GROUND|EARTH|0V)$", re.I)
+
+
+def _keepout_net(text, board):
+    """The net of a keep-out finding: the one written after 'track'/'via', or the pad's net."""
+    m = re.match(r"[^:]+: (?:track|via) (\S+)", text)
+    if m:
+        return m.group(1)
+    m = re.match(r"[^:]+: pad ([^.\s]+)\.(\S+) inside", text)
+    if m:
+        for fp in board["footprints"]:
+            if fp["ref"] == m.group(1):
+                return next((p["net"] or "" for p in fp["pads"] if p["number"] == m.group(2)), "")
+    return ""
 
 
 def _norm(n):
@@ -1255,9 +1390,25 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                     if math.hypot(p["x"] - c[0], p["y"] - c[1]) - max(p["size"]) / 2 < rk:
                         bad.append(f"{h['ref']}: pad {fp['ref']}.{p['number']} inside the Ø{2 * rk:.1f} mm keep-out")
         bad = list(dict.fromkeys(bad))
-        res.append(Result("PCB-KEEPOUT-001", FAIL if bad else PASS,
-                          f"{label}: {count(len(bad), 'item')} inside the mounting-hole keep-out (washer/screw head)",
-                          violations=[{"key": vkey("keepout", b), "text": b} for b in bad],
+        # ground copper under the head of a screw that is not on any net (stitching vias around an
+        # unplated hole, ESP32S3 plant monitor's H1 to H4): at worst the screw is grounded, which is
+        # usually wanted. A warning; any other net there is a short waiting for worn solder mask
+        gnd = [b for b in bad if GROUND_NET_RE.search(_keepout_net(b, board))]
+        # a track under the head is covered by solder mask: the short needs the mask worn through
+        # first (keyboards and drone boards that ship route under their M2 screws). A review note;
+        # exposed copper there (a pad, a via) is the short itself
+        masked = [b for b in bad if ": track " in b and b not in gnd]
+        soft = set(gnd) | set(masked)
+        for i, b in enumerate(bad):
+            if b in masked:
+                bad[i] = b + " [a track, under solder mask]"
+                soft.add(bad[i])
+        res.append(Result("PCB-KEEPOUT-001", FAIL if any(b not in soft for b in bad) else WARN if bad else PASS,
+                          f"{label}: {count(len(bad), 'item')} inside the mounting-hole keep-out (washer/screw head)"
+                          + (f", {len(gnd)} of them ground" if gnd else "")
+                          + (f", {len(masked)} of them tracks under solder mask" if masked else ""),
+                          violations=[{"key": vkey("keepout", b.split(" [")[0]), "text": b,
+                                       **({"status": WARN} if b in soft else {})} for b in bad],
                           coverage=coverage("mounting holes", len(mhs))))
     bad, edge, n_silk, silk_gaps = silk_over_pads(board, params)
     edge_note = f", {len(edge)} more only grazing a pad edge" if edge else ""

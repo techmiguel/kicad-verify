@@ -96,6 +96,13 @@ checks:
     inputs: [.kicad_sch, .kicad_pcb]
     covers: Symbol pins without a pad (unless another pin of the same symbol on the same net has a pad carrying it, as when one contact is drawn as two pins); electrical pads without a symbol pin (wrong package or numbering)
     limits: A pin number that exists in both but means something else (MOD-PINOUT-001)
+  PCB-POLPAD-001:
+    title: Polarity of the symbol's pins on the footprint's pads
+    layer: kicad
+    modes: [fast, full]
+    inputs: [.kicad_sch, .kicad_pcb]
+    covers: Diodes and LEDs on KiCad-library footprints (Diode_SMD, Diode_THT, LED_SMD, LED_THT; pad 1 is the cathode) whose symbol puts the anode on pin 1, and polarized capacitors (CP_ footprints, pad 1 is +) whose symbol puts - on pin 1
+    limits: Footprints from other libraries (no shared convention to check against); parts with more than two pads; symbols whose pins are not named A/K or +/-
   PCB-FOOT-001:
     title: Approved footprints
     layer: board
@@ -129,8 +136,8 @@ checks:
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb]
-    covers: "The two lines of a USB data pair matched: routed length within the skew budget (params.pcb.usb_skew_mm), the same layer changes and the same layers; pairs matched by name (D+/D-, DP/DM, USB_D_P...) or declared in params.pcb.usb_pairs"
-    limits: "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the default budget is sized for full-speed USB, a high-speed design sets its own"
+    covers: "The two lines of a USB data pair matched: routed length within the skew budget (params.pcb.usb_skew_mm, or params.pcb.usb_fs_skew_mm on a full-speed-only pair), the same layer changes and the same layers; pairs matched by name (D+/D-, DP/DM, USB_D_P...) or declared in params.pcb.usb_pairs"
+    limits: "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the speed comes from the chip on the pair (a list of full-speed-only and high-speed parts): a chip in neither list gets the 1.5 mm budget, and a full-speed pair only warns past 15 mm"
   PCB-WIDTH-001:
     title: Power track width
     layer: board
@@ -264,6 +271,13 @@ checks:
     inputs: [CPL .csv, .kicad_pcb]
     covers: Missing parts, position not at the pad centre (after detecting origin and Y direction), wrong side; CSV or KiCad's ASCII position file (inches or mm); through-hole parts left out of an SMD-only file are warnings. With several placement files and none chosen in params.fab.cpl, the one the board agrees with best is checked and the others are named
     limits: Rotations - every fab house applies its own offsets (HUM-CPL-001)
+  FAB-PKG-001:
+    title: The package to upload is complete and agrees with the board (ship only)
+    layer: fab
+    modes: [full]
+    inputs: [the zip, BOM and CPL that `kicadverify ship` builds, .kicad_pcb]
+    covers: Read back from the zip itself - one copper Gerber per copper layer, both solder masks, the outline and a drill file; every Gerber ends with M02 and states its format, every Excellon file runs from M48 to M30; the outline's drawn extent matches the board's Edge.Cuts within 0.3 mm; with assembly, a fab part number on every BOM line and as many CPL lines as parts ordered
+    limits: Run only by `kicadverify ship`; CPL rotations against the fab's library are not checked (the fab's placement preview shows them); stock and price at the fab are not checked
   ASSERT:
     title: Declarative project assertion
     layer: project

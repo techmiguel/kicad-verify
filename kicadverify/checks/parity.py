@@ -3,12 +3,15 @@
 Own implementation because `kicad-cli pcb drc --schematic-parity` hangs (>10 min, growing memory)
 with KiCad 10.0.5 on at least one real project, while the netlist export takes ~1 s.
 """
+import re
+
 from ..netlist import norm_net, same_net_name, same_value
 from ..report import FAIL, PASS, WARN, Result, count, coverage, not_verifiable
 from ..waivers import vkey
 
 PCB_ONLY = ("MountingHole", "Fiducial", "TestPoint", "NetTie", "Logo")
 NON_ELECTRICAL_PAD = {"", "MP", "SH", "S", "0", "EP_MECH"}
+CONNECTOR_REF = re.compile(r"(J|P|CN|USB|X|CON)\d", re.I)
 AUTO_NET = ("Net-(", "unconnected-(")  # names KiCad derives from a pin; they change with connectivity
 
 
@@ -24,6 +27,19 @@ def _members(pin_net, pcb):
                 if p["net"]:
                     brd.setdefault(norm_net(p["net"]), set()).add((ref, p["number"]))
     return sch, brd
+
+
+def _same_part_more_said(a, b):
+    """'10uF' on one side and '10uF 25V' or '10uF (bulk)' on the other: the words of the shorter
+    value, before any parenthesis, open the longer one. The same part with a rating or a note added
+    on one side only: a value field to bring in step, not a different part ('BSS138' vs '2N7002')."""
+    def words(v):
+        return [w for w in re.split(r"[\s/,]+", (v or "").split("(")[0].strip()) if w]
+    wa, wb = words(a), words(b)
+    if not wa or not wb or wa == wb and (a or "").strip() == (b or "").strip():
+        return False
+    short, long_ = (wa, wb) if len(wa) <= len(wb) else (wb, wa)
+    return same_value(" ".join(short), " ".join(long_[:len(short)]))
 
 
 def _base_ref(ref):
@@ -53,11 +69,50 @@ def _match_renamed_refs(comps, pcb):
             pcb_only.remove(cands[0])
     return pairs
 
+# KiCad's own libraries follow one rule for polarized two-pad parts (KLC): pad 1 is the diode's or the
+# LED's cathode, marked by the bar on the silkscreen and fab layer, and the polarized capacitor's +.
+# The pad that a symbol pin lands on is the pin's number, so a symbol whose pin 1 is the anode puts
+# the anode on the cathode pad: the schematic reads right and the board is built reversed.
+_K1_LIBS = re.compile(r"^(Diode_SMD|Diode_THT|LED_SMD|LED_THT):")
+_CP_LIBS = re.compile(r"^(Capacitor_SMD|Capacitor_THT):CP_")
+_ANODE, _CATHODE = {"A", "ANODE"}, {"K", "CATHODE"}
+
+
+def polarity_pads(comps, pcb):
+    """(findings, parts checked): polarized parts on stock KiCad footprints whose symbol pin 1 is the
+    anode (diodes, LEDs) or the - lead (capacitors)."""
+    found, n = [], 0
+    for ref, c in sorted(comps.items()):
+        fp = pcb.get(ref)
+        if ref.startswith("#") or fp is None or c.get("exclude_from_board"):
+            continue
+        lib = fp.get("name") or ""
+        pads = {str(p.get("number")) for p in fp.get("pads") or [] if p.get("number") not in (None, "")}
+        if pads != {"1", "2"}:
+            continue
+        names = {num: (p.get("name") or "").strip().upper() for num, p in (c.get("pins") or {}).items()}
+        if _K1_LIBS.match(lib):
+            if names.get("1") in _ANODE | _CATHODE and names.get("2") in _ANODE | _CATHODE:
+                n += 1
+                if names["1"] in _ANODE and names["2"] in _CATHODE:
+                    found.append(f"{ref} ({c.get('value') or fp.get('value')}): symbol pin 1 is the anode, but "
+                                 f"{lib} has the cathode on pad 1 (the bar on its silkscreen): the part is placed "
+                                 "reversed. Use a symbol with K on pin 1 (Device:D, Device:LED) or swap its pin "
+                                 "numbers")
+        elif _CP_LIBS.match(lib):
+            if {names.get("1"), names.get("2")} == {"+", "-"}:
+                n += 1
+                if names["1"] == "-":
+                    found.append(f"{ref} ({c.get('value') or fp.get('value')}): symbol pin 1 is -, but {lib} has "
+                                 "+ on pad 1: the capacitor is placed reversed")
+    return found, n
+
 
 def run(board, nl, label):
     if nl is None or not nl.get("components"):
         return [not_verifiable("PCB-PARITY-001", f"{label}: no schematic netlist"),
-                not_verifiable("PCB-PINMAP-001", f"{label}: no schematic netlist")]
+                not_verifiable("PCB-PINMAP-001", f"{label}: no schematic netlist"),
+                not_verifiable("PCB-POLPAD-001", f"{label}: no schematic netlist")]
     comps, pin_net = nl["components"], nl["pin_net"]
     pcb = {fp["ref"]: fp for fp in board["footprints"]}
     relabelled = _match_renamed_refs(comps, pcb)
@@ -65,6 +120,8 @@ def run(board, nl, label):
         pcb[sch_ref] = pcb.pop(pcb_ref)
     sch_members, pcb_members = _members(pin_net, pcb)
     diffs, pinmap, n_comp, n_pins = [], [], 0, 0
+    pin_warn = set()
+    value_warn = []
     renamed = set()
     for ref, c in comps.items():
         if ref.startswith("#") or c.get("exclude_from_board"):
@@ -75,10 +132,23 @@ def run(board, nl, label):
             diffs.append(f"{ref}: in the schematic, missing on the PCB")
             continue
         fp = pcb[ref]
+        # KiCad 8 and later carry the schematic's do-not-populate flag onto the footprint, and the
+        # placement file and BOM follow the footprint: a part fitted in the schematic but DNP on the
+        # PCB is left off by the fab. The reverse fits a part the schematic leaves out; on a board
+        # that marks no footprint DNP at all (KiCad 7 had no PCB flag) it is only a note
+        if fp.get("dnp") and not c.get("dnp"):
+            diffs.append(f"{ref}: do-not-populate on the PCB, fitted in the schematic (the fab would leave it off)")
+        elif c.get("dnp") and not fp.get("dnp") and not fp.get("dnp_value"):
+            text = f"{ref}: do-not-populate in the schematic, fitted on the PCB (update the PCB from the schematic)"
+            (diffs if any(f.get("dnp") for f in board["footprints"]) else value_warn).append(text)
         if c["footprint"] and c["footprint"] != fp["name"]:
             diffs.append(f"{ref}: footprint {fp['name']} on PCB vs {c['footprint']} in schematic")
         if not same_value(c["value"], fp["value"]):
-            diffs.append(f"{ref}: value {fp['value'] or '(empty)'} on PCB vs {c['value'] or '(empty)'} in schematic")
+            text = f"{ref}: value {fp['value'] or '(empty)'} on PCB vs {c['value'] or '(empty)'} in schematic"
+            if _same_part_more_said(c["value"], fp["value"]):
+                value_warn.append(text + " (the same part; one side says more)")
+            else:
+                diffs.append(text)
         padnet, pad_count = {}, {}
         for p in fp["pads"]:
             padnet.setdefault(p["number"], p["net"])
@@ -101,6 +171,16 @@ def run(board, nl, label):
                     # nothing is lost electrically; whether the part still fits (a module row
                     # without holes) is for a person to confirm
                     text += " (the pin is unconnected in the schematic)"
+                    pin_warn.add(text)
+                else:
+                    carrier = next((q for q in sorted(sym_pins) if q != pin and q in padnet and padnet[q]
+                                    and pin_net.get((ref, q)) == want and norm_net(padnet[q]) == norm_net(want)), None)
+                    # a connector whose footprint merges contacts the symbol draws apart (a 16-pin USB-C
+                    # receptacle: VBUS on A4 and A9, the symbol's B4 and B9 with no pad of their own), or
+                    # an exposed pad drawn as pins 41_2.. beside pad 41: the net still reaches the part
+                    if carrier and (CONNECTOR_REF.match(ref) or pin.split("_")[0] == carrier):
+                        text += f" (pin {carrier} carries {want} on a pad: contacts merged in the footprint?)"
+                        pin_warn.add(text)
                 pinmap.append(text)
                 continue
             got = padnet.get(pin)
@@ -127,8 +207,11 @@ def run(board, nl, label):
         extra = sorted({p["number"] for p in fp["pads"] if p["type"] != "np_thru_hole"} - sym_pins - NON_ELECTRICAL_PAD)
         unused = [n for n in extra if not padnet.get(n)]
         if unused and sym_pins:
-            pinmap.append(f"{ref}: footprint pads {', '.join(unused)} have no symbol pin "
-                          "(wrong footprint or pin numbering?)")
+            # pads with no symbol pin and no net on the PCB (a tactile switch's second pair, a
+            # connector's shell tabs) lose no connection: a warning to confirm the footprint
+            text = f"{ref}: footprint pads {', '.join(unused)} have no symbol pin (wrong footprint or pin numbering?)"
+            pinmap.append(text)
+            pin_warn.add(text)
     for ref, fp in pcb.items():
         no_nets = not any(p["net"] for p in fp["pads"])
         mech_only = all(p["type"] == "np_thru_hole" or p["number"] in NON_ELECTRICAL_PAD for p in fp["pads"])
@@ -143,19 +226,26 @@ def run(board, nl, label):
                for got, want in sorted(renamed)]
     renames += [f"{p_ref} on the PCB is {s_ref} in the schematic (same footprint; "
                 "annotation not applied to the PCB)" for s_ref, p_ref in relabelled]
+    polpad, n_polpad = polarity_pads(comps, pcb)
     detail = f"{label}: {count(len(diffs), 'schematic/PCB difference')}"
     if renamed:
         detail += f", {count(len(renamed), 'renamed net')} with the same pins"
     if relabelled:
         detail += f", {count(len(relabelled), 'part')} annotated differently"
+    if value_warn:
+        detail += f", {count(len(value_warn), 'value')} worded differently for the same part"
     return [
-        Result("PCB-PARITY-001", FAIL if diffs else WARN if renames else PASS, detail,
+        Result("PCB-PARITY-001", FAIL if diffs else WARN if renames or value_warn else PASS, detail,
                violations=[{"key": vkey("parity", d), "text": d} for d in diffs]
-               + [{"key": vkey("parity", d), "text": d, "status": WARN} for d in renames],
+               + [{"key": vkey("parity", d), "text": d, "status": WARN} for d in renames + value_warn],
                coverage=coverage("schematic components", n_comp)),
-        Result("PCB-PINMAP-001", FAIL if any("has no pad" in p and "unconnected in the schematic" not in p
-                                             for p in pinmap) else WARN if pinmap else PASS,
+        Result("PCB-PINMAP-001", FAIL if any(p not in pin_warn for p in pinmap) else WARN if pinmap else PASS,
                f"{label}: {count(len(pinmap), 'symbol-pin/footprint-pad mismatch')}",
-               violations=[{"key": vkey("pinmap", p), "text": p} for p in pinmap],
+               violations=[{"key": vkey("pinmap", p), "text": p, **({"status": WARN} if p in pin_warn else {})}
+                           for p in pinmap],
                coverage=coverage("symbol pins", n_pins)),
+        Result("PCB-POLPAD-001", FAIL if polpad else PASS,
+               f"{label}: {count(len(polpad), 'polarized part')} reversed by the symbol's pin numbers",
+               violations=[{"key": vkey("polpad", p.split(" ")[0]), "text": p} for p in polpad],
+               coverage=coverage("diodes, LEDs and polarized capacitors on KiCad-library footprints", n_polpad)),
     ]

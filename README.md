@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/kicad-verify)](https://pypi.org/project/kicad-verify/)
 
-**kicad-verify checks a KiCad board before you send it to the fab, and tells you what is wrong, what it could not check, and why. It is built to be driven by AI agents as well as by people and CI.**
+**kicad-verify checks a KiCad board before you send it to the fab, and tells you what is wrong, what it could not check, and why. `kicadverify ship` gives the one answer an order needs, READY or NOT READY, and builds the exact files to upload. It is built to be driven by AI agents as well as by people and CI.**
 
 Run it on your project. It reports which requirements pass, which fail, and which need information from you (a datasheet pin, the fab's limits). Everything runs locally, and the fab gate needs no account or API key. It works from the command line, in CI, or driven by an AI agent such as Claude Code. Boards saved by KiCad 8, 9 and 10 are supported; checking them requires KiCad 10's `kicad-cli`.
 
@@ -28,6 +28,14 @@ An agent that edits a board needs a verdict it can act on, not a log to interpre
 
 Any agent that can run commands can use it. **In Claude Code**, `kicadverify install-claude` adds, for the current user, hooks and `/pcb-verify`, `/pcb-review` and `/pcb-release` skills: the fast checks run after every KiCad edit, a blocked `dev` gate goes back to the agent with the failing requirements, and the full gate runs when the agent finishes if the design changed. Existing hooks are kept, and `uninstall-claude` removes only what was added.
 
+**In KiCad**, a "Check before ordering" button in the PCB editor (KiCad 9 or later, IPC plugin) runs `ship` on the saved board and opens the answer in the browser: READY, or NOT READY with each blocker and what to do. Install `dist/kicad-verify-pcm-*.zip` (built by `python plugin/build_pcm.py`) with the Plugin and Content Manager's *Install from File*; KiCad then installs kicad-verify into the plugin's own Python environment. The fab (jlcpcb or pcbway) is set in `settings.json` in the plugin's settings folder.
+
+**Over MCP**, for any agent client (Claude Code, Claude Desktop, Cursor, the KiCad MCP servers' hosts), `kicadverify mcp` serves four tools on stdio: `verify` (gate, blockers with what to do, FAIL findings), `ship` (READY or NOT READY to order, with the package), `explain` (the chain of proof behind one verdict) and `checks` (what each verifier covers and does not). An agent that designs the board with one MCP server can then check it with another before it says the board is done:
+
+```bash
+claude mcp add kicad-verify -- kicadverify mcp
+```
+
 ## Quick start
 
 Requires Python 3.10+ and KiCad 10 (`kicad-cli`, tested with 10.0.5 and 10.0.6).
@@ -37,6 +45,7 @@ pip install kicad-verify
 kicadverify setup                               # downloads the pinned kicad-happy engine
 kicadverify init path/to/project --ci github    # verification/pcb/ + a GitHub Actions workflow
 kicadverify verify path/to/project --gate fab   # ready to fabricate? (10-20 s on a two-layer board)
+kicadverify ship path/to/project --fab jlcpcb   # READY or NOT READY, and the package to upload
 ```
 
 On a real board with a reversed LED (output abridged):
@@ -75,7 +84,7 @@ Defects seeded into a board that was fabricated and assembled ([smartRele](https
 | Footprint pad renumbered | PCB-PINMAP-001, PCB-PINS-001 |
 | Resistor value changed in the schematic only | PCB-PARITY-001 |
 | Clearance rules relaxed below the fab's minimum (DRC stays clean) | FAB-RULES-001 |
-| 0.1 mm track | FAB-DFM-001, PCB-DRC-001 |
+| 0.08 mm track | FAB-DFM-001, PCB-DRC-001 |
 | Ground copper 2.8 mm from mains, barrier declared at 4 mm | ISO-SEP-001 |
 | Gerbers exported before a track moved; drill changed after export | FAB-STALE-001, FAB-DRILL-001 |
 | CPL at the body centre; part missing from the CPL or BOM | FAB-CPL-001, FAB-BOM-001 |
@@ -85,28 +94,86 @@ Defects seeded into a board that was fabricated and assembled ([smartRele](https
 | EN pull-up 10 kΩ → 10 MΩ, fuse 500 mA → 50 A | no rule: caught by the reviewer at the release gate |
 | Board-to-board header reversed (ground on the I2C lines of the mating board) | BRD-LINK-001 (declared connections) |
 
-## Does it work? The labelled bench
+## Ready to order: `kicadverify ship`
 
-`bench/boards.yaml` is a bench of real public boards whose verdicts were confirmed by hand:
-the defects the December 2026 review hunt confirmed in upstream projects, findings a human
-cleared that must not FAIL, and [smartRele](https://github.com/techmiguel/smartRele), a board
-that was fabricated and works, as a negative control. Every board is pinned to the commit its
-labels were checked on, so the bench rebuilds from a fresh clone:
+`ship` answers "can I order this board now?" for one fab (`--fab jlcpcb` or `--fab pcbway`) and leaves the
+files to upload in `verification/pcb/ship/FAB/`:
 
-```bash
-kicadverify bench bench/boards.yaml --fetch --init   # clones the pinned boards into .bench-pool/, full mode
+1. It builds the package from the board itself, never from exports lying in the folder: Gerbers with the
+   zones refilled, Excellon drill files, a BOM of the fitted parts with the fab's part number (from the
+   footprint, its symbol, or the designer's own BOM line), and a CPL with every ordered part at the middle
+   of its pads.
+2. It runs the full verification against that package (ERC, DRC, parity, circuit checks, the fab's
+   capability profile, BOM and CPL against the board).
+3. It reads the zip back on its own (FAB-PKG-001): every layer the fab needs, every file complete, the
+   outline in the Gerbers the size of the board, a part number on every line the fab has to source.
+
+READY needs all three, a fab profile confirmed against the fab's page in the last six months, and
+kicad-cli. Anything else is NOT READY, with each blocker and what to do about it; a finding you accept
+goes in `waivers.yaml` with a reason, so READY always means every finding was fixed or consciously
+accepted. `ship.json` records the verdict, the sha256 of every file and what READY does not cover.
+
+On smartRele with the configuration in [`tests/reference/rele`](tests/reference/rele):
+
+```
+$ kicadverify ship smartRele --fab jlcpcb
+READY: jlcpcb (jlcpcb-1-2-layer-standard), design ab8d9076dbad
+Upload rele-esp12f-jlcpcb-gerbers.zip under 'Add gerber file'. For assembly, add rele-esp12f-jlcpcb-bom.csv
+as the BOM and rele-esp12f-jlcpcb-cpl.csv as the CPL, then check every part's orientation in JLCPCB's
+placement preview.
 ```
 
-Full run (KiCad 10.0.9), 2026-12-22: recall over labelled defects **6/6**, known noise still
-FAILing **0/2**, no FAIL on the negative control. The report lists, per board, each labelled
-verdict caught or missed, and the unlabelled findings left for future labels.
+The package was checked against a real order: for smartRele v3.1, whose JLCPCB boards work, `ship`'s BOM
+orders the same 32 parts with the same LCSC numbers, and its CPL puts all 32 at the same positions as the
+CPL that was ordered with. One rotation differs (the relay, which JLCPCB's library orients its own way),
+which is why READY tells you to check the placement preview.
 
-Eight labels on ten boards are enough to catch a regression, not to quote a recall rate: four of
-the six defects are USB pair checks, and the seeded-defect table above was measured on the
-author's own board. The bench grows before any rate is published (milestone M2 in
-[the roadmap](docs/ROADMAP.md)). Pinning the boards also removed a wrong label: smartRele's one
-"defect", silkscreen over U2's pad 8, came from a loader bug that turned the pads of rotated
-footprints twice, fixed on 2026-12-21; KiCad's own DRC finds nothing there.
+READY never means the board works. It does not cover the circuit's behaviour (no simulation, no firmware,
+no bring-up), thermal, EMC or RF performance, part orientation in the fab's library, stock and price, or
+mechanical fit beyond the checks you configure. Ordering and paying stay with you.
+
+## Does it work? The public bench
+
+[`bench/boards.yaml`](bench/boards.yaml) is a bench of 53 public KiCad boards from 53 repositories
+(KiCad 7, 8, 9 and 10 files), each pinned to the commit its labels were checked on. It holds 92 defect
+labels over 12 requirement families and 68 noise or intended-design labels, every one with what was
+checked in the files and the date. 13 boards are negative controls: their owners report them
+fabricated and working, and the manifest quotes where they say so. It rebuilds from a fresh clone:
+
+```bash
+kicadverify bench bench/boards.yaml --fetch --init --results docs/RESULTS.md   # full mode needs KiCad 10
+```
+
+Full run, KiCad 10.0.9, 2026-12-30 ([docs/RESULTS.md](docs/RESULTS.md), with the commit and the rates
+per family):
+
+- **Noise labels still failing:** 0/42 (95% interval 0 to 8%).
+- **Negative controls with a false FAIL:** 0/13 (0 to 23%). On 2026-12-22 it was 4 of 13, with 15 false
+  FAILs; the four classes behind them (a CPL split into top and bottom files, CPL lines the BOM does not
+  order, courtyards that overlap while the parts do not, a mounting hole in an antenna keep-out) are fixed.
+- **Recall over labelled defects:** 91/92 (94 to 100%).
+
+That recall flatters the tool: all but one of those defects began as a finding kicad-verify printed
+that a person confirmed, so it measures whether the tool keeps catching what it caught. The one
+defect found without the tool, a SIM card-detect switch wired backwards that the board's owner
+documented, is still missed.
+
+**Defects the tool never saw.** [`bench/seed.py`](bench/seed.py) plants one defect at a time in each of
+the 13 negative controls (14 kinds: a thin track, a tiny via, a huge or thin-ringed plated hole, copper
+at the edge, a gap in the outline, a part off the board or on top of another, silkscreen across pads, a
+short across a part, swapped pad nets, a changed value, a deleted part, a part DNP on the PCB only) and
+ships each copy. On 2026-12-30 `ship` stopped 174 of the 174 defects planted (95% interval 98 to 100%; the rates per kind and the commit are in [docs/RESULTS.md](docs/RESULTS.md)). Getting there fixed two gaps in the tool (a part marked DNP on the PCB only went unseen, and the CPL put through-hole parts at pin 1) and three bugs in the operators themselves. These are defects planted by rule, not designers' mistakes: they show that
+whole classes of error stop the order, not how often a real designer's error is caught.
+
+**Real errata.** That number comes from defects that owners reported in the issues of 58 public KiCad projects (53 repositories), each board shipped at the last commit before its report, with no configuration, the way an outsider would ship it (`bench/errata.yaml`, `python bench/errata.py`). Each erratum's family, and whether that family is in this tool's stated coverage, was written down before the run. On 2026-12-30 `ship` caught 5 of the 58 (95% interval 4 to 19%): 5 of the 20 in its stated coverage, mostly unconnected pins and pads, and none of the 38 outside it, which are connector and chip pinouts that disagree with a datasheet, TX/RX and SDA/SCL swaps, footprints whose package is not the ordered part, wrong values and silkscreen labels. So a READY is far from "the board works": it says the defects this tool looks for were not found, and most real errata are of kinds it does not look for yet. Every board came out NOT READY, also for reasons unrelated to the erratum (inputs the project has not declared); only a FAIL that names the reported defect, read by hand, counts as caught. Each verdict is in [docs/RESULTS.md](docs/RESULTS.md) and `bench/errata-results.json`.
+
+CI runs the bench in fast mode on every change to the checks and fails on a lost defect label or a new
+noise FAIL.
+
+Labelling the 37 boards added for this bench turned up more than twenty classes of false alarm, all
+fixed (see the CHANGELOG): full-speed USB pairs judged at high-speed limits, KiCad's thermal-relief
+and courtyard errors the designer had accepted, stale zone outlines in Gerber comparisons, I2C
+pull-ups to a rail name kicad-happy does not read, and more.
 
 A second, strict bench guards the noise floor: [`bench/examples.yaml`](bench/examples.yaml) labels
 by hand every FAIL kicad-verify prints on the ten public boards in [`examples/`](examples), in
@@ -174,17 +241,33 @@ kicadverify agent-review PATH [--fix]        # + an agent classifies every findi
                                              # --fix repairs a copy and re-verifies it as the gate
 kicadverify diff REV_A REV_B [--fast]        # what a change introduced, resolved or moved
 kicadverify signoff HUM-FIT-001 --by "Name" --path PATH [--fail --note "..."]
+kicadverify exclude ISO-SEP-001 --reason "No hazardous voltage" --by "Name" --path PATH  # does not apply here
+kicadverify ship PATH [--fab jlcpcb|pcbway] [--no-assembly]  # READY or NOT READY to order, and the package
 kicadverify release PATH                     # fab gate + review + sign-offs, then the release manifest
 kicadverify audit PATH                       # do the files still match the release manifest?
 kicadverify explain CIR-POL-001 --path PATH  # source, evidence and coverage behind one verdict
 kicadverify requirements PATH [--lint]       # traceability table, or validate the requirement set
 kicadverify checks                           # what each verifier covers and does not
+kicadverify mcp                              # the same over MCP (stdio) for AI agents
 kicadverify tokens PATH                      # token usage of the AI sessions driving this project
 kicadverify profiles [--from FAB.kicad_dru]  # built-in fab profiles, or one made from a fab's KiCad rules
 kicadverify bench bench/boards.yaml --fetch  # the labelled bench: recall and noise over hand-verified boards
 ```
 
 `kicadverify --help` lists every command. `verify` writes `verification/pcb/reports/verification_report.md` and `verify_report.json`; `--junit FILE` and `--markdown FILE` write copies for CI. Exit codes: 0 the gate passes, 1 blocked, 2 the requirement set has errors, 3 no KiCad project.
+
+**As a GitHub Action.** Without running `init`, a workflow step can verify a board or ask whether it is ready to order. The action runs kicad-cli from the official KiCad image, writes the verdict to the job summary, uploads the reports and the fab package, and fails the job when the gate is blocked or the board is NOT READY:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: techmiguel/kicad-verify@v0.11.0
+  with:
+    command: ship        # or verify (default), or pr-comment
+    path: hardware/main  # the folder with the .kicad_pro
+    fab: jlcpcb
+```
+
+Inputs: `command`, `path`, `gate` (dev, fab, release), `fab` (jlcpcb, pcbway), `assembly`, `fast`, `fail-on-blocked`, `kicad-image`. Outputs: `verdict` (PASS, BLOCKED, READY, NOT READY) and `exit-code`. The action installs the kicad-verify of the tag you pin, so verdicts change only when you bump it.
 
 **In CI.** The workflow written by `init --ci github` runs the fab gate on every push with kicad-cli from the official KiCad image. It publishes the report in the job summary, a JUnit file and the evidence, and pins the kicad-verify version that wrote it.
 
@@ -198,7 +281,7 @@ No tool can prove a board works. VERIFIED means "no defect of this kind within t
 
 One run verifies one board. Connections to other boards are checked only where they are declared (`params.interconnects`, BRD-LINK-001).
 
-Fab profiles: the built-in JLCPCB 2-layer and OSH Park 4-layer profiles are marked unconfirmed until someone checks them against the fab's current capabilities. For any other fab or process, build one from the fab's own KiCad rules with `kicadverify profiles --from`.
+Fab profiles: the built-in JLCPCB and PCBWay profiles (1-2 layers and multilayer, at the base price) were read from each fab's capability page on 2026-12-30, with the page and the date in the profile; a profile older than six months is reported unconfirmed again and blocks `ship` until someone reads the page and updates it. The OSH Park 4-layer profile is still unconfirmed. For any other fab or process, build one from the fab's own KiCad rules with `kicadverify profiles --from`.
 
 ## Development
 

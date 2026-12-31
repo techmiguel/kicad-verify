@@ -137,3 +137,20 @@ def test_attestation_on_real_board(board):
     assert res["holds"], res
     groups = {s["annotations"]["group"] for s in json.loads(f.read_text())["subject"]}
     assert {"design", "fabrication", "datasheets", "config"} <= groups
+
+
+def test_ship_reference_board_is_ready_and_a_seeded_defect_is_not(board, tmp_path):
+    """`ship` builds the package from the board itself, so a defect cannot hide behind stale exports:
+    the reference board is READY, the same board with a reversed LED is NOT READY."""
+    out = tmp_path / "pkg"
+    assert cli.main(["ship", str(board), "--out", str(out)]) == 0
+    man = json.loads((out / "ship.json").read_text(encoding="utf-8"))
+    assert man["verdict"] == "READY" and not man["blocking"]
+    assert set(man["files"]) == {"rele-esp12f-jlcpcb-gerbers.zip", "rele-esp12f-jlcpcb-bom.csv",
+                                 "rele-esp12f-jlcpcb-cpl.csv"}
+    d = fixtures.copy_of(board, tmp_path / "bad")
+    shutil.copytree(REFERENCE, d / "verification", dirs_exist_ok=True)
+    assert run_seeded.apply(d, run_seeded.MUTATIONS["led_D2_reversed"][0])
+    assert cli.main(["ship", str(d), "--out", str(tmp_path / "bad_pkg")]) == 1
+    bad = json.loads((tmp_path / "bad_pkg" / "ship.json").read_text(encoding="utf-8"))
+    assert bad["verdict"] == "NOT READY" and any(b.startswith("CIR-POL-001 FAILED") for b in bad["blocking"])

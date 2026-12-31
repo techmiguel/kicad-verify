@@ -1,0 +1,646 @@
+# Errata bench: defects reported in public issues of KiCad projects (bench/errata.py).
+# family and scope were written from docs/COVERAGE.md before any run; scope: in = a family the deterministic
+# checks claim to cover. found_on: fabricated (the reporter built the board), review (found by reading the files),
+# unknown. commit: the last commit on the default branch before the day of the report.
+# Errata whose project was KiCad 5 at that commit (no .kicad_pro) are listed under excluded: kicad-verify reads
+# KiCad 6 and later.
+schema: errata@1
+root: ../.bench-pool/errata
+errata:
+  - id: iot-gateway-40
+    issue: https://github.com/Kampi/IoT-Gateway/issues/40
+    reported: 2026-12-15
+    family: pin-swap
+    scope: out
+    found_on: unknown
+    note: "USB-C D+ and D- crossed at the receptacle"
+    commit: 891f3a340dd6f2efc36d0e7dcc5c332a9a46558c
+    board: "gateway/Gateway.kicad_pro"
+    match: ["\\bX1401\\b", "\\bX1701\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on X1401"}
+  - id: foxboard-6
+    issue: https://github.com/Lunarequest/foxboard/issues/6
+    reported: 2026-08-29
+    family: unconnected
+    scope: in
+    found_on: review
+    note: "RP2040 USB_VDD pad not connected on the PCB"
+    commit: 8f3245931221a98c43e27bbe862721f1b8006ed1
+    board: "kicad/foxboard/foxboard.kicad_pro"
+    match: ["\\bU1\\b.*\\b48\\b|\\b48\\b.*\\bU1\\b", "USB_VDD"]
+    confirmed: {caught: true, check: PCB-CONN-001, note: "U1 pad 48 not connected to the +3.3V copper: the reported USB_VDD pad"}
+  - id: bms-c1-25
+    issue: https://github.com/LibreSolar/bms-c1/issues/25
+    reported: 2022-03-31
+    family: footprint-package
+    scope: out
+    found_on: unknown
+    note: "shunt in TO-252 footprint, part is TO-263"
+    commit: 024bcb4447ccc4ceea661f24889288afa5fc69a2
+    board: "kicad/bms-power-100a.kicad_pro"
+    match: ["\\bR2\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on R2"}
+  - id: bms-c1-36
+    issue: https://github.com/LibreSolar/bms-c1/issues/36
+    reported: 2022-10-21
+    family: symbol-pinout
+    scope: out
+    found_on: unknown
+    note: "P-MOSFET drawn GSD, part is GDS"
+    commit: 38f8fdfac9c8476ee90d9cb917620c2c593cd5ac
+    board: "kicad/bms-c1.kicad_pro"
+    match: ["\\bQ12\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on Q12"}
+  - id: bms-c1-55
+    issue: https://github.com/LibreSolar/bms-c1/issues/55
+    reported: 2024-03-06
+    family: npth-clearance
+    scope: in
+    found_on: fabricated
+    note: "USB connector NPTH plated by the fab, shorting 3V3 to GND"
+    commit: 3bd7b676a413b06b41d9a8da10d578a1641c8c6b
+    board: "kicad/bms-c1.kicad_pro"
+    match: ["NPTH|non-plated|hole.*(clearance|copper)|(clearance|copper).*hole"]
+  - id: pi-transceiver-51
+    issue: https://github.com/M0LTE/pi-transceiver/issues/51
+    reported: 2023-11-24
+    family: footprint-package
+    scope: out
+    found_on: fabricated
+    note: "LNA on SOT-89 pads, part is SOT-343"
+    commit: f5b3210c3a68f2b52cddf2d0bcb26391667d9728
+    board: "electronics/receiver/RXLNA.kicad_pro"
+    match: ["\\bU408\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on U408"}
+  - id: pyfive-mpw1-pcb-10
+    issue: https://github.com/PyFive-RISC-V/pyfive-mpw1-pcb/issues/10
+    reported: 2021-09-23
+    family: footprint-mirrored
+    scope: out
+    found_on: review
+    note: "ASIC footprint mirrored"
+    commit: ac1065ad90cc1db86bc06c74feec56d3cc40d2e9
+    board: "carrier.kicad_pro"
+    match: ["\\bU1\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on U1"}
+  - id: mite-esc-4
+    issue: https://github.com/SySch415/MITE-ESC/issues/4
+    reported: 2026-11-01
+    family: footprint-package
+    scope: out
+    found_on: unknown
+    note: "nRF24L01+ on a 4x5 mm QFN footprint, part is 4x4"
+    commit: af86e0dc71305430ee39f8cfe82b601b5012e918
+    board: "hardware/crawler_schematic/crawler_schematic.kicad_pro"
+    match: ["nRF24|NRF24"]
+    confirmed: {caught: false, note: "a different defect: U1 is the STM32 in the schematic and the nRF24 module on the PCB"}
+  - id: mu-cell-1
+    issue: https://github.com/Jankyneering/mu-cell/issues/1
+    reported: 2026-03-04
+    family: footprint-package
+    scope: out
+    found_on: review
+    note: "oscillator on SMD2520 pads, ordered part is SMD2016"
+    commit: 960179d908ba817d97caf1ad3f5aecde6794bd90
+    board: "hardware/mu-cell-bb/mu-cell-bb.kicad_pro"
+    match: ["\\bY1\\b"]
+    confirmed: {caught: false, note: "a different defect: Y1's nets unrouted at that commit; the package size is not checked"}
+  - id: scout-radio-1
+    issue: https://github.com/RADARC/Scout-Radio/issues/1
+    reported: 2024-12-12
+    family: pin-swap
+    scope: out
+    found_on: unknown
+    note: "I2C SDA and SCL crossed between Pico and Si4732"
+    commit: 9c520c3eb9aa84cec372869d3c46dd201e854969
+    board: "Kicad/Scout_radio/ScoutAM.kicad_pro"
+    match: ["SDA|SCL"]
+  - id: breakout-pcb-7
+    issue: https://github.com/TinyTapeout/breakout-pcb/issues/7
+    reported: 2024-11-04
+    family: pin-swap
+    scope: out
+    found_on: unknown
+    note: "two net labels swapped at the QFN"
+    commit: 3fc6d893ee6a3429eb96f11735afbfe60a404528
+    board: "breakout-tt06-qfn/breakout-tt06-qfn.kicad_pro"
+    match: ["c_sel_inc|c_rst_n"]
+  - id: kicad-rtm-adapterboard-v-3
+    issue: https://github.com/PeterDirnhofer/KiCad_RTM_Adapterboard_v3_0/issues/3
+    reported: 2026-01-12
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "USB-serial header RX and TX crossed"
+    commit: 6fb6c95d106501190d567cafd612bf43a9c21ba3
+    board: "Adapterboard.kicad_pro"
+    match: ["RxD|TxD|RXD|TXD"]
+  - id: drone-current-sensor-boa-3
+    issue: https://github.com/Kelvin-Ziqi-Zhao/drone-current-sensor-board/issues/3
+    reported: 2024-02-27
+    family: wrong-io
+    scope: out
+    found_on: fabricated
+    note: "UART0 routed to GP17/GP18 instead of GP16/GP17"
+    commit: b5efaf39417c1c24a61114ee5d3363f87be0d95e
+    board: "PCB/main_board/main_board.kicad_pro"
+    match: ["UART|GP1[678]"]
+  - id: project-margay-48
+    issue: https://github.com/NorthernWidget/Project-Margay/issues/48
+    reported: 2026-06-03
+    family: missing-pullup
+    scope: out
+    found_on: review
+    note: "open-drain RTC interrupt without a pull-up"
+    commit: 6d94bd1bc99666a5f938b468b9145028ba5a9536
+    board: "Hardware/KiCAD/Margay.kicad_pro"
+    match: ["RTC_INT|SQW"]
+  - id: sisuassistant-293
+    issue: https://github.com/Cadburies/SisuAssistant/issues/293
+    reported: 2026-12-14
+    family: polarity
+    scope: in
+    found_on: review
+    note: "loop diodes and TVS diodes reversed"
+    commit: 2dbfb9a6bbc2766a455173b7b707c0b2c0b61e17
+    board: "MarineBoard/v2.0/daughter-levels/daughter-levels.kicad_pro"
+    match: ["\\bD2[3-6]\\b"]
+    confirmed: {caught: false, note: "D23 to D26 not yet on the PCB; their polarity is not flagged in the schematic"}
+  - id: librecom-9
+    issue: https://github.com/PKCubed/LibreCom/issues/9
+    reported: 2026-11-30
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "TRRS GND and MIC swapped (datasheet error)"
+    commit: e836fc35ecc7ae30c5ae405f4de0800a7af20e0a
+    board: "belt-pack-companion/companion-board/companion-board.kicad_pro"
+    match: ["TRRS|MIC"]
+  - id: pda-hardware-19
+    issue: https://github.com/Personal-Data-Acquisition/pda_hardware/issues/19
+    reported: 2024-05-18
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "buck module input pins reversed"
+    commit: d5912f94eaabb5e38427a83f93967fb435448b57
+    board: "modular_system/modular_system.kicad_pro"
+    match: ["mini360|MINI360"]
+  - id: comms-board-1
+    issue: https://github.com/RandomAerospace/COMMS-BOARD/issues/1
+    reported: 2026-03-31
+    family: wrong-io
+    scope: out
+    found_on: fabricated
+    note: "outputs on ESP32 input-only pins"
+    commit: a09b95520267efe2818cccb3c6681ba08bc47056
+    board: "COMMS_BOARD.kicad_pro"
+    match: ["CUTTER|VTX_EN"]
+  - id: esp-powerdeck-2
+    issue: https://github.com/ArthorH/ESP-PowerDeck/issues/2
+    reported: 2026-07-27
+    family: unconnected
+    scope: in
+    found_on: fabricated
+    note: "two of three buttons not connected to the ESP32"
+    commit: 3d81432e5c6b7fdf380e0e89e76475ad3af3865c
+    board: "PCB source/SimpleLedController.kicad_pro"
+    match: ["BTN2|RST|\\bSW\\d\\b"]
+    confirmed: {caught: true, check: PCB-ERC-001, note: "label Buttons.RST dangling: the RST button's net reaches nothing"}
+  - id: ayab-hardware-58
+    issue: https://github.com/AllYarnsAreBeautiful/ayab-hardware/issues/58
+    reported: 2025-05-09
+    family: connector-pinout
+    scope: out
+    found_on: unknown
+    note: "3-pin connectors in the wrong pin order"
+    commit: 726f1c286b5db9f835783ed5f2177ea46f56f71d
+    board: "ayab-shield/arduino_shield.kicad_pro"
+    match: ["\\bJP7A?\\b|\\bJP2\\b"]
+    confirmed: {caught: false, note: "a different defect: JP2 and JP7 annotated differently on the PCB; the pin order is not checked"}
+  - id: netdaq-2
+    issue: https://github.com/Gherkin/netdaq/issues/2
+    reported: 2026-09-04
+    family: polarity
+    scope: in
+    found_on: review
+    note: "TVS across the hot-swap FET reversed"
+    commit: 2f4c7210b37796d05599280667a4dcbeaa8c4341
+    board: "netdaq.kicad_pro"
+    match: ["\\bD40\\b"]
+    confirmed: {caught: false, note: "D40 not yet on the PCB; its polarity is not flagged in the schematic"}
+  - id: netdaq-7
+    issue: https://github.com/Gherkin/netdaq/issues/7
+    reported: 2026-09-04
+    family: connector-pinout
+    scope: out
+    found_on: review
+    note: "debug header TX and RX crossed vs the FTDI pinout"
+    commit: 2f4c7210b37796d05599280667a4dcbeaa8c4341
+    board: "netdaq.kicad_pro"
+    match: ["\\bJ3\\b"]
+    confirmed: {caught: false, note: "missing LCSC number and unrouted-net claims that KiCad's DRC contradicts"}
+  - id: bled-42
+    issue: https://github.com/DanNixon/bled/issues/42
+    reported: 2026-11-23
+    family: usb-cc
+    scope: in
+    found_on: unknown
+    note: "USB-C receptacle without CC pull-downs"
+    commit: dcbcd4997a800838c0f3dff54a8c79d893064c80
+    board: "pcb/bled-pico-w-backpack/bled-pico-w-backpack.kicad_pro"
+    match: ["CC1|CC2|\\bCC\\b"]
+  - id: kicad-tools-11694
+    issue: https://github.com/2AMLogic/kicad-tools/issues/11694
+    reported: 2026-12-13
+    family: polarity
+    scope: in
+    found_on: review
+    note: "user LED netlisted reverse-biased"
+    commit: c9c975d67fb331e6a8f2a5f86d2500f16e80a8a3
+    board: "boards/04-stm32-devboard/output/stm32_devboard_routed.kicad_pro"
+    match: ["\\bD1\\b"]
+  - id: openfc-lite-119
+    issue: https://github.com/OpenDrone-hw/OpenFC-Lite/issues/119
+    reported: 2026-12-21
+    family: silk-label
+    scope: out
+    found_on: fabricated
+    note: "UART1 TX/RX labels swapped on the silkscreen"
+    commit: f74f24954f63867126433b9e2904f084abc777e5
+    board: "hardware/OpenFC.kicad_pro"
+    match: ["TP1|RP1"]
+  - id: molenet-38
+    issue: https://github.com/ComNets-Bremen/MoleNet/issues/38
+    reported: 2026-08-06
+    family: silk-label
+    scope: out
+    found_on: fabricated
+    note: "power header labels in the wrong order"
+    commit: 50fffd04275f1ae5ac5bc0f4fe5b084e5f54516d
+    board: "PCB-Layouts/MoleNet_v7.1/Molenet_V7.1_04_03_26.kicad_pro"
+    match: ["\\bJ3\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on J3"}
+  - id: mhi-ac-ctrl-111
+    issue: https://github.com/absalom-muc/MHI-AC-Ctrl/issues/111
+    reported: 2022-11-05
+    family: orientation
+    scope: out
+    found_on: unknown
+    note: "connector X1 placed rotated 180 degrees"
+    commit: 0ad915e7ce39b5ad464090ec28f731b36e26ac8f
+    board: "kicad/MHI-AC-CTRL/MHI-AC-CTRL.kicad_pro"
+    match: ["\\bX1\\b"]
+  - id: mhi-ac-ctrl-167
+    issue: https://github.com/absalom-muc/MHI-AC-Ctrl/issues/167
+    reported: 2023-11-28
+    family: pcb-sch-mismatch
+    scope: in
+    found_on: unknown
+    note: "J1 flipped on the PCB, pads carry other nets than the schematic"
+    commit: e73a47c708017ce61be90ac0194c9735e91c9a83
+    board: "kicad/MHI-AC-CTRL/MHI-AC-CTRL.kicad_pro"
+    match: ["\\bJ1\\b"]
+    confirmed: {caught: true, check: PCB-CONN-001, note: "J1 pads 1, 2, 4, 5 not connected to their tracks and a +12V/GND short at J1"}
+  - id: game-gear-cartridge-brea-1
+    issue: https://github.com/baldengineer/Game-Gear-Cartridge-Breakout/issues/1
+    reported: 2023-01-07
+    family: footprint-package
+    scope: out
+    found_on: fabricated
+    note: "28-pin mask ROM is wider than the SOIC footprint"
+    commit: 665a3bb08de39c5d88ca7fd70408415b9495f25f
+    board: "Game Gear Breakout.kicad_pro"
+    match: ["ROM|\\bU\\d+\\b"]
+  - id: needledcf77-3
+    issue: https://github.com/Dzalex/NeedleDCF77/issues/3
+    reported: 2023-10-24
+    family: footprint-package
+    scope: out
+    found_on: fabricated
+    note: "USB-C footprint with wrong pad sizes and vias for THT pins"
+    commit: ab533ecd4874e906120b473eb21d47c31f078060
+    board: "hardware/NeedleDCF77/NeedleDCF77.kicad_pro"
+    match: ["USB"]
+  - id: jetson-agx-thor-baseboar-1
+    issue: https://github.com/antmicro/jetson-agx-thor-baseboard/issues/1
+    reported: 2026-07-06
+    family: pin-swap
+    scope: out
+    found_on: review
+    note: "EEPROM SDA and SCL crossed"
+    commit: e3bc8253db8aea50a936eb5c6d733bf1e99688a7
+    board: "jetson-agx-thor-baseboard.kicad_pro"
+    match: ["\\bU54\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on U54"}
+  - id: jetson-orin-baseboard-19
+    issue: https://github.com/antmicro/jetson-orin-baseboard/issues/19
+    reported: 2025-03-30
+    family: pin-swap
+    scope: out
+    found_on: review
+    note: "USB 3 RX and TX pairs P/N swapped"
+    commit: 7dbf7e1c6f9847132844f134d1beac2bbb8c0125
+    board: "jetson-orin-baseboard.kicad_pro"
+    match: ["\\bU10\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on U10"}
+  - id: espion-8
+    issue: https://github.com/azais-corentin/espion/issues/8
+    reported: 2026-12-12
+    family: pin-swap
+    scope: out
+    found_on: review
+    note: "Ethernet pairs swapped and inverted"
+    commit: fdd6510b107cb1a07ec741064f63d42edc49ee78
+    board: "hardware/espion-cam/espion-cam.kicad_pro"
+    match: ["\\bJ1\\b|\\bU1\\b"]
+  - id: qssc-168
+    issue: https://github.com/VABISMO/QSSC/issues/168
+    reported: 2026-10-13
+    family: symbol-pinout
+    scope: out
+    found_on: review
+    note: "op-amp power pins swapped in symbol and netlist"
+    commit: 7e58c1028551a06596883e3304598312bb47756f
+    board: "hardware/pcb/qssc-grad.kicad_pro"
+    match: ["LM358|Udrv"]
+    confirmed: {caught: false, note: "a footprint library name difference on Udrv"}
+  - id: pi-pico-boards-1
+    issue: https://github.com/arlaneenalra/pi-pico-boards/issues/1
+    reported: 2026-10-21
+    family: footprint-pinout
+    scope: out
+    found_on: fabricated
+    note: "tactile switch footprint 1-2/3-4 instead of 1-3/2-4"
+    commit: 8edc485bf68f20b9c2fc24b24533a7cfbf073c37
+    board: "reworked/frankless/frankless.kicad_pro"
+    match: ["\\bSW\\d\\b|BOOT|RESET|RUN"]
+  - id: brodboost-c-2
+    issue: https://github.com/axiometa/BrodBoost-C/issues/2
+    reported: 2025-01-07
+    family: usb-cc
+    scope: in
+    found_on: unknown
+    note: "USB-C sink without 5.1k CC pull-downs"
+    commit: ecf0455f3f97c6720f79ffb7d6741f2f6246e7a5
+    board: "004_Peripherals/001_BreadboostC/PCB_PRH0001/Breadboost-C.kicad_pro"
+    match: ["CC1|CC2|\\bCC\\b"]
+    confirmed: {caught: false, warned: true, note: "the missing CC pull-downs are only a warning (KH-UC-003)"}
+  - id: superups-11
+    issue: https://github.com/akuker/SuperUPS/issues/11
+    reported: 2022-09-08
+    family: missing-pullup
+    scope: in
+    found_on: fabricated
+    note: "I2C bus without pull-ups"
+    commit: 4714bbb2ef99814371e223e78600acb9d5ce194c
+    board: "hw/v1p0/ras_pi_supercap_ups.kicad_pro"
+    match: ["SDA|SCL|I2C|i2c"]
+  - id: drill-controller-74
+    issue: https://github.com/Gherkin/drill-controller/issues/74
+    reported: 2026-11-24
+    family: unconnected
+    scope: in
+    found_on: review
+    note: "encoder mounting lugs have no net"
+    commit: 718c03ea02123128d5b971cf23cbac2fc53a9a86
+    board: "drill-controller.kicad_pro"
+    match: ["\\bSW1\\b"]
+    confirmed: {caught: false, note: "a different defect: J1 inside SW1's courtyard; the MP pad without a net is not reported"}
+  - id: sisuassistant-279
+    issue: https://github.com/Cadburies/SisuAssistant/issues/279
+    reported: 2026-12-13
+    family: polarity
+    scope: in
+    found_on: review
+    note: "catch diode reversed on the watermaker daughter"
+    commit: b174e8ccb19052ba1955e41e33b00a4541b2fc04
+    board: "MarineBoard/v2.0/daughter-watermaker/daughter-watermaker.kicad_pro"
+    match: ["\\bD\\d+\\b.*(revers|catch|flyback)|(revers|catch|flyback).*\\bD\\d+\\b"]
+  - id: pocketune-88-1
+    issue: https://github.com/edanteuu/pocketune-88/issues/1
+    reported: 2026-12-25
+    family: polarity
+    scope: in
+    found_on: review
+    note: "diode-OR diodes and three LEDs reversed"
+    commit: 403fd16c7aa3bf29cee14bfa124f81eceaa44825
+    board: "hardware/pocketune88.kicad_pro"
+    match: ["\\bD[1-5]\\b"]
+    confirmed: {caught: false, note: "only missing LCSC numbers on D3 to D5; the reversed diodes are not flagged"}
+  - id: amiga-2000-eatx-39
+    issue: https://github.com/jasonsbeer/Amiga-2000-EATX/issues/39
+    reported: 2024-01-05
+    family: polarity
+    scope: in
+    found_on: fabricated
+    note: "-12 V electrolytic drawn reversed"
+    commit: e2284015a1546f4ee371c1b1991b98b08ff752aa
+    board: "2000EATX-KiCAD-R30/2000ATX.kicad_pro"
+    match: ["\\bC408\\b"]
+  - id: gemini-airio-7
+    issue: https://github.com/keenedge/gemini-airio/issues/7
+    reported: 2026-12-20
+    family: unconnected
+    scope: in
+    found_on: review
+    note: "bulk cap pin 1 connected to nothing"
+    commit: 8e805b097bd3b82dde7755e709d46fb90c112f24
+    board: "gemini-airio.kicad_pro"
+    match: ["\\bC2\\b"]
+    confirmed: {caught: true, check: PCB-DRC-001, note: "C2 pad 1 is on its own net and touched by the VSYS track: the lost wire"}
+  - id: rocketclock-10
+    issue: https://github.com/maxsimmonds1337/RocketClock/issues/10
+    reported: 2026-04-01
+    family: polarity
+    scope: in
+    found_on: fabricated
+    note: "8x8 matrix LEDs drawn reversed against the MAX7219"
+    commit: e2aaee8199230ee08511a884221f02a4c43cf6b5
+    board: "design/RocketClock.kicad_pro"
+    match: ["\\bD\\d+\\b.*(revers|anode|cathode)|(revers|anode|cathode).*\\bD\\d+\\b"]
+  - id: usb2can-hw-2
+    issue: https://github.com/corygrant/USB2CAN_HW/issues/2
+    reported: 2025-04-28
+    family: usb-cc
+    scope: in
+    found_on: fabricated
+    note: "USB-C receptacle without CC pull-downs"
+    commit: b687a59f45ae33d20cf56d362371a416d3fed0a0
+    board: "USB2CAN/USB2CAN.kicad_pro"
+    match: ["CC1|CC2|\\bCC\\b"]
+    confirmed: {caught: false, warned: true, note: "a clearance error on the CC pads; the missing CC pull-downs are only a warning (KH-UC-003)"}
+  - id: piano-lights-hw-3
+    issue: https://github.com/ddribin/piano-lights-hw/issues/3
+    reported: 2022-07-16
+    family: polarity
+    scope: in
+    found_on: fabricated
+    note: "optocoupler LED driven backwards"
+    commit: a3876a91ce50973df89e552ab18cf2f1ef08e8a8
+    board: "pcb/piano-lights.kicad_pro"
+    match: ["H11L1|\\bU\\d+\\b.*(revers|anode|cathode)"]
+  - id: tp4056-2
+    issue: https://github.com/alltheworld/tp4056/issues/2
+    reported: 2023-09-28
+    family: unconnected
+    scope: in
+    found_on: unknown
+    note: "TP4056 exposed pad not tied to GND"
+    commit: 839b6d6fb0c57fc2e62fba5bea80eb2f5f90d8ea
+    board: "tp4056_kicad6_base/tp4056.kicad_pro"
+    match: ["\\bU\\d+\\b.*\\b(9|EP)\\b|exposed"]
+  - id: pet-filter-16
+    issue: https://github.com/ZanzyTHEbar/pet-filter/issues/16
+    reported: 2026-09-01
+    family: unconnected
+    scope: in
+    found_on: review
+    note: "regulator pins left unconnected"
+    commit: 1594847122f4336a18bfb9badbf329bf861dcc67
+    board: "hardware/pcb/petfilter.kicad_pro"
+    match: ["\\bU[12]\\b"]
+    confirmed: {caught: true, check: PCB-ERC-001, note: "U1 and U2 pins not connected (EN, FB, IN, VIN)"}
+  - id: nano-328p-1
+    issue: https://github.com/feastorg/nano-328p/issues/1
+    reported: 2026-12-14
+    family: pin-swap
+    scope: out
+    found_on: review
+    note: "USB D+ and D- crossed at the FT231X"
+    commit: 929c4d774313ad503b57dc3d8d436fa7cffe7d54
+    board: "nano_every/nano_every.kicad_pro"
+    match: ["D\\+|D-|FT231"]
+  - id: milliohm-meter-kicad-2
+    issue: https://github.com/franeman/Milliohm-Meter-KiCad/issues/2
+    reported: 2026-02-07
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "battery connector polarity against the battery's plug"
+    commit: 701a5dbf0b461de9f7842feb10637b91702ba387
+    board: "Milliohm Meter-KiCad.kicad_pro"
+    match: ["\\bJ1\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on J1"}
+  - id: open-ambient-sensor-6
+    issue: https://github.com/hubertciebiada/open-ambient-sensor/issues/6
+    reported: 2026-06-30
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "SEN66 connector SDA and SCL crossed"
+    commit: 15b2bfd7b9c25bec3a866f476803f0bcd5830ae9
+    board: "hardware/kicad/oas.kicad_pro"
+    match: ["\\bJ3\\b|SDA|SCL"]
+    confirmed: {caught: false, note: "value text differences on J6 and J8"}
+  - id: p18clock-23
+    issue: https://github.com/jalopezg-git/p18clock/issues/23
+    reported: 2026-02-02
+    family: value
+    scope: out
+    found_on: fabricated
+    note: "crystal load capacitor values swapped"
+    commit: b855b487201599fe3081ad7b03033aa532640bec
+    board: "hardware/kicad/p18clock/p18clock.kicad_pro"
+    match: ["\\bC(14|11|9)\\b"]
+    confirmed: {caught: false, note: "only missing LCSC numbers on the capacitors"}
+  - id: deepsea-light-pcba-8
+    issue: https://github.com/keenanjohnson/deepsea-light-pcba/issues/8
+    reported: 2026-10-08
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "UART TX and RX crossed at the RS-485 breakout"
+    commit: e59a9a88f046a311d820d6e3bf4b61442b570d7b
+    board: "deepsea-light-pcb.kicad_pro"
+    match: ["\\bU7\\b"]
+    confirmed: {caught: false, note: "a different defect: U7 pin 6 not connected"}
+  - id: soflekeyboard-1
+    issue: https://github.com/edzardsj/SofleKeyboard/issues/1
+    reported: 2023-08-05
+    family: footprint-mirrored
+    scope: out
+    found_on: fabricated
+    note: "indicator LED footprint mirrored"
+    commit: b47d39039827ffd08d268b01268c1b4ae60334d6
+    board: "Sofle_v3/PCB/SofleKeyboard.kicad_pro"
+    match: ["LED|\\bD\\d+\\b"]
+    confirmed: {caught: false, note: "footprint type mismatch on the LEDs; the mirroring is not checked"}
+  - id: owr-211
+    issue: https://github.com/bluesatunsw/owr/issues/211
+    reported: 2026-08-01
+    family: pin-swap
+    scope: out
+    found_on: fabricated
+    note: "I2C SDA and SCL swapped"
+    commit: ac57be245597e792b82b034a84f9489694ebc174
+    board: "src/computing_power_hub_elec/computing-power-hub.kicad_pro"
+    match: ["SDA|SCL"]
+    confirmed: {caught: false, note: "a different defect: I2C pull-ups missing; the swap is not checked"}
+  - id: split-flap-fae-pcb-1
+    issue: https://github.com/codingcatgirl/split-flap-fae-pcb/issues/1
+    reported: 2024-05-14
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "ISP header SCK and MOSI swapped"
+    commit: ee9f73a6ace4d3ee02705c6921a54ce587a60950
+    board: "splitflappcb.kicad_pro"
+    match: ["SCK|MOSI"]
+    confirmed: {caught: false, note: "U4 MOSI not connected in the schematic; cannot tell from the files that it is the reported swap"}
+  - id: bitaxegt-5
+    issue: https://github.com/bitaxeorg/BitaxeGT/issues/5
+    reported: 2025-01-26
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "fan connector pinout backwards"
+    commit: 69c57e406389e48476fa29007a808f2cfad23ebe
+    board: "BitaxeGT.kicad_pro"
+    match: ["\\bJ6\\b"]
+    confirmed: {caught: false, note: "only a missing LCSC number on J6"}
+  - id: bitaxeaura-1
+    issue: https://github.com/bitaxeorg/bitaxeAura/issues/1
+    reported: 2025-04-04
+    family: footprint-package
+    scope: out
+    found_on: unknown
+    note: "0603 part numbers on 0402 footprints"
+    commit: 161e0712c0d974652fa00ff6166cc01f197bbbb9
+    board: "bitaxeAura.kicad_pro"
+    match: ["\\bC(15|19|36|42|46|47)\\b"]
+    confirmed: {caught: false, note: "missing LCSC numbers and unrelated unrouted 12V"}
+  - id: sharpikeebo-10
+    issue: https://github.com/ccadic/sharpikeebo/issues/10
+    reported: 2025-12-25
+    family: connector-pinout
+    scope: out
+    found_on: fabricated
+    note: "Raspberry Pi header connector reversed"
+    commit: ea71206969a5d6a782832e01590db8a81e8f5b94
+    board: "V1222/MemoryBrakout.kicad_pro"
+    match: ["\\bJ\\d+\\b"]
+    confirmed: {caught: false, note: "courtyard overlap and unrouted-net claims that KiCad's DRC contradicts"}
+excluded:
+  - {issue: https://github.com/MEGA65/mega65-r3-expansion-board/issues/2, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/Severson-Group/AMDC-Hardware/issues/244, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/Anthilla/AnthC/issues/10, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/Scottapotamas/clearpath-sc-single/issues/1, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/Redherring32/TinyTendo/issues/1, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/NOAA-PMEL/EDD-LCP_PistonDriver/issues/25, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/OpenLightingProject/rp2040-dmxsun/issues/24, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/SukkoPera/LittleSixteen/issues/20, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/Jakub-Wysocki/message-board-hardware/issues/1, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/GlasgowEmbedded/glasgow/issues/281, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/UWARG/efs-zeropilot-breakout/issues/3, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/VoronDesign/Voron-Hardware/issues/87, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/UzixLS/zx-sizif-512/issues/13, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/Redherring32/OpenTendo/issues/8, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/SEAI-H-2020/Hardware-Documentation/issues/129, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/Ribbit-Network/ribbit-network-frog-hardware/issues/240, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/franzenhof/universal-weather-node/issues/1, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/henrikkoch/GardenGatePCB/issues/2, reason: "no commit before the report"}
+  - {issue: https://github.com/goat-coop/gprint/issues/1, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/jdbrinton/uberclock/issues/1, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/lucask07/open_covg_daq_pcb/issues/23, reason: "no .kicad_pro at that commit"}
+  - {issue: https://github.com/jfedor2/rp2040-pmw3360/issues/1, reason: "no .kicad_pro at that commit"}

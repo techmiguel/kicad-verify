@@ -1,6 +1,90 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — 2026-12-31
+
+- `kicadverify mcp`: an MCP server (stdio) with the tools `verify`, `ship`, `explain` and `checks`, for agents that design boards with other MCP servers. Register it with `claude mcp add kicad-verify -- kicadverify mcp`.
+- `ship` separates what it found from what it could not decide: "N defects found" (FAILED) and "N checks waiting on an input or a decision of yours" (NOT_VERIFIABLE). On the 58 errata boards, shipped with no configuration, the median board had 5 of the first and 6.5 of the second, and three of the second (critical pins, mounting holes, isolation barriers) on every board.
+- `kicadverify exclude ID --reason ... --by ...` records that a requirement does not apply to the board in requirements.yaml (`disable:`), with who and when, keeping the file's comments; every report lists it.
+- PCB-POLPAD-001 (new requirement, fab gate): a diode or LED on a KiCad-library footprint whose symbol puts the anode on pin 1, or a polarized capacitor with - on pin 1, is placed reversed, while the schematic reads right (public erratum pocketune-88#1: all five diodes).
+- A USB-C sink whose CC pins have no 5.1k pull-down (kicad-happy KH-UC-003) now fails instead of warning, unless an IC sits on the CC line (a PMIC, charger or PD sink that sets Rd itself; four such boards on the public bench stay warnings).
+- Written after the errata run and re-scored on it in fast mode, these two catch 3 more errata (pocketune-88#1, USB2CAN_HW#2, BrodBoost-C#2): 8 of 58. That figure is not independent of the errata it was learned from; the next errata set measures it. Neither adds a FAIL on the 53 public bench boards except one (a USB-C sink with 10k on CC, out of the 5.1k specification).
+- Errata bench (`bench/errata.yaml`, `bench/errata.py`): 58 defects reported in public KiCad repositories, each board shipped at the commit before its report, families and coverage pre-registered, catches confirmed by hand. First result: 5 of 58 caught (5 of 20 in the stated coverage, 0 of 38 outside it).
+- KiCad plugin (`plugin/`, KiCad 9+ IPC API): a "Check before ordering" button in the PCB editor runs `ship` on the saved board and opens READY or NOT READY with what to fix in the browser; `plugin/build_pcm.py` builds the Plugin and Content Manager zip.
+- GitHub Action (`action.yml`): `uses: techmiguel/kicad-verify@vX` runs `verify`, `ship` or `pr-comment` on a board with kicad-cli from the KiCad image, with the verdict as an output, the report in the job summary and the package as an artifact. A workflow self-tests it on the reference board (READY, NOT READY with a reversed LED, fab gate PASS).
+
+## 0.10.0 — 2026-12-30
+**New: ready to order** (milestone M2.5)
+- `kicadverify ship PATH --fab jlcpcb|pcbway [--no-assembly]` answers READY or NOT READY. It builds the
+  package from the board (Gerbers with zones refilled, Excellon drill files, a BOM of the fitted parts
+  with the fab's part number from the footprint, its symbol or the designer's BOM, a CPL with every
+  ordered part at its pad centre), runs the full verification against it, and reads the zip back
+  (FAB-PKG-001). READY needs the fab gate, a confirmed fab profile and kicad-cli; each blocker comes
+  with what to do. `ship.json` records the verdict, the sha256 of every file and what READY does not
+  cover.
+- Fab profiles for JLCPCB and PCBWay, 1-2 layers and multilayer, at the base price, read from each fab's
+  capability page on 2026-12-30. The JLCPCB 1-2 layer values change: track and spacing 0.10 mm (was
+  0.127), vias from 0.2 mm with a 0.45 mm pad (was 0.3/0.5), copper to edge 0.2 mm (was 0.3), board up
+  to 670 x 600 mm. A profile whose `checked` date is more than 183 days old is unconfirmed again.
+- `bench/seed.py` plants 14 kinds of defect, one at a time, in each negative control and counts how many
+  `ship` stops (174 of 174 on 2026-12-30, 95% interval 98 to 100%).
+
+**Fixed** (the last false FAILs on the bench's negative controls, 15 on 4 boards)
+- FAB-CPL-001: KiCad's top and bottom placement files are read as one placement file; a CPL line for a
+  part the PCB marks DNP and the BOM does not order warns, since the fab places only what the BOM orders.
+- PCB-DRC-001 (full mode): a courtyard overlap where the two parts' bodies do not meet, and a keep-out
+  hit only by holes with no copper, are warnings.
+- PCB-PARITY-001: a part DNP on the PCB but fitted in the schematic fails (the fab would leave it off).
+
+**Fixed** (false alarms found by labelling every FAIL on 37 third-party boards for the public bench)
+- A checker that crashes no longer takes the other checks of its group with it, and a missing
+  kicad-cli leaves the netlist checks not verifiable instead of failing them.
+- USB: a pair whose chips are all full-speed (CH340, CP210x, ESP32-S2/S3/C3/C6, RP2040, nRF52840,
+  STM32F0/F1/L0 and others) is judged against a full-speed budget (`params.pcb.usb_fs_skew_mm`,
+  15 mm) and warns beyond it; the December skew "defects" on four boards were all full speed.
+- Fabrication outputs: exports of other revisions (a `revisions/` folder, a file named for another
+  rev) are not compared with this board; Gerbers exported with another origin match; region
+  contours (zone fills) are left out of the freshness comparison, because their vertices move
+  between KiCad releases; an unversioned stale archive beside a matching one still fails.
+- BOM and CPL: a `Refs` column names the parts and a CSV with no designators is not a BOM; parts
+  excluded from position files are not expected in the CPL; a supplier's package name warns; a
+  grouped line listing several library footprints matches any of them; a part valued DNP, NC or
+  similar may be left out of the BOM or listed for the fab to skip.
+- PCB-PARITY-001: the same part with more said on one side ('10uF' against '10uF 25V') warns.
+- PCB-PINMAP-001: merged connector contacts and spare pads warn, each on its own line.
+- PCB-KEEPOUT-001: a track under a screw head, covered by solder mask, warns (a pad or a via there
+  still fails); tooling holes have no keep-out; ground copper under an unplated hole warns.
+- PCB-ZONE-001: a zone saved without its fill, or an island as saved in fast mode, warns; the
+  full mode's refill decides.
+- PCB-SILK-001: a pad tented on one side is not exposed on that side.
+- PCB-DRC-001 (full mode): a clearance inside one footprint, a thermal relief with fewer spokes
+  than asked but still connected, a violation within 5 µm of its rule, and an SMD part with plated
+  pegs or thermal vias that KiCad calls through-hole are warnings.
+- PCB-ERC-001 (full mode): a power symbol on a rail a connector feeds, one symbol's ground pins
+  drawn as power outputs, an input driven by an unspecified or bidirectional pin, a power symbol
+  alone on its net and two same-named hierarchical labels on one sheet are drawing hygiene.
+- Circuit: HT75xx regulators read as their volts; a bridge rectifier is not one diode; a rail
+  written A-2V5 is negative, and an LED from ground to a negative rail is not reversed.
+- kicad-happy: an SPI pair read as I2C needs no pull-up; I2C lines with a resistor to a rail
+  kicad-happy does not read are suppressed, and a bus that leaves the board through a connector
+  warns; a free pin needs no track; generic DFM limits warn.
+
+**New**
+- The public bench (milestone M2): `bench/boards.yaml` holds 43 third-party boards pinned by
+  commit, 13 of them negative controls (fabricated and reported working by their owners, with the
+  owner's words in `verdict_source`), and takes in the ten examples with `include:`. Every label
+  carries its evidence and the date it was checked; `require_evidence: true` refuses one without.
+- `kicadverify bench --results docs/RESULTS.md` writes recall over defect labels, the FAIL rate on
+  noise labels and false FAILs per negative control, each with a 95% Wilson interval, per family
+  and per KiCad version, with the bench commit and the KiCad version.
+- Negative controls count false FAILs per finding, may carry noise labels (a leaked one counts as
+  a false FAIL), and take a tolerance per mode. A defect label marked `known_miss` (found without
+  the tool, not seen by any check yet) counts in the recall as missed without failing the bench.
+- Bench manifests: `kicad:` per board, `sparse:` for a sparse clone, a full-mode run whose engine
+  produced no report is an error, not a clean board.
+- CI runs the public bench in fast mode on every change to the checks and fails on a lost defect
+  label or a new noise FAIL.
+
+### Earlier in this release
 **Fixed** (false alarms found by labelling every FAIL on the ten example boards)
 - Boards saved by KiCad 6 and 7 keep a footprint's reference and value in `fp_text`; they were read
   as "?" for every footprint (ulx3s), which broke the BOM, CPL and silkscreen checks on them.

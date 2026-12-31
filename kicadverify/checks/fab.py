@@ -53,12 +53,52 @@ def output_base(root, params):
 RETIRED_DIRS = {"old", "archive", "archived", "obsolete", "deprecated", "backup", "previous"}
 
 
-def _retired(f, base):
+# a folder or archive named for a revision ("Revisions/Mitayi-Pico-RP2040-r0.4", "R0.6", "v3"):
+# when the board's title block names its own revision, exports named for another one are older
+REV_NAME_RE = re.compile(r"(?:^|[-_ .])(?:rev|r|v)[-_ .]?(\d+(?:\.\d+)*)(?=$|[-_ .])", re.I)
+
+
+def _versioned(name):
+    """True when an export's name says which version it is (V2.zip, r0.4, rev3, 2025-04-11): an
+    earlier version kept beside the current one, not an archive that may be uploaded by mistake."""
+    return bool(REV_NAME_RE.search(Path(str(name)).stem) or re.search(r"(19|20)\d\d-?[01]\d-?[0-3]\d", str(name)))
+
+
+def _rev_key(r):
+    k = [int(x) for x in re.findall(r"\d+", str(r))]
+    while len(k) > 1 and k[-1] == 0:  # r2 is rev 2.0
+        k.pop()
+    return tuple(k)
+
+
+def _retired(f, base, rev=None):
     try:
         parts = Path(f).relative_to(base).parts[:-1]
     except ValueError:
         parts = Path(f).parts[:-1]
-    return any(p.lower() in RETIRED_DIRS for p in parts)
+    if any(p.lower() in RETIRED_DIRS or p.lower() == "revisions" or p.lower().endswith("-backups")
+           for p in parts):
+        return True
+    if rev and _rev_key(rev):
+        names = list(parts) + [Path(f).stem] if Path(f).suffix.lower() == ".zip" else list(parts)
+        for part in names:
+            m = REV_NAME_RE.search(part)
+            if m and _rev_key(m.group(1)) != _rev_key(rev):
+                return True
+    return False
+
+
+def board_rev(root):
+    """The revision in the title block of the project's one board, or None."""
+    boards = config.discover(root)
+    if len(boards) != 1:
+        return None
+    try:
+        head = Path(boards[0]["pro"]).with_suffix(".kicad_pcb").read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return None
+    m = re.search(r'\(title_block\b.*?\(rev\s+"([^"]+)"\)', head[:200000], re.S)
+    return m.group(1).strip() if m and m.group(1).strip() else None
 
 
 def _same_package(bom, short):
@@ -80,9 +120,10 @@ def archives(root, params):
     root = Path(root)
     base = output_base(root, params)
     foreign = config.foreign_dirs(root)
+    rev = board_rev(root)
     out = []
     for f in walk(base, 4):
-        if f.suffix.lower() == ".zip" and not config.is_foreign(f, foreign) and not _retired(f, base):
+        if f.suffix.lower() == ".zip" and not config.is_foreign(f, foreign) and not _retired(f, base, rev):
             try:
                 with zipfile.ZipFile(f) as z:
                     if any(_fab_member(n) for n in z.namelist()):
@@ -190,7 +231,8 @@ def find_outputs(root, params, unzip_to=None):
     gerbers, drills, boms, cpls = [], [], [], []
     base = output_base(root, params)
     foreign = config.foreign_dirs(root)  # another board's folder holds that board's outputs
-    files = [f for f in walk(base, 4) if not config.is_foreign(f, foreign) and not _retired(f, base)]
+    rev = board_rev(root)
+    files = [f for f in walk(base, 4) if not config.is_foreign(f, foreign) and not _retired(f, base, rev)]
     if unzip_to:
         for zf in archives(root, params):
             files += _unzip(zf, unzip_to, root)
@@ -224,7 +266,7 @@ def _x2(text):
 
 
 def _gerber_sets(files):
-    """{FileFunction: {(x, y) mm}} of what is flashed/drawn with apertures that carry
+    """{FileFunction: {(x, y) mm}} of what is flashed/drawn (region contours left out) with apertures that carry
     %TA.AperFunction, plus every flashed opening on mask and paste layers (KiCad gives those no
     aperture attributes). Drill marks and other function-less apertures depend on plot settings, not
     on the design; so do legend layers and the board profile plotted on every layer, which is ignored
@@ -245,7 +287,19 @@ def _gerber_sets(files):
         pending = None
         cur = None
         coords = set()
+        region = False
         for line in t.splitlines():
+            # a region's contour (a filled zone) is the filler's output: its vertices move between
+            # KiCad releases and fills of the same copper (Open Ambient Sensor's pours, exported by
+            # 10.0.2, differ in thousands of vertices from 10.0.9's refill). Pads, tracks and vias decide
+            if line.startswith("G36"):
+                region = True
+                continue
+            if line.startswith("G37"):
+                region = False
+                continue
+            if region:
+                continue
             if line.startswith("%TA.AperFunction"):
                 pending = line
             elif line.startswith("%TD"):
@@ -325,13 +379,21 @@ def gerbers(pcb, board, files, label):
     if board.get("plot_aux_origin"):
         args.insert(-1, "--use-drill-file-origin")
     try:
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
-            subprocess.run([a.replace("{td}", td) for a in args], capture_output=True, text=True, timeout=300)
-            fresh = _gerber_sets([p for p in Path(td).iterdir() if p.suffix != ".gbrjob"])
+        # two re-plots: the board as saved, and with its zones refilled as KiCad's plot dialog does by
+        # default (a board saved with its planes unfilled, SkySweep32, was exported filled). Each
+        # export is compared with the one it matches best. Older engines lack --check-zones
+        plots = []
+        for extra in ([], ["--check-zones"]):
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+                cmd = [a.replace("{td}", td) for a in args]
+                subprocess.run(cmd[:-1] + extra + cmd[-1:], capture_output=True, text=True, timeout=300)
+                got = _gerber_sets([p for p in Path(td).iterdir() if p.suffix != ".gbrjob"])
+            if got:
+                plots.append(got)
     except Exception as e:
         res.append(not_verifiable("FAB-STALE-001", f"{label}: could not re-plot Gerbers: {e}"))
         return res
-    if not fresh:
+    if not plots:
         res.append(not_verifiable("FAB-STALE-001", f"{label}: kicad-cli produced no Gerbers to compare with"))
         return res
     # mask openings over non-plated holes are plotted by some KiCad versions and not by others: they
@@ -339,31 +401,97 @@ def gerbers(pcb, board, files, label):
     ox, oy = board["aux_origin"] if board.get("plot_aux_origin") else (0.0, 0.0)
     npth = {(p["x"] - ox, -(p["y"] - oy)) for fp in board["footprints"] for p in fp["pads"]
             if p["type"] == "np_thru_hole"}
-    diffs, gap, total = [], [], 0
-    for name, have in sets.items():
-        total += len({f for f in set(have) | set(fresh) if have.get(f) or fresh.get(f)})
+
+    def compare(name, have, fresh):
+        out, gaps = [], []
+        # the export may have used another origin than the re-plot (the drill/place origin on, or off,
+        # when it was made): every item of every layer is then shifted by the same vector. The shift
+        # that lines up the board outline best is applied before comparing
+        dx, dy = _best_shift(have, fresh, board)
         for func, coords in fresh.items():
             if func in have:
-                ref = have[func]
+                ref = {(x - dx, y - dy) for x, y in have[func]} if (dx or dy) else have[func]
                 if func.startswith(("Soldermask", "Paste")) and npth:
                     coords = {c for c in coords if _unmatched([c], npth)}
                     ref = {c for c in ref if _unmatched([c], npth)}
                 extra, lost = _unmatched(coords, ref), _unmatched(ref, coords)
                 if extra or lost:
-                    diffs.append(f"{tag(name)}{func}: {extra} items new on the PCB, {lost} items no longer on the PCB")
+                    out.append(f"{tag(name)}{func}: {extra} items new on the PCB, {lost} items no longer on the PCB")
             elif coords:  # an empty layer (e.g. bottom paste with no bottom SMD) needs no export
-                gap.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
-                            "text": f"{tag(name)}{func}: plotted from the PCB, not in the exported set"})
+                gaps.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
+                             "text": f"{tag(name)}{func}: plotted from the PCB, not in the exported set"})
         for func in [f for f in set(have) - set(fresh) if have[f]]:
-            gap.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
-                        "text": f"{tag(name)}{func}: exported, not compared (no KiCad layer re-plots it)"})
+            gaps.append({"key": vkey("stalegap", *([name] if len(sets) > 1 else []), func),
+                         "text": f"{tag(name)}{func}: exported, not compared (no KiCad layer re-plots it)"})
+        return out, gaps
+
+    diffs, gap, total = [], [], 0
+    per_set = {}
+    for name, have in sets.items():
+        total += len({f for f in set(have) | set(plots[0]) if have.get(f) or plots[0].get(f)})
+        # the re-plot closest to the export: fewest differing layers, then fewest differing items
+        d, g = min((compare(name, have, fresh) for fresh in plots),
+                   key=lambda r: (len(r[0]), sum(int(n) for s in r[0] for n in re.findall(r"(\d+) items", s))))
+        per_set[name] = d
+        diffs += d
+        gap += g
+    if len(sets) > 1:
+        # as for drill sets: one export that matches the PCB is this board's, the others are older
+        clean = sorted(n for n, d in per_set.items() if not d)
+        if clean and all(_versioned(n) for n, d in per_set.items() if d):
+            viol = [{"key": vkey("stale", n, "set"), "status": WARN,
+                     "text": f"[{n}] {count(len(d), 'layer')} differ from the PCB, while {clean[0]} matches it: "
+                             f"an earlier version's export (first: {d[0].split('] ', 1)[-1]})"}
+                    for n, d in sorted(per_set.items()) if d]
+            res.append(Result("FAB-STALE-001", WARN if viol else PASS,
+                              f"{label}: Gerber set {clean[0]} matches the current PCB"
+                              + (f"; {count(len(viol), 'earlier set')} differ" if viol else "")
+                              + f" ({count(len(sets), 'Gerber set')} compared)",
+                              violations=viol, evidence=list(files), coverage=coverage("Gerber layers", total, gap)))
+            return res
+        if clean:  # a stale archive with no version in its name beside a fresh export: it may be the one uploaded
+            diffs = [d for n in sorted(per_set) for d in per_set[n]]
+            res.append(Result("FAB-STALE-001", FAIL,
+                              f"{label}: {count(len(diffs), 'Gerber layer')} not matching the current PCB (re-export "
+                              f"them; {count(len(sets), 'Gerber set')} compared, {clean[0]} matches)",
+                              violations=[{"key": vkey("stale", d.split(':')[0]), "text": d} for d in diffs],
+                              evidence=list(files), coverage=coverage("Gerber layers", total, gap)))
+            return res
+        best = min(per_set, key=lambda n: (len(per_set[n]), n))
+        diffs = per_set[best]
     res.append(Result("FAB-STALE-001", FAIL if diffs else PASS,
                       f"{label}: {count(len(diffs), 'Gerber layer')} not matching the current PCB"
                       + (" (re-export them)" if diffs else "")
-                      + (f" ({count(len(sets), 'Gerber set')} compared)" if len(sets) > 1 else ""),
+                      + (f" (the closest of {count(len(sets), 'Gerber set')} compared)" if len(sets) > 1 else ""),
                       violations=[{"key": vkey("stale", d.split(':')[0]), "text": d} for d in diffs],
                       evidence=list(files), coverage=coverage("Gerber layers", total, gap)))
     return res
+
+
+def _best_shift(have, fresh, board):
+    """(dx, dy) to subtract from the exported coordinates so they line up with the re-plot: the
+    candidate (no shift, the drill/place origin, the grid origin, either sign, or the offset between
+    the two board outlines' corners) that leaves the fewest outline and copper items unmatched."""
+    keys = [f for f in fresh if f in have and (f.startswith("Profile") or f.startswith("Copper"))][:3]
+    if not keys:
+        return (0.0, 0.0)
+    cands = {(0.0, 0.0)}
+    for ox, oy in (board.get("aux_origin") or (0, 0), board.get("grid_origin") or (0, 0)):
+        if ox or oy:
+            cands |= {(ox, -oy), (-ox, oy)}
+    prof = next((f for f in keys if f.startswith("Profile")), None)
+    if prof and have[prof] and fresh[prof]:
+        hx, hy = min(x for x, _ in have[prof]), min(y for _, y in have[prof])
+        fx, fy = min(x for x, _ in fresh[prof]), min(y for _, y in fresh[prof])
+        cands.add((round(hx - fx, 4), round(hy - fy, 4)))
+
+    def miss(d):
+        return sum(_unmatched({(x - d[0], y - d[1]) for x, y in have[f]}, fresh[f]) for f in keys)
+    base = miss((0.0, 0.0))
+    if not base:
+        return (0.0, 0.0)
+    best = min(cands, key=lambda d: (miss(d), abs(d[0]) + abs(d[1])))
+    return best if miss(best) < base else (0.0, 0.0)
 
 
 # ---------------------------------------------------------------- drill
@@ -445,20 +573,50 @@ def drills(board, files, label):
     sets = output_sets(files)
     if len(sets) == 1:
         return [_drill_set(board, files, label)[0]]
-    # several exports: each is compared with the PCB on its own (merged, every hole counts twice)
+    # several exports (V2.zip, V3.zip, V5.zip of earlier revisions beside the current one): each is
+    # compared with the PCB on its own (merged, every hole counts twice). One that matches is the
+    # export of this board and the rest are older ones; with none matching, the closest set is what
+    # the mismatches are reported against, and the others are named
     res = {name: _drill_set(board, fs, label)[0] for name, fs in sets.items()}
-    viol = [{"key": vkey(name, v["key"]), "text": f"[{name}] {v['text']}"}
-            for name, r in res.items() for v in r.violations]
-    gaps = [{"key": vkey(name, u["key"]), "text": f"[{name}] {u['text']}"}
-            for name, r in res.items() for u in r.coverage["unchecked"]]
-    return [Result("FAB-DRILL-001", FAIL if viol else PASS,
-                   f"{label}: {count(len(viol), 'PCB/.drl drill mismatch')} in {count(len(sets), 'drill set')} "
-                   "(slots not compared)", violations=viol, evidence=[str(f) for f in files],
-                   coverage=coverage("drilled holes", sum(r.coverage["total"] for r in res.values()), gaps))]
+    clean = sorted(name for name, r in res.items() if not r.violations)
+    total = sum(r.coverage["total"] for r in res.values())
+    if clean and not all(_versioned(n) for n in set(res) - set(clean)):
+        # a stale archive with no version in its name beside a fresh export may be the one uploaded
+        viol = [{"key": vkey(name, v["key"]), "text": f"[{name}] {v['text']}"}
+                for name, r in sorted(res.items()) for v in r.violations]
+        return [Result("FAB-DRILL-001", FAIL,
+                       f"{label}: {count(len(viol), 'PCB/.drl drill mismatch')} in {count(len(sets), 'drill set')} "
+                       f"(slots not compared; {clean[0]} matches the PCB)", violations=viol,
+                       evidence=[str(f) for f in files], coverage=coverage("drilled holes", total))]
+    if clean:
+        # a set that differs beside one that matches is most often an earlier export kept for history,
+        # but it may also be the archive someone uploads: one warning per set, not a FAIL per hole
+        others = sorted(set(res) - set(clean))
+        viol = [{"key": vkey(name, "set"), "status": WARN,
+                 "text": f"[{name}] {count(len(res[name].violations), 'mismatch')} with the PCB, while "
+                         f"{clean[0]} matches it: an earlier version's export "
+                         f"(first: {res[name].violations[0]['text']})"} for name in others]
+        return [Result("FAB-DRILL-001", WARN if others else PASS,
+                       f"{label}: drill set {clean[0]} matches the PCB (slots not compared)"
+                       + (f"; {count(len(others), 'other set')} differ" if others else ""),
+                       violations=viol, evidence=[str(f) for f in files],
+                       coverage=coverage("drilled holes", total))]
+    best = min(res, key=lambda name: (len(res[name].violations), name))
+    r = res[best]
+    viol = [{"key": vkey(best, v["key"]), "text": f"[{best}] {v['text']}"} for v in r.violations]
+    gaps = [{"key": vkey(best, u["key"]), "text": f"[{best}] {u['text']}"} for u in r.coverage["unchecked"]]
+    others = sorted(set(res) - {best})
+    return [Result("FAB-DRILL-001", FAIL,
+                   f"{label}: no drill set matches the PCB; {count(len(viol), 'mismatch')} against the closest, "
+                   f"{best} (slots not compared; {count(len(others), 'other set')} further off: "
+                   f"{', '.join(others)})", violations=viol, evidence=[str(f) for f in sets[best]],
+                   coverage=coverage("drilled holes", total, gaps))]
 
 
 # ---------------------------------------------------------------- BOM / CPL
 def _rows(path):
+    if isinstance(path, tuple):  # a top and a bottom placement file read as one
+        return [r for part in path for r in _rows(part)]
     raw = Path(path).read_bytes().decode("utf-8-sig", errors="ignore")
     lines = raw.splitlines()
     if any(ln.startswith("# Ref") for ln in lines[:10]):
@@ -509,7 +667,7 @@ def _col(row, *names):
 
 def _assembled(board):
     return {fp["ref"]: fp for fp in board["footprints"]
-            if not fp["dnp"] and "exclude_from_bom" not in fp["attr"]
+            if not fp["dnp"] and not fp.get("dnp_value") and "exclude_from_bom" not in fp["attr"]
             and "board_only" not in fp["attr"] and not fp["ref"].startswith(("#", "MH", "TP", "FID"))
             and fp["pads"]}
 
@@ -550,13 +708,33 @@ def _dnp_row(row):
     return False
 
 
+REF_COLUMNS = ("designator", "designators", "reference", "references", "ref", "refs", "ref des", "refdes",
+               "reference designator", "reference designators", "part reference")
+
+
+def _has_ref_column(f):
+    """A component BOM names its parts: a CSV with no designator column (Meko's BOM.csv is a cost
+    sheet: Item, Cost, Note, Link) is not one."""
+    try:
+        rows = _rows(f)
+    except (OSError, csv.Error):
+        return False
+    return bool(rows) and any((k or "").lower().strip() in REF_COLUMNS for k in rows[0])
+
+
+def _kicad_footprint_name(name):
+    """A BOM footprint cell written as a KiCad footprint ('Capacitor_SMD:C_0805_2012Metric',
+    'C_0805_2012Metric'): library:name, or the library's Prefix_Package naming."""
+    return ":" in name or bool(re.match(r"^[A-Za-z]{1,12}_[A-Za-z0-9.\-]+_", name))
+
+
 def _bom_check(board, f):
     rows = _rows(f)
     want = _assembled(board)
     fitted = _fitted(board, "exclude_from_bom")
     seen, diffs, warns = {}, [], []
     for r in rows:
-        des = _col(r, "designator", "reference", "references", "ref", "designators") or ""
+        des = _col(r, *REF_COLUMNS) or ""
         fpn = (_col(r, "footprint", "package") or "").strip()
         parts = _part_numbers(r)
         dnp = _dnp_row(r)
@@ -571,8 +749,21 @@ def _bom_check(board, f):
                     diffs.append(f"{d}: in the BOM but not assembled on the PCB (or excluded from BOM)")
                 continue
             short = want[d]["name"].split(":")[-1]
-            if fpn and fpn != short and fpn != want[d]["name"] and not _same_package(fpn, short):
-                diffs.append(f"{d}: footprint {fpn} in BOM vs {short} on PCB")
+            # a grouped BOM line listing several library footprints ("Lib:A,Lib:B", mitayi-pico-d1's
+            # headers, jumpers and pads on one row): the PCB footprint has to be one of them
+            listed = [x.strip() for x in fpn.split(",")] if "," in fpn else []
+            if listed and all(":" in x for x in listed):
+                if want[d]["name"] not in listed and short not in {x.split(":")[-1] for x in listed}:
+                    diffs.append(f"{d}: footprint {short} on the PCB is not among the BOM line's "
+                                 f"{len(listed)} footprints")
+            elif fpn and fpn != short and fpn != want[d]["name"] and not _same_package(fpn, short):
+                if _kicad_footprint_name(fpn) or re.fullmatch(r"\d{3,4}", fpn.split()[0]):  # 603 vs C_0805: a size
+                    diffs.append(f"{d}: footprint {fpn} in BOM vs {short} on PCB")
+                else:
+                    # a supplier's package name (JLCPCB's "SMD,D6.3xL7.7mm", "SOD-123FL") cannot be
+                    # matched to a footprint name by text: a person compares the two
+                    warns.append(f"{d}: package {fpn} in the BOM, footprint {short} on the PCB "
+                                 "(a supplier's package name: check it is the same package)")
             if parts is not None and not any(x.strip() for x in parts):
                 warns.append(f"{d}: no supplier or manufacturer part number")
     for d in want:
@@ -581,24 +772,74 @@ def _bom_check(board, f):
     return diffs, warns, len(want)
 
 
+def _name(f):
+    return " + ".join(Path(x).name for x in f) if isinstance(f, tuple) else Path(f).name
+
+
+def _paths(f):
+    return [str(x) for x in f] if isinstance(f, tuple) else [str(f)]
+
+
 def _best(files, check):
     """With several candidate files, the one the board agrees with best (fewest mismatches, then
     warnings, then path), and a note naming the others."""
-    scored = sorted(((check(f), str(f)) for f in files), key=lambda x: (len(x[0][0]), len(x[0][1]), x[1]))
-    (res, chosen), others = scored[0], [Path(s).name for _, s in scored[1:]]
-    note = f"; {Path(chosen).name} checked, also found {', '.join(others)} (params.fab chooses one)" if others else ""
+    scored = sorted(((check(f), _name(f), f) for f in files), key=lambda x: (len(x[0][0]), len(x[0][1]), x[1]))
+    res, name, chosen = scored[0]
+    used = set(_paths(chosen))
+    others = [n for _, n, f in scored[1:] if not set(_paths(f)) <= used and not used <= set(_paths(f))]
+    note = f"; {name} checked, also found {', '.join(others)} (params.fab chooses one)" if others else ""
     return res, chosen, note
 
 
+SIDE_RE = re.compile(r"^(?P<a>.*?)(?P<side>top|front|bottom|back|bot)(?P<b>[-_ .].*|)$", re.I)
+TOP_SIDES = ("top", "front")
+
+
+def cpl_candidates(files):
+    """Placement files as the fab takes them: KiCad writes one file per side by default
+    (`board-top-pos.csv`, `board-bottom-pos.csv`), and the two are one placement file. Each pair
+    with the same folder and name around the side word is offered joined, next to the single files."""
+    out, by = list(files), {}
+    for f in files:
+        m = SIDE_RE.match(Path(f).name)
+        if m:
+            by.setdefault((str(Path(f).parent), m["a"].lower(), m["b"].lower()), {})[
+                "top" if m["side"].lower() in TOP_SIDES else "bottom"] = f
+    for sides in by.values():
+        if len(sides) == 2:
+            out.append((sides["top"], sides["bottom"]))
+    return out
+
+
+def bom_designators(board, files):
+    """Designators the chosen BOM orders (DNP lines left out), or None with no usable BOM: a fab
+    places a part only when the BOM orders it, whatever the placement file lists."""
+    named = [f for f in files if _has_ref_column(f)]
+    if not named:
+        return None
+    _, f, _ = _best(named, lambda f: _bom_check(board, f))
+    out = set()
+    for r in _rows(f):
+        if not _dnp_row(r):
+            out.update(_designators(_col(r, *REF_COLUMNS) or ""))
+    return out
+
+
 def bom(board, files, label):
+    named = [f for f in files if _has_ref_column(f)]
+    if files and not named:
+        return [not_verifiable("FAB-BOM-001", f"{label}: no BOM: {', '.join(Path(f).name for f in files)} "
+                               "lists no reference designators", "export the BOM (or set params.fab.bom)")]
+    files = named
     if not files:
         return [not_verifiable("FAB-BOM-001", f"{label}: no BOM", "export the BOM (or set params.fab.bom)")]
     (diffs, warns, nwant), f, note = _best(files, lambda f: _bom_check(board, f))
-    vs = [{"key": vkey("bom", d), "text": d} for d in diffs + warns]
+    vs = ([{"key": vkey("bom", d), "text": d} for d in diffs]
+          + [{"key": vkey("bom", d), "text": d, "status": WARN} for d in warns])
     st = FAIL if diffs else (WARN if warns else PASS)
     return [Result("FAB-BOM-001", st,
                    f"{label}: {count(len(diffs), 'BOM/PCB mismatch')}, {count(len(warns), 'warning')}{note}",
-                   violations=vs, evidence=[str(f)], coverage=coverage("assembled parts", nwant))]
+                   violations=vs, evidence=_paths(f), coverage=coverage("assembled parts", nwant))]
 
 
 def _num(s):
@@ -606,14 +847,19 @@ def _num(s):
     return float(m.group(0)) if m else None
 
 
-def _cpl_check(board, f, tol):
+def _cpl_check(board, f, tol, ordered=None):
     rows = _rows(f)
-    want = _assembled(board)
+    # a part the designer excluded from position files (abn6502's solder jumpers, hand-fitted
+    # headers) is not expected in the placement file
+    assembled = _assembled(board)
+    want = {d: fp for d, fp in assembled.items() if "exclude_from_pos_files" not in fp["attr"]}
     entries = {}
     for r in rows:
-        d = (_col(r, "designator", "ref", "reference") or "").strip()
-        x, y = _num(_col(r, "mid x", "posx", "x", "center-x(mm)")), _num(_col(r, "mid y", "posy", "y",
-                                                                               "center-y(mm)"))
+        d = (_col(r, *REF_COLUMNS) or "").strip()
+        x = _num(_col(r, "mid x", "posx", "pos_x", "pos x", "x", "center-x(mm)", "center x", "centre x",
+                      "position x"))
+        y = _num(_col(r, "mid y", "posy", "pos_y", "pos y", "y", "center-y(mm)", "center y", "centre y",
+                      "position y"))
         side = (_col(r, "layer", "side") or "").strip().lower()
         if d and x is not None and y is not None:
             entries[d] = (x, y, side)
@@ -625,13 +871,13 @@ def _cpl_check(board, f, tol):
 
     # CPL<->PCB transform: absolute/aux/grid origin, Y flipped or not; keep the lowest median error
     # (each fab house and exporter version uses its own convention)
-    common = [d for d in entries if d in want]
+    common = [d for d in entries if d in assembled]
     best = None
     for ox, oy in {(0.0, 0.0), board["aux_origin"], board["grid_origin"]}:
         for sy in (-1, 1):
             errs = []
             for d in common:
-                cx, cy = padcenter(want[d])
+                cx, cy = padcenter(assembled[d])
                 e = entries[d]
                 errs.append(math.hypot(e[0] - (cx - ox), e[1] - sy * (cy - oy)))
             if errs:
@@ -655,38 +901,44 @@ def _cpl_check(board, f, tol):
                 warns.append(f"{d}: through-hole, not in the SMD-only CPL (fitted by hand?)")
             else:
                 diffs.append(f"{d}: missing from the CPL (wrong SMD/THT or 'exclude from position files' attribute?)")
-    for d in entries:
-        if d not in want and d not in fitted:
-            diffs.append(f"{d}: in the CPL but not assembled according to the PCB")
+    for d in entries:  # a part excluded from position files may still be listed (placed by hand, or by the fab)
+        if d not in assembled and d not in fitted:
+            if ordered is not None and d not in ordered:
+                # abn6502: the CPL lists parts the PCB marks DNP and the BOM leaves out; the fab
+                # places only what the BOM orders, so nothing lands there
+                warns.append(f"{d}: in the CPL but not assembled on the PCB; the BOM does not order it, "
+                             "so the fab places nothing (regenerate the CPL)")
+            else:
+                diffs.append(f"{d}: in the CPL but not assembled according to the PCB")
     if best:
         _, ox, oy, sy = best
         for d in common:
-            cx, cy = padcenter(want[d])
+            cx, cy = padcenter(assembled[d])
             e = entries[d]
             err = math.hypot(e[0] - (cx - ox), e[1] - sy * (cy - oy))
             # a footprint whose origin is not its pad centre (a USB-C mid-mount at the board edge, a
             # module with asymmetric pads) exports its origin by design: the placement invariant is
             # the footprint origin, so a CPL line matching either reference is consistent with the PCB
-            org_err = math.hypot(e[0] - (want[d]["x"] - ox), e[1] - sy * (want[d]["y"] - oy))
+            org_err = math.hypot(e[0] - (assembled[d]["x"] - ox), e[1] - sy * (assembled[d]["y"] - oy))
             if err > tol and org_err > tol:
                 diffs.append(f"{d}: CPL position {min(err, org_err):.2f} mm off "
                              f"(pad centre {err:.2f} mm, footprint origin {org_err:.2f} mm; tolerance {tol} mm)")
-            side = "bottom" if want[d]["layer"].startswith("B.") else "top"
+            side = "bottom" if assembled[d]["layer"].startswith("B.") else "top"
             if e[2] and not e[2].startswith(side[0]):
                 diffs.append(f"{d}: side {e[2]} in CPL vs {side} on PCB")
     return diffs, warns, len(want)
 
 
-def cpl(board, files, label, tol):
+def cpl(board, files, label, tol, ordered=None):
     if not files:
         return [not_verifiable("FAB-CPL-001", f"{label}: no CPL", "export the placement file (or set params.fab.cpl)")]
-    (diffs, warns, nwant), f, note = _best(files, lambda f: _cpl_check(board, f, tol))
+    (diffs, warns, nwant), f, note = _best(cpl_candidates(files), lambda f: _cpl_check(board, f, tol, ordered))
     return [Result("FAB-CPL-001", FAIL if diffs else (WARN if warns else PASS),
                    f"{label}: {count(len(diffs), 'CPL/PCB mismatch')}, {count(len(warns), 'warning')} "
                    f"(rotations NOT verified){note}",
-                   violations=[{"key": vkey("cpl", d.split(':')[0], d.split(':')[1][:12]), "text": d}
-                               for d in diffs + warns],
-                   evidence=[str(f)], coverage=coverage("assembled parts", nwant))]
+                   violations=[{"key": vkey("cpl", d.split(':')[0], d.split(':')[1][:12]), "text": d,
+                                **({"status": WARN} if d in warns else {})} for d in diffs + warns],
+                   evidence=_paths(f), coverage=coverage("assembled parts", nwant))]
 
 
 def run(root, pcb, board, label, params, mode):
@@ -698,5 +950,5 @@ def run(root, pcb, board, label, params, mode):
     res += drills(board, dr, label)
     if (params.get("fab") or {}).get("assembly", True):
         res += bom(board, b, label)
-        res += cpl(board, c, label, tol)
+        res += cpl(board, c, label, tol, bom_designators(board, b))
     return res
