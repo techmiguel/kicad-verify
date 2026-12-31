@@ -241,6 +241,7 @@ kicadverify agent-review PATH [--fix]        # + an agent classifies every findi
                                              # --fix repairs a copy and re-verifies it as the gate
 kicadverify diff REV_A REV_B [--fast]        # what a change introduced, resolved or moved
 kicadverify signoff HUM-FIT-001 --by "Name" --path PATH [--fail --note "..."]
+kicadverify exclude ISO-SEP-001 --reason "No hazardous voltage" --by "Name" --path PATH  # does not apply here
 kicadverify ship PATH [--fab jlcpcb|pcbway] [--no-assembly]  # READY or NOT READY to order, and the package
 kicadverify release PATH                     # fab gate + review + sign-offs, then the release manifest
 kicadverify audit PATH                       # do the files still match the release manifest?

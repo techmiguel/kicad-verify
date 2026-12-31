@@ -153,3 +153,13 @@ def test_gerber_extent_follows_an_arc_past_its_end_points():
            "X189827250Y-148497798I41327250J43497798D01*\nG01*\nX0Y0D02*\nM02*\n")
     x0, y0, x1, y1 = ship.gerber_extent(arc)
     assert abs(x0 - 88.5) < 0.01 and abs(x1 - 208.5) < 0.01 and abs(y1 - -45.0) < 0.01 and abs(y0 - -148.5) < 0.01
+
+
+def test_text_separates_defects_from_decisions():
+    from kicadverify import ship
+    man = {"verdict": "NOT READY", "fab": "jlcpcb", "profile": None, "design_hash": "ab" * 32,
+           "blocking": ["CIR-POL-001 FAILED: D2 reversed -> fix", "ISO-SEP-001 NOT_VERIFIABLE: no barriers -> decide"],
+           "files": {}, "not_covered": ["that the circuit works"], "upload": ""}
+    t = ship.text(man)
+    assert "1 defect found" in t and "1 check that could not decide" in t
+    assert t.index("CIR-POL-001") < t.index("could not decide") < t.index("ISO-SEP-001")

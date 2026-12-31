@@ -3,6 +3,8 @@
 ## Unreleased
 
 - `kicadverify mcp`: an MCP server (stdio) with the tools `verify`, `ship`, `explain` and `checks`, for agents that design boards with other MCP servers. Register it with `claude mcp add kicad-verify -- kicadverify mcp`.
+- `ship` separates what it found from what it could not decide: "N defects found" (FAILED) and "N checks waiting on an input or a decision of yours" (NOT_VERIFIABLE). On the 58 errata boards, shipped with no configuration, the median board had 5 of the first and 6.5 of the second, and three of the second (critical pins, mounting holes, isolation barriers) on every board.
+- `kicadverify exclude ID --reason ... --by ...` records that a requirement does not apply to the board in requirements.yaml (`disable:`), with who and when, keeping the file's comments; every report lists it.
 - PCB-POLPAD-001 (new requirement, fab gate): a diode or LED on a KiCad-library footprint whose symbol puts the anode on pin 1, or a polarized capacitor with - on pin 1, is placed reversed, while the schematic reads right (public erratum pocketune-88#1: all five diodes).
 - A USB-C sink whose CC pins have no 5.1k pull-down (kicad-happy KH-UC-003) now fails instead of warning, unless an IC sits on the CC line (a PMIC, charger or PD sink that sets Rd itself; four such boards on the public bench stay warnings).
 - Written after the errata run and re-scored on it in fast mode, these two catch 3 more errata (pocketune-88#1, USB2CAN_HW#2, BrodBoost-C#2): 8 of 58. That figure is not independent of the errata it was learned from; the next errata set measures it. Neither adds a FAIL on the 53 public bench boards except one (a USB-C sink with 10k on CC, out of the 5.1k specification).

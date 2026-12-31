@@ -426,8 +426,16 @@ def text(man):
     lines = [f"{man['verdict']}: {man['fab']} ({(man['profile'] or {}).get('name') or 'no profile'}), "
              f"design {str(man['design_hash'])[:12]}"]
     if man["blocking"]:
-        lines.append(f"{count(len(man['blocking']), 'thing')} to fix before ordering:")
-        lines += [f"  - {r}" for r in man["blocking"]]
+        found = [r for r in man["blocking"] if " FAILED" in r.split(":")[0]]
+        decide = [r for r in man["blocking"] if r not in found]
+        if found:
+            lines.append(f"{count(len(found), 'defect')} found (fix, or waive each with a reason):")
+            lines += [f"  - {r}" for r in found]
+        if decide:
+            lines.append(f"{count(len(decide), 'check')} that could not decide, waiting on an input or a decision of "
+                         "yours (supply it, or `kicadverify exclude ID --reason ... --by ...` when it does not "
+                         "apply to this board):")
+            lines += [f"  - {r}" for r in decide]
     else:
         lines.append(man["upload"])
     lines.append("Package: " + ", ".join(f"{n} (sha256 {h[:12]})" for n, h in man["files"].items()))

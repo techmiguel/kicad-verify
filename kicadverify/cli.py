@@ -2,6 +2,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -418,6 +419,12 @@ def build_parser():
     p.add_argument("--note", default="", help="what was checked and how")
     p.add_argument("--fail", action="store_true", help="record that the check found the requirement NOT met")
     p.add_argument("--path", default=".", help="project path (default: current directory)")
+    p = sub.add_parser("exclude", help="record that a requirement does not apply to this board, with the reason "
+                                       "(written to verification/pcb/requirements.yaml, shown in every report)")
+    p.add_argument("id", help="requirement, e.g. ISO-SEP-001")
+    p.add_argument("--reason", required=True, help="why it does not apply, e.g. 'No hazardous voltage: 5 V USB only'")
+    p.add_argument("--by", required=True, help="who decided it")
+    p.add_argument("--path", default=".", help="project path (default: current directory)")
     p = sub.add_parser("check-attestation", help="re-check an attestation against the files on disk")
     p.add_argument("attestation", help="the .intoto.json file")
     p.add_argument("--path", default=".")
@@ -641,6 +648,8 @@ def main(argv=None):
                                            "gates": {k: v["pass"] for k, v in rep["verification"]["gates"].items()}}
         print(json.dumps(st, indent=2, default=str))
         return 0
+    if a.cmd == "exclude":
+        return _exclude(proj, a)
     if a.cmd == "signoff":
         ids = {r["id"] for r in proj["requirements"] if r.get("method") == "human"}
         if a.id not in ids:
@@ -929,6 +938,45 @@ def _check_attestation(a):
     print("The attestation " + ("HOLDS for the files on disk." if res["holds"] else
                                 "does NOT hold for the files on disk (see above)."))
     return 0 if res["holds"] else EXIT_BLOCKED
+
+
+def _exclude(proj, a):
+    """Append {id, reason, by, date} to the project's `disable:` list, keeping the file's comments."""
+    import datetime
+    known = {r["id"] for r in proj["requirements"]}
+    if a.id not in known:
+        why = " (already excluded)" if a.id in proj["disabled"] else ""
+        print(f"{a.id}: not a requirement of this project{why}", file=sys.stderr)
+        return EXIT_CONFIG
+    if not a.reason.strip() or not a.by.strip():
+        print("--reason and --by must say something", file=sys.stderr)
+        return EXIT_CONFIG
+    f = Path(proj["dir"]) / "requirements.yaml"
+    text = f.read_text(encoding="utf-8") if f.exists() else "requirements: []\ndisable: []\n"
+    entry = "  - " + json.dumps({"id": a.id, "reason": a.reason.strip(), "by": a.by.strip(),
+                                 "date": datetime.date.today().isoformat()}, ensure_ascii=False)
+    lines = text.splitlines()
+    i = next((k for k, ln in enumerate(lines) if re.match(r"^disable:", ln)), None)
+    if i is None:
+        lines += ["disable:", entry]
+    elif lines[i].strip() == "disable: []":
+        lines[i:i + 1] = ["disable:", entry]
+    else:  # after the block's last list item (its commented examples stay where they are)
+        j = i + 1
+        last = i
+        while j < len(lines) and (lines[j].startswith(" ") or not lines[j].strip()):
+            if lines[j].lstrip().startswith("- "):
+                last = j
+            j += 1
+        lines.insert(last + 1, entry)
+    new = "\n".join(lines) + "\n"
+    got = (yaml.safe_load(new) or {}).get("disable") or []
+    if not any((d.get("id") if isinstance(d, dict) else d) == a.id for d in got):
+        print(f"could not add {a.id} to {f}: edit its disable: list by hand", file=sys.stderr)
+        return EXIT_CONFIG
+    f.write_text(new, encoding="utf-8")
+    print(f"{a.id} excluded: {a.reason.strip()} ({a.by.strip()}). Recorded in {f}; every report lists it.")
+    return 0
 
 
 def _explain(root, rid):
