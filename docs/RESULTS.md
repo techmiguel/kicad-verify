@@ -351,16 +351,16 @@ Seeded-defect run: 2026-12-30, kicad-verify commit `0fb3eb5`, 13 negative-contro
 
 <!-- errata:start -->
 
-Errata bench (`bench/errata.yaml`), 58 public errata from 53 KiCad repositories, each board shipped at the last commit before its report, kicad-verify 91cf98b, 2026-12-30.
+Errata bench (`bench/errata.yaml`), 57 public errata from 52 KiCad repositories, each board shipped at the last commit before its report, kicad-verify 0f43384, 2026-12-31.
 
 | Set | Caught (95% CI) |
 |---|---|
-| All errata | 5/58 (4-19%) |
-| In kicad-verify's stated coverage (pre-registered) | 5/20 (11-47%) |
-| Outside it | 0/38 (0-9%) |
-| Found on a fabricated board | 1/27 (1-18%) |
+| All errata | 18/57 (21-44%) |
+| In kicad-verify's stated coverage (pre-registered) | 13/19 (46-85%) |
+| Outside it | 5/38 (6-27%) |
+| Found on a fabricated board | 5/27 (8-37%) |
 
-2 more were named only in a warning, which does not stop the order. 58 of 58 boards came out NOT READY for some reason; only a FAIL that names the reported defect counts as caught.
+0 more were named only in a warning, which does not stop the order. 57 of 57 boards came out NOT READY for some reason; only a FAIL that names the reported defect counts as caught.
 
 | Family | Caught |
 |---|---|
@@ -372,13 +372,27 @@ Errata bench (`bench/errata.yaml`), 58 public errata from 53 KiCad repositories,
 | npth-clearance | 0/1 (0-79%) |
 | orientation | 0/1 (0-79%) |
 | pcb-sch-mismatch | 1/1 (21-100%) |
-| pin-swap | 0/8 (0-32%) |
-| polarity | 0/8 (0-32%) |
+| pin-swap | 3/8 (14-69%) |
+| polarity | 6/8 (41-93%) |
 | silk-label | 0/2 (0-66%) |
-| symbol-pinout | 0/2 (0-66%) |
+| symbol-pinout | 2/2 (34-100%) |
 | unconnected | 4/6 (30-90%) |
-| usb-cc | 0/3 (0-56%) |
+| usb-cc | 2/2 (34-100%) |
 | value | 0/1 (0-79%) |
 | wrong-io | 0/2 (0-66%) |
 
 <!-- errata:end -->
+
+### Held-out errata
+
+`bench/errata-heldout.yaml`: 35 more public errata, chosen from issue titles before kicad-verify ran on any of them, labelled by a reviewer that did not read kicad-verify's code, with the scope rule fixed beforehand (`bench/errata-heldout.md`), and run once, after the checks above were frozen (kicad-verify 0f43384, 2026-12-31). One board could not be shipped (its project has no board file; `ship` crashed on it and now says so).
+
+| Set | Caught (95% CI) |
+|---|---|
+| All held-out errata | 3/34 (3-23%) |
+| In the stated coverage | 3/16 (7-43%) |
+| Outside it | 0/18 (0-18%) |
+| Found on a fabricated board | 1/8 (2-47%) |
+
+One more is named only in a warning (I2C lines without pull-ups). Caught: an LED data line on an ESP32 input-only pin, a USB-C plug symbol that leaves CC2 without its pull-down, and a reversed status LED. This is the figure that is independent of the errata the checks were written from: on the 57 errata above the same code catches 18, on errata it had not seen it catches 3 of 34. The missed in-scope errata are BJTs drawn with a SPICE pin order on SOT-23 footprints, a 7805 symbol on a SOT-89 regulator with VIN and VOUT swapped, op-amp inputs swapped inside a unit, bus signals crossed between pins named only by port (QSPI, SDRAM, an STM32 UART), net names with a prefix (MAG-SDA) the name check does not split, a coin cell holder's polarity and an I2C bus without pull-ups.
+

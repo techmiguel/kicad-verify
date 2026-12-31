@@ -756,6 +756,10 @@ def _ship(root, proj, a):
         print(f"NOT READY: kicad-cli not found ({config.KICAD_CLI}); it builds the package and runs ERC, DRC and "
               "the re-plot. Install KiCad 10 or set KICAD_CLI.", file=sys.stderr)
         return EXIT_BLOCKED
+    if not k["pcb"].exists():
+        print(f"NOT READY: {k['pro'].name} has no board file ({k['pcb'].name}); open the board in KiCad and save it "
+              "next to the project, or point init --board at the project that has one", file=sys.stderr)
+        return EXIT_CONFIG
     b = board_mod.load(k["pcb"])
     prof = ship.resolve(proj["params"], a.fab, b)
     out = Path(a.out).resolve() if a.out else proj["dir"] / "ship" / a.fab

@@ -1,0 +1,661 @@
+[
+ {
+  "id": "amp-rcv2-2",
+  "issue": "https://github.com/Autonomous-Motorsports-Purdue/AMP_RCv2/issues/2",
+  "family": "footprint-package",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: L1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: L1: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'L_Wuerth_MAPI-4030' does not match copy in library 'Inductor_SMD' (Footprint L1)",
+   "PCB-HYGIENE-001: [error] power_pin_not_driven: Input Power pin not driven by any Output Power pins [the net is fed through L1 pin 2 (passive): a missing PWR_FLAG, drawing hygiene] (Symbol U1 Pin 1 [SW, Power input, Line])"
+  ],
+  "fails": 50
+ },
+ {
+  "id": "bouncestop-1",
+  "issue": "https://github.com/Ccecil/BounceStop/issues/1",
+  "family": "connector-pinout",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: J10: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: J10: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'PinSocket_2x05_P1.27mm_Vertical_SMD' does not match copy in library 'Connector_PinSocket_1.27mm' (Footprint J10)"
+  ],
+  "fails": 12
+ },
+ {
+  "id": "macropad-hw-3",
+  "issue": "https://github.com/CodeOnSunday/MacroPad-HW/issues/3",
+  "family": "symbol-pinout",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: Q1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: Q1: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD' (Footprint Q1)"
+  ],
+  "fails": 52
+ },
+ {
+  "id": "ion-concentration-biomod-1",
+  "issue": "https://github.com/GeneralCybernetics/Ion-Concentration-Biomodulator/issues/1",
+  "family": "connector-pinout",
+  "scope": "out",
+  "found_on": "review",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: J5: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: J5: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'PinSocket_1x04_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm' (Footprint J5)"
+  ],
+  "fails": 24
+ },
+ {
+  "id": "dsp-tu-pcb-2",
+  "issue": "https://github.com/HaroldHallikainen/DSP_TU_PCB/issues/2",
+  "family": "connector-pinout",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: J1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: J1: no supplier or manufacturer part number",
+   "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (Segment of J1 on F.Silkscreen; Segment on F.Silkscreen)",
+   "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (Segment of J1 on F.Silkscreen; Segment on F.Silkscreen)",
+   "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (Segment of J1 on F.Silkscreen; Segment on F.Silkscreen)"
+  ],
+  "fails": 82
+ },
+ {
+  "id": "g3-mb-tester-interface-p-1",
+  "issue": "https://github.com/INTenX/g3-mb-tester-Interface-pcb/issues/1",
+  "family": "connector-pinout",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: J9: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol J9 Pin 12 [~{RST}, Open collector, Line])",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol J9 Pin 8 [JTDO/SWO, Input, Line])",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol J9 Pin 10 [JTDI/NC, Output, Line])",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol J9 Pin 9 [JRCLK/NC, Input, Line])"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: J9: no supplier or manufacturer part number",
+   "KH-DS-002: No datasheets directory found (12/63 parts have MPNs). Sync datasheets before making pin-level claims. [J9, R19, R30, R31, R36, R37] (deterministic)",
+   "KH-NT-001: Single-pin net: J9.~{RST} only connects to J9.12 (~{RST}) (open_collector) (deterministic)",
+   "KH-NT-001: Single-pin net: J9.JTDO/SWO only connects to J9.8 (JTDO/SWO) (input) (deterministic)"
+  ],
+  "fails": 70
+ },
+ {
+  "id": "eurorackvco-3",
+  "issue": "https://github.com/a-lange/EurorackVCO/issues/3",
+  "family": "footprint-pinout",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-DFM-001: U5.1: annular ring 0.050 mm < 0.18 mm (pad 0.9x1.6, drill 0.8)",
+   "FAB-DFM-001: U5.2: annular ring 0.050 mm < 0.18 mm (pad 0.9x1.6, drill 0.8)",
+   "FAB-DFM-001: U5.3: annular ring 0.050 mm < 0.18 mm (pad 0.9x1.6, drill 0.8)",
+   "FAB-DFM-001: U4.1: annular ring 0.050 mm < 0.18 mm (pad 0.9x1.6, drill 0.8)",
+   "FAB-DFM-001: U4.2: annular ring 0.050 mm < 0.18 mm (pad 0.9x1.6, drill 0.8)",
+   "FAB-DFM-001: U4.3: annular ring 0.050 mm < 0.18 mm (pad 0.9x1.6, drill 0.8)"
+  ],
+  "warned": true,
+  "warns": [
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Input are connected (Symbol U2 Pin 2 [B, Unspecified, Line]; Symbol R5 Pin 2 [2, Input, Line])",
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Input are connected (Symbol U2 Pin 1 [E, Unspecified, Line]; Symbol R6 Pin 1 [1, Input, Line])",
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Input are connected (Symbol U2 Pin 3 [C, Unspecified, Line]; Symbol R8 Pin 1 [1, Input, Line])",
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Input are connected (Symbol U14 Pin 3 [IN1+, Unspecified, Line]; Symbol U8 Pin 2 [E, Input, Line])"
+  ],
+  "fails": 445
+ },
+ {
+  "id": "owr-215",
+  "issue": "https://github.com/bluesatunsw/owr/issues/215",
+  "family": "pin-swap",
+  "scope": "in",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": true,
+  "warns": [
+   "KH-CC-002: Narrow signal: /Gate Driver/SDO min 0.095mm (deterministic)"
+  ],
+  "fails": 49
+ },
+ {
+  "id": "bobbycar-led-board-1",
+  "issue": "https://github.com/bobbycar-graz/bobbycar-led-board/issues/1",
+  "family": "wrong-io",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: U1.IO34 is input-only on the ESP32 but drives Q3.G through R16"
+  ],
+  "warned": false,
+  "warns": [],
+  "fails": 35
+ },
+ {
+  "id": "dbgc-9",
+  "issue": "https://github.com/deltabeard/DBGC/issues/9",
+  "family": "pin-swap",
+  "scope": "in",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": true,
+  "warns": [
+   "KH-CC-002: Narrow signal: /RP2040/QSPI_SD3 min 0.15mm (deterministic)",
+   "PCB-HYGIENE-001: [warning] lib_footprint_issues: Footprint 'SOIC-8_5.23x5.23mm_P1.27mm' not found in library 'Package_SO' (Footprint U5)",
+   "PCB-HYGIENE-001: [warning] footprint_link_issues: Footprint 'SOIC-8_5.23x5.23mm_P1.27mm' not found in library 'Package_SO' (Symbol U5 [W25Q128JVS])",
+   "PCB-HYGIENE-001: [warning] lib_symbol_mismatch: Symbol 'W25Q128JVS' doesn't match copy in library 'Memory_Flash' (Symbol U5 [W25Q128JVS])"
+  ],
+  "fails": 54
+ },
+ {
+  "id": "eez-bb3plus-35",
+  "issue": "https://github.com/eez-open/eez-bb3plus/issues/35",
+  "family": "pin-swap",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": true,
+  "warns": [
+   "PCB-HYGIENE-001: [warning] lib_footprint_issues: The current configuration does not include the footprint library 'PCM_EEZ_THT' (Footprint K3)",
+   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'PCM_EEZ_THT' (Symbol K3 [Relay RT4240xx])",
+   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library 'PCM_EEZ_unsorted' (Symbol K3 [Relay RT4240xx])",
+   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'PCM_EEZ_THT' (Symbol K3 [Relay RT4240xx])"
+  ],
+  "fails": 52
+ },
+ {
+  "id": "grippyboi-5",
+  "issue": "https://github.com/gabbla/grippyboi/issues/5",
+  "family": "footprint-pinout",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: L5: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: L5: no supplier or manufacturer part number"
+  ],
+  "fails": 94
+ },
+ {
+  "id": "gardengatepcb-1",
+  "issue": "https://github.com/henrikkoch/GardenGatePCB/issues/1",
+  "family": "connector-pinout",
+  "scope": "out",
+  "found_on": "unknown",
+  "error": "ship: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/w/kicad-verify/.bench-pool/errata/work/gardengatepcb-1/GardenGate.kicad_pcb'\n"
+ },
+ {
+  "id": "ulx5m-gs-1",
+  "issue": "https://github.com/intergalaktik/ulx5m-gs/issues/1",
+  "family": "pin-swap",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": false,
+  "warns": [],
+  "fails": 117
+ },
+ {
+  "id": "openhornet-700",
+  "issue": "https://github.com/jrsteensen/OpenHornet/issues/700",
+  "family": "missing-pullup",
+  "scope": "in",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": true,
+  "warns": [
+   "KH-PU-001:  pin SDA (MISO) missing pull-up resistor (heuristic)",
+   "KH-PU-001:  pin SCL (MOSI) missing pull-up resistor (heuristic)",
+   "PCB-GNDREF-001: /SDA: 62% of its 50.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: /SDA: 11.7 mm of its route without ground on an adjacent layer around (147.0, 111.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+  ],
+  "fails": 54
+ },
+ {
+  "id": "openhornet-1159",
+  "issue": "https://github.com/jrsteensen/OpenHornet/issues/1159",
+  "family": "polarity",
+  "scope": "in",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "CIR-POL-001: D1 (PWR): LED anode on Net-(D1-A) resolves to GND - reversed, it will never light",
+   "FAB-PKG-001: D1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PCB-PARITY-001: D1: footprint OH_Footprints:LED_D3.0mm on PCB vs LED_THT:LED_D3.0mm in schematic"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: D1: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] lib_footprint_issues: The current configuration does not include the footprint library 'OH_Footprints' (Footprint D1)",
+   "PCB-HYGIENE-001: [warning] lib_symbol_mismatch: Symbol 'LED' doesn't match copy in library 'Device' (Symbol D1 [LED])"
+  ],
+  "fails": 42
+ },
+ {
+  "id": "drill-controller-1",
+  "issue": "https://github.com/jtlemon/drill_controller/issues/1",
+  "family": "value",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": true,
+  "warns": [
+   "PCB-HYGIENE-001: [warning] lib_symbol_issues: Symbol 'SD24_SOD323' not found in symbol library 'Diode' (Symbol D1 [SD24_SOD323])"
+  ],
+  "fails": 5
+ },
+ {
+  "id": "amiga-2000-eatx-41",
+  "issue": "https://github.com/jasonsbeer/Amiga-2000-EATX/issues/41",
+  "family": "symbol-pinout",
+  "scope": "in",
+  "found_on": "review",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: U204: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Output are connected (Symbol CN207 Pin 33 [33, Unspecified, Line]; Symbol U204 Pin 14 [Output, Line])",
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Output are connected (Symbol CN207 Pin 35 [35, Unspecified, Line]; Symbol U204 Pin 8 [Output, Line])",
+   "FAB-BOM-001: U204: no supplier or manufacturer part number",
+   "PCB-GNDREF-001: Net-(U204A--): 22% of its 74.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+  ],
+  "fails": 163
+ },
+ {
+  "id": "arx-control-board-3",
+  "issue": "https://github.com/lwa-project/arx_control_board/issues/3",
+  "family": "connector-pinout",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: J3: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PCB-DRC-001: [error] starved_thermal: Thermal relief connection to zone incomplete (layer F.Cu; 1 spokes connected to isolated island) (Zone [GND] on F.Cu, B.Cu and 2 more, priority 0; PTH pad 1 [GND] of J3)",
+   "PCB-DRC-001: [error] starved_thermal: Thermal relief connection to zone incomplete (layer F.Cu; 1 spokes connected to isolated island) (Zone [GND] on F.Cu, B.Cu and 2 more, priority 0; PTH pad 3 [GND] of J3)",
+   "PCB-DRC-001: [error] starved_thermal: Thermal relief connection to zone incomplete (layer F.Cu; 1 spokes connected to isolated island) (Zone [GND] on F.Cu, B.Cu and 2 more, priority 0; PTH pad 5 [GND] of J3)"
+  ],
+  "warned": true,
+  "warns": [
+   "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (Segment of J3 on F.Silkscreen; PCB text 'CS\nMOSI\nMISO\nCLK' on F.Silkscreen)",
+   "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (PCB text 'CS\nMOSI\nMISO\nCLK' on F.Silkscreen; Segment of J3 on F.Silkscreen)",
+   "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (Segment of J3 on F.Silkscreen; PCB text 'CS\nMOSI\nMISO\nCLK' on F.Silkscreen)",
+   "PCB-DRC-001: [warning] silk_overlap: Silkscreen clearance (Segment of J3 on F.Silkscreen; PCB text 'CS\nMOSI\nMISO\nCLK' on F.Silkscreen)"
+  ],
+  "fails": 29
+ },
+ {
+  "id": "rocketclock-2",
+  "issue": "https://github.com/maxsimmonds1337/RocketClock/issues/2",
+  "family": "usb-cc",
+  "scope": "in",
+  "found_on": "review",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: P1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "KH-UC-003: CC1 missing 5.1k pull-down at P1 (deterministic)",
+   "KH-UC-003: CC2 missing 5.1k pull-down at P1 (deterministic)",
+   "PCB-PARITY-001: P1.A9: net /VUSB on PCB vs +5V in schematic",
+   "PCB-PARITY-001: P1.B4: net /VUSB on PCB vs +5V in schematic",
+   "PCB-PARITY-001: P1.A4: net /VUSB on PCB vs +5V in schematic"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: P1: no supplier or manufacturer part number",
+   "KH-PM-002: P1 courtyard overhangs board edge by 0.65mm (deterministic)",
+   "KH-UC-002: No ESD/TVS protection on VBUS at P1 (deterministic)",
+   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal' does not match copy in library 'Connector_USB' (Footprint P1)"
+  ],
+  "fails": 136
+ },
+ {
+  "id": "nixieclock-zm1000-1",
+  "issue": "https://github.com/norconn/nixieClock_ZM1000/issues/1",
+  "family": "footprint-package",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-DFM-001: Q8.1: annular ring 0.150 mm < 0.18 mm (pad 1.05x1.7, drill 0.75)",
+   "FAB-DFM-001: Q8.2: annular ring 0.150 mm < 0.18 mm (pad 1.05x1.7, drill 0.75)",
+   "FAB-DFM-001: Q8.3: annular ring 0.150 mm < 0.18 mm (pad 1.05x1.7, drill 0.75)",
+   "FAB-PKG-001: Q8: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PCB-SILK-001: Q8: F.SilkS line covers Q8.3"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: Q8: no supplier or manufacturer part number"
+  ],
+  "fails": 64
+ },
+ {
+  "id": "oresat-endcaps-10",
+  "issue": "https://github.com/oresat/oresat-endcaps/issues/10",
+  "family": "pin-swap",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "PCB-DRC-001: [error] items_not_allowed: Items not allowed (keepout area) (Pad 1 [/MAG-SDA] of J1 on B.Cu)"
+  ],
+  "warned": true,
+  "warns": [
+   "PCB-GNDREF-001: /MAG-SCL: 6.7 mm of its route without ground on an adjacent layer around (103.3, 78.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)",
+   "PCB-GNDREF-001: /MAG-SDA: 7.3 mm of its route without ground on an adjacent layer around (180.1, 64.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+  ],
+  "fails": 17
+ },
+ {
+  "id": "link-106",
+  "issue": "https://github.com/oro-os/link/issues/106",
+  "family": "missing-pullup",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: U10, U11: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "PCB-DRC-001: [warning] courtyards_overlap: Courtyards overlap [the courtyards overlap but the bodies of U10 and U11 do not meet: a shared placement margin, check the parts clear each other] (Footprint U10; Footprint U11)",
+   "FAB-BOM-001: U11: no supplier or manufacturer part number",
+   "KH-PM-001: Courtyard overlap between U10 and U11 (0.185mm\u00b2) [U10, U11] (deterministic)",
+   "PCB-HYGIENE-001: [warning] lib_symbol_mismatch: Symbol 'TPS2021D' doesn't match copy in library 'OroLink' (Symbol U11 [TPS2021D])"
+  ],
+  "fails": 94
+ },
+ {
+  "id": "trigger-output-fmc-2",
+  "issue": "https://github.com/osprey-dcs/trigger-output-fmc/issues/2",
+  "family": "missing-pullup",
+  "scope": "out",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: U26, U27: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: U26: no supplier or manufacturer part number",
+   "PCB-ERC-001: [warning] pin_to_pin: Pins of type Bidirectional and Power output are connected (Symbol U26 Pin 3 [A1, Bidirectional, Line]; Symbol #FLG06 Pin 1 [Power output, Line])",
+   "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'TSSOP-24_4.4x7.8mm_P0.65mm' does not match copy in library 'Package_SO' (Footprint U26)"
+  ],
+  "fails": 38
+ },
+ {
+  "id": "dead-time-insertion-pcb-4",
+  "issue": "https://github.com/powermax555/Dead-Time-Insertion-PCB/issues/4",
+  "family": "symbol-pinout",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: U2: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: U2: no supplier or manufacturer part number"
+  ],
+  "fails": 12
+ },
+ {
+  "id": "rfchameleon-hw-4",
+  "issue": "https://github.com/rfchameleon/rfchameleon-hw/issues/4",
+  "family": "pin-swap",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": true,
+  "warns": [
+   "KH-PM-001: Courtyard overlap between J103 and J401 (0.662mm\u00b2) [J103, J401] (deterministic)",
+   "PCB-GNDREF-001: /UART_RXD: 22% of its 24.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: /UART_RXD: 7.4 mm of its route without ground on an adjacent layer around (125.1, 77.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)",
+   "PCB-GNDREF-001: /UART_TXD: 32% of its 22.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
+  ],
+  "fails": 7
+ },
+ {
+  "id": "dses-interferometer-cont-9",
+  "issue": "https://github.com/sailedeer/dses-interferometer-controller/issues/9",
+  "family": "footprint-pinout",
+  "scope": "out",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: X1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: X1: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] lib_footprint_issues: The footprint library 'interferometer' is not enabled in the current configuration (Footprint X1)",
+   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'interferometer' (Symbol X1 [ECS-TXO53-S3])",
+   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The symbol library 'interferometer' was not found at '${DSES}/interferometer.kicad_sym' (Symbol X1 [ECS-TXO53-S3])"
+  ],
+  "fails": 35
+ },
+ {
+  "id": "avionics-board-6",
+  "issue": "https://github.com/silver-sat/Avionics_Board/issues/6",
+  "family": "footprint-package",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: U1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: U1: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] lib_footprint_issues: Footprint 'SOP-8_5.28x5.23mm_P1.27mm' not found in library 'Package_SO' (Footprint U1)",
+   "PCB-HYGIENE-001: [warning] footprint_link_issues: Footprint 'SOP-8_5.28x5.23mm_P1.27mm' not found in library 'Package_SO' (Symbol U1 [CY15B256J_FRAM])",
+   "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library 'SilverSat_symbols' (Symbol U1 [CY15B256J_FRAM])"
+  ],
+  "fails": 138
+ },
+ {
+  "id": "stathat-1",
+  "issue": "https://github.com/skot/stathat/issues/1",
+  "family": "footprint-package",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": false,
+  "warns": [],
+  "fails": 10
+ },
+ {
+  "id": "opengammakit-9",
+  "issue": "https://github.com/vikulin/OpenGammaKit/issues/9",
+  "family": "symbol-pinout",
+  "scope": "in",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "CIR-BJT-001: Q3: base driven directly by U9.OUT without a resistor",
+   "FAB-PKG-001: Q3, Q4: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: Q3: no supplier or manufacturer part number",
+   "FAB-BOM-001: Q4: no supplier or manufacturer part number",
+   "PCB-GNDREF-001: Net-(Q4-B): 47% of its 25.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-MODEL-001: Q4 (MMBT5088LT1G:SOT95P237X111-3N)"
+  ],
+  "fails": 29
+ },
+ {
+  "id": "pcie3-hub-2",
+  "issue": "https://github.com/will127534/PCIe3_Hub/issues/2",
+  "family": "symbol-pinout",
+  "scope": "in",
+  "found_on": "review",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: U4: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol U4 Pin 6 [SPI_CS, Input, Line])",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol U4 Pin 35 [UART_RX, Input, Line])",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol U4 Pin 41 [SMDA, Input, Line])",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol U4 Pin 42 [SMCL, Input, Line])",
+   "PCB-ERC-001: [error] pin_not_connected: Pin not connected (Symbol U4 Pin 55 [UPE_RXP1, Input, Line])"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: U4: no supplier or manufacturer part number",
+   "KH-CC-002: Narrow signal: Net-(U4-XI) min 0.15mm (deterministic)",
+   "KH-CC-002: Narrow signal: Net-(U4-XO) min 0.15mm (deterministic)",
+   "KH-KO-001: Keepout violation: U4 inside keepout zone  (heuristic)"
+  ],
+  "fails": 48
+ },
+ {
+  "id": "rear-distribution-1",
+  "issue": "https://github.com/york-fs/rear-distribution/issues/1",
+  "family": "polarity",
+  "scope": "in",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: BT1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: BT1: no supplier or manufacturer part number",
+   "KH-SS-001: Sourcing blocker: BOM has <50% MPN coverage (0/39 unique parts). Board is not pre-fab ready. [BT1, C1, C10, C11, C12, C13] (deterministic)",
+   "PCB-HYGIENE-001: [warning] lib_footprint_issues: The footprint library 'yfs' is not enabled in the current configuration (Footprint BT1)",
+   "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'yfs' (Symbol BT1 [Battery_Cell])"
+  ],
+  "fails": 54
+ },
+ {
+  "id": "magna-34",
+  "issue": "https://github.com/Jaxc/Magna/issues/34",
+  "family": "other",
+  "scope": "out",
+  "found_on": "fabricated",
+  "verdict": "NOT READY",
+  "auto_caught": false,
+  "hits": [],
+  "warned": false,
+  "warns": [],
+  "fails": 20
+ },
+ {
+  "id": "amiga-n2630-27",
+  "issue": "https://github.com/jasonsbeer/Amiga-N2630/issues/27",
+  "family": "value",
+  "scope": "out",
+  "found_on": "unknown",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: X1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "FAB-PKG-001: X2: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: X1: no supplier or manufacturer part number",
+   "FAB-BOM-001: X2: no supplier or manufacturer part number",
+   "PCB-HYGIENE-001: [warning] endpoint_off_grid: Symbol pin or wire end off connection grid (Symbol X2 Pin 1 [Tristate, Input, Line])",
+   "PCB-HYGIENE-001: [warning] lib_symbol_issues: Symbol 'CXO_DIP8' not found in symbol library 'N2630' (Symbol X1 [CXO_DIP8])"
+  ],
+  "fails": 151
+ },
+ {
+  "id": "photon-ultra-controller-2",
+  "issue": "https://github.com/openMLA/photon-ultra-controller/issues/2",
+  "family": "connector-pinout",
+  "scope": "out",
+  "found_on": "review",
+  "verdict": "NOT READY",
+  "auto_caught": true,
+  "hits": [
+   "FAB-PKG-001: J4: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [GND] on F.Cu, length 2.4000 mm; Pad 6 [GND] of J4 on F.Cu)",
+   "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Track [GND] on F.Cu, length 2.4000 mm; Pad 25 [GND] of J4 on F.Cu)",
+   "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 25 [GND] of J4 on F.Cu; Pad 27 [GND] of J4 on F.Cu)",
+   "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 27 [GND] of J4 on F.Cu; Pad 29 [GND] of J4 on F.Cu)",
+   "PCB-CONN-001: [error] unconnected_items: Missing connection between items (Pad 29 [GND] of J4 on F.Cu; Pad 31 [GND] of J4 on F.Cu)"
+  ],
+  "warned": true,
+  "warns": [
+   "FAB-BOM-001: J4: no supplier or manufacturer part number",
+   "KH-PM-002: J4 is 0.78mm from board edge (deterministic)",
+   "PCB-GNDREF-001: P0: 35% of its 35.0 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
+   "PCB-GNDREF-001: P0: 9.0 mm of its route without ground on an adjacent layer around (142.6, 78.2) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+  ],
+  "fails": 34
+ }
+]

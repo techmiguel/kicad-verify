@@ -59,6 +59,11 @@ runs:
         SH
         chmod +x "$RUNNER_TEMP/kv-bin/kicad-cli"
         echo "KICAD_CLI=$RUNNER_TEMP/kv-bin/kicad-cli" >> "$GITHUB_ENV"
+        # KiCad's symbol libraries, read by the part checks (pinouts, MCU pin functions)
+        cid=$(docker create "$KICAD_IMAGE")
+        docker cp "$cid:/usr/share/kicad/symbols" "$RUNNER_TEMP/kicad-symbols" || true
+        docker rm "$cid" > /dev/null
+        echo "KICAD10_SYMBOL_DIR=$RUNNER_TEMP/kicad-symbols" >> "$GITHUB_ENV"
     - name: Install kicad-verify (the version this action is pinned to)
       shell: bash
       run: |
