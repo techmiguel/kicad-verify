@@ -237,6 +237,8 @@ def find_datasheet(comp, lib_entry, root, params, local=None):
     for k in keys:  # a PDF in the project named after the part
         nk = norm_part(k)
         for name, p in local.items():
+            if re.search(r"SILK|SCHEMATIC|LAYOUT|GERBER|ASSEMBLY|BOM|PLACEMENT|FAB|DRILL|STACKUP", name):
+                continue
             if nk and (name == nk or (len(nk) >= 5 and nk in name)):
                 return p, f"project file {p.name}"
     urls = []
@@ -291,7 +293,7 @@ def pdf_text(path):
     text = ""
     if shutil.which("pdftotext"):
         try:
-            text = subprocess.run(["pdftotext", "-layout", "-l", "60", str(path), "-"], capture_output=True,
+            text = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True,
                                   timeout=120).stdout.decode("utf-8", "replace")
         except Exception:
             text = ""
@@ -299,7 +301,7 @@ def pdf_text(path):
         try:
             from pypdf import PdfReader
             r = PdfReader(str(path))
-            text = "\n\f".join((p.extract_text(extraction_mode="layout") or "") for p in r.pages[:60])
+            text = "\n\f".join((p.extract_text(extraction_mode="layout") or "") for p in r.pages)
         except Exception:
             text = ""
     cache.parent.mkdir(parents=True, exist_ok=True)

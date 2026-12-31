@@ -12,6 +12,7 @@ CIR-ROLE-001     signals crossed between parts: SDA on SCL, D+ on D-, MOSI on MI
 import re
 
 from .. import partdata as pd
+from .. import partfacts
 from ..report import FAIL, NOT_VERIFIABLE, PASS, SKIP, WARN, Result, count, coverage
 from ..waivers import vkey
 
@@ -93,7 +94,6 @@ def pinout(nl, board, lib, root, params):
     pads = _footprint_pads(board)
     cfg = params.get("parts") or {}
     local = pd.local_pdfs(root) if root else {}
-    facts = cfg.get("_facts") or {}
     for ref, c in sorted(nl["components"].items()):
         if ref.startswith("#") or not IC_REF.match(ref) or c.get("dnp") or len(c["pins"]) < 3:
             continue
@@ -108,6 +108,7 @@ def pinout(nl, board, lib, root, params):
         lib_entry = lib.get(f"{c['lib']}:{c['part']}") if lib else None
         if cfg.get("datasheets", True):
             path, why = pd.find_datasheet(c, lib_entry or e, root, params, local)
+            settled = False
             if path:
                 maps = pd.pin_tables(pd.pdf_text(path), [p["name"] for p in c["pins"].values()],
                                      max(len(c["pins"]), len(pads.get(ref) or ())))
@@ -115,10 +116,15 @@ def pinout(nl, board, lib, root, params):
                     v = pd.datasheet_verdict(user, maps)
                     sources.append(("datasheet", f"datasheet {path.name}" + (f" ({v[0]})" if v else ""),
                                     v[1] if v else []))
-            f = facts.get(ref)
-            if f and f.get("pins"):
-                moved = pd.compare_pinouts(user, f["pins"])
-                sources.append(("agent", f"datasheet facts read by the extraction agent ({f.get('source')})", moved))
+                    settled = bool(v) or any(sum(1 for n, u in user.items() if n in m and pd.same_pin_name(u, m[n]))
+                                             >= 2 for _, m in maps)
+                mode = cfg.get("agent", "auto")
+                if mode != "off":
+                    f = partfacts.read(path, pd.mpn(c) or c["value"], c["footprint"], len(pads.get(ref) or ()),
+                                       params, run=mode == "all" or (mode == "auto" and not settled))
+                    if f:
+                        sources.append(("agent", f"datasheet pin table read by the extraction agent "
+                                        f"({f['source']}, every pin quoted)", pd.compare_pinouts(user, f["pins"])))
         if not sources:
             continue
         checked += 1
