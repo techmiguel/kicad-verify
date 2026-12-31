@@ -45,14 +45,15 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
-   "FAB-PKG-001: Q1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+   "FAB-PKG-001: Q1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PART-PINOUT-001: Q1 (PNP): the symbol has 1=C, 2=B, 3=E; the 75 of 75 parts in KiCad's library with these pin names on SOT-23 (BC807, BC817, DTA113T...), and none is numbered like the symbol, have 1=B, 2=E, 3=C"
   ],
   "warned": true,
   "warns": [
    "FAB-BOM-001: Q1: no supplier or manufacturer part number",
    "PCB-HYGIENE-001: [warning] lib_footprint_mismatch: Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD' (Footprint Q1)"
   ],
-  "fails": 52
+  "fails": 53
  },
  {
   "id": "ion-concentration-biomod-1",
@@ -139,7 +140,7 @@
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Input are connected (Symbol U2 Pin 3 [C, Unspecified, Line]; Symbol R8 Pin 1 [1, Input, Line])",
    "PCB-ERC-001: [warning] pin_to_pin: Pins of type Unspecified and Input are connected (Symbol U14 Pin 3 [IN1+, Unspecified, Line]; Symbol U8 Pin 2 [E, Input, Line])"
   ],
-  "fails": 445
+  "fails": 446
  },
  {
   "id": "owr-215",
@@ -148,13 +149,16 @@
   "scope": "in",
   "found_on": "fabricated",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: net /Gate Driver/SDI: U101.PC11_SPI_MISO (MISO/RX/SDA) is wired to U201.SDI (MOSI), which cannot work together",
+   "CIR-ROLE-001: net /Gate Driver/SDO: U101.PC12_SPI_MOSI (MOSI/SD/TX) is wired to U201.SDO (MISO), which cannot work together"
+  ],
   "warned": true,
   "warns": [
    "KH-CC-002: Narrow signal: /Gate Driver/SDO min 0.095mm (deterministic)"
   ],
-  "fails": 49
+  "fails": 51
  },
  {
   "id": "bobbycar-led-board-1",
@@ -178,8 +182,10 @@
   "scope": "in",
   "found_on": "fabricated",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: U5 (W25Q128JVSIQ): QSPI_SD3 on IO2 (pin 3), QSPI_SD2 on IO3 (pin 7): the bus is crossed at this part (data or address bit numbers do not match)"
+  ],
   "warned": true,
   "warns": [
    "KH-CC-002: Narrow signal: /RP2040/QSPI_SD3 min 0.15mm (deterministic)",
@@ -187,7 +193,7 @@
    "PCB-HYGIENE-001: [warning] footprint_link_issues: Footprint 'SOIC-8_5.23x5.23mm_P1.27mm' not found in library 'Package_SO' (Symbol U5 [W25Q128JVS])",
    "PCB-HYGIENE-001: [warning] lib_symbol_mismatch: Symbol 'W25Q128JVS' doesn't match copy in library 'Memory_Flash' (Symbol U5 [W25Q128JVS])"
   ],
-  "fails": 54
+  "fails": 55
  },
  {
   "id": "eez-bb3plus-35",
@@ -196,8 +202,10 @@
   "scope": "in",
   "found_on": "unknown",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: K3 (RT424012): the pole that switches the NEG half has COM CH3_IN, NC CH3_OUT, the POS half has COM CH3_OUT, NC CH3_IN: the two halves of the pair are wired to different contacts"
+  ],
   "warned": true,
   "warns": [
    "PCB-HYGIENE-001: [warning] lib_footprint_issues: The current configuration does not include the footprint library 'PCM_EEZ_THT' (Footprint K3)",
@@ -205,7 +213,7 @@
    "PCB-HYGIENE-001: [warning] lib_symbol_issues: The current configuration does not include the symbol library 'PCM_EEZ_unsorted' (Symbol K3 [Relay RT4240xx])",
    "PCB-HYGIENE-001: [warning] footprint_link_issues: The current configuration does not include the footprint library 'PCM_EEZ_THT' (Symbol K3 [Relay RT4240xx])"
   ],
-  "fails": 52
+  "fails": 53
  },
  {
   "id": "grippyboi-5",
@@ -222,7 +230,7 @@
   "warns": [
    "FAB-BOM-001: L5: no supplier or manufacturer part number"
   ],
-  "fails": 94
+  "fails": 93
  },
  {
   "id": "gardengatepcb-1",
@@ -230,7 +238,7 @@
   "family": "connector-pinout",
   "scope": "out",
   "found_on": "unknown",
-  "error": "ship: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/w/kicad-verify/.bench-pool/errata/work/gardengatepcb-1/GardenGate.kicad_pcb'\n"
+  "error": "ship: NOT READY: GardenGate.kicad_pro has no board file (GardenGate.kicad_pcb); open the board in KiCad and save it next to the project, or point init --board at the project that has one\n"
  },
  {
   "id": "ulx5m-gs-1",
@@ -241,8 +249,10 @@
   "verdict": "NOT READY",
   "auto_caught": false,
   "hits": [],
-  "warned": false,
-  "warns": [],
+  "warned": true,
+  "warns": [
+   "CIR-ROLE-001: U10 (IS42S16320D-6BLI): SDRAM_D14 on DQ15 (pin A2), SDRAM_D15 on DQ14 (pin B1); on SDRAM a data-bit swap inside one byte lane still works, so this is only a fault if it was not meant (the net names and the pins disagree)"
+  ],
   "fails": 117
  },
  {
@@ -256,10 +266,10 @@
   "hits": [],
   "warned": true,
   "warns": [
+   "CIR-ROLE-001: I2C line /SDA (U1.SDA/D2, U2.SDA) has no pull-up resistor on this board; it also goes to J4, so it is fine only if the other side pulls it up",
+   "CIR-ROLE-001: I2C line /~{SCL} (U1.~{SCL/D3}, U2.SCL) has no pull-up resistor on this board; it also goes to J4, so it is fine only if the other side pulls it up",
    "KH-PU-001:  pin SDA (MISO) missing pull-up resistor (heuristic)",
-   "KH-PU-001:  pin SCL (MOSI) missing pull-up resistor (heuristic)",
-   "PCB-GNDREF-001: /SDA: 62% of its 50.2 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
-   "PCB-GNDREF-001: /SDA: 11.7 mm of its route without ground on an adjacent layer around (147.0, 111.6) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
+   "KH-PU-001:  pin SCL (MOSI) missing pull-up resistor (heuristic)"
   ],
   "fails": 54
  },
@@ -308,7 +318,8 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
-   "FAB-PKG-001: U204: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+   "FAB-PKG-001: U204: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PART-PINOUT-001: U204 (LF347): the symbol has 5=-, 6=+, 12=-, 13=+; the 6 of 8 parts in KiCad's library with these pin names on SOIC (ADA4522-4, ADA4610-4xR, MCP6569...), and none is numbered like the symbol, have 5=+, 6=-, 12=+, 13=-"
   ],
   "warned": true,
   "warns": [
@@ -317,7 +328,7 @@
    "FAB-BOM-001: U204: no supplier or manufacturer part number",
    "PCB-GNDREF-001: Net-(U204A--): 22% of its 74.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
   ],
-  "fails": 163
+  "fails": 164
  },
  {
   "id": "arx-control-board-3",
@@ -354,9 +365,9 @@
    "FAB-PKG-001: P1: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
    "KH-UC-003: CC1 missing 5.1k pull-down at P1 (deterministic)",
    "KH-UC-003: CC2 missing 5.1k pull-down at P1 (deterministic)",
+   "PCB-PARITY-001: P1.A4: net /VUSB on PCB vs +5V in schematic",
    "PCB-PARITY-001: P1.A9: net /VUSB on PCB vs +5V in schematic",
-   "PCB-PARITY-001: P1.B4: net /VUSB on PCB vs +5V in schematic",
-   "PCB-PARITY-001: P1.A4: net /VUSB on PCB vs +5V in schematic"
+   "PCB-PARITY-001: P1.B4: net /VUSB on PCB vs +5V in schematic"
   ],
   "warned": true,
   "warns": [
@@ -380,13 +391,14 @@
    "FAB-DFM-001: Q8.2: annular ring 0.150 mm < 0.18 mm (pad 1.05x1.7, drill 0.75)",
    "FAB-DFM-001: Q8.3: annular ring 0.150 mm < 0.18 mm (pad 1.05x1.7, drill 0.75)",
    "FAB-PKG-001: Q8: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PART-PKG-001: Q8 (IRF740): footprint TO-92S is TO-92, but IRF740 comes in TO-220 only (KiCad library Transistor_FET:IRF740)",
    "PCB-SILK-001: Q8: F.SilkS line covers Q8.3"
   ],
   "warned": true,
   "warns": [
    "FAB-BOM-001: Q8: no supplier or manufacturer part number"
   ],
-  "fails": 64
+  "fails": 65
  },
  {
   "id": "oresat-endcaps-10",
@@ -397,6 +409,8 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
+   "CIR-ROLE-001: net /MAG-SCL is named SCL but goes to U1.MOSI/SDA, U2.MOSI/SDA (SDA); it leaves the board on J1 as SCL, so the other side drives SCL into SDA",
+   "CIR-ROLE-001: net /MAG-SDA is named SDA but goes to U1.SCLK, U2.SCLK (SCL); it leaves the board on J1 as SDA, so the other side drives SDA into SCL",
    "PCB-DRC-001: [error] items_not_allowed: Items not allowed (keepout area) (Pad 1 [/MAG-SDA] of J1 on B.Cu)"
   ],
   "warned": true,
@@ -404,7 +418,7 @@
    "PCB-GNDREF-001: /MAG-SCL: 6.7 mm of its route without ground on an adjacent layer around (103.3, 78.0) (limit 5 mm, params.pcb.gnd_gap_max_mm)",
    "PCB-GNDREF-001: /MAG-SDA: 7.3 mm of its route without ground on an adjacent layer around (180.1, 64.3) (limit 5 mm, params.pcb.gnd_gap_max_mm)"
   ],
-  "fails": 17
+  "fails": 19
  },
  {
   "id": "link-106",
@@ -454,13 +468,14 @@
   "verdict": "NOT READY",
   "auto_caught": true,
   "hits": [
-   "FAB-PKG-001: U2: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+   "FAB-PKG-001: U2: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PART-PINOUT-001: U2 (L7805): the symbol has 1=IN, 3=OUT; the SOT-89 variants of this part in KiCad's library (L78L05_SOT89) have 1=OUT, 3=IN"
   ],
   "warned": true,
   "warns": [
    "FAB-BOM-001: U2: no supplier or manufacturer part number"
   ],
-  "fails": 12
+  "fails": 13
  },
  {
   "id": "rfchameleon-hw-4",
@@ -469,8 +484,10 @@
   "scope": "in",
   "found_on": "unknown",
   "verdict": "NOT READY",
-  "auto_caught": false,
-  "hits": [],
+  "auto_caught": true,
+  "hits": [
+   "CIR-ROLE-001: J103 is laid out as an FTDI serial header (pin 1 GND, pin 3 EXT_5V), where the cable sends on pin 4 and listens on pin 5, but pin 4 goes to U401.PA2 (TX); pin 5 goes to U401.PA3 (RX): TX and RX are crossed"
+  ],
   "warned": true,
   "warns": [
    "KH-PM-001: Courtyard overlap between J103 and J401 (0.662mm\u00b2) [J103, J401] (deterministic)",
@@ -478,7 +495,7 @@
    "PCB-GNDREF-001: /UART_RXD: 7.4 mm of its route without ground on an adjacent layer around (125.1, 77.8) (limit 5 mm, params.pcb.gnd_gap_max_mm)",
    "PCB-GNDREF-001: /UART_TXD: 32% of its 22.4 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)"
   ],
-  "fails": 7
+  "fails": 8
  },
  {
   "id": "dses-interferometer-cont-9",
@@ -543,7 +560,9 @@
   "auto_caught": true,
   "hits": [
    "CIR-BJT-001: Q3: base driven directly by U9.OUT without a resistor",
-   "FAB-PKG-001: Q3, Q4: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)"
+   "FAB-PKG-001: Q3, Q4: no LCSC Part # on the part, so JLCPCB cannot source it (add the field, or ship without assembly)",
+   "PART-PINOUT-001: Q3 (MMBT5088LT1G): the symbol has 1=C, 2=B, 3=E; the 75 of 75 parts in KiCad's library with these pin names on SOT-23 (BC807, BC817, DTA113T...), and none is numbered like the symbol, have 1=B, 2=E, 3=C",
+   "PART-PINOUT-001: Q4 (MMBT5088LT1G): the symbol has 1=C, 2=B, 3=E; the 75 of 75 parts in KiCad's library with these pin names on SOT-23 (BC807, BC817, DTA113T...), and none is numbered like the symbol, have 1=B, 2=E, 3=C"
   ],
   "warned": true,
   "warns": [
@@ -552,7 +571,7 @@
    "PCB-GNDREF-001: Net-(Q4-B): 47% of its 25.6 mm routed length has ground copper on an adjacent layer (limit 80%, params.pcb.gnd_return_min_pct)",
    "PCB-MODEL-001: Q4 (MMBT5088LT1G:SOT95P237X111-3N)"
   ],
-  "fails": 29
+  "fails": 31
  },
  {
   "id": "pcie3-hub-2",
@@ -610,7 +629,7 @@
   "hits": [],
   "warned": false,
   "warns": [],
-  "fails": 20
+  "fails": 17
  },
  {
   "id": "amiga-n2630-27",

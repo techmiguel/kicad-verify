@@ -90,6 +90,10 @@ requirements:
     text: "No bus signal is wired to its partner: SDA to SCL, D+ to D-, MOSI to MISO, TX to TX, an RP2040 GPIO to the signal its hardware function cannot carry, or a net named for one signal onto a pin of the other"
     acceptance: no_findings
     source: {kind: lesson_learned, ref: "Public errata: I2C SDA and SCL crossed between a Pico and a radio, USB D+ and D- crossed at a USB-C receptacle"}
+  - id: CIR-PIN-001
+    text: "Every pin a part cannot work without is set: a regulator's enable is connected, a chip without an oscillator of its own has its crystal pins wired, and a USB-C sink's CC pins have 5.1 kohm pull-downs"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "Public errata: an LDO enable left open, a CH340T without its crystal, 510 ohm CC pull-downs"}
   # --- deterministic: board
   - id: PCB-FOOT-001
     text: "Only approved footprints (each checked against its datasheet)"

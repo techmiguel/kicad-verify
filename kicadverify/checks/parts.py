@@ -279,6 +279,114 @@ def norm(s):
     return pd.norm_part(s)
 
 
+def _body(fp):
+    """(width, length) of a footprint's body from its name: SOIC-8_3.9x4.9mm, *SOIC*5.3x5.3mm*."""
+    m = re.search(r"(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)mm", fp or "", re.I)
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def _body_width(lib, c):
+    """A part that KiCad's library offers in one body width (the ATtiny85-20S in the 5.3 mm SOIC) on a
+    footprint of the same package with another width (3.9 mm)."""
+    if lib is None:
+        return None
+    mine = _body(c["footprint"])
+    base = pd.pkg_base(c["footprint"])
+    if not mine or base not in ("SOIC", "TSSOP", "SSOP", "MSOP"):
+        return None
+    keys = [pd.mpn(c), c["value"], *re.split(r"[_\s]", c["part"] or "")]
+    for key in keys:
+        if not key or len(pd.norm_part(key)) < 5:
+            continue
+        for lid in lib.find(key):
+            e = lib.get(lid)
+            if pd.norm_part(e["name"])[:5] != pd.norm_part(key)[:5]:
+                continue  # found through another symbol's value, not this part's own entry
+            fps = [f for f in {e["footprint"], *e["fp_filters"]} if f and pd.pkg_base(f) == base]
+            bodies = {_body(f) for f in fps} - {None}
+            if bodies and all(abs(b[0] - mine[0]) > 0.5 for b in bodies):
+                said = " or ".join(f"{b[0]:g} mm" for b in sorted(bodies))
+                # a warning: the library draws one body of a part some makers sell in both widths
+                return {"key": vkey("pkg", c["ref"], "body"), "status": WARN,
+                        "text": f"{c['ref']} ({c['value']}): footprint "
+                        f"{c['footprint'].split(':')[-1]} is a {mine[0]:g} mm wide {base}, but KiCad's library draws "
+                        f"{e['name']} in the {said} wide body ({lid}); check the part's own width"}
+    return None
+
+
+def _dsub_gender(c):
+    """A D-sub drawn as one gender with the other gender's footprint: the pin numbering is mirrored."""
+    sym = (c["part"] + " " + c["value"]).upper()
+    fp = c["footprint"].upper()
+    if not re.search(r"D-?SUB|DB\d|DE\d|DA\d|DC\d|DD\d|HD\d", sym + fp):
+        return None
+    sg = "FEMALE" if "FEMALE" in sym else "MALE" if re.search(r"(?<!FE)MALE", sym) else None
+    fg = "FEMALE" if "FEMALE" in fp else "MALE" if re.search(r"(?<!FE)MALE", fp) else None
+    if sg and fg and sg != fg:
+        return {"key": vkey("pkg", c["ref"], "gender"), "text": f"{c['ref']} ({c['value']}): the symbol is a "
+                f"{sg.lower()} D-sub but the footprint {c['footprint'].split(':')[-1]} is {fg.lower()}, so the pin "
+                "numbering is mirrored"}
+    return None
+
+
+def via_pads(nl, board):
+    """Pads inside an exposed pad that the symbol does not list and that have no net (a TPS5450 footprint's
+    thermal vias numbered 10 to 17 inside its GND pad 9): they are left unconnected instead of joining it."""
+    out = []
+    for fp in (board or {}).get("footprints", []):
+        c = nl["components"].get(fp["ref"])
+        if not c or c.get("dnp"):
+            continue
+        pads = [p for p in fp["pads"] if p.get("number") and p.get("size")]
+        big = [p for p in pads if p.get("net") and p["size"][0] * p["size"][1] >= 2.0]
+        lost = []
+        for p in pads:
+            if p.get("net") or p["number"] in c["pins"]:
+                continue
+            for e in big:
+                if abs(p["x"] - e["x"]) < e["size"][0] / 2 and abs(p["y"] - e["y"]) < e["size"][1] / 2 and \
+                        p is not e:
+                    lost.append((p["number"], e["number"], e["net"]))
+                    break
+        if len(lost) >= 2:
+            nums = sorted({x[0] for x in lost}, key=lambda n: (len(n), n))
+            out.append({"key": vkey("pkg", fp["ref"], "vias"), "text": f"{fp['ref']} ({c['value']}): pads "
+                        f"{', '.join(nums)} sit inside pad {lost[0][1]} ({lost[0][2].split('/')[-1]}) but the symbol "
+                        "has no pin with those numbers, so they get no net; number them like the exposed pad"})
+    return out
+
+
+def _winding(fp):
+    """Signed area of the loop through a footprint's pads in pin-number order: negative for a footprint seen
+    from its own side (KiCad's y axis points down), positive once it is mirrored onto the back."""
+    pads = [p for p in fp.get("pads", []) if (p.get("number") or "").isdigit() and p.get("size")]
+    if len(pads) < 6:
+        return None
+    areas = sorted(p["size"][0] * p["size"][1] for p in pads)
+    med = areas[len(areas) // 2]
+    pads = sorted((p for p in pads if p["size"][0] * p["size"][1] <= 3 * med), key=lambda p: int(p["number"]))
+    a = sum(pads[i]["x"] * pads[(i + 1) % len(pads)]["y"] - pads[(i + 1) % len(pads)]["x"] * pads[i]["y"]
+            for i in range(len(pads)))
+    return a
+
+
+def unmirrored(board):
+    """An IC on the back copper whose pads are numbered the way a front-side footprint is: it was moved to
+    B.Cu without being flipped, so every pin lands on its mirror pad."""
+    out = []
+    for fp in (board or {}).get("footprints", []):
+        if fp.get("layer") != "B.Cu" or not re.search(r"SOIC|SSOP|SOP|QFN|QFP|DFN|SON", fp["name"], re.I):
+            continue
+        if not all(any(lay.startswith("B.") for lay in p.get("layers", [])) for p in fp["pads"] if p.get("number")):
+            continue
+        w = _winding(fp)
+        if w is not None and w < 0:
+            out.append({"key": vkey("pkg", fp["ref"], "mirror"), "text": f"{fp['ref']} ({fp['value']}): it sits on "
+                        f"the back, but its pads run in the order of a front-side {fp['name'].split(':')[-1]} "
+                        "(not mirrored), so each pin lands on the pad of its mirror pin"})
+    return out
+
+
 def package(nl, board, lib):
     """Chip passives whose part number codes a size (CL10 = 0603, RC0402, GRM155, ERJ-3E...) against the
     footprint's size; every part-number field the symbol carries is read."""
@@ -286,7 +394,7 @@ def package(nl, board, lib):
     for ref, c in sorted(nl["components"].items()):
         if ref.startswith("#") or c.get("dnp") or not c["footprint"]:
             continue
-        power = _power_in_small(lib, c)
+        power = _power_in_small(lib, c) or _body_width(lib, c) or _dsub_gender(c)
         if power:
             checked += 1
             findings.append(power)
@@ -325,6 +433,7 @@ _ROLE = [
     ("i2s", "SD", r"(?:SAI\d?|I2S\d?)(?:SD|SDO|SDI|DIN|DOUT|EXTSD)[A-Z]?|SDOUT|SDIN|DACDAT|ADCDAT"),
 ]
 CAN_TRANSCEIVER = {"CANH", "CANL", "LIN"}
+_ADC = re.compile(r"ADC\d*(?:IN|_?CH)?\d+|ADC\d+_?IN\d+|AIN\d+|ADC\d*")
 
 
 def _rp2040_roles(n):
@@ -503,8 +612,13 @@ def mcu_functions(nl, lib):
             rs = set()
             for nm in [lp["name"]] + lp.get("alt", []):
                 rs |= pin_roles(nm)
+                if any(_ADC.fullmatch(x) for x in re.split(r"[/_]", pd.canon(nm).replace("_", "/"))) or \
+                        _ADC.fullmatch(pd.canon(nm)):
+                    rs.add(("adc", "*"))
             if rs:
                 out[(ref, num)] = rs
+            else:
+                out[(ref, num)] = set()
     return out, which
 
 
@@ -785,6 +899,148 @@ def esp_pins(nl):
     return findings, checked
 
 
+# ---------------------------------------------------------------------------------- pins that must be set
+
+def _floating(nl, ref, num):
+    net = nl["pin_net"].get((ref, num))
+    if not net:
+        return True
+    if net.lower().startswith("unconnected"):
+        return True
+    return all(nd["ref"] == ref for nd in nl["nets"].get(net, []))
+
+
+_REG = re.compile(r"LDO|REG|^LM\d|^AP2|^XC6|^TLV7|^TPS7|^MIC5|^ST1L|^LD39|^NCP1|^RT9|^ME6|^HT7|^AMS|^SPX", re.I)
+_XTAL_PAIRS = [("XI", "XO"), ("XIN", "XOUT"), ("XTAL1", "XTAL2"), ("XTALIN", "XTALOUT"), ("OSCI", "OSCO"),
+               ("OSCIN", "OSCOUT"), ("XTALI", "XTALO"), ("X1", "X2")]
+_INTERNAL_OSC = re.compile(r"CH340[CEKBXN]|CH9102|CP210|FT232R|FT231X|FT230X", re.I)
+
+
+def must_connect(nl):
+    """Pins a part cannot work with left open: a regulator's enable (the output stays off or floats), the
+    crystal pins of a chip that has no clock of its own (a CH340T without its 12 MHz crystal never enumerates),
+    and a USB-C sink's CC pull-downs, which must be 5.1 kohm for a source to turn VBUS on."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    for ref, c in sorted(comps.items()):
+        if ref.startswith("#") or c.get("dnp") or not IC_REF.match(ref):
+            continue
+        names = {pd.canon(p.get("name")): n for n, p in c["pins"].items()}
+        reg = bool(_REG.search(c["value"] + " " + c["part"] + " " + (c.get("lib") or ""))) and \
+            bool({pd.gname(x) for x in names} & {"IN"}) and bool({pd.gname(x) for x in names} & {"OUT"})
+        if reg:
+            for en in ("EN", "ENABLE", "CE", "SHDN", "ON/OFF", "~SHDN", "/SHDN", "EN/UVLO"):
+                if en in names:
+                    checked += 1
+                    if _floating(nl, ref, names[en]):
+                        findings.append({"key": vkey("pin", ref, names[en]), "text": f"{ref} ({c['value']}): its "
+                                         f"enable pin {en} (pin {names[en]}) is not connected; a regulator with an "
+                                         "enable pin needs it driven or tied to its input, or the output stays off"})
+                    break
+        if not _is_mcu(c) and not _INTERNAL_OSC.search(c["value"] + c["part"]):
+            for a, b in _XTAL_PAIRS:
+                if a in names and b in names:
+                    checked += 1
+                    if _floating(nl, ref, names[a]) and _floating(nl, ref, names[b]):
+                        findings.append({"key": vkey("pin", ref, "xtal"), "text": f"{ref} ({c['value']}): crystal "
+                                         f"pins {a} (pin {names[a]}) and {b} (pin {names[b]}) are both left open, so "
+                                         "the chip has no clock (it needs a crystal or a clock on them)"})
+                    break
+    from .circuit import GND_RE
+    from ..netlist import parse_value
+    for ref, c in sorted(comps.items()):  # USB-C receptacle CC pull-downs
+        if not CONN_REF.match(ref) or "USB" not in (c["value"] + c["part"]).upper() or c.get("dnp"):
+            continue
+        for num, p in c["pins"].items():
+            if not re.fullmatch(r"CC[12]?", pd.canon(p.get("name"))):
+                continue
+            net = nl["pin_net"].get((ref, num))
+            for nd in nl["nets"].get(net, []) if net else []:
+                oc = comps.get(nd["ref"]) or {}
+                if not nd["ref"].startswith("R") or len(oc.get("pins", {})) != 2 or oc.get("dnp"):
+                    continue
+                far = [nl["pin_net"].get((nd["ref"], x)) for x in oc["pins"] if x != nd["pin"]]
+                if not far or not far[0] or not GND_RE.match(far[0].split("/")[-1]):
+                    continue
+                checked += 1
+                try:
+                    ohms = parse_value(oc["value"])
+                except Exception:
+                    ohms = None
+                if ohms is not None and not 4500 <= ohms <= 5700:
+                    findings.append({"key": vkey("pin", ref, num), "text": f"{ref}.{p['name']}: its pull-down "
+                                     f"{nd['ref']} is {oc['value']} ({ohms:g} ohm); a USB-C sink needs 5.1 kohm on "
+                                     "each CC pin, or a source does not turn VBUS on"})
+    return findings, checked
+
+
+# ---------------------------------------------------------------------------------- ADC inputs
+
+_ANALOG_NET = re.compile(r"(^|[_\-/])(V?BATT?|VBAT|NTC|THERM(ISTOR)?|VBAT_?SENSE|BATT?_?SENSE|VDIV)([_\-]|\d|$)",
+                         re.I)
+
+
+def _divider_mid(nl, net):
+    """The net is the midpoint of a resistor divider or an NTC: two resistors meet there, one goes to ground."""
+    from .circuit import GND_RE
+    gnd = top = 0
+    for nd in nl["nets"].get(net, []):
+        oc = nl["components"].get(nd["ref"]) or {}
+        if nd["ref"].startswith(("R", "TH", "NTC", "RT")) and len(oc.get("pins", {})) == 2:
+            far = [nl["pin_net"].get((nd["ref"], x)) for x in oc["pins"] if x != nd["pin"]]
+            f = (far[0] or "") if far else ""
+            if GND_RE.match(f.split("/")[-1]):
+                gnd += 1
+            elif f and _rail(f, nl):
+                top += 1
+    return gnd >= 1 and top >= 1
+
+
+def adc_inputs(nl, hw):
+    """An analog signal (a battery or thermistor divider, a net named BATT, NTC, SENSE...) on a pin that has
+    no ADC: on a chip whose library symbol lists ADC inputs on other pins, and the ESP32-C3's ADC2, which
+    Espressif's errata rule out for readings."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    from .circuit import net_voltage_from_name
+    adc_chips = {r for (r, _), rs in hw.items() if ("adc", "*") in rs}
+
+    def analog(ref, net):
+        if not net or net.lower().startswith("unconnected") or net_voltage_from_name(net) is not None \
+                or _rail(net, nl):
+            return False
+        if any(nd["ref"] != ref and IC_REF.match(nd["ref"]) and not nd["ref"].startswith(("D", "LED"))
+               for nd in nl["nets"].get(net, [])):
+            return False  # another chip drives or reads it: a digital line
+        if re.search(r"VBUS|USB", net.upper()):
+            return False  # a VBUS divider on a VBUS-sense pin is a digital input
+        return bool(_ANALOG_NET.search(net.split("/")[-1])) or _divider_mid(nl, net)
+    for (ref, num), rs in sorted(hw.items()):
+        if ref not in adc_chips or not _PORT.match(pd.canon(comps[ref]["pins"].get(num, {}).get("name"))):
+            continue
+        net = nl["pin_net"].get((ref, num))
+        if not analog(ref, net):
+            continue
+        checked += 1
+        if ("adc", "*") not in rs:
+            findings.append({"key": vkey("adc", ref, num), "text": f"{ref} pin {num} "
+                             f"({comps[ref]['pins'][num].get('name')}) reads the analog net {net}, but it has no "
+                             "ADC input on this chip (KiCad library symbol)"})
+    for ref, c in sorted(comps.items()):
+        if not re.search(r"ESP32-?C3", (c["value"] + c["part"]).upper()):
+            continue
+        for num, p in c["pins"].items():
+            if _gpio(p.get("name")) != 5 and "ADC2" not in pd.canon(p.get("name")):
+                continue
+            net = nl["pin_net"].get((ref, num))
+            if analog(ref, net):
+                checked += 1
+                findings.append({"key": vkey("adc", ref, num), "text": f"{ref}.{p['name']} reads the analog net "
+                                 f"{net}, but GPIO5 is the ESP32-C3's ADC2, which Espressif's errata say gives no "
+                                 "valid readings (use an ADC1 pin, GPIO0-GPIO4)"})
+    return findings, checked
+
+
 # ---------------------------------------------------------------------------------- relay poles
 
 _POL = re.compile(r"(?:[_-]?(POS|NEG|P|N|PLUS|MINUS|HI|LO|H|L)|[+-])$")
@@ -1000,7 +1256,7 @@ def led_drivers(nl):
 def run(nl, board, label, params, root=None):
     if nl is None:
         return [Result(c, SKIP, f"{label}: no schematic netlist", outcome=NOT_VERIFIABLE)
-                for c in ("PART-PINOUT-001", "PART-PKG-001", "CIR-ROLE-001")]
+                for c in ("PART-PINOUT-001", "PART-PKG-001", "CIR-ROLE-001", "CIR-PIN-001")]
     lib = None
     try:
         lib = pd.Library.load(params)
@@ -1015,7 +1271,7 @@ def run(nl, board, label, params, root=None):
                       + lib_note, violations=pf,
                       coverage=coverage("ICs with a reference pinout (library symbol or datasheet)", p_checked)))
     kf, k_checked = package(nl, board, lib)
-    kf += geo
+    kf += geo + via_pads(nl, board) + unmirrored(board)
     k_checked += len(geo)
     res.append(Result("PART-PKG-001", FAIL if any(f.get("status") != WARN for f in kf) else WARN if kf else PASS,
                       f"{label}: {count(len(kf), 'footprint')} against the part's package", violations=kf,
@@ -1026,6 +1282,9 @@ def run(nl, board, label, params, root=None):
     pf2, p2 = i2c_pullups(nl)
     kf2, k2 = relay_poles(nl)
     ef, e2 = esp_pins(nl)
+    af, a2 = adc_inputs(nl, mcu_functions(nl, lib)[0])
+    ef += af
+    e2 += a2
     bf += pf2 + kf2 + ef
     b2 += p2 + k2 + e2
     ff, f2 = ftdi_headers(nl, mcu_functions(nl, lib)[0])
@@ -1034,4 +1293,8 @@ def run(nl, board, label, params, root=None):
     res.append(Result("CIR-ROLE-001", FAIL if any(f.get("status") != WARN for f in rf) else WARN if rf else PASS,
                       f"{label}: {count(len(rf), 'crossed signal')}", violations=rf,
                       coverage=coverage("nets with pins named for a bus role", r_checked)))
+    mf, m_checked = must_connect(nl)
+    res.append(Result("CIR-PIN-001", FAIL if any(f.get("status") != WARN for f in mf) else WARN if mf else PASS,
+                      f"{label}: {count(len(mf), 'pin')} that must be connected or set", violations=mf,
+                      coverage=coverage("enable, crystal and USB-C CC pins", m_checked)))
     return res

@@ -15,6 +15,7 @@ errata:
   board: hardware/AMP_RCv2.kicad_pro
   match:
   - \bL1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: bouncestop-1
   issue: https://github.com/Ccecil/BounceStop/issues/1
   reported: '2023-11-18'
@@ -26,6 +27,7 @@ errata:
   board: BounceStop0.2/Bouncestop_x1.kicad_pro
   match:
   - \bJ10\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: macropad-hw-3
   issue: https://github.com/CodeOnSunday/MacroPad-HW/issues/3
   reported: '2025-05-13'
@@ -37,6 +39,7 @@ errata:
   board: macropad.kicad_pro
   match:
   - \bQ1\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "Q1's simulation symbol (1=C 2=B 3=E) against every SOT-23 transistor in KiCad's library (1=B 2=E 3=C): the reported defect"}
 - id: ion-concentration-biomod-1
   issue: https://github.com/GeneralCybernetics/Ion-Concentration-Biomodulator/issues/1
   reported: '2024-08-12'
@@ -48,6 +51,7 @@ errata:
   board: EDA_designs/microfluidics-chip.kicad_pro
   match:
   - \bJ5\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: dsp-tu-pcb-2
   issue: https://github.com/HaroldHallikainen/DSP_TU_PCB/issues/2
   reported: '2024-01-30'
@@ -59,6 +63,7 @@ errata:
   board: DSP_TU.kicad_pro
   match:
   - \bJ1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: g3-mb-tester-interface-p-1
   issue: https://github.com/INTenX/g3-mb-tester-Interface-pcb/issues/1
   reported: '2025-11-06'
@@ -70,6 +75,7 @@ errata:
   board: dut-tester-interface-board.kicad_pro
   match:
   - \bJ9\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: eurorackvco-3
   issue: https://github.com/a-lange/EurorackVCO/issues/3
   reported: '2026-02-03'
@@ -81,6 +87,7 @@ errata:
   board: ProPrj_evenVCO_2026-01-29-22-26-46/ProPrj_evenVCO_2026-01-29-22-26-46.kicad_pro
   match:
   - \bU[2458]\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "U2's E/B/C numbering against SOT-23 transistors: the reported defect on U2 (U4, U5, U8 not named)"}
 - id: owr-215
   issue: https://github.com/bluesatunsw/owr/issues/215
   reported: '2026-10-24'
@@ -93,6 +100,7 @@ errata:
   match:
   - \bSD[IO]\b
   - PC1[12]
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "MCU MISO on the DRV8301's SDI and MOSI on its SDO: the reported defect"}
 - id: bobbycar-led-board-1
   issue: https://github.com/bobbycar-graz/bobbycar-led-board/issues/1
   reported: '2023-06-27'
@@ -105,7 +113,7 @@ errata:
   match:
   - \bLED_Data\b
   - \bIO34\b
-  confirmed: {caught: true, check: CIR-ROLE-001, note: "IO34 is input-only and carries LED_Data: the reported defect; the finding names the load through the wrong path (R16 to +3V3), the level shifter Q3 is the real load"}
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "IO34 is input-only and drives LED_Data through R16 into the level shifter Q3: the reported defect"}
 - id: dbgc-9
   issue: https://github.com/deltabeard/DBGC/issues/9
   reported: '2021-09-29'
@@ -118,6 +126,7 @@ errata:
   match:
   - QSPI_SD[23]
   - \bU5\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "QSPI_SD2/SD3 on the flash's IO3/IO2: the reported defect"}
 - id: eez-bb3plus-35
   issue: https://github.com/eez-open/eez-bb3plus/issues/35
   reported: '2026-11-19'
@@ -129,6 +138,7 @@ errata:
   board: KiCad/BB3plus mainboard/BB3plus mainboard.kicad_pro
   match:
   - \bK3\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "K3's two poles wired to different contacts for the two halves of the pair: the reported defect"}
 - id: grippyboi-5
   issue: https://github.com/gabbla/grippyboi/issues/5
   reported: '2025-05-25'
@@ -140,6 +150,7 @@ errata:
   board: grippyboi.kicad_pro
   match:
   - \bL5\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: gardengatepcb-1
   issue: https://github.com/henrikkoch/GardenGatePCB/issues/1
   reported: '2022-08-04'
@@ -163,6 +174,7 @@ errata:
   match:
   - SDRAM_D1[45]\b
   - \bDQ1[45]\b
+  confirmed: {caught: false, warned: true, note: "CIR-ROLE-001 warns that SDRAM_D14/D15 sit on DQ15/DQ14 (a swap inside one byte lane, which SDRAM tolerates)"}
 - id: openhornet-700
   issue: https://github.com/jrsteensen/OpenHornet/issues/700
   reported: '2023-04-17'
@@ -175,7 +187,7 @@ errata:
   match:
   - \bSDA\b
   - SCL\b
-  confirmed: {caught: false, warned: true, note: "KH-PU-001 warns that SDA and SCL have no pull-up: the reported defect, as a warning only"}
+  confirmed: {caught: false, warned: true, note: "CIR-ROLE-001 and KH-PU-001 warn that SDA and SCL have no pull-up on this board; the bus also leaves through J4"}
 - id: openhornet-1159
   issue: https://github.com/jrsteensen/OpenHornet/issues/1159
   reported: '2025-07-19'
@@ -187,7 +199,7 @@ errata:
   board: ECAD/PCBs/Functional PCBs/EYEBROW WARNING INDICATOR_LEFT/EYEBROW WARNING INDICATOR_LEFT.kicad_pro
   match:
   - \bD1\b
-  confirmed: {caught: true, check: CIR-POL-001, note: "D1 (PWR) LED reversed between +5V and its resistor: the reported reversed status LED (left board)"}
+  confirmed: {caught: true, check: "CIR-POL-001", note: "D1 (PWR) LED reversed between +5V and its resistor: the reported reversed status LED (left board)"}
 - id: drill-controller-1
   issue: https://github.com/jtlemon/drill_controller/issues/1
   reported: '2026-07-25'
@@ -210,6 +222,7 @@ errata:
   board: 2000EATX-KiCAD-R31/2000ATX.kicad_pro
   match:
   - \bU204[A-E]?\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "LF347 units B and D with + and - swapped against every quad op-amp in KiCad's library: the reported defect"}
 - id: arx-control-board-3
   issue: https://github.com/lwa-project/arx_control_board/issues/3
   reported: '2024-08-27'
@@ -221,6 +234,7 @@ errata:
   board: ARXCarrierBoard/ARXCarrierBoard.kicad_pro
   match:
   - \bJ3\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: rocketclock-2
   issue: https://github.com/maxsimmonds1337/RocketClock/issues/2
   reported: '2026-03-23'
@@ -233,7 +247,7 @@ errata:
   match:
   - \bP1\b
   - VCONN|CC2
-  confirmed: {caught: true, check: KH-UC-003, note: "CC2 (and CC1) without a 5.1k pull-down at P1: the reported plug symbol leaves CC2 unterminated"}
+  confirmed: {caught: true, check: "KH-UC-003", note: "CC2 (and CC1) without a 5.1k pull-down at P1: the reported plug symbol leaves CC2 unterminated"}
 - id: nixieclock-zm1000-1
   issue: https://github.com/norconn/nixieClock_ZM1000/issues/1
   reported: '2026-05-12'
@@ -245,6 +259,7 @@ errata:
   board: nixieClock_ZM1000.kicad_pro
   match:
   - \bQ8\b
+  confirmed: {caught: true, check: "PART-PKG-001", note: "IRF740, a TO-220 part, on a TO-92S footprint: the reported defect"}
 - id: oresat-endcaps-10
   issue: https://github.com/oresat/oresat-endcaps/issues/10
   reported: '2026-06-13'
@@ -256,6 +271,7 @@ errata:
   board: oresat1-plusz-end-cap/oresat1-plusz-end-cap.kicad_pro
   match:
   - MAG-S(DA|CL)
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "MAG-SCL on the RM3100's SDA pin and MAG-SDA on its SCLK, leaving the board on J1: the reported defect"}
 - id: link-106
   issue: https://github.com/oro-os/link/issues/106
   reported: '2025-12-17'
@@ -268,6 +284,7 @@ errata:
   match:
   - \bSD_EN\b
   - \bU11\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: trigger-output-fmc-2
   issue: https://github.com/osprey-dcs/trigger-output-fmc/issues/2
   reported: '2026-08-21'
@@ -280,6 +297,7 @@ errata:
   match:
   - OE_Digital_Outputs
   - \bU26\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: dead-time-insertion-pcb-4
   issue: https://github.com/powermax555/Dead-Time-Insertion-PCB/issues/4
   reported: '2024-11-23'
@@ -291,6 +309,7 @@ errata:
   board: Dead-Time-Insertion-PCB.kicad_pro
   match:
   - \bU2\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "L7805 symbol on SOT-89, where the 78L05 is 1=OUT 3=IN: the reported defect"}
 - id: rfchameleon-hw-4
   issue: https://github.com/rfchameleon/rfchameleon-hw/issues/4
   reported: '2024-01-21'
@@ -303,6 +322,7 @@ errata:
   match:
   - UART_[RT]XD
   - \bJ103\b
+  confirmed: {caught: true, check: "CIR-ROLE-001", note: "FTDI header J103 pins 4 and 5 on the STM32's TX and RX the wrong way round: the reported defect"}
 - id: dses-interferometer-cont-9
   issue: https://github.com/sailedeer/dses-interferometer-controller/issues/9
   reported: '2023-07-03'
@@ -314,6 +334,7 @@ errata:
   board: Hardware/reference-25mhz/reference-25mhz.kicad_pro
   match:
   - \bX1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: avionics-board-6
   issue: https://github.com/silver-sat/Avionics_Board/issues/6
   reported: '2024-06-11'
@@ -325,6 +346,7 @@ errata:
   board: Avionics_Board.kicad_pro
   match:
   - \bU1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: stathat-1
   issue: https://github.com/skot/stathat/issues/1
   reported: '2026-05-07'
@@ -347,6 +369,7 @@ errata:
   board: gamma-spectrometer.kicad_pro
   match:
   - \bQ[34]\b
+  confirmed: {caught: true, check: "PART-PINOUT-001", note: "Q3 and Q4, simulation NPN symbol on SOT-23: the reported defect"}
 - id: pcie3-hub-2
   issue: https://github.com/will127534/PCIe3_Hub/issues/2
   reported: '2025-07-17'
@@ -358,6 +381,7 @@ errata:
   board: ASM2806_Breakout.kicad_pro
   match:
   - \bU4\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: rear-distribution-1
   issue: https://github.com/york-fs/rear-distribution/issues/1
   reported: '2026-08-01'
@@ -369,6 +393,7 @@ errata:
   board: rear_distribution.kicad_pro
   match:
   - \bBT1\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: magna-34
   issue: https://github.com/Jaxc/Magna/issues/34
   reported: '2025-11-04'
@@ -391,6 +416,7 @@ errata:
   board: KiCAD/A2630-New-KiCAD-Rev410-PGA/N2360.kicad_pro
   match:
   - \bX[12]\b
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}
 - id: photon-ultra-controller-2
   issue: https://github.com/openMLA/photon-ultra-controller/issues/2
   reported: '2024-04-15'
@@ -403,3 +429,5 @@ errata:
   match:
   - \bJ4\b
   - \bP[0-7]\b
+
+  confirmed: {caught: false, note: "the hits are other findings on the same part (sourcing, DFM, ERC), not the erratum"}

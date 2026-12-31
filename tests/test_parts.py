@@ -321,3 +321,59 @@ def test_dimension_between_min_and_max():
     q = "E 5.80 6.20"
     n = partfacts._norm(q)
     assert partfacts._dims({"span_mm": 6.0, "dims_quote": q}, n, n.replace(" ", "")) == {"span_mm": 6.0}
+
+
+# ------------------------------------------------------------------ pins that must be set, package fit
+
+def test_regulator_enable_crystal_and_usb_c_cc():
+    nl = _n2({"U1": ("AP2112K-3.3", {"1": "VIN", "2": "GND", "3": "EN", "5": "VOUT"}),
+              "U2": ("CH340T", {"9": "XI", "10": "XO", "3": "TXD"}),
+              "J1": ("USB_C_Receptacle", {"A5": "CC1", "B5": "CC2"}),
+              "R1": ("510", {"1": "", "2": ""}), "R2": ("5.1k", {"1": "", "2": ""})},
+             {"VIN": [("U1", "1")], "GND": [("U1", "2"), ("R1", "2"), ("R2", "2")], "3V3": [("U1", "5")],
+              "CC1": [("J1", "A5"), ("R1", "1")], "CC2": [("J1", "B5"), ("R2", "1")]})
+    texts = [f["text"] for f in parts.must_connect(nl)[0]]
+    assert any("U1" in t and "enable" in t for t in texts)
+    assert any("U2" in t and "XI" in t for t in texts)
+    assert any("CC1" in t and "R1" in t for t in texts) and not any("R2" in t for t in texts)
+    nl["components"]["U2"]["value"] = "CH340C"  # has its own oscillator
+    assert not any("U2" in f["text"] for f in parts.must_connect(nl)[0])
+
+
+def test_dsub_gender_mismatch():
+    c = {"ref": "J8", "value": "DB9_Female", "part": "DB9_Female_MountingHoles",
+         "footprint": "Library:Assman_A-DS_09_AKG-T2_Male_RA_TH_DB9"}
+    assert "mirrored" in parts._dsub_gender(c)["text"]
+    assert parts._dsub_gender(dict(c, footprint="Connector_Dsub:DSUB-9_Female_Horizontal")) is None
+
+
+def _soic(layer, mirror):
+    pads = []
+    for i in range(8):
+        x = -2.7 if i < 4 else 2.7
+        y = -1.905 + 1.27 * (i if i < 4 else 7 - i)
+        pads.append({"number": str(i + 1), "size": (1.5, 0.6), "x": -x if mirror else x, "y": y,
+                     "layers": ["B.Cu"] if layer == "B.Cu" else ["F.Cu"]})
+    return {"ref": "U1", "value": "X", "name": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "layer": layer, "pads": pads}
+
+
+def test_unmirrored_footprint_on_the_back():
+    assert parts._winding(_soic("F.Cu", False)) < 0
+    assert parts.unmirrored({"footprints": [_soic("B.Cu", False)]})
+    assert parts.unmirrored({"footprints": [_soic("B.Cu", True)]}) == []
+
+
+def test_thermal_via_pads_without_a_net():
+    pads = [{"number": "9", "size": (3.0, 3.0), "x": 0, "y": 0, "net": "GND"}] + \
+        [{"number": str(10 + i), "size": (0.3, 0.3), "x": -1 + i, "y": 0, "net": None} for i in range(3)]
+    nl = {"components": {"U3": {"value": "TPS5450", "pins": {"9": {"name": "GND"}}}}}
+    f = parts.via_pads(nl, {"footprints": [{"ref": "U3", "pads": pads}]})
+    assert f and "10, 11, 12" in f[0]["text"]
+
+
+def test_esp32c3_adc2_on_a_battery_divider():
+    nl = _n2({"U1": ("ESP32-C3-WROOM-02", {"4": "GPIO5/ADC2_CH0", "3": "GPIO4/ADC1_CH4"}),
+              "R1": ("100k", {"1": "", "2": ""}), "R2": ("100k", {"1": "", "2": ""})},
+             {"BATT": [("U1", "4"), ("R1", "1"), ("R2", "1")], "VBAT": [("R1", "2")], "GND": [("R2", "2")]})
+    f, _ = parts.adc_inputs(nl, {})
+    assert f and "ADC2" in f[0]["text"]

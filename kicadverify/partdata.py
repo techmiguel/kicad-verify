@@ -92,7 +92,7 @@ def _parse_lib(path):
 
 
 # ordering codes that do not change the part: tape and reel, lead-free, automotive grade, reel size
-ORDER_SUFFIX = re.compile(r"(TR|T|R|PBF|TRPBF|G|E3|REEL|REEL7|NOPB|7F|13F|7|13|Q1|TRG|CT|ND|LF|Z)")
+ORDER_SUFFIX = re.compile(r"(TR|T|R|PBF|TRPBF|G|E3|REEL|REEL7|NOPB|7F|13F|7|13|Q1|TRG|CT|ND|LF|Z|U|UR)")
 
 
 def norm_part(s):
