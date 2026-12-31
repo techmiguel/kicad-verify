@@ -84,7 +84,12 @@ def parse(xml_text):
         nodes = []
         for node in n.iter("node"):
             ref, pin = node.get("ref"), node.get("pin")
-            nodes.append({"ref": ref, "pin": pin, "name": node.get("pinfunction") or "",
+            func = node.get("pinfunction") or ""
+            # KiCad 10 writes the pin's number after its name ("SDA_5", "G_1"): keep the name alone
+            if pin and func.endswith(f"_{pin}"):
+                func = func[: -len(pin) - 1]
+            node.set("pinfunction", func)
+            nodes.append({"ref": ref, "pin": pin, "name": func,
                           "type": node.get("pintype") or ""})
             pin_net[(ref, pin)] = name
             if ref in comps:

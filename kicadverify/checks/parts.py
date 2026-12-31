@@ -175,17 +175,36 @@ def package(nl, board, lib):
 # ---------------------------------------------------------------------------------- signal roles
 
 _ROLE = [
-    ("i2c", "SDA", r"(?:I2C\d?|TWI\d?)?SDA\d?"), ("i2c", "SCL", r"(?:I2C\d?|TWI\d?)?SCL\d?"),
+    ("i2c", "SDA", r"(?:I2C\d?|TWI\d?)?SDA\d?|SDIO"), ("i2c", "SCL", r"(?:I2C\d?|TWI\d?)?SCL\d?|SCLK|SCK"),
     ("usb", "D+", r"(?:USB\d?)?(?:D\+|DP|D_P|DPLUS)\d?"), ("usb", "D-", r"(?:USB\d?)?(?:D-|DM|D_N|DN|DMINUS)\d?"),
     ("spi", "MOSI", r"(?:SPI\d?)?(?:MOSI|COPI|SIMO)\d?"), ("spi", "MISO", r"(?:SPI\d?)?(?:MISO|CIPO|SOMI)\d?"),
+    ("spi", "SCK", r"(?:SPI\d?)?(?:SCK|SCLK|CLK)"),
     ("uart", "TX", r"(?:U?S?ART\d?|UART\d?)?TXD?\d?"), ("uart", "RX", r"(?:U?S?ART\d?|UART\d?)?RXD?\d?"),
 ]
 
 
-def pin_roles(name):
-    """Bus roles a pin name states: 'SDA', 'PB7/I2C1_SDA' -> {('i2c','SDA')}; names listing many alternate
-    functions state nothing."""
-    parts = [p for p in re.split(r"[/|]", pd.canon(name).replace("_", "")) if p]
+def _rp2040_roles(n):
+    """Functions of RP2040 GPIOn (RP2040 datasheet, GPIO function table): I2C, UART and SPI repeat every
+    four pins (UART TX/RX on GPIO 0/1 mod 4; I2C SDA/SCL alternate every pin)."""
+    k = n % 4
+    # every GPIO is also an SPI pin, MISO or MOSI depending on which side is the controller
+    # any GPIO can also run USB from a PIO block (Pico-PIO-USB)
+    out = {("i2c", ("SDA", "SCL", "SDA", "SCL")[k]), ("spi", "*"), ("usb", "*")}
+    if k in (0, 1):
+        out.add(("uart", ("TX", "RX")[k]))
+    return out
+
+
+def pin_roles(name, comp=None):
+    """Bus roles a pin can take: from its name ('SDA', 'PB7/I2C1_SDA'), or for an RP2040 or Pico GPIO from
+    the chip's fixed function table. Names listing many alternate functions state nothing."""
+    cn = pd.canon(name)
+    if comp is not None:
+        v = (comp.get("value", "") + " " + comp.get("part", "")).upper()
+        m = re.fullmatch(r"(?:GPIO|GP|IO)(\d{1,2})", cn)
+        if m and ("RP2040" in v or "RP2350" in v or "PICO" in v) and "ESP32" not in v and int(m.group(1)) <= 29:
+            return _rp2040_roles(int(m.group(1)))
+    parts = [p for p in re.split(r"[/|]", cn.replace("_", "").replace("-I2C", "/I2C")) if p]
     if len(parts) > 3:
         return set()
     out = set()
@@ -193,29 +212,46 @@ def pin_roles(name):
         for bus, role, rx in _ROLE:
             if re.fullmatch(rx, p):
                 out.add((bus, role))
+    if comp is not None and out & {("i2c", "SDA"), ("i2c", "SCL")} and _spi_part(comp):
+        # display modules label their SPI clock and data SCL and SDA, and sensors with a CS pin speak
+        # both I2C and SPI on the same pins
+        out |= {("spi", "*")}
     return out
+
+
+def _spi_part(comp):
+    names = {pd.canon(p.get("name")) for p in comp.get("pins", {}).values()}
+    return bool(names & {"CS", "NCS", "/CS", "!CS", "CSN", "DC", "D/C", "RS", "A0", "SS"})
 
 
 def net_roles(net):
     """Roles a net's name states: '/I2C_SDA' -> SDA, 'USB_D+' -> D+. Only the last token counts, so
-    'SDA_PULLUP' or 'TX_LED' say nothing."""
-    n = pd.canon(net.split("/")[-1])
-    toks = [t for t in re.split(r"[_.]", n) if t]
+    'SDA_PULLUP' or 'TX_LED' say nothing; TX/RX net names are written from either side and say nothing."""
+    n = net.split("/")[-1].upper().replace("\u2212", "-")
+    toks = [t for t in re.split(r"[_.\s]", n) if t]
     if not toks:
         return set()
     last = toks[-1]
-    if len(toks) >= 2 and toks[-1] in ("P", "N", "+", "-") and toks[-2] == "D":
-        last = "D" + toks[-1].replace("P", "+").replace("N", "-")
+    if len(toks) >= 2 and toks[-1] in ("P", "N", "+", "-") and toks[-2] in ("D", "USB"):
+        last = "D" + {"P": "+", "N": "-"}.get(toks[-1], toks[-1])
     out = set()
     for bus, role, rx in _ROLE:
-        if bus == "uart":
-            continue  # TX/RX net names are written from either side
-        if re.fullmatch(rx, last):
+        if bus in ("uart",) or role == "SCK":
+            continue
+        if re.fullmatch(rx, last) and not (role == "SCL" and last in ("SCK", "SCLK")) and last != "SDIO":
             out.add((bus, role))
     return out
 
 
-_OTHER = {"SDA": "SCL", "SCL": "SDA", "D+": "D-", "D-": "D+", "MOSI": "MISO", "MISO": "MOSI"}
+def _compatible(a, b):
+    """Two pins on one wire can work together: the same role (SDA to SDA, MOSI to MOSI), or UART TX to RX."""
+    for ba, ra in a:
+        for bb, rb in b:
+            if ba == bb and (ra == rb or "*" in (ra, rb) if ba != "uart" else ra != rb):
+                return True
+    return False
+
+
 INPUT_ONLY = {"esp32": re.compile(r"^(GPIO|IO)?(3[4-9])$|^SENSOR_?V[PN]$|^SVP$|^SVN$")}
 
 
@@ -224,54 +260,74 @@ def _is_esp32_classic(c):
     return "ESP32" in v and not re.search(r"ESP32-?(S2|S3|C2|C3|C5|C6|C61|H2|P4)", v)
 
 
+def _series_links(nl):
+    """Nets joined by a small series resistor (USB's 22-33 ohm, a 0 ohm link): the signal runs through."""
+    from ..netlist import parse_value
+    links = {}
+    for ref, c in nl["components"].items():
+        if not re.match(r"^R\d", ref) or len(c["pins"]) != 2 or c.get("dnp"):
+            continue
+        try:
+            ohms = parse_value(c["value"])
+        except Exception:
+            ohms = None
+        if ohms is None or ohms > 220:
+            continue
+        a, b = (nl["pin_net"].get((ref, n)) for n in sorted(c["pins"]))
+        if a and b and a != b:
+            links.setdefault(a, set()).add(b)
+            links.setdefault(b, set()).add(a)
+    # a net with several links fans out to options (0 ohm jumpers picking one part or another): not a series path
+    return {n: far for n, far in links.items() if len(far) == 1}
+
+
 def roles(nl):
     findings, checked = [], 0
     comps = nl["components"]
-    for net, nodes in sorted(nl["nets"].items()):
+    links = _series_links(nl)
+    for net, own in sorted(nl["nets"].items()):
+        nodes = list(own) + [nd for far in sorted(links.get(net, ())) for nd in nl["nets"].get(far, [])]
         on = []
         for nd in nodes:
             c = comps.get(nd["ref"])
             if not c or nd["ref"].startswith("#"):
                 continue
-            rs = pin_roles(nd["name"])
+            rs = pin_roles(nd["name"], c)
+            if CONN_REF.match(nd["ref"]):
+                rs = {r for r in rs if r[0] != "uart"}  # a header's TX may be named from the cable's side
             if rs:
                 on.append((nd, rs))
+        nr = net_roles(net)
         if not on:
             continue
         checked += 1
-        # crossed pairs: a pin that is only SDA beside a pin that is only SCL
-        for bus in ("i2c", "usb", "spi"):
-            pure = {}
-            for nd, rs in on:
-                br = {r for b, r in rs if b == bus}
-                if len(br) == 1:
-                    pure.setdefault(next(iter(br)), []).append(f"{nd['ref']}.{nd['name'] or nd['pin']}")
-            for a, b in (("SDA", "SCL"), ("D+", "D-"), ("MOSI", "MISO")):
-                # one part with both pins on the net shorts them on purpose (a USB charger's D+/D- short)
-                if a in pure and b in pure and len({x.split(".")[0] for x in pure[a] + pure[b]}) >= 2:
-                    findings.append({"key": vkey("role", net, a), "text": f"net {net}: {', '.join(pure[a])} "
-                                     f"({a}) is wired to {', '.join(pure[b])} ({b})"})
-        # UART: two transmitters or two receivers wired together, between parts (not connectors)
-        tx = [f"{nd['ref']}.{nd['name']}" for nd, rs in on if rs == {("uart", "TX")}
-              and not CONN_REF.match(nd["ref"])]
-        rx = [f"{nd['ref']}.{nd['name']}" for nd, rs in on if rs == {("uart", "RX")}
-              and not CONN_REF.match(nd["ref"])]
-        refs_tx = {t.split(".")[0] for t in tx}
-        refs_rx = {t.split(".")[0] for t in rx}
-        if len(refs_tx) >= 2 and not rx:
-            findings.append({"key": vkey("role", net, "TX"), "text": f"net {net}: two transmit pins wired "
-                             f"together ({', '.join(tx)}); TX goes to RX"})
-        if len(refs_rx) >= 2 and not tx:
-            findings.append({"key": vkey("role", net, "RX"), "text": f"net {net}: two receive pins wired "
-                             f"together ({', '.join(rx)}); nothing drives them"})
-        # the net's own name says the other signal
-        nr = net_roles(net)
+        pairs = []
+        for i, (na, ra) in enumerate(on):
+            for nb, rb in on[i + 1:]:
+                if na["ref"] != nb["ref"] and not _compatible(ra, rb):
+                    pairs.append((na, ra, nb, rb))
+        if pairs:
+            na, ra, nb, rb = pairs[0]
+            say = lambda rs: "/".join(sorted({r for _, r in rs} - {"*"}))  # noqa: E731
+            text = (f"net {net}: {na['ref']}.{na['name']} ({say(ra)}) is wired to {nb['ref']}.{nb['name']} "
+                    f"({say(rb)}), which cannot work together")
+            if any(("spi", "*") in r for r in (ra, rb)):
+                text += " (an RP2040 pin's hardware function; only a PIO program could swap it)"
+            findings.append({"key": vkey("role", net), "text": text})
+            continue
+        # the net's own name says one signal, a pin on it can only be the other of the pair
         for bus, role in nr:
-            wrong = [f"{nd['ref']}.{nd['name']}" for nd, rs in on
-                     if {r for b, r in rs if b == bus} == {_OTHER.get(role)}]
+            other = {"SDA": "SCL", "SCL": "SDA", "D+": "D-", "D-": "D+", "MOSI": "MISO", "MISO": "MOSI"}[role]
+            wrong = [f"{nd['ref']}.{nd['name']}" for nd, rs in on if {r for b, r in rs if b == bus} == {other}]
             if wrong and not any((bus, role) in rs for _, rs in on):
-                findings.append({"key": vkey("role", net, "name"), "text": f"net {net} is named {role} but "
-                                 f"goes to {', '.join(wrong)} ({_OTHER[role]})"})
+                agree = len({w.split(".")[0] for w in wrong}) >= 2
+                text = f"net {net} is named {role} but goes to {', '.join(wrong)} ({other})"
+                if agree:  # both ends are the other signal: only the name is wrong
+                    findings.append({"key": vkey("role", net, "name"), "status": WARN,
+                                     "text": text + "; every pin on it agrees, so only the net's name is wrong"})
+                else:
+                    findings.append({"key": vkey("role", net, "name"), "text": text + "; firmware or a reader "
+                                     "following the name wires the bus crossed"})
     # a load on an input-only pin: the pin cannot drive the LED, transistor or input it is wired to
     for ref, c in sorted(comps.items()):
         if not _is_esp32_classic(c):
@@ -337,7 +393,7 @@ def run(nl, board, label, params, root=None):
                       f"{label}: {count(len(kf), 'footprint')} against the part's package", violations=kf,
                       coverage=coverage("parts whose package is known (part number or library)", k_checked)))
     rf, r_checked = roles(nl)
-    res.append(Result("CIR-ROLE-001", FAIL if rf else PASS,
+    res.append(Result("CIR-ROLE-001", FAIL if any(f.get("status") != WARN for f in rf) else WARN if rf else PASS,
                       f"{label}: {count(len(rf), 'crossed signal')}", violations=rf,
                       coverage=coverage("nets with pins named for a bus role", r_checked)))
     return res
