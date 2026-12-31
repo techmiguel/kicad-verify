@@ -154,6 +154,52 @@ class Library:
             i += 1
         return out
 
+    def consensus(self, footprint, pins, hint=""):
+        """How KiCad's library numbers parts that have these pin names in this package: every symbol with
+        the same pin names (VIN/IN, GND/VSS... counted as one), the same pin count and a footprint or filter
+        for the package votes, one vote per base symbol. Symbols whose part number has the same digits as
+        `hint` (L78L05_SOT89 for an L7805) are the part's own variants and are used alone when there are any.
+        Returns {"pins": {num: name}, "votes", "of", "examples", "variants"} or None."""
+        key = pkg_key(footprint, len(pins))
+        mine = pin_signature(pins)
+        if not key or not mine:
+            return None
+        if not hasattr(self, "_by_pkg"):
+            self._by_pkg = {}
+            for lid, e in self.entries.items():
+                sig = pin_signature(e["pins"])
+                if not sig:
+                    continue
+                base = e["extends"] or e["name"]
+                for f in {e["footprint"], *e["fp_filters"]}:
+                    k = pkg_key(f, len(e["pins"]))
+                    if k:
+                        slot = self._by_pkg.setdefault((k, sig[1]), {}).setdefault((e["lib"], base), [sig[0], []])
+                        slot[1].append(lid)
+        cands = self._by_pkg.get((key, mine[1]), {})
+        if not cands:
+            return None
+        core = digits(hint)
+        own = {}
+        if core and len(core) >= 3:
+            for b, (m, lids) in cands.items():
+                mine_ = [lid for lid in lids if digits(lid) == core]
+                if mine_:
+                    own[b] = (m, mine_)
+        pool = own or cands
+        votes = {}
+        for m, lids in pool.values():
+            votes.setdefault(m, []).append(sorted(lids)[0])
+        best, lids = max(votes.items(), key=lambda kv: len(kv[1]))
+        known = any(m == mine[0] for m, _ in cands.values())
+        top_lib = [b for b, (m, _) in pool.items() if m == best]
+        from collections import Counter
+        libs = {Counter(b[0] for b in top_lib).most_common(1)[0][0]}
+        in_lib = [m for b, (m, _) in pool.items() if b[0] in libs]
+        share = sum(1 for m in in_lib if m == best) / max(1, len(in_lib))
+        return {"pins": dict(best), "votes": len(lids), "of": len(pool), "known": known, "share": share,
+                "examples": sorted(lid.split(":")[-1] for lid in lids)[:3], "variants": bool(own), "package": key}
+
     def get(self, lib_id):
         return self.entries.get(lib_id)
 
@@ -313,7 +359,7 @@ def pdf_text(path):
 
 _SYN = [{"VIN", "IN", "VI", "INPUT"}, {"VOUT", "OUT", "VO", "OUTPUT"}, {"GND", "VSS", "GROUND", "0V", "AGND"},
         {"VCC", "VDD", "V+", "+V", "VS+", "VCC+", "VS"}, {"V-", "-V", "VS-", "VEE", "GND", "VSS"},
-        {"-IN", "IN-", "INN", "-INA"}, {"+IN", "IN+", "INP", "+INA"},
+        {"-IN", "IN-", "INN", "-INA", "-"}, {"+IN", "IN+", "INP", "+INA", "+"},
         {"EN", "ENABLE", "CE", "SHDN", "ON/OFF", "ONOFF", "EN/UVLO"}, {"ADJ", "FB", "ADJ/FB"},
         {"SDA", "SDI/SDA", "SDA/SDI"}, {"SCL", "SCK/SCL", "SCL/SCK", "SCLK/SCL"}]
 
@@ -337,6 +383,41 @@ def same_pin_name(a, b):
     # GND/ADJ in a datasheet names both functions of one pin
     pa, pb = set(re.split(r"[/,]", a)), set(re.split(r"[/,]", b))
     return bool(len(pa | pb) > 2 and pa & pb)
+
+
+_GROUPS = []
+for _g in _SYN:  # synonym sets that share a name (GND is both ground and V-) are one set
+    _hit = [x for x in _GROUPS if x & _g]
+    for x in _hit:
+        _GROUPS.remove(x)
+        _g = _g | x
+    _GROUPS.append(set(_g))
+
+
+def gname(name):
+    """One name per function: 'VI', 'VIN' and 'IN' all read IN; NC, EP and bare numbers read ''."""
+    c = canon(name)
+    if IGNORED.match(c) or re.fullmatch(r"\d+", c) or re.fullmatch(r"PIN\d+", c):
+        return ""
+    for g in _GROUPS:
+        if c in g:
+            return min(g)
+    return c
+
+
+def pin_signature(pins):
+    """({num: function} as a sorted tuple, the sorted multiset of functions) for a symbol whose pins say
+    what they are (at least two distinct named functions); None otherwise."""
+    m = tuple(sorted((n, gname(p.get("name") if isinstance(p, dict) else p)) for n, p in pins.items()))
+    named = {g for _, g in m if g}
+    if len(named) < 2:
+        return None
+    return m, tuple(sorted(g for _, g in m))
+
+
+def digits(s):
+    """The digits of a part name before any package suffix: L7805 and L78L05_SOT89 both give 7805."""
+    return re.sub(r"\D", "", (s or "").split(":")[-1].split("_")[0])
 
 
 IGNORED = re.compile(r"^(NC|N\.C\.|DNC|NU|RSVD|RESERVED|EP|EPAD|PAD|TAB|THERMALPAD|EXPOSEDPAD|~|)$")
@@ -497,6 +578,34 @@ def footprint_size(fp):
     m = re.search(r"(?:^|[_:])(?:R|C|L|D|LED|Fuse|FB)?_?(0201|0402|0603|0805|1206|1210|1812|2010|2512)"
                   r"(?:_\d{4}Metric|\b|_)", fp)
     return m.group(1) if m else None
+
+
+_PKG_BASE = [(r"SOT-?223", "SOT-223"), (r"SOT-?23(?!\d)|SOT95P", "SOT-23"),
+              (r"SOT-?323|SC-?70|SOT65P2", "SOT-323"), (r"SOT-?89", "SOT-89"), (r"SOT-?363|SC-?88", "SOT-363"),
+              (r"SOT-?143", "SOT-143"), (r"SOT-?523|SC-?89", "SOT-523"), (r"SOT-?416|SC-?75", "SOT-416"),
+              (r"SOT-?563", "SOT-563"), (r"TO-?92", "TO-92"), (r"TO-?220", "TO-220"), (r"TO-?247", "TO-247"),
+              (r"TO-?252|DPAK", "TO-252"), (r"TO-?263|D2PAK", "TO-263"), (r"H?TSSOP|SOP65P", "TSSOP"),
+              (r"MSOP|VSSOP|SOP50P", "MSOP"), (r"SSOP", "SSOP"), (r"SOIC|(?<![A-Z])SOP|(?<![A-Z])SO-?\d", "SOIC"),
+              (r"(?<![A-Z])P?DIP|DIL", "DIP"), (r"QFN", "QFN"), (r"DFN|WSON|(?<![A-Z])SON", "DFN"),
+              (r"QFP", "QFP"), (r"SOD-?(\d+)", "SOD"), (r"(?<![A-Z])SM[ABC](?![A-Z])", "SMx")]
+POWER_PKG = {"TO-220", "TO-247", "TO-252", "TO-263"}
+SMALL_PKG = {"TO-92", "SOT-23", "SOT-323", "SOT-523", "SOT-416", "SOD"}
+
+
+def pkg_base(fp):
+    """The package a footprint name or footprint filter describes, without its pin count: SOT-23 for
+    'Package_TO_SOT_SMD:SOT-23', 'SOT?23*', 'SOT95P237X111-3N' or 'SOT-23-3_L2.9-W1.3'."""
+    s = (fp or "").split(":")[-1].upper().replace("_", "-").replace("?", "-").replace("*", " ")
+    for rx, base in _PKG_BASE:
+        m = re.search(rx, s)
+        if m:
+            return f"SOD-{m.group(1)}" if base == "SOD" else base
+    return None
+
+
+def pkg_key(fp, npins):
+    b = pkg_base(fp)
+    return f"{b}/{npins}" if b and npins else None
 
 
 def package_family(fp):

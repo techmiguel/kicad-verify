@@ -149,3 +149,175 @@ def test_package_mismatch_in_any_part_number_field():
                     "fields": {"MPN": "CL10B104KB8NNNC", "Manufacturer Part": "CL05B104KO5NNNC"}}}
     f, n = parts.package(_nl(comps, {}), None, None)
     assert n == 1 and "0603" in f[0]["text"] and "0402" in f[0]["text"]
+
+
+# ------------------------------------------------------------------ package keys and library consensus
+
+def _e(lib, name, pins, fp="", filters=(), extends=""):
+    return {"lib": lib, "name": name, "value": name, "extends": extends,
+            "pins": {n: {"name": v} for n, v in pins.items()},
+            "footprint": fp, "fp_filters": list(filters), "datasheet": "", "description": ""}
+
+
+def _c2(ref, value, fp, pins, lib="Simulation_SPICE", part="NPN"):
+    return {"ref": ref, "value": value, "footprint": fp, "lib": lib, "part": part, "fields": {}, "datasheet": "",
+            "pins": {n: {"name": v, "type": "passive"} for n, v in pins.items()}}
+
+
+def test_package_names_from_footprints_filters_and_ipc():
+    assert pd.pkg_base("Package_TO_SOT_SMD:SOT-23") == "SOT-23"
+    assert pd.pkg_base("MMBT5088LT1G:SOT95P237X111-3N") == "SOT-23"
+    assert pd.pkg_base("lib:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR") == "SOT-23"
+    assert pd.pkg_base("SOT?23*") == "SOT-23" and pd.pkg_base("TO?220*") == "TO-220"
+    assert pd.pkg_base("Package_TO_SOT_SMD:SOT-223-3_TabPin2") == "SOT-223"
+    assert pd.pkg_base("SOIC*3.9x8.7mm*P1.27mm*") == "SOIC" and pd.pkg_base("Package_SO:HTSSOP-56") == "TSSOP"
+    assert pd.pkg_key("SOT?23*", 3) == "SOT-23/3"
+
+
+BJTS = {f"Transistor_BJT:BC8{i}": _e("Transistor_BJT", f"BC8{i}", {"1": "B", "2": "E", "3": "C"},
+                                      "Package_TO_SOT_SMD:SOT-23", ["SOT?23*"]) for i in range(10, 16)}
+
+
+def test_simulation_bjt_on_sot23_is_caught_by_the_library_consensus():
+    lib = pd.Library(dict(BJTS))
+    q = _c2("Q1", "PNP", "Package_TO_SOT_SMD:SOT-23", {"1": "C", "2": "B", "3": "E"})
+    kind, src, moved = parts._consensus(lib, q, None)
+    assert kind == "consensus" and moved == [("1", "C", "B"), ("2", "B", "E"), ("3", "E", "C")]
+    ok = _c2("Q2", "BC817", "Package_TO_SOT_SMD:SOT-23", {"1": "B", "2": "E", "3": "C"})
+    assert parts._consensus(lib, ok, None) is None
+    # TO-92 transistors come in EBC and CBE: no majority, no finding
+    mixed = {f"Transistor_BJT:T{i}": _e("Transistor_BJT", f"T{i}", {"1": "EBC"[i % 2 * 2], "2": "B",
+                                                                    "3": "CBE"[i % 2 * 2]}, "", ["TO?92*"])
+             for i in range(8)}
+    t = _c2("Q3", "X", "Package_TO_SOT_THT:TO-92", {"1": "C", "2": "E", "3": "B"})
+    assert parts._consensus(pd.Library(mixed), t, None) is None
+
+
+def test_regulator_variant_in_another_package():
+    lib = pd.Library({
+        "Regulator_Linear:L7805": _e("Regulator_Linear", "L7805", {"1": "IN", "2": "GND", "3": "OUT"}, "",
+                                     ["TO?220*", "TO?252*"]),
+        "Regulator_Linear:L78L05_SOT89": _e("Regulator_Linear", "L78L05_SOT89", {"1": "OUT", "2": "GND", "3": "IN"},
+                                            "Package_TO_SOT_SMD:SOT-89-3", ["SOT?89*"]),
+        "Regulator_Linear:XY1": _e("Regulator_Linear", "XY1", {"1": "IN", "2": "GND", "3": "OUT"}, "", ["SOT?89*"])})
+    u = _c2("U2", "L7805", "Package_TO_SOT_SMD:SOT-89-3", {"1": "IN", "2": "GND", "3": "OUT"},
+              lib="Regulator_Linear", part="L7805")
+    kind, src, moved = parts._consensus(lib, u, lib.get("Regulator_Linear:L7805"))
+    assert "L78L05_SOT89" in src and ("1", "IN", "OUT") in moved
+
+
+def test_power_part_on_a_small_footprint():
+    lib = pd.Library({"Transistor_FET:IRF740": _e("Transistor_FET", "IRF740", {"1": "G", "2": "D", "3": "S"},
+                                                  "Package_TO_SOT_THT:TO-220-3_Vertical", ["TO?220*"])})
+    q = _c2("Q8", "IRF740", "Package_TO_SOT_THT:TO-92S", {"1": "G", "2": "D", "3": "S"}, "Transistor_FET", "IRF740")
+    assert "TO-220" in parts._power_in_small(lib, q)["text"]
+    q2 = dict(q, footprint="Package_TO_SOT_THT:TO-220-3_Vertical")
+    assert parts._power_in_small(lib, q2) is None
+
+
+# ------------------------------------------------------------------ buses, headers, relays, pull-ups, ESP
+
+def _n2(comps, wires):
+    """comps: {ref: (value, {pin: name})}; wires: {net: [(ref, pin)]}."""
+    nl = {"components": {}, "nets": {}, "pin_net": {}}
+    for ref, (value, pins) in comps.items():
+        nl["components"][ref] = _c2(ref, value, "", pins, lib="x", part=value)
+    for net, nodes in wires.items():
+        nl["nets"][net] = []
+        for ref, pin in nodes:
+            p = nl["components"][ref]["pins"][pin]
+            nl["nets"][net].append({"ref": ref, "pin": pin, "name": p["name"], "type": p.get("type", "passive")})
+            nl["pin_net"][(ref, pin)] = net
+    return nl
+
+
+FLASH = {"1": "~{CS}", "2": "DO(IO1)", "3": "IO2", "4": "GND", "5": "DI(IO0)", "6": "CLK", "7": "IO3", "8": "VCC"}
+
+
+def test_qspi_lines_crossed_at_the_flash():
+    nl = _n2({"U5": ("W25Q128", FLASH)}, {"QSPI_SD0": [("U5", "5")], "QSPI_SD1": [("U5", "2")],
+                                         "QSPI_SD3": [("U5", "3")], "QSPI_SD2": [("U5", "7")]})
+    f, _ = parts.numbered_buses(nl)
+    assert len(f) == 1 and "QSPI_SD3 on IO2" in f[0]["text"]
+    ok = _n2({"U5": ("W25Q128", FLASH)}, {"QSPI_SD0": [("U5", "5")], "QSPI_SD1": [("U5", "2")],
+                                         "QSPI_SD2": [("U5", "3")], "QSPI_SD3": [("U5", "7")]})
+    assert parts.numbered_buses(ok)[0] == []
+
+
+def test_word_addressed_rom_is_not_crossed():
+    rom = {str(i + 1): f"A{i}" for i in range(8)}
+    nl = _n2({"U1": ("27C256", rom)}, {f"A{i + 1}": [("U1", str(i + 1))] for i in range(8)})
+    assert parts.numbered_buses(nl)[0] == []
+
+
+def test_spi_peripheral_sdi_on_the_controller_miso():
+    mcu = {str(i): f"PA{i}" for i in range(1, 17)}
+    mcu["16"] = "PC11_SPI_MISO"
+    nl = _n2({"U1": ("STM32", mcu), "U2": ("DRV8301", {"1": "nSCS", "2": "SDI", "3": "SDO", "4": "SCLK"})},
+             {"SDI": [("U1", "16"), ("U2", "2")]})
+    f, _ = parts.roles(nl)
+    assert f and "MISO" in f[0]["text"] and "U2.SDI" in f[0]["text"]
+
+
+def test_ftdi_header_tx_rx():
+    hdr = {str(i): f"Pin_{i}" for i in range(1, 7)}
+    mcu = {"1": "PA2", "2": "PA3"}
+    hw = {("U1", "1"): {("uart", "TX")}, ("U1", "2"): {("uart", "RX")}}
+    crossed = _n2({"J1": ("Conn", hdr), "U1": ("STM32", mcu)},
+                  {"GND": [("J1", "1")], "+5V": [("J1", "3")], "RXD": [("J1", "4"), ("U1", "1")],
+                   "TXD": [("J1", "5"), ("U1", "2")]})
+    assert parts.ftdi_headers(crossed, hw)[0]
+    right = _n2({"J1": ("Conn", hdr), "U1": ("STM32", mcu)},
+                {"GND": [("J1", "1")], "+5V": [("J1", "3")], "RXD": [("J1", "4"), ("U1", "2")],
+                 "TXD": [("J1", "5"), ("U1", "1")]})
+    assert parts.ftdi_headers(right, hw)[0] == []
+
+
+def test_relay_poles_of_a_pair():
+    pins = {"11": "P", "12": "S", "14": "O", "21": "P", "22": "S", "24": "O"}
+    bad = _n2({"K3": ("RT424", pins)}, {"IN_NEG": [("K3", "11")], "OUT_NEG": [("K3", "12")], "X_NEG": [("K3", "14")],
+                                       "OUT_POS": [("K3", "21")], "IN_POS": [("K3", "22")], "X_POS": [("K3", "24")]})
+    assert parts.relay_poles(bad)[0]
+    good = _n2({"K3": ("RT424", pins)}, {"IN_NEG": [("K3", "11")], "OUT_NEG": [("K3", "12")], "X_NEG": [("K3", "14")],
+                                        "IN_POS": [("K3", "21")], "OUT_POS": [("K3", "22")], "X_POS": [("K3", "24")]})
+    assert parts.relay_poles(good)[0] == []
+
+
+def test_i2c_pullups():
+    nl = _n2({"U1": ("TCA9554", {"1": "SDA", "2": "SCL"}), "U2": ("BME280", {"1": "SDA", "2": "SCL"}),
+              "R1": ("4k7", {"1": "", "2": ""})},
+             {"SDA": [("U1", "1"), ("U2", "1"), ("R1", "1")], "+3V3": [("R1", "2")], "SCL": [("U1", "2"), ("U2", "2")]})
+    f, _ = parts.i2c_pullups(nl)
+    assert len(f) == 1 and "SCL" in f[0]["text"] and f[0].get("status") is None
+
+
+def test_esp8266_gpio15_needs_a_pull_down():
+    esp = {"1": "GPIO15", "2": "GPIO0", "3": "EN"}
+    nl = _n2({"U1": ("ESP-12F", esp), "R1": ("10k", {"1": "", "2": ""})},
+             {"G15": [("U1", "1")], "EN": [("U1", "3"), ("R1", "1")], "+3V3": [("R1", "2")]})
+    f, _ = parts.esp_pins(nl)
+    assert len(f) == 1 and "GPIO15" in f[0]["text"]
+
+
+def test_footprint_geometry_and_quoted_dimensions():
+    pads = [{"number": str(i + 1), "size": (0.6, 1.5), "x": -1.905 + 1.27 * (i % 4), "y": 3.6 if i < 4 else -3.6}
+            for i in range(8)]
+    fp = {"ref": "U1", "x": 0.0, "y": 0.0, "rot": 0, "pads": pads}
+    pitch, span = parts.footprint_geometry(fp)
+    assert abs(pitch - 1.27) < 0.01 and abs(span - 7.2) < 0.01
+    f = {"pitch_mm": 1.27, "span_mm": 6.0, "source": "ds.pdf, SOIC-8"}
+    c = {"value": "FRAM", "footprint": "Package_SO:SOP-8_5.28x5.23mm_P1.27mm"}
+    assert "leads 6 mm" in parts._geometry_finding("U1", c, f, {"footprints": [fp]})["text"]
+    from kicadverify import partfacts
+    text = "Package dimensions  e 1.27 BSC   E 6.00 typ"
+    pk = {"pitch_mm": 1.27, "span_mm": 6.0, "dims_quote": "e 1.27 BSC   E 6.00 typ"}
+    n = partfacts._norm(text)
+    assert partfacts._dims(pk, n, n.replace(" ", "")) == {"pitch_mm": 1.27, "span_mm": 6.0}
+    assert partfacts._dims(dict(pk, span_mm=7.9), n, n.replace(" ", "")) == {"pitch_mm": 1.27}
+
+
+def test_dimension_between_min_and_max():
+    from kicadverify import partfacts
+    q = "E 5.80 6.20"
+    n = partfacts._norm(q)
+    assert partfacts._dims({"span_mm": 6.0, "dims_quote": q}, n, n.replace(" ", "")) == {"span_mm": 6.0}

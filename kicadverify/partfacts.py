@@ -16,13 +16,14 @@ from pathlib import Path
 from . import partdata as pd
 from .config import DATA
 
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 SCHEMA = {
     "type": "object",
     "properties": {
         "part": {"type": "string"},
         "packages": {"type": "array", "items": {"type": "object", "properties": {
             "package": {"type": "string"},
+            "pitch_mm": {"type": "number"}, "span_mm": {"type": "number"}, "dims_quote": {"type": "string"},
             "pins": {"type": "array", "items": {"type": "object", "properties": {
                 "number": {"type": "string"}, "name": {"type": "string"}, "quote": {"type": "string"}},
                 "required": ["number", "name", "quote"]}}},
@@ -59,8 +60,36 @@ def verify(raw, text):
             else:
                 dropped += 1
         if len(pins) >= 2:
-            out.append({"package": pk.get("package", ""), "pins": pins})
+            item = {"package": pk.get("package", ""), "pins": pins}
+            item.update(_dims(pk, nt, flat))
+            out.append(item)
     return out, dropped
+
+
+def _num(x):
+    return f"{float(x):g}"
+
+
+def _dims(pk, nt, flat):
+    """Lead pitch and lead span (tip to tip across the rows) of a package, kept only if the quote is in the
+    datasheet text and shows each number."""
+    q = _norm(pk.get("dims_quote"))
+    if len(q) < 3 or not (q in nt or q.replace(" ", "") in flat):
+        return {}
+    out = {}
+    for k in ("pitch_mm", "span_mm"):
+        v = pk.get(k)
+        try:
+            v = float(v)
+        except (TypeError, ValueError):
+            continue
+        nums = [float(x) for x in re.findall(r"(?<![0-9.])\d+(?:\.\d+)?", q)]
+        exact = re.search(rf"(?<![0-9.]){re.escape(_num(v))}0*(?![0-9])", q)
+        # a nominal between a minimum and a maximum the drawing gives (5.80 6.20 -> 6.0)
+        between = any(a < v < b and b - a <= 0.15 * v for a in nums for b in nums)
+        if 0.2 <= v <= 30 and (exact or between):
+            out[k] = v
+    return out
 
 
 def choose(packages, footprint, pads):
@@ -99,6 +128,7 @@ def read(pdf_path, part, footprint, pads, params, run=True):
     if not pk:
         return None
     return {"package": pk["package"], "pins": pk["pins"], "dropped": dropped,
+            "pitch_mm": pk.get("pitch_mm"), "span_mm": pk.get("span_mm"),
             "source": f"{Path(pdf_path).name}, {pk['package']}"}
 
 

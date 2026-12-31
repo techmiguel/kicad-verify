@@ -29,6 +29,9 @@ def _footprint_pads(board):
     return out
 
 
+GENERIC_SYMBOL = re.compile(r"^(Q_[NP](MOS|PN|JFET|IGBT)\w*|[NP]PN|[NP]MOS|R|C|L|D|LED|Q_\w+)$", re.I)
+
+
 def _reference_symbol(lib, comp):
     """The KiCad library symbol for this part when the board's symbol is not that symbol itself:
     found by the MPN or the value. Returns (lib id, entry) or (None, None)."""
@@ -36,6 +39,8 @@ def _reference_symbol(lib, comp):
         return None, None
     own = f"{comp['lib']}:{comp['part']}"
     for key in (pd.mpn(comp), comp["value"]):
+        if GENERIC_SYMBOL.match(key or ""):
+            continue  # a value that only names a generic symbol (Q_PMOS_GDS) says nothing about the part
         for lid in lib.find(key):
             if lid == own:
                 return None, None  # the board uses the library's own symbol
@@ -89,8 +94,90 @@ def tab_pins(nl, board):
     return out, checked
 
 
-def pinout(nl, board, lib, root, params):
+def footprint_geometry(fp):
+    """(pitch, row distance) of a footprint's pads in mm, in the footprint's own frame: the pitch is the
+    median distance between neighbouring pads, the row distance the distance between the centres of the two
+    rows of a two-row part (None for other layouts). An exposed pad much bigger than the rest is left out."""
+    import math
+    pads = [p for p in fp.get("pads", []) if p.get("number") and p.get("size") and p.get("x") is not None]
+    if len(pads) < 4:
+        return None, None
+    areas = sorted(p["size"][0] * p["size"][1] for p in pads)
+    med = areas[len(areas) // 2]
+    pads = [p for p in pads if p["size"][0] * p["size"][1] <= 3 * med]
+    a = math.radians(fp.get("rot") or 0)
+    pts = [((p["x"] - fp["x"]) * math.cos(a) - (p["y"] - fp["y"]) * math.sin(a),
+            (p["x"] - fp["x"]) * math.sin(a) + (p["y"] - fp["y"]) * math.cos(a)) for p in pads]
+    nn = sorted(min(math.dist(q, r) for r in pts if r is not q) for q in pts)
+    pitch = nn[len(nn) // 2]
+    span = None
+    for ax in (0, 1):
+        vals = sorted(round(q[ax], 1) for q in pts)
+        lo, hi = vals[0], vals[-1]
+        if hi - lo > 1.5 * pitch and all(abs(v - lo) < 0.3 or abs(v - hi) < 0.3 for v in vals):
+            span = hi - lo
+    return pitch, span
+
+
+def _geometry_finding(ref, c, f, board):
+    """The datasheet's lead pitch and lead span (read by the extraction agent, quote checked) against the
+    footprint's pads: an SOIC-8 150-mil part on a 208-mil footprint, a 2.54 mm DIP on a 1.27 mm footprint."""
+    fp = next((x for x in (board or {}).get("footprints", []) if x["ref"] == ref), None)
+    if not fp or not (f.get("pitch_mm") or f.get("span_mm")):
+        return None
+    pitch, span = footprint_geometry(fp)
+    bad = []
+    if f.get("pitch_mm") and pitch and abs(pitch - f["pitch_mm"]) > 0.15 * f["pitch_mm"]:
+        bad.append(f"pad pitch {pitch:.2f} mm, lead pitch {f['pitch_mm']:g} mm")
+    if f.get("span_mm") and span and not (f["span_mm"] - 2.2 <= span <= f["span_mm"] + 0.3):
+        bad.append(f"pad rows {span:.2f} mm apart (centres), leads {f['span_mm']:g} mm tip to tip")
+    if not bad:
+        return None
+    return {"key": vkey("pkg", ref, "geometry"), "text": f"{ref} ({c['value']}): footprint "
+            f"{c['footprint'].split(':')[-1]} does not fit the part: {'; '.join(bad)} ({f['source']}, read by the "
+            "extraction agent, numbers quoted from the datasheet)"}
+
+
+def _consensus(lib, c, own):
+    """How KiCad's library numbers this package for parts with these pin names, when the board's part is
+    not itself in the library for this package: an NPN drawn with a simulation symbol (1=C 2=B 3=E) on a
+    SOT-23, where every SOT-23 transistor in the library is 1=B 2=E 3=C; an L7805 drawn on SOT-89, where the
+    7805-family SOT-89 parts are 1=OUT 3=IN. Only a clear majority counts. Returns a source or None."""
+    if lib is None:
+        return None
+    key = pd.pkg_key(c["footprint"], len(c["pins"]))
+    if own and key and any(pd.pkg_key(f, len(own["pins"])) == key for f in {own["footprint"], *own["fp_filters"]}):
+        return None  # the board uses the library's own symbol for this package
+    r = lib.consensus(c["footprint"], c["pins"], hint=pd.mpn(c) or c["value"] or c["part"])
+    # the part's own package variants, or else no part with these pin names in this package is numbered
+    # like the symbol while many are numbered one way
+    if not r:
+        return None
+    if r["variants"]:
+        # the part's own variants in this package; when another part with these pins is numbered like the
+        # symbol, that only settles it if the library offers the named part in other packages only
+        if r["known"] and not (own and not any(pd.pkg_key(f, len(own["pins"])) == key
+                                               for f in {own["footprint"], *own["fp_filters"]})):
+            return None
+    elif r["known"] or r["votes"] < 5 or r["share"] < 0.85 or r["votes"] < 0.7 * r["of"]:
+        return None
+    mine = {n: pd.gname(p.get("name")) for n, p in c["pins"].items()}
+    moved = []
+    for n, g in sorted(mine.items(), key=lambda x: (len(x[0]), x[0])):
+        want = r["pins"].get(n)
+        if g and want is not None and want != g:
+            name_at = {pd.gname(p.get("name")): p.get("name") for p in c["pins"].values()}
+            moved.append((n, c["pins"][n].get("name") or g, name_at.get(want) or want or "unnamed"))
+    pkg = r["package"].split("/")[0]
+    src = (f"{pkg} variants of this part in KiCad's library ({', '.join(r['examples'])})" if r["variants"] else
+           f"{r['votes']} of {r['of']} parts in KiCad's library with these pin names on {pkg} "
+           f"({', '.join(r['examples'])}...), and none is numbered like the symbol,")
+    return ("consensus", src, moved)
+
+
+def pinout(nl, board, lib, root, params, pkgf=None):
     findings, unchecked, checked = [], [], 0
+    pkgf = [] if pkgf is None else pkgf
     pads = _footprint_pads(board)
     cfg = params.get("parts") or {}
     local = pd.local_pdfs(root) if root else {}
@@ -106,6 +193,10 @@ def pinout(nl, board, lib, root, params):
             moved = pd.compare_pinouts(user, pd.named_pins(e["pins"]))
             sources.append(("library", f"KiCad library symbol {lid}", moved))
         lib_entry = lib.get(f"{c['lib']}:{c['part']}") if lib else None
+        if not sources:
+            cons = _consensus(lib, c, lib_entry)
+            if cons:
+                sources.append(cons)
         if cfg.get("datasheets", True):
             path, why = pd.find_datasheet(c, lib_entry or e, root, params, local)
             settled = False
@@ -120,9 +211,13 @@ def pinout(nl, board, lib, root, params):
                                              >= 2 for _, m in maps)
                 mode = cfg.get("agent", "auto")
                 if mode != "off":
+                    rows2 = pd.pkg_base(c["footprint"]) in ("SOIC", "TSSOP", "MSOP", "SSOP", "DIP")
                     f = partfacts.read(path, pd.mpn(c) or c["value"], c["footprint"], len(pads.get(ref) or ()),
-                                       params, run=mode == "all" or (mode == "auto" and not settled))
+                                       params, run=mode == "all" or (mode == "auto" and (not settled or rows2)))
                     if f:
+                        g = _geometry_finding(ref, c, f, board)
+                        if g:
+                            pkgf.append(g)
                         sources.append(("agent", f"datasheet pin table read by the extraction agent "
                                         f"({f['source']}, every pin quoted)", pd.compare_pinouts(user, f["pins"])))
         if not sources:
@@ -133,8 +228,12 @@ def pinout(nl, board, lib, root, params):
         if not swaps:
             continue
         kind, src, moved = swaps[0]
-        text = f"{ref} ({c['value']}): " + ", ".join(
-            f"pin {n} is {nm} on the symbol, {nm} is pin {m} in the {src}" for n, nm, m in moved)
+        if kind == "consensus":  # the third field is the name the reference gives that pin
+            text = (f"{ref} ({c['value']}): the symbol has " + ", ".join(f"{n}={nm}" for n, nm, _ in moved) +
+                    f"; the {src} have " + ", ".join(f"{n}={m}" for n, _, m in moved))
+        else:
+            text = (f"{ref} ({c['value']}): " + ", ".join(f"pin {n} is {nm}" for n, nm, m in moved) +
+                    " on the symbol; in the " + src + " " + ", ".join(f"{nm} is pin {m}" for n, nm, m in moved))
         if clean:  # two readings disagree: a person has to look
             text += f"; but the {clean[0][1]} agrees with the symbol - check by hand"
             findings.append({"key": vkey("pinout", ref), "text": text, "status": WARN})
@@ -152,12 +251,45 @@ def pinout(nl, board, lib, root, params):
 
 # ---------------------------------------------------------------------------------- package
 
+def _power_in_small(lib, c):
+    """A power part (KiCad's library offers it only in TO-220, TO-247, DPAK or D2PAK) on a small-signal
+    footprint (TO-92, SOT-23, SOD): an IRF740 on TO-92S cannot be built. Parts sold in both, like a 1N4148,
+    are not judged."""
+    if lib is None:
+        return None
+    mine = pd.pkg_base(c["footprint"])
+    if mine not in pd.SMALL_PKG and not (mine or "").startswith("SOD-"):
+        return None
+    own = lib.get(f"{c['lib']}:{c['part']}")
+    cands = [own] if own else []
+    for key in (pd.mpn(c), c["value"]):
+        cands += [lib.get(x) for x in lib.find(key)]
+    for e in cands:
+        if not e:
+            continue
+        pk = {pd.pkg_base(f) for f in {e["footprint"], *e["fp_filters"]}} - {None}
+        if pk and pk <= pd.POWER_PKG and norm(e["name"]) in (norm(c["value"]), norm(pd.mpn(c)), norm(c["part"])):
+            return {"key": vkey("pkg", c["ref"]), "text": f"{c['ref']} ({c['value']}): footprint "
+                    f"{c['footprint'].split(':')[-1]} is {mine}, but {e['name']} comes in "
+                    f"{', '.join(sorted(pk))} only (KiCad library {e['lib']}:{e['name']})"}
+    return None
+
+
+def norm(s):
+    return pd.norm_part(s)
+
+
 def package(nl, board, lib):
     """Chip passives whose part number codes a size (CL10 = 0603, RC0402, GRM155, ERJ-3E...) against the
     footprint's size; every part-number field the symbol carries is read."""
     findings, checked = [], 0
     for ref, c in sorted(nl["components"].items()):
         if ref.startswith("#") or c.get("dnp") or not c["footprint"]:
+            continue
+        power = _power_in_small(lib, c)
+        if power:
+            checked += 1
+            findings.append(power)
             continue
         have = pd.footprint_size(c["footprint"])
         if not have:
@@ -184,7 +316,8 @@ _ROLE = [
     ("i2c", "SDA", r"(?:I2C\d?|TWI\d?)?SDA\d?|SDIO"), ("i2c", "SCL", r"(?:I2C\d?|TWI\d?)?SCL\d?|SCLK|SCK"),
     ("usb", "D+", r"(?:USB\d?)?(?:D\+|DP|D_P|DPLUS)\d?"), ("usb", "D-", r"(?:USB\d?)?(?:D-|DM|D_N|DN|DMINUS)\d?"),
     ("spi", "MOSI", r"(?:SPI\d?)?(?:MOSI|COPI|SIMO)\d?"), ("spi", "MISO", r"(?:SPI\d?)?(?:MISO|CIPO|SOMI)\d?"),
-    ("spi", "SCK", r"(?:SPI\d?)?(?:SCK|SCLK|CLK)"),
+    ("spi", "SCK", r"(?:(?:QUAD|OCTO|Q|O)?SPI\d?(?:BK\d)?)?(?:SCK|SCLK|CLK)"),
+    ("spi", "*", r"(?:QUAD|OCTO|Q|O)SPI\d?(?:BK\d)?(?:IO|D)\d|(?:QUAD|OCTO|Q|O)SPI\d?(?:BK\d)?N?CS"),
     ("uart", "TX", r"(?:U?S?ART\d?|UART\d?)?TXD?\d?"), ("uart", "RX", r"(?:U?S?ART\d?|UART\d?)?RXD?\d?"),
     ("can", "TX", r"(?:FD)?CAN\d?TXD?"), ("can", "RX", r"(?:FD)?CAN\d?RXD?"),
     ("i2s", "SCK", r"(?:SAI\d?|I2S\d?)(?:SCK|CK|BCLK)[A-Z]?|BCLK|BCK|SCLK|SCK"),
@@ -215,7 +348,9 @@ def pin_roles(name, comp=None):
         m = re.fullmatch(r"(?:GPIO|GP|IO)(\d{1,2})", cn)
         if m and ("RP2040" in v or "RP2350" in v or "PICO" in v) and "ESP32" not in v and int(m.group(1)) <= 29:
             return _rp2040_roles(int(m.group(1)))
-    parts = [p for p in re.split(r"[/|]", cn.replace("_", "").replace("-I2C", "/I2C")) if p]
+    cn = cn.replace("(", "/").replace(")", "")
+    parts = [re.sub(r"^(?:P[A-Z]\d{1,2}|GPIO\d{1,2})(?=[A-Z]{2})", "", p)
+             for p in re.split(r"[/|]", cn.replace("_", "").replace("-I2C", "/I2C")) if p]
     if len(parts) > 3:
         return set()
     out = set()
@@ -227,6 +362,14 @@ def pin_roles(name, comp=None):
             {pd.canon(p.get("name")) for p in comp.get("pins", {}).values()} & CAN_TRANSCEIVER:
         # a CAN or LIN transceiver's TXD/RXD go to the controller's CAN TX/RX
         out = {("can", r) if b == "uart" else (b, r) for b, r in out}
+    if comp is not None and not out and _spi_part(comp) and not _is_mcu(comp):
+        # an SPI peripheral (it has a chip select) names its data pins from its own side: SDI and DI are the
+        # MOSI line, SDO and DO the MISO line
+        for p in parts:
+            if re.fullmatch(r"S?DI|SI|SDIN", p):
+                out.add(("spi", "MOSI"))
+            elif re.fullmatch(r"S?DO|SO|SDOUT", p):
+                out.add(("spi", "MISO"))
     if comp is not None and out & {("i2c", "SDA"), ("i2c", "SCL")} and _spi_part(comp):
         # display modules label their SPI clock and data SCL and SDA, and sensors with a CS pin speak
         # both I2C and SPI on the same pins
@@ -235,15 +378,31 @@ def pin_roles(name, comp=None):
 
 
 def _spi_part(comp):
-    names = {pd.canon(p.get("name")) for p in comp.get("pins", {}).values()}
-    return bool(names & {"CS", "NCS", "/CS", "!CS", "CSN", "DC", "D/C", "RS", "A0", "SS"})
+    names = {pd.canon(p.get("name")).replace("(", "/").split("/")[0] for p in comp.get("pins", {}).values()}
+    return bool(names & {"CS", "NCS", "/CS", "!CS", "CSN", "DC", "D/C", "RS", "A0", "SS", "NSCS", "SCS", "CSB",
+                         "SSN", "CS#", "NSS", "SCSN"})
+
+
+def _spi_cs(comp):
+    """The part has a chip-select pin: it speaks SPI (address pins A0-A2 of an I2C expander do not count)."""
+    names = {pd.canon(p.get("name")).replace("(", "/").split("/")[0] for p in comp.get("pins", {}).values()}
+    return bool(names & {"CS", "NCS", "/CS", "!CS", "CSN", "SS", "NSCS", "SCS", "CSB", "SSN", "CS#", "NSS",
+                         "SCSN"})
+
+
+def _is_mcu(comp):
+    """A part whose pins are named after ports (PA3, GPIO12, P1_4): a microcontroller, FPGA or module."""
+    pins = comp.get("pins", {})
+    return len(pins) >= 16 and sum(1 for p in pins.values()
+                                   if _PORT.match(pd.canon(p.get("name"))) or
+                                   re.search(r"(^|/)IO\d{1,2}($|/)", pd.canon(p.get("name")))) >= 6
 
 
 def net_roles(net):
     """Roles a net's name states: '/I2C_SDA' -> SDA, 'USB_D+' -> D+. Only the last token counts, so
     'SDA_PULLUP' or 'TX_LED' say nothing; TX/RX net names are written from either side and say nothing."""
     n = net.split("/")[-1].upper().replace("\u2212", "-")
-    toks = [t for t in re.split(r"[_.\s]", n) if t]
+    toks = [t for t in re.split(r"[_.\s]|-(?=[A-Z])", n) if t]
     if not toks:
         return set()
     last = toks[-1]
@@ -289,6 +448,8 @@ def _series_links(nl):
             ohms = parse_value(c["value"])
         except Exception:
             ohms = None
+        if ohms is None and re.search(r"(^|[_\s])0R($|[_\s])|^0$|0\s*OHM", c["value"].upper()):
+            ohms = 0.0
         if ohms is None or ohms > 220:
             continue
         a, b = (nl["pin_net"].get((ref, n)) for n in sorted(c["pins"]))
@@ -363,7 +524,10 @@ def roles(nl, lib=None):
                 findings.append({"key": vkey("role", ref, num), "text": f"{ref} pin {num} is drawn as {p.get('name')} "
                                  f"but its {bus.upper()} function on {which[ref].split(':')[-1]} is "
                                  f"{'/'.join(sorted(real))} (KiCad library symbol)"})
+    from .circuit import net_voltage_from_name
     for net, own in sorted(nl["nets"].items()):
+        if net_voltage_from_name(net) is not None or _rail(net, nl):
+            continue  # pins strapped to a supply or ground are not a bus
         nodes = list(own) + [nd for far in sorted(links.get(net, ())) for nd in nl["nets"].get(far, [])]
         on = []
         for nd in nodes:
@@ -401,7 +565,12 @@ def roles(nl, lib=None):
             if wrong and not any((bus, role) in rs for _, rs in on):
                 agree = len({w.split(".")[0] for w in wrong}) >= 2
                 text = f"net {net} is named {role} but goes to {', '.join(wrong)} ({other})"
-                if agree:  # both ends are the other signal: only the name is wrong
+                conn = sorted({nd["ref"] for nd in own if CONN_REF.match(nd["ref"]) and not nd["ref"].startswith("TP")
+                               and not pin_roles(nd["name"])})
+                if agree and conn:  # the name is the contract with the board on the other side of the connector
+                    findings.append({"key": vkey("role", net, "name"), "text": text + f"; it leaves the board on "
+                                     f"{', '.join(conn)} as {role}, so the other side drives {role} into {other}"})
+                elif agree:  # both ends are the other signal: only the name is wrong
                     findings.append({"key": vkey("role", net, "name"), "status": WARN,
                                      "text": text + "; every pin on it agrees, so only the net's name is wrong"})
                 else:
@@ -449,6 +618,353 @@ def roles(nl, lib=None):
     return findings, checked
 
 
+# ---------------------------------------------------------------------------------- numbered buses
+
+_BUS_NET = re.compile(r"^(?:Q?SPI\d?|QSPI|SDRAM|DRAM|RAM|MEM|FMC|FSMC|EMC|LCD|DB|SD|EMMC|FLASH|PSRAM|DATA|ADDR|"
+                      r"BUS|SRAM|NOR|NAND|HB|OSPI)?[_-]?(SIO|SD|IO|DQ|DATA|DB|D|ADDR|ADR|A)(\d{1,2})$")
+_BUS_PIN = re.compile(r"^(SIO|IO|DQ|DATA|DB|D|ADDR|ADR|A)(\d{1,2})$")
+_CLASS = {"SIO": "data", "SD": "data", "IO": "data", "DQ": "data", "DATA": "data", "DB": "data", "D": "data",
+          "ADDR": "addr", "ADR": "addr", "A": "addr"}
+
+
+def _bus_index(name):
+    """('data', 3) for 'IO3', '/HOLD-IO3', 'DO(IO1)' -> ('data', 1); None for a pin without a bus index."""
+    cn = pd.canon(name).replace("(", "/").replace(")", "")
+    got = set()
+    for p in re.split(r"[/|,]|-(?=[A-Z])|(?<=[A-Z])-", cn):
+        m = _BUS_PIN.match(p)
+        if m:
+            got.add((_CLASS[m.group(1)], int(m.group(2))))
+    return got.pop() if len(got) == 1 else None
+
+
+def numbered_buses(nl):
+    """Data and address lines whose net number is not the pin's number: QSPI_SD2 on a flash's IO3 breaks quad
+    mode; SDRAM_D14 on DQ15. Only parts with a real bus (four or more numbered pins of one kind) and nets
+    that carry a bus name count."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    for ref, c in sorted(comps.items()):
+        if ref.startswith("#") or c.get("dnp") or _is_mcu(c) or CONN_REF.match(ref):
+            continue
+        idx = {n: _bus_index(p.get("name")) for n, p in c["pins"].items()}
+        kinds = {}
+        for k in idx.values():
+            if k:
+                kinds.setdefault(k[0], set()).add(k[1])
+        bad = []
+        for n, k in sorted(idx.items(), key=lambda x: (len(x[0]), x[0])):
+            if not k or len(kinds.get(k[0], ())) < 4:
+                continue
+            net = nl["pin_net"].get((ref, n)) or ""
+            m = _BUS_NET.match(net.split("/")[-1].upper())
+            if not m or _CLASS.get(m.group(1)) != k[0]:
+                continue
+            checked += 1
+            want = int(m.group(2))
+            if want != k[1] and want in kinds[k[0]]:
+                bad.append((n, c["pins"][n].get("name"), net, k, want))
+        if not bad:
+            continue
+        names = {pd.canon(p.get("name")) for p in c["pins"].values()}
+        if any(k[0] == "addr" for _, _, _, k, _ in bad) and sum(1 for x in names if re.fullmatch(r"B\d{1,2}", x)) >= 4:
+            bad = [b for b in bad if b[3][0] != "addr"]  # A1..A8/B1..B8 of a bus transceiver are ports, not bits
+        if len({w - k[1] for _, _, _, k, w in bad}) == 1 and len(bad) >= 2:
+            continue  # one offset on every line: a word-addressed memory (CPU A1 on the chip's A0), as designed
+        if not bad:
+            continue
+        sdram = bool({pd.canon(p.get("name")) for p in c["pins"].values()} & {"DQM", "DQML", "DQMH", "LDQM", "UDQM",
+                                                                             "RAS", "CAS", "DQS", "LDQS", "UDQS"})
+        lane = sdram and all(k[0] == "data" and k[1] // 8 == w // 8 for _, _, _, k, w in bad)
+        what = ", ".join(f"{net.split('/')[-1]} on {nm} (pin {n})" for n, nm, net, _, _ in bad[:6])
+        if lane:
+            findings.append({"key": vkey("bus", ref), "status": WARN, "text": f"{ref} ({c['value']}): {what}; on "
+                             "SDRAM a data-bit swap inside one byte lane still works, so this is only a fault if "
+                             "it was not meant (the net names and the pins disagree)"})
+        else:
+            findings.append({"key": vkey("bus", ref), "text": f"{ref} ({c['value']}): {what}: the bus is crossed "
+                             "at this part (data or address bit numbers do not match)"})
+    return findings, checked
+
+
+# ---------------------------------------------------------------------------------- ESP boot pins
+
+def _ties(nl, net):
+    """What holds a net at power-up: ('gnd'|'rail', via) for each resistor (via=ref) or direct tie
+    (via=None) to ground or a supply; plus whether any other part's pin is on it."""
+    from .circuit import GND_RE
+    ties, others = [], []
+    n = (net or "").split("/")[-1]
+    if GND_RE.match(n):
+        ties.append(("gnd", None))
+    elif _rail(net, nl):
+        ties.append(("rail", None))
+    for nd in nl["nets"].get(net, []):
+        oc = nl["components"].get(nd["ref"]) or {}
+        if nd["ref"].startswith("R") and len(oc.get("pins", {})) == 2 and not oc.get("dnp"):
+            far = [nl["pin_net"].get((nd["ref"], x)) for x in oc["pins"] if x != nd["pin"]]
+            f = (far[0] or "") if far else ""
+            if GND_RE.match(f.split("/")[-1]):
+                ties.append(("gnd", nd["ref"]))
+            elif f and _rail(f, nl):
+                ties.append(("rail", nd["ref"]))
+            else:
+                others.append(nd)
+        elif not nd["ref"].startswith(("C", "#")):
+            others.append(nd)
+    return ties, others
+
+
+def _gpio(name):
+    m = re.search(r"(?:^|/)(?:GPIO|IO)(\d{1,2})(?:/|$)", pd.canon(name))
+    return int(m.group(1)) if m else None
+
+
+def esp_pins(nl):
+    """ESP8266 and ESP32 module pins whose use stops the module: the internal flash's pins wired to other
+    parts, boot straps held the wrong way (ESP8266 GPIO15 not pulled low, GPIO0/GPIO2 held low; ESP32 GPIO12
+    pulled high, which sets a 1.8 V flash supply), EN left without a pull-up, and ESP32-S2 GPIO46, which is
+    input-only, driving a load."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    for ref, c in sorted(comps.items()):
+        v = (c["value"] + " " + c["part"]).upper()
+        esp8266 = bool(re.search(r"ESP-?(12|07|03|01)|ESP8266|ESP-WROOM-02", v))
+        esp32 = _is_esp32_classic(c) and bool(re.search(r"WROOM|WROVER|SOLO|ESP32-MINI|MODULE", v))
+        if not (esp8266 or esp32) or c.get("dnp"):
+            continue
+        checked += 1
+        for num, p in c["pins"].items():
+            name = pd.canon(p.get("name"))
+            net = nl["pin_net"].get((ref, num))
+            if not net:
+                continue
+            ties, others = _ties(nl, net)
+            others = [o for o in others if o["ref"] != ref]
+            gpio = _gpio(p.get("name"))
+            flash = (esp8266 and re.fullmatch(r"CS0|MISO|MOSI|SCLK|SD[0-3]|CMD|CLK", name)) or \
+                (esp32 and re.search(r"(^|/)(SD[0-3]|CMD|CLK)$", name))
+            if flash and (others or ties) and not net.upper().startswith("UNCONNECTED"):
+                findings.append({"key": vkey("esp", ref, num), "text": f"{ref}.{p['name']} (pin {num}) is the "
+                                 f"module's internal SPI flash, but it is wired to "
+                                 f"{', '.join(o['ref'] for o in others[:4]) or 'a supply'}: the module stops "
+                                 "running from flash"})
+                continue
+            low = [t for t in ties if t[0] == "gnd"]
+            high = [t for t in ties if t[0] == "rail"]
+            if esp8266 and gpio == 15 and not low:
+                findings.append({"key": vkey("esp", ref, num), "text": f"{ref}.{p['name']} (GPIO15, a boot strap) "
+                                 "has no pull-down: it must be low at reset or the module does not boot from flash"})
+            elif esp8266 and gpio in (0, 2) and low and not high and not others:
+                findings.append({"key": vkey("esp", ref, num), "text": f"{ref}.{p['name']} (GPIO{gpio}, a boot "
+                                 "strap) is held low: the module starts in its UART bootloader, not from flash"})
+            elif esp32 and gpio == 12 and high and "WROVER" not in v:
+                findings.append({"key": vkey("esp", ref, num), "text": f"{ref}.{p['name']} (GPIO12/MTDI, a boot "
+                                 f"strap) is pulled high{' by ' + high[0][1] if high[0][1] else ''}: that selects a "
+                                 "1.8 V flash supply and the 3.3 V flash of this module does not start"})
+            elif esp32 and gpio == 0 and any(t == ("gnd", None) for t in low):
+                findings.append({"key": vkey("esp", ref, num), "text": f"{ref}.{p['name']} (GPIO0) is tied to "
+                                 "ground: the module always starts in its bootloader"})
+            elif name in ("EN", "CHPD", "CH_PD", "CHEN") and not high and not others:
+                findings.append({"key": vkey("esp", ref, num), "text": f"{ref}.{p['name']} has no pull-up: the "
+                                 "enable pin floats and the module may not start"})
+    for ref, c in sorted(comps.items()):  # ESP32-S2: GPIO46 is input-only
+        v = (c["value"] + " " + c["part"]).upper()
+        if not re.search(r"ESP32-?S2", v):
+            continue
+        for num, p in c["pins"].items():
+            if _gpio(p.get("name")) != 46:
+                continue
+            net = nl["pin_net"].get((ref, num))
+            loads = [nd for nd in nl["nets"].get(net, []) if nd["ref"] != ref and
+                     ((nd["type"] or "") == "input" or (nd["ref"].startswith(("D", "LED", "Q"))))]
+            if net and loads:
+                said = ", ".join(nd["ref"] + "." + (nd["name"] or nd["pin"]) for nd in loads[:3])
+                findings.append({"key": vkey("esp", ref, num), "text": f"{ref}.{p['name']} is input-only on the "
+                                 f"ESP32-S2 but drives {said}"})
+    return findings, checked
+
+
+# ---------------------------------------------------------------------------------- relay poles
+
+_POL = re.compile(r"(?:[_-]?(POS|NEG|P|N|PLUS|MINUS|HI|LO|H|L)|[+-])$")
+
+
+def _pole_contacts(c):
+    """{pole: {"COM": pin, "NC": pin, "NO": pin}} from the EN 50005 numbers (11 common, 12 NC, 14 NO) or
+    from COMn/NCn/NOn names."""
+    poles = {}
+    for n, p in c["pins"].items():
+        m = re.fullmatch(r"([1-9])([124])", n)
+        if m:
+            poles.setdefault(m.group(1), {})[{"1": "COM", "2": "NC", "4": "NO"}[m.group(2)]] = n
+            continue
+        m = re.fullmatch(r"(COM|NC|NO)_?([1-9])", pd.canon(p.get("name")))
+        if m:
+            poles.setdefault("n" + m.group(2), {})[m.group(1)] = n
+    return {k: v for k, v in poles.items() if len(v) == 3}
+
+
+def relay_poles(nl):
+    """Two poles of one relay that switch the two halves of a pair (X_POS on one pole, X_NEG on the other):
+    both poles must be wired alike. CH3_IN_NEG on one common and CH3_OUT_POS on the other means one half
+    switches the input and the other the output."""
+    findings, checked = [], 0
+    for ref, c in sorted(nl["components"].items()):
+        if not re.match(r"^(K|RL|RLY)\d", ref, re.I) or c.get("dnp"):
+            continue
+        poles = _pole_contacts(c)
+        if len(poles) < 2:
+            continue
+        wired = {}
+        for k, contacts in poles.items():
+            nets = {r: (nl["pin_net"].get((ref, n)) or "").split("/")[-1].upper() for r, n in contacts.items()}
+            if not all(nets.values()):
+                continue
+            pol = {r: _POL.search(v) for r, v in nets.items()}
+            if not all(pol.values()):
+                continue
+            wired[k] = {r: (_POL.sub("", v), pol[r].group(0).strip("_-")) for r, v in nets.items()}
+        ks = sorted(wired)
+        for i, a in enumerate(ks):
+            for b in ks[i + 1:]:
+                A, B = wired[a], wired[b]
+                if {x[0] for x in A.values()} != {x[0] for x in B.values()} or len({x[0] for x in A.values()}) < 3:
+                    continue
+                if len({x[1] for x in A.values()}) != 1 or len({x[1] for x in B.values()}) != 1 or \
+                        next(iter(A.values()))[1] == next(iter(B.values()))[1]:
+                    continue  # not one pole per half of a pair
+                checked += 1
+                diff = [r for r in ("COM", "NC", "NO") if A[r][0] != B[r][0]]
+                if diff:
+                    def say(P, _k, diff=diff):
+                        return ", ".join(f"{r} {P[r][0]}" for r in diff)
+                    findings.append({"key": vkey("relay", ref), "text": f"{ref} ({c['value']}): the pole that "
+                                     f"switches the {next(iter(A.values()))[1]} half has {say(A, a)}, the "
+                                     f"{next(iter(B.values()))[1]} half has {say(B, b)}: the two halves of the pair "
+                                     "are wired to different contacts"})
+    return findings, checked
+
+
+# ---------------------------------------------------------------------------------- I2C pull-ups
+
+def _rail(net, nl):
+    from .circuit import net_voltage_from_name
+    v = net_voltage_from_name(net)
+    if v:
+        return v > 0
+    n = (net or "").split("/")[-1].upper()
+    if re.search(r"^(\+|V)?(VCC|VDD|VIO|VDDIO|VBAT|VSYS|VREF|VLOGIC|PWR|VBUS|3V3|5V|1V8)", n):
+        return True
+    from .circuit import GND_RE
+    if GND_RE.match(n):
+        return False
+    return any((nd.get("type") or "") in ("power_out", "power_in") and
+               not GND_RE.match(pd.canon(nd.get("name")) or "")
+               and not pd.canon(nd.get("name")).startswith(("V-", "VEE"))
+               for nd in nl["nets"].get(net, []))
+
+
+def i2c_pullups(nl):
+    """An I2C line with no resistor to a supply: SDA and SCL are open-drain and never go high without one. A
+    line that also leaves the board (connector, module) may be pulled up on the other side: a warning."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    links = _series_links(nl)
+    for net, nodes in sorted(nl["nets"].items()):
+        named = []
+        for nd in nodes:
+            oc = comps.get(nd["ref"])
+            if not oc or CONN_REF.match(nd["ref"]) or _is_mcu(oc) or not IC_REF.match(nd["ref"]):
+                continue
+            parts_ = re.split(r"[/|,()]", pd.canon(nd["name"]))
+            other = [x for x in parts_ if x and not re.fullmatch(r"(?:I2C\d?|TWI\d?)?(?:SDA|SCL)\d?", x)]
+            if any(len(x) >= 3 and re.sub(r"[^A-Z0-9]", "", x)[:4] in re.sub(r"[^A-Z0-9]", "", net.upper())
+                   for x in other):
+                continue  # the net is named for the pin's other function (CTL0/SDA used as CTL0)
+            if len([x for x in parts_ if x]) <= 3 and not _spi_cs(oc) and \
+                    any(re.fullmatch(r"(?:I2C\d?|TWI\d?)?(?:SDA|SCL)\d?", x) for x in parts_):
+                named.append(nd)
+        if not named or net.lower().startswith("unconnected") or re.search(r"SPI|SCK|SCLK|MOSI|MISO|I2S|SDIO",
+                                                                            net.split("/")[-1].upper()):
+            continue
+        if any(_spi_cs(comps[nd["ref"]]) for nd in nodes if nd["ref"] in comps and IC_REF.match(nd["ref"])):
+            continue  # a part on the line speaks SPI on these pins
+        checked += 1
+        pulled = False
+        nodes = list(nodes) + [nd for far in sorted(links.get(net, ())) for nd in nl["nets"].get(far, [])]
+        for nd in nodes:
+            oc = comps.get(nd["ref"]) or {}
+            if re.match(r"^(RN|RP|RA|RR|AR)\d", nd["ref"]) or \
+                    (nd["ref"].startswith("R") and len(oc.get("pins", {})) > 2):
+                pulled = True  # a resistor network
+            elif nd["ref"].startswith("R") and len(oc.get("pins", {})) == 2 and not oc.get("dnp"):
+                far = [nl["pin_net"].get((nd["ref"], n)) for n in oc["pins"] if n != nd["pin"]]
+                if far and far[0] and _rail(far[0], nl):
+                    pulled = True
+        if pulled:
+            continue
+        away = sorted({nd["ref"] for nd in nodes if (CONN_REF.match(nd["ref"]) and not nd["ref"].startswith("TP"))
+                       or re.match(r"^(A|M|MOD)\d", nd["ref"])
+                       or "MODULE" in ((comps.get(nd["ref"]) or {}).get("lib") or "").upper()})
+        who = ", ".join(f"{nd['ref']}.{nd['name']}" for nd in named[:3])
+        if away:
+            findings.append({"key": vkey("pullup", net), "status": WARN, "text": f"I2C line {net} ({who}) has no "
+                             f"pull-up resistor on this board; it also goes to {', '.join(away)}, so it is fine only "
+                             "if the other side pulls it up"})
+        else:
+            findings.append({"key": vkey("pullup", net), "text": f"I2C line {net} ({who}) has no pull-up resistor: "
+                             "SDA and SCL are open-drain and stay low without one"})
+    return findings, checked
+
+
+# ---------------------------------------------------------------------------------- UART header
+
+_BRIDGE = re.compile(r"CH34[0-9]|CH910|CH9102|CP210|FT23|FT22|FT4232|PL230|MCP2221|CY7C652", re.I)
+
+
+def ftdi_headers(nl, hw):
+    """The 6-pin FTDI serial header (GND, CTS, VCC, TXD, RXD, RTS/DTR): the cable drives pin 4 and listens on
+    pin 5, so a board's microcontroller receives on pin 4 and sends on pin 5; a USB-serial bridge on the
+    board, which is the cable side, sends on pin 4."""
+    findings, checked = [], 0
+    comps = nl["components"]
+    for ref, c in sorted(comps.items()):
+        if not CONN_REF.match(ref) or len(c["pins"]) != 6 or c.get("dnp"):
+            continue
+        net = {n: nl["pin_net"].get((ref, n)) or "" for n in c["pins"]}
+        g, v = net.get("1", ""), net.get("3", "")
+        if not re.search(r"GND|VSS", g.upper()) or not re.search(r"VCC|VDD|\+?\d+V\d*|VBUS|5V|3V3|VIN|PWR",
+                                                                v.split("/")[-1].upper()):
+            continue
+        ends = {}
+        if not net.get("4") or not net.get("5"):
+            continue
+        for pin in ("4", "5"):
+            for nd in nl["nets"].get(net[pin], []):
+                oc = comps.get(nd["ref"])
+                if not oc or nd["ref"] == ref or CONN_REF.match(nd["ref"]):
+                    continue
+                rs = hw.get((nd["ref"], nd["pin"])) or pin_roles(nd["name"], oc)
+                u = {r for b, r in rs if b == "uart"}
+                if len(u) == 1:
+                    ends.setdefault(pin, []).append((nd, u.pop(), bool(_BRIDGE.search(oc["value"] + oc["part"]))))
+        if not ends:
+            continue
+        checked += 1
+        wrong = []
+        for pin, lst in sorted(ends.items()):
+            for nd, role, bridge in lst:
+                want = {"4": "TX", "5": "RX"}[pin] if bridge else {"4": "RX", "5": "TX"}[pin]
+                if role != want:
+                    wrong.append(f"pin {pin} goes to {nd['ref']}.{nd['name']} ({role})")
+        if wrong and len(wrong) == sum(len(x) for x in ends.values()):
+            findings.append({"key": vkey("ftdi", ref), "text": f"{ref} is laid out as an FTDI serial header (pin 1 "
+                             f"GND, pin 3 {net['3'].split('/')[-1]}), where the cable sends on pin 4 and listens on "
+                             f"pin 5, but {'; '.join(wrong)}: TX and RX are crossed"})
+    return findings, checked
+
+
 # ---------------------------------------------------------------------------------- LED drivers
 
 def led_drivers(nl):
@@ -491,20 +1007,30 @@ def run(nl, board, label, params, root=None):
     except Exception:
         lib = None
     res = []
-    pf, p_checked, _ = pinout(nl, board, lib, root, params)
+    geo = []
+    pf, p_checked, _ = pinout(nl, board, lib, root, params, geo)
     lib_note = "" if lib else " (no KiCad symbol library found: datasheets only)"
     res.append(Result("PART-PINOUT-001", FAIL if any(f.get("status") != WARN for f in pf) else WARN if pf else PASS,
                       f"{label}: {count(len(pf), 'pinout')} against the part's library symbol or datasheet"
                       + lib_note, violations=pf,
                       coverage=coverage("ICs with a reference pinout (library symbol or datasheet)", p_checked)))
     kf, k_checked = package(nl, board, lib)
+    kf += geo
+    k_checked += len(geo)
     res.append(Result("PART-PKG-001", FAIL if any(f.get("status") != WARN for f in kf) else WARN if kf else PASS,
                       f"{label}: {count(len(kf), 'footprint')} against the part's package", violations=kf,
                       coverage=coverage("parts whose package is known (part number or library)", k_checked)))
     lf, l2 = led_drivers(nl)
     rf, r_checked = roles(nl, lib)
-    rf += lf
-    r_checked += l2
+    bf, b2 = numbered_buses(nl)
+    pf2, p2 = i2c_pullups(nl)
+    kf2, k2 = relay_poles(nl)
+    ef, e2 = esp_pins(nl)
+    bf += pf2 + kf2 + ef
+    b2 += p2 + k2 + e2
+    ff, f2 = ftdi_headers(nl, mcu_functions(nl, lib)[0])
+    rf += lf + bf + ff
+    r_checked += l2 + b2 + f2
     res.append(Result("CIR-ROLE-001", FAIL if any(f.get("status") != WARN for f in rf) else WARN if rf else PASS,
                       f"{label}: {count(len(rf), 'crossed signal')}", violations=rf,
                       coverage=coverage("nets with pins named for a bus role", r_checked)))
