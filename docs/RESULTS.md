@@ -346,3 +346,39 @@ Seeded-defect run: 2026-12-30, kicad-verify commit `0fb3eb5`, 13 negative-contro
 | dnp on pcb only | 13/13 |
 | copper at edge | 11/11 |
 <!-- seeded:end -->
+
+## Errata bench
+
+<!-- errata:start -->
+
+Errata bench (`bench/errata.yaml`), 58 public errata from 53 KiCad repositories, each board shipped at the last commit before its report, kicad-verify 91cf98b, 2026-12-30.
+
+| Set | Caught (95% CI) |
+|---|---|
+| All errata | 5/58 (4-19%) |
+| In kicad-verify's stated coverage (pre-registered) | 5/20 (11-47%) |
+| Outside it | 0/38 (0-9%) |
+| Found on a fabricated board | 1/27 (1-18%) |
+
+2 more were named only in a warning, which does not stop the order. 58 of 58 boards came out NOT READY for some reason; only a FAIL that names the reported defect counts as caught.
+
+| Family | Caught |
+|---|---|
+| connector-pinout | 0/11 (0-26%) |
+| footprint-mirrored | 0/2 (0-66%) |
+| footprint-package | 0/7 (0-35%) |
+| footprint-pinout | 0/1 (0-79%) |
+| missing-pullup | 0/2 (0-66%) |
+| npth-clearance | 0/1 (0-79%) |
+| orientation | 0/1 (0-79%) |
+| pcb-sch-mismatch | 1/1 (21-100%) |
+| pin-swap | 0/8 (0-32%) |
+| polarity | 0/8 (0-32%) |
+| silk-label | 0/2 (0-66%) |
+| symbol-pinout | 0/2 (0-66%) |
+| unconnected | 4/6 (30-90%) |
+| usb-cc | 0/3 (0-56%) |
+| value | 0/1 (0-79%) |
+| wrong-io | 0/2 (0-66%) |
+
+<!-- errata:end -->

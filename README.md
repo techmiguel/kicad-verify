@@ -163,8 +163,9 @@ the 13 negative controls (14 kinds: a thin track, a tiny via, a huge or thin-rin
 at the edge, a gap in the outline, a part off the board or on top of another, silkscreen across pads, a
 short across a part, swapped pad nets, a changed value, a deleted part, a part DNP on the PCB only) and
 ships each copy. On 2026-12-30 `ship` stopped 174 of the 174 defects planted (95% interval 98 to 100%; the rates per kind and the commit are in [docs/RESULTS.md](docs/RESULTS.md)). Getting there fixed two gaps in the tool (a part marked DNP on the PCB only went unseen, and the CPL put through-hole parts at pin 1) and three bugs in the operators themselves. These are defects planted by rule, not designers' mistakes: they show that
-whole classes of error stop the order, not how often a real designer's error is caught. Errata from
-boards' owners (milestone M3) are the way to that number.
+whole classes of error stop the order, not how often a real designer's error is caught.
+
+**Real errata.** That number comes from defects that owners reported in the issues of 58 public KiCad projects (53 repositories), each board shipped at the last commit before its report, with no configuration, the way an outsider would ship it (`bench/errata.yaml`, `python bench/errata.py`). Each erratum's family, and whether that family is in this tool's stated coverage, was written down before the run. On 2026-12-30 `ship` caught 5 of the 58 (95% interval 4 to 19%): 5 of the 20 in its stated coverage, mostly unconnected pins and pads, and none of the 38 outside it, which are connector and chip pinouts that disagree with a datasheet, TX/RX and SDA/SCL swaps, footprints whose package is not the ordered part, wrong values and silkscreen labels. So a READY is far from "the board works": it says the defects this tool looks for were not found, and most real errata are of kinds it does not look for yet. Every board came out NOT READY, also for reasons unrelated to the erratum (inputs the project has not declared); only a FAIL that names the reported defect, read by hand, counts as caught. Each verdict is in [docs/RESULTS.md](docs/RESULTS.md) and `bench/errata-results.json`.
 
 CI runs the bench in fast mode on every change to the checks and fails on a lost defect label or a new
 noise FAIL.
