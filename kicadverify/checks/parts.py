@@ -472,9 +472,10 @@ def led_drivers(nl):
                     checked += 1
                     if side[0] != want and not any(f["key"] == vkey("drv", ref, nd["ref"]) for f in findings):
                         findings.append({"key": vkey("drv", ref, nd["ref"]),
-                                         "text": f"{nd['ref']}: its "
-                                         f"{'anode' if side[0] == 'A' else 'cathode'} is on {ref}.{p['name']}, which "
-                                         f"{'sinks cathodes' if want == 'K' else 'drives anodes'} - the LED is reversed"})
+                                         "text": f"{nd['ref']}: its {'anode' if side[0] == 'A' else 'cathode'} "
+                                         f"is on {ref}.{p['name']}, which "
+                                         f"{'sinks cathodes' if want == 'K' else 'drives anodes'} - the LED is "
+                                         "reversed"})
     return findings, checked
 
 
