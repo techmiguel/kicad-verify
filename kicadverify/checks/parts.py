@@ -12,7 +12,7 @@ CIR-ROLE-001     signals crossed between parts: SDA on SCL, D+ on D-, MOSI on MI
 import re
 
 from .. import partdata as pd
-from ..report import FAIL, NOT_VERIFIABLE, PASS, WARN, Result, count, coverage
+from ..report import FAIL, NOT_VERIFIABLE, PASS, SKIP, WARN, Result, count, coverage
 from ..waivers import vkey
 
 IC_REF = re.compile(r"^(?:(?:U|IC|Q)[A-Z0-9_]*|(?:M|MOD|A|D|LED|VR|PS)\d+)$", re.I)
@@ -78,7 +78,7 @@ def tab_pins(nl, board):
             continue
         big = max(pads, key=lambda p: p["size"][0] * p["size"][1])
         rest = sorted(p["size"][0] * p["size"][1] for p in pads if p is not big)
-        if big["size"][0] * big["size"][1] < 2.5 * rest[-1]:
+        if big["size"][0] * big["size"][1] < 2.0 * rest[-1]:
             continue  # no pad stands out as the tab
         checked += 1
         on_tab = names.get(big["number"])
@@ -180,7 +180,12 @@ _ROLE = [
     ("spi", "MOSI", r"(?:SPI\d?)?(?:MOSI|COPI|SIMO)\d?"), ("spi", "MISO", r"(?:SPI\d?)?(?:MISO|CIPO|SOMI)\d?"),
     ("spi", "SCK", r"(?:SPI\d?)?(?:SCK|SCLK|CLK)"),
     ("uart", "TX", r"(?:U?S?ART\d?|UART\d?)?TXD?\d?"), ("uart", "RX", r"(?:U?S?ART\d?|UART\d?)?RXD?\d?"),
+    ("can", "TX", r"(?:FD)?CAN\d?TXD?"), ("can", "RX", r"(?:FD)?CAN\d?RXD?"),
+    ("i2s", "SCK", r"(?:SAI\d?|I2S\d?)(?:SCK|CK|BCLK)[A-Z]?|BCLK|BCK|SCLK|SCK"),
+    ("i2s", "WS", r"(?:SAI\d?|I2S\d?)(?:FS|WS)[A-Z]?|LRCK|LRCLK|WCLK"),
+    ("i2s", "SD", r"(?:SAI\d?|I2S\d?)(?:SD|SDO|SDI|DIN|DOUT|EXTSD)[A-Z]?|SDOUT|SDIN|DACDAT|ADCDAT"),
 ]
+CAN_TRANSCEIVER = {"CANH", "CANL", "LIN"}
 
 
 def _rp2040_roles(n):
@@ -212,6 +217,10 @@ def pin_roles(name, comp=None):
         for bus, role, rx in _ROLE:
             if re.fullmatch(rx, p):
                 out.add((bus, role))
+    if comp is not None and out & {("uart", "TX"), ("uart", "RX")} and \
+            {pd.canon(p.get("name")) for p in comp.get("pins", {}).values()} & CAN_TRANSCEIVER:
+        # a CAN or LIN transceiver's TXD/RXD go to the controller's CAN TX/RX
+        out = {("can", r) if b == "uart" else (b, r) for b, r in out}
     if comp is not None and out & {("i2c", "SDA"), ("i2c", "SCL")} and _spi_part(comp):
         # display modules label their SPI clock and data SCL and SDA, and sensors with a CS pin speak
         # both I2C and SPI on the same pins
@@ -236,7 +245,7 @@ def net_roles(net):
         last = "D" + {"P": "+", "N": "-"}.get(toks[-1], toks[-1])
     out = set()
     for bus, role, rx in _ROLE:
-        if bus in ("uart",) or role == "SCK":
+        if bus not in ("i2c", "usb", "spi") or role == "SCK":
             continue
         if re.fullmatch(rx, last) and not (role == "SCL" and last in ("SCK", "SCLK")) and last != "SDIO":
             out.add((bus, role))
@@ -244,7 +253,10 @@ def net_roles(net):
 
 
 def _compatible(a, b):
-    """Two pins on one wire can work together: the same role (SDA to SDA, MOSI to MOSI), or UART TX to RX."""
+    """Two pins on one wire can work together: the same role (SDA to SDA, MOSI to MOSI), or UART TX to RX.
+    Pins that share no bus at all (a UART pin reused as I2C through a pin matrix) are not judged."""
+    if not {x for x, _ in a} & {x for x, _ in b}:
+        return True
     for ba, ra in a:
         for bb, rb in b:
             if ba == bb and (ra == rb or "*" in (ra, rb) if ba != "uart" else ra != rb):
@@ -281,10 +293,70 @@ def _series_links(nl):
     return {n: far for n, far in links.items() if len(far) == 1}
 
 
-def roles(nl):
+_PORT = re.compile(r"^(P[A-Z]\d{1,2}|GPIO\d{1,2}|P\d_\d{1,2}|P\d\.\d{1,2})")
+
+
+def mcu_functions(nl, lib):
+    """Hardware functions of each MCU pin from KiCad's library symbol for that chip, found even when the board
+    draws its own symbol: the family named by the value or MPN, the same pin count, and port names (PB7,
+    GPIO21) that agree on most pins. Returns {(ref, pin): set of roles}, and the library symbol per ref."""
+    out, which = {}, {}
+    if lib is None:
+        return out, which
+    for ref, c in nl["components"].items():
+        if not ref.upper().startswith(("U", "IC")) or len(c["pins"]) < 16:
+            continue
+        own = lib.get(f"{c['lib']}:{c['part']}")
+        cands = [f"{c['lib']}:{c['part']}"] if own else []
+        if not cands:
+            for src in (pd.mpn(c), c["value"], c["part"]):
+                m = re.match(r"[A-Za-z]+\d+[A-Za-z]*\d*", src or "")
+                if m:
+                    cands = lib.family(m.group(0), len(c["pins"]))
+                    if cands:
+                        break
+        best = None
+        for lid in cands[:40]:
+            e = lib.get(lid)
+            agree = total = 0
+            for num, p in c["pins"].items():
+                um = _PORT.match(pd.canon(p.get("name")))
+                lp = e["pins"].get(num)
+                if not um or not lp:
+                    continue
+                total += 1
+                lm = _PORT.match(pd.canon(lp["name"]))
+                agree += bool(lm and lm.group(1) == um.group(1))
+            if total >= 8 and agree >= 0.9 * total and (best is None or agree > best[0]):
+                best = (agree, lid, e)
+        if not best:
+            continue
+        which[ref] = best[1]
+        for num, lp in best[2]["pins"].items():
+            rs = set()
+            for nm in [lp["name"]] + lp.get("alt", []):
+                rs |= pin_roles(nm)
+            if rs:
+                out[(ref, num)] = rs
+    return out, which
+
+
+def roles(nl, lib=None):
     findings, checked = [], 0
     comps = nl["components"]
     links = _series_links(nl)
+    hw, which = mcu_functions(nl, lib)
+    # the board's own pin label against the chip's real functions (PB7 drawn as SCL on a chip where PB7's
+    # only I2C function is SDA)
+    for (ref, num), rs in sorted(hw.items()):
+        p = comps[ref]["pins"].get(num) or {}
+        label = pin_roles(p.get("name"))
+        for bus, role in label:
+            real = {r for b, r in rs if b == bus}
+            if real and role not in real and nl["pin_net"].get((ref, num)):
+                findings.append({"key": vkey("role", ref, num), "text": f"{ref} pin {num} is drawn as {p.get('name')} "
+                                 f"but its {bus.upper()} function on {which[ref].split(':')[-1]} is "
+                                 f"{'/'.join(sorted(real))} (KiCad library symbol)"})
     for net, own in sorted(nl["nets"].items()):
         nodes = list(own) + [nd for far in sorted(links.get(net, ())) for nd in nl["nets"].get(far, [])]
         on = []
@@ -292,7 +364,7 @@ def roles(nl):
             c = comps.get(nd["ref"])
             if not c or nd["ref"].startswith("#"):
                 continue
-            rs = pin_roles(nd["name"], c)
+            rs = hw.get((nd["ref"], nd["pin"])) or pin_roles(nd["name"], c)
             if CONN_REF.match(nd["ref"]):
                 rs = {r for r in rs if r[0] != "uart"}  # a header's TX may be named from the cable's side
             if rs:
@@ -311,7 +383,8 @@ def roles(nl):
             say = lambda rs: "/".join(sorted({r for _, r in rs} - {"*"}))  # noqa: E731
             text = (f"net {net}: {na['ref']}.{na['name']} ({say(ra)}) is wired to {nb['ref']}.{nb['name']} "
                     f"({say(rb)}), which cannot work together")
-            if any(("spi", "*") in r for r in (ra, rb)):
+            if any(re.search(r"RP2040|RP2350|PICO", (comps[n["ref"]]["value"] + comps[n["ref"]]["part"]).upper())
+                   and "ESP32" not in comps[n["ref"]]["value"].upper() for n in (na, nb)):
                 text += " (an RP2040 pin's hardware function; only a PIO program could swap it)"
             findings.append({"key": vkey("role", net), "text": text})
             continue
@@ -374,7 +447,7 @@ def roles(nl):
 
 def run(nl, board, label, params, root=None):
     if nl is None:
-        return [Result(c, "SKIP", f"{label}: no schematic netlist", outcome=NOT_VERIFIABLE)
+        return [Result(c, SKIP, f"{label}: no schematic netlist", outcome=NOT_VERIFIABLE)
                 for c in ("PART-PINOUT-001", "PART-PKG-001", "CIR-ROLE-001")]
     lib = None
     try:
@@ -392,7 +465,7 @@ def run(nl, board, label, params, root=None):
     res.append(Result("PART-PKG-001", FAIL if any(f.get("status") != WARN for f in kf) else WARN if kf else PASS,
                       f"{label}: {count(len(kf), 'footprint')} against the part's package", violations=kf,
                       coverage=coverage("parts whose package is known (part number or library)", k_checked)))
-    rf, r_checked = roles(nl)
+    rf, r_checked = roles(nl, lib)
     res.append(Result("CIR-ROLE-001", FAIL if any(f.get("status") != WARN for f in rf) else WARN if rf else PASS,
                       f"{label}: {count(len(rf), 'crossed signal')}", violations=rf,
                       coverage=coverage("nets with pins named for a bus role", r_checked)))

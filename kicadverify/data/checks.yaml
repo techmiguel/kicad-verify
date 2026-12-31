@@ -103,6 +103,27 @@ checks:
     inputs: [.kicad_sch, .kicad_pcb]
     covers: Diodes and LEDs on KiCad-library footprints (Diode_SMD, Diode_THT, LED_SMD, LED_THT; pad 1 is the cathode) whose symbol puts the anode on pin 1, and polarized capacitors (CP_ footprints, pad 1 is +) whose symbol puts - on pin 1
     limits: Footprints from other libraries (no shared convention to check against); parts with more than two pads; symbols whose pins are not named A/K or +/-
+  PART-PINOUT-001:
+    title: Symbol pinout against the part
+    layer: kicad
+    modes: [fast, full]
+    inputs: [.kicad_sch, .kicad_pcb, KiCad symbol library, datasheets]
+    covers: ICs whose part number or value names a KiCad library symbol other than the one drawn (pin names compared number by number); ICs whose datasheet kicad-verify can read (Datasheet field, the library symbol's link, a PDF in the project or the LCSC number), compared with the datasheet's pin tables and pinout drawings; transistors on SOT-223, SOT-89, DPAK and D2PAK footprints, whose tab must be the drain or collector
+    limits: Only swaps and rotations among pins the symbol and the reference both name count, so a symbol named in another style is not compared; a datasheet whose pin table pdftotext cannot lay out is not read; no network means no datasheet unless the project ships it
+  PART-PKG-001:
+    title: Footprint size against the part number
+    layer: kicad
+    modes: [fast, full]
+    inputs: [.kicad_sch]
+    covers: Chip resistors and capacitors whose part number codes the case size (Yageo RC/AC/CC, Samsung CL, Murata GRM, Panasonic ERJ, TDK C, KEMET C, Vishay CRCW, UniOhm and others), in every part-number field the symbol carries
+    limits: Other packages (ICs, diodes, connectors) are not compared with a part's package here
+  CIR-ROLE-001:
+    title: Bus signals wired to their partner
+    layer: kicad
+    modes: [fast, full]
+    inputs: [.kicad_sch]
+    covers: Pins named for a bus role (SDA, SCL, D+, D-, MOSI, MISO, SCK, TX, RX, with alternates like PB7/I2C1_SDA) wired to a role that cannot work with them, also through one small series resistor; RP2040 and Pico GPIOs by their fixed I2C and UART functions; nets named for one signal that only reach pins of its partner (a warning when every pin agrees and only the name is wrong); loads on the ESP32's input-only pins
+    limits: Pins named only by port (PB4, IO21) state no role unless the chip's function table is known; UART names on connectors are not judged, since a header may be named from the cable's side
   PCB-FOOT-001:
     title: Approved footprints
     layer: board

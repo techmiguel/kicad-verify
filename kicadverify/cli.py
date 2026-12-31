@@ -12,7 +12,7 @@ import yaml
 from . import (__version__, attest, config, interface, manifest, netlist, outputs, provenance, report, requirements,
                review, signoff, waivers)
 from .checks import assertions, board as board_mod
-from .checks import circuit, dfm, ercset, fab, happy, interconnect, isolation, kicad_cli, parity, verify
+from .checks import circuit, dfm, ercset, fab, happy, interconnect, isolation, kicad_cli, parity, parts, verify
 from .report import FAIL, PASS, SKIP, WARN, Result
 
 EXIT_OK, EXIT_BLOCKED, EXIT_CONFIG, EXIT_NO_PROJECT = 0, 1, 2, 3
@@ -118,6 +118,10 @@ def checks(root, proj, mode):
                     results += step(*args, **kw)
                 except Exception as e:
                     results.append(Result("PCB-PARSE", FAIL, f"{label}: {what} crashed: {e}"))
+        try:
+            results += parts.run(nl, b, label, params, root)
+        except Exception as e:
+            results.append(Result("PART-ENGINE", FAIL, f"{label}: part data checks crashed: {e}"))
         dnp = {fp["ref"] for fp in b["footprints"] if fp["dnp"]} if b else set()
         try:
             results += assertions.run(proj["requirements"], nl, b, label)

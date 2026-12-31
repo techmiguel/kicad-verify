@@ -78,6 +78,18 @@ requirements:
     text: "Every diode, LED and polarized capacitor on a KiCad-library footprint has its cathode (or +) on the pad the footprint marks for it"
     acceptance: no_findings
     source: {kind: lesson_learned, ref: "Public errata: symbols with the anode on pin 1 placed on KiCad diode and LED footprints (pad 1 = cathode) build every part reversed while the schematic reads right"}
+  - id: PART-PINOUT-001
+    text: "Every IC's symbol pins carry the numbers its part has: as in the KiCad library symbol of the same part number, the datasheet's pin table, and, for a transistor on a tab package, a drain or collector tab"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "Public errata: an LM358 drawn with VCC and GND swapped, a P-MOSFET drawn GSD on a GDS part, regulators drawn with VIN and VOUT swapped"}
+  - id: PART-PKG-001
+    text: "Every chip passive's footprint has the size its part number codes"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "Public errata: 0603 part numbers ordered for 0402 pads"}
+  - id: CIR-ROLE-001
+    text: "No bus signal is wired to its partner: SDA to SCL, D+ to D-, MOSI to MISO, TX to TX, an RP2040 GPIO to the signal its hardware function cannot carry, or a net named for one signal onto a pin of the other"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "Public errata: I2C SDA and SCL crossed between a Pico and a radio, USB D+ and D- crossed at a USB-C receptacle"}
   # --- deterministic: board
   - id: PCB-FOOT-001
     text: "Only approved footprints (each checked against its datasheet)"

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from . import sexp
 
-INDEX_VERSION = 1
+INDEX_VERSION = 2
 UA = {"User-Agent": "Mozilla/5.0 (kicad-verify part data)"}
 MPN_FIELDS = ("MPN", "Manufacturer Part Number", "Manufacturer_Part_Number", "Manufacturer Part", "MFR PN", "MFN",
               "Mfr. Part #", "Part Number", "PartNumber", "PN", "Mouser Part Number", "Digikey Part Number")
@@ -55,8 +55,11 @@ def _pins(node, out):
         if x[0] == "pin":
             name = next((y[1] for y in x if isinstance(y, list) and y and y[0] == "name" and len(y) > 1), "")
             num = next((y[1] for y in x if isinstance(y, list) and y and y[0] == "number" and len(y) > 1), "")
+            alts = [y[1] for y in x if isinstance(y, list) and y and y[0] == "alternate" and len(y) > 1]
             if num:
                 out[num] = {"name": name, "type": x[1] if len(x) > 1 and isinstance(x[1], str) else ""}
+                if alts:
+                    out[num]["alt"] = alts
         elif x[0] == "symbol":
             _pins(x, out)
     return out
@@ -132,6 +135,24 @@ class Library:
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(entries))
         return cls(entries)
+
+    def family(self, token, npins):
+        """Library symbols whose name starts with `token` (an MCU family such as STM32G474) and that have
+        `npins` pins: the package variants a custom symbol of that chip may stand for."""
+        t = norm_part(token)
+        if len(t) < 6:
+            return []
+        if not hasattr(self, "_names"):
+            self._names = sorted((norm_part(e["name"]), lid) for lid, e in self.entries.items())
+        import bisect
+        i = bisect.bisect_left(self._names, (t, ""))
+        out = []
+        while i < len(self._names) and self._names[i][0].startswith(t):
+            lid = self._names[i][1]
+            if abs(len(self.entries[lid]["pins"]) - npins) <= 1:
+                out.append(lid)
+            i += 1
+        return out
 
     def get(self, lib_id):
         return self.entries.get(lib_id)
