@@ -96,6 +96,13 @@ checks:
     inputs: [.kicad_sch, .kicad_pcb]
     covers: Symbol pins without a pad (unless another pin of the same symbol on the same net has a pad carrying it, as when one contact is drawn as two pins); electrical pads without a symbol pin (wrong package or numbering)
     limits: A pin number that exists in both but means something else (MOD-PINOUT-001)
+  PCB-POLPAD-001:
+    title: Polarity of the symbol's pins on the footprint's pads
+    layer: kicad
+    modes: [fast, full]
+    inputs: [.kicad_sch, .kicad_pcb]
+    covers: Diodes and LEDs on KiCad-library footprints (Diode_SMD, Diode_THT, LED_SMD, LED_THT; pad 1 is the cathode) whose symbol puts the anode on pin 1, and polarized capacitors (CP_ footprints, pad 1 is +) whose symbol puts - on pin 1
+    limits: Footprints from other libraries (no shared convention to check against); parts with more than two pads; symbols whose pins are not named A/K or +/-
   PCB-FOOT-001:
     title: Approved footprints
     layer: board

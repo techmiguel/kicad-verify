@@ -69,11 +69,50 @@ def _match_renamed_refs(comps, pcb):
             pcb_only.remove(cands[0])
     return pairs
 
+# KiCad's own libraries follow one rule for polarized two-pad parts (KLC): pad 1 is the diode's or the
+# LED's cathode, marked by the bar on the silkscreen and fab layer, and the polarized capacitor's +.
+# The pad that a symbol pin lands on is the pin's number, so a symbol whose pin 1 is the anode puts
+# the anode on the cathode pad: the schematic reads right and the board is built reversed.
+_K1_LIBS = re.compile(r"^(Diode_SMD|Diode_THT|LED_SMD|LED_THT):")
+_CP_LIBS = re.compile(r"^(Capacitor_SMD|Capacitor_THT):CP_")
+_ANODE, _CATHODE = {"A", "ANODE"}, {"K", "CATHODE"}
+
+
+def polarity_pads(comps, pcb):
+    """(findings, parts checked): polarized parts on stock KiCad footprints whose symbol pin 1 is the
+    anode (diodes, LEDs) or the - lead (capacitors)."""
+    found, n = [], 0
+    for ref, c in sorted(comps.items()):
+        fp = pcb.get(ref)
+        if ref.startswith("#") or fp is None or c.get("exclude_from_board"):
+            continue
+        lib = fp.get("name") or ""
+        pads = {str(p.get("number")) for p in fp.get("pads") or [] if p.get("number") not in (None, "")}
+        if pads != {"1", "2"}:
+            continue
+        names = {num: (p.get("name") or "").strip().upper() for num, p in (c.get("pins") or {}).items()}
+        if _K1_LIBS.match(lib):
+            if names.get("1") in _ANODE | _CATHODE and names.get("2") in _ANODE | _CATHODE:
+                n += 1
+                if names["1"] in _ANODE and names["2"] in _CATHODE:
+                    found.append(f"{ref} ({c.get('value') or fp.get('value')}): symbol pin 1 is the anode, but "
+                                 f"{lib} has the cathode on pad 1 (the bar on its silkscreen): the part is placed "
+                                 "reversed. Use a symbol with K on pin 1 (Device:D, Device:LED) or swap its pin "
+                                 "numbers")
+        elif _CP_LIBS.match(lib):
+            if {names.get("1"), names.get("2")} == {"+", "-"}:
+                n += 1
+                if names["1"] == "-":
+                    found.append(f"{ref} ({c.get('value') or fp.get('value')}): symbol pin 1 is -, but {lib} has "
+                                 "+ on pad 1: the capacitor is placed reversed")
+    return found, n
+
 
 def run(board, nl, label):
     if nl is None or not nl.get("components"):
         return [not_verifiable("PCB-PARITY-001", f"{label}: no schematic netlist"),
-                not_verifiable("PCB-PINMAP-001", f"{label}: no schematic netlist")]
+                not_verifiable("PCB-PINMAP-001", f"{label}: no schematic netlist"),
+                not_verifiable("PCB-POLPAD-001", f"{label}: no schematic netlist")]
     comps, pin_net = nl["components"], nl["pin_net"]
     pcb = {fp["ref"]: fp for fp in board["footprints"]}
     relabelled = _match_renamed_refs(comps, pcb)
@@ -187,6 +226,7 @@ def run(board, nl, label):
                for got, want in sorted(renamed)]
     renames += [f"{p_ref} on the PCB is {s_ref} in the schematic (same footprint; "
                 "annotation not applied to the PCB)" for s_ref, p_ref in relabelled]
+    polpad, n_polpad = polarity_pads(comps, pcb)
     detail = f"{label}: {count(len(diffs), 'schematic/PCB difference')}"
     if renamed:
         detail += f", {count(len(renamed), 'renamed net')} with the same pins"
@@ -204,4 +244,8 @@ def run(board, nl, label):
                violations=[{"key": vkey("pinmap", p), "text": p, **({"status": WARN} if p in pin_warn else {})}
                            for p in pinmap],
                coverage=coverage("symbol pins", n_pins)),
+        Result("PCB-POLPAD-001", FAIL if polpad else PASS,
+               f"{label}: {count(len(polpad), 'polarized part')} reversed by the symbol's pin numbers",
+               violations=[{"key": vkey("polpad", p.split(" ")[0]), "text": p} for p in polpad],
+               coverage=coverage("diodes, LEDs and polarized capacitors on KiCad-library footprints", n_polpad)),
     ]

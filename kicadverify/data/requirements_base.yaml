@@ -74,6 +74,10 @@ requirements:
     acceptance: no_findings
     gate: dev
     source: {kind: lesson_learned, ref: "Footprint pad renumbered: symbol pin silently without a pad (seeded bank, pinmap_pad_renumbered)"}
+  - id: PCB-POLPAD-001
+    text: "Every diode, LED and polarized capacitor on a KiCad-library footprint has its cathode (or +) on the pad the footprint marks for it"
+    acceptance: no_findings
+    source: {kind: lesson_learned, ref: "Public errata: symbols with the anode on pin 1 placed on KiCad diode and LED footprints (pad 1 = cathode) build every part reversed while the schematic reads right"}
   # --- deterministic: board
   - id: PCB-FOOT-001
     text: "Only approved footprints (each checked against its datasheet)"

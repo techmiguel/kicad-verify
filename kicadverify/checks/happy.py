@@ -34,6 +34,9 @@ DEFAULT_OVERRIDES = {
                         # ASIC's internally generated I/O supply decoupled to ground)
     "DFM-001": "warn",  # fixed generic limits (an "advanced minimum" of 0.1 mm track): FAB-DFM-001 checks the
                         # board against the project's own fab profile (OpenFC-Lite ships 0.09 mm tracks)
+    "UC-003": "fail",   # a USB-C sink without 5.1k pull-downs on CC1/CC2 (and no PD controller) gets no VBUS
+                        # from a C-to-C cable or a USB-C charger (public errata USB2CAN_HW#2, BrodBoost-C#2:
+                        # boards that only worked from USB-A)
     "VM-001": "warn",   # voltage-domain crossing: the domain is inferred from rail names and the input
                         # tolerance of each pin is not known (a PMBus regulator on a 5 V rail with 3.3 V
                         # I/O was flagged)
@@ -189,6 +192,24 @@ def _i2c_pullup_check(cir, f):
     return None
 
 
+IC_REF_RE = re.compile(r"^(U|IC)\d", re.I)
+
+
+def _cc_controller(cir, f):
+    """For UC-003 (a USB-C receptacle's CC pin without a 5.1k pull-down): the IC on that CC net, if any.
+    A PMIC, charger or PD sink (nPM1300, BQ25640, MP2722, CH224A on the public bench) sets Rd itself,
+    which kicad-happy does not know; the finding stays a warning there."""
+    for ref in f.get("components") or []:
+        if ref not in cir.c:
+            continue
+        for nm, net in cir.pins(ref).values():
+            if net and re.match(r"^CC\d?(_|$)", (nm or "").upper()):
+                ics = sorted({x["ref"] for x in cir.others(net, ref) if IC_REF_RE.match(x["ref"])})
+                if ics:
+                    return ics[0]
+    return None
+
+
 # kicad-happy rules that repeat a check of KiCad's own DRC: the project's severity for that DRC type
 # is the designer's decision, and a rule the designer set to warning or ignore does not gate here
 DRC_TWIN = {"PM-001": "courtyards_overlap"}
@@ -249,6 +270,14 @@ def to_results(data, label, params, dnp=(), cir=None, severities=None):
             mapped = "warn"  # the designer set KiCad's own check of the same thing below an error
         if i2c and i2c[0] == "offboard" and mapped == "fail":
             mapped = "warn"  # the pull-ups may sit on the board at the other end of the connector
+        cc_ic = None
+        if rule == "UC-003" and mapped == "fail" and cir is not None:
+            try:
+                cc_ic = _cc_controller(cir, f)
+            except Exception:
+                cc_ic = None  # a cross-check that cannot run keeps the finding
+            if cc_ic:
+                mapped = "warn"  # the IC on the CC line may present Rd itself
         dnp_refs = sorted(set(refs) & set(dnp)) if rule in DNP_PLACEMENT_RULES else []
         if dnp_refs and mapped == "fail":
             mapped = "warn"
@@ -261,6 +290,8 @@ def to_results(data, label, params, dnp=(), cir=None, severities=None):
             text += f" [{refs_txt}]"
         if dnp_refs:
             text += f" [DNP: {', '.join(dnp_refs)}]"
+        if cc_ic:
+            text += f" [{cc_ic} is on the CC line and may set the pull-down itself]"
         if project_soft:
             text += f" [the project sets KiCad's {twin} to {severities[twin]}]"
         if i2c and i2c[0] == "offboard":
