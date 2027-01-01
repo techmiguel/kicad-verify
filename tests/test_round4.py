@@ -137,3 +137,23 @@ def test_isolated_converter_output_names_compare():
     user = pd.named_pins({"1": {"name": "AC1"}, "2": {"name": "AC2"}, "3": {"name": "Vo+"}, "4": {"name": "Vo-"}})
     ref = pd.named_pins({"1": {"name": "AC/L"}, "2": {"name": "AC/N"}, "3": {"name": "-Vout"}, "4": {"name": "+Vout"}})
     assert {n for n, _, _ in pd.compare_pinouts(user, ref)} == {"3", "4"}
+
+
+def test_clock_oscillator_on_crystal_footprint_is_not_a_crystal():
+    from kicadverify.checks.circuit import _is_crystal
+    xo = {"value": "KC2016K80.0000C1GE00", "footprint": "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm",
+          "lib": "Oscillator", "description": "programmable oscillator (with output enable pin)",
+          "pins": {"1": {"name": "OE"}, "2": {"name": "GND"}, "3": {"name": "OUT"}, "4": {"name": "VDD"}}}
+    assert not _is_crystal(xo, "Y1")
+    xtal = {"value": "16MHz", "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "lib": "Device",
+            "description": "Four pin crystal", "pins": {"1": {"name": "1"}, "2": {"name": "2"},
+                                                        "3": {"name": "3"}, "4": {"name": "4"}}}
+    assert _is_crystal(xtal, "Y2")
+
+
+def test_ship_keeps_the_designers_cpl_rotation(tmp_path):
+    from kicadverify import ship
+    f = tmp_path / "CPL_JLCPCB.csv"
+    f.write_text("Designator,Mid X,Mid Y,Layer,Rotation\nK1,130.9mm,-137.35mm,Top,180\n", encoding="utf-8")
+    rots, src = ship.designer_rotations([f])
+    assert rots["K1"] == (130.9, -137.35, "t", 180.0) and src == f

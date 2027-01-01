@@ -783,10 +783,12 @@ def _ship(root, proj, a):
                       (netlist.load(k["sch"], proj["dir"] / "reports") or {}).get("components", {}).items()}
         except Exception:
             fields = {}
-    boms = [f for f in fab.find_outputs(root, proj["params"])[2] if out not in f.parents]
+    found = fab.find_outputs(root, proj["params"])
+    boms = [f for f in found[2] if out not in f.parents]
     bom_pns, bom_src = ship.designer_part_numbers(b, boms) if assembly else ({}, None)
+    rots, rot_src = ship.designer_rotations([f for f in found[3] if out not in f.parents]) if assembly else ({}, None)
     try:
-        pkg = ship.build(root, k, a.fab, out, assembly, fields, bom_pns, bom_src)
+        pkg = ship.build(root, k, a.fab, out, assembly, fields, bom_pns, bom_src, rots, rot_src)
     except RuntimeError as e:
         print(f"NOT READY: the package could not be built: {e}", file=sys.stderr)
         return EXIT_BLOCKED

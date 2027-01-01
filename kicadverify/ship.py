@@ -11,6 +11,7 @@ own page, and the full mode ran (ERC, DRC, re-plot). Anything less is NOT READY,
 READY never means the board works: see NOT_COVERED.
 """
 import csv
+import math
 import datetime
 import hashlib
 import io
@@ -136,6 +137,26 @@ def designer_part_numbers(board, files):
     return out, chosen
 
 
+def designer_rotations(files):
+    """{ref: (x, y, side, rotation)} from the designer's own placement file, the first one that holds
+    rotations. A rotation there that differs from KiCad's is a correction the designer made for the
+    fab's library (smartRele's K1: KiCad 270, JLCPCB 180, and the boards came back right)."""
+    from .checks import fab as fabmod
+    for f in files:
+        out = {}
+        for r in fabmod._rows(f):
+            d = (fabmod._col(r, *fabmod.REF_COLUMNS) or "").strip()
+            x = fabmod._num(fabmod._col(r, "mid x", "posx", "pos_x", "pos x", "x"))
+            y = fabmod._num(fabmod._col(r, "mid y", "posy", "pos_y", "pos y", "y"))
+            rot = fabmod._num(fabmod._col(r, "rotation", "rot"))
+            side = (fabmod._col(r, "layer", "side") or "").strip().lower()[:1]
+            if d and None not in (x, y, rot):
+                out[d] = (x, y, side, rot)
+        if out:
+            return out, f
+    return {}, None
+
+
 def write_bom(board, fab, path, sch_fields=None, bom_pns=None):
     groups = {}
     for ref, fp in bom_parts(board).items():
@@ -165,12 +186,14 @@ def pad_centre(fp):
 POS_EXCLUDED_RE = re.compile(r"\s+exclude_from_pos_files")
 
 
-def write_cpl(pcb, board, path):
+def write_cpl(pcb, board, path, rotations=None):
     """kicad-cli's placement export, rewritten with the column names fabs read: Designator, Mid X,
     Mid Y, Layer, Rotation. A fab places only what the BOM orders, so the CPL holds exactly the BOM's
     parts: DNP parts are left out, and parts the board excludes from position files but the BOM
     orders (through-hole parts the fab fits, as on smartRele's JLCPCB order) are exported from a copy
-    of the board without that flag, in KiCad's own coordinates. Returns (rows, refs un-excluded)."""
+    of the board without that flag, in KiCad's own coordinates. Where the designer's own placement
+    file puts a part at the same place and side with another rotation, that rotation is kept: it is
+    the correction their order was placed with. Returns (rows, refs un-excluded, {ref: (kicad, theirs)})."""
     ordered = set(bom_parts(board))
     unflag = sorted(r for r, fp in bom_parts(board).items() if "exclude_from_pos_files" in fp["attr"])
     with tempfile.TemporaryDirectory(dir="/tmp") as td:
@@ -186,7 +209,7 @@ def write_cpl(pcb, board, path):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(("Designator", "Mid X", "Mid Y", "Layer", "Rotation"))
-    kept = 0
+    kept, turned = 0, {}
     parts = bom_parts(board)
     for r in sorted(rows, key=lambda r: _natural(r["Ref"])):
         if r["Ref"] not in ordered:
@@ -198,11 +221,17 @@ def write_cpl(pcb, board, path):
         # puts every part at its pad centre, C1, F1, J1, K1 and the ESP-12F module U2 among them
         cx, cy = pad_centre(fp)
         x, y = x + (cx - fp["x"]), y - (cy - fp["y"])
-        w.writerow((r["Ref"], f"{x:.4f}", f"{y:.4f}", "Top" if r["Side"].lower().startswith("t") else "Bottom",
-                    r["Rot"]))
+        side = "Top" if r["Side"].lower().startswith("t") else "Bottom"
+        rot = r["Rot"]
+        theirs = (rotations or {}).get(r["Ref"])
+        if theirs and theirs[2] in ("", side[0].lower()) and (theirs[3] - float(rot)) % 360 \
+                and min(math.hypot(theirs[0] - x, theirs[1] - sy * y) for sy in (1, -1)) <= 0.5:
+            turned[r["Ref"]] = (float(rot), theirs[3])
+            rot = f"{theirs[3]:g}"
+        w.writerow((r["Ref"], f"{x:.4f}", f"{y:.4f}", side, rot))
         kept += 1
     Path(path).write_text(buf.getvalue(), encoding="utf-8")
-    return kept, unflag
+    return kept, unflag, turned
 
 
 GERBER_LAYERS = ("F.Mask", "B.Mask", "F.Paste", "B.Paste", "F.Silkscreen", "B.Silkscreen", "Edge.Cuts")
@@ -218,7 +247,8 @@ def write_gerbers(pcb, board, gdir):
     return layers
 
 
-def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None, bom_pns=None, bom_source=None):
+def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None, bom_pns=None, bom_source=None,
+          rotations=None, rot_source=None):
     """Writes the package. Returns {files, gerbers_zip, bom, cpl, layers, board} (paths absolute)."""
     pcb = kicad["pcb"]
     b = board_mod.load(pcb)
@@ -242,7 +272,8 @@ def build(root, kicad, fab, out_dir, assembly=True, sch_fields=None, bom_pns=Non
                if part_number(fp, fab, (sch_fields or {}).get(r))}
         pkg["from_bom"] = (sorted(set(bom_pns or {}) & set(bom_parts(b)) - own, key=_natural), bom_source)
         pkg["cpl"] = out / f"{stem}-{fab}-cpl.csv"
-        pkg["cpl_rows"], pkg["pos_unflagged"] = write_cpl(pcb, b, pkg["cpl"])
+        pkg["cpl_rows"], pkg["pos_unflagged"], turned = write_cpl(pcb, b, pkg["cpl"], rotations)
+        pkg["turned"] = (turned, rot_source)
     return pkg
 
 
@@ -382,6 +413,11 @@ def check_package(pkg, fab, assembly):
         if taken:
             notes.append(f"part numbers of {count(len(taken), 'part')} taken from the designer's {Path(src).name} "
                          "(not on the parts themselves)")
+        turned, rsrc = pkg.get("turned") or ({}, None)
+        if turned:
+            which = ", ".join(f"{r} ({k:g} in KiCad, {t:g} in yours)" for r, (k, t) in list(turned.items())[:6])
+            notes.append(f"rotation of {which}"
+                         f" taken from the designer's {Path(rsrc).name}: the correction their order was placed with")
         if pkg.get("pos_unflagged"):
             notes.append(f"{count(len(pkg['pos_unflagged']), 'part')} the board excludes from position files "
                          f"placed too, because the BOM orders them: {', '.join(pkg['pos_unflagged'][:8])}")
