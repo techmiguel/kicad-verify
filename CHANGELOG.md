@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `ship` keeps the rotation the designer's own placement file gives a part at the same place and side, and says so: on smartRele v3.1 the package's CPL is now the one its working JLCPCB order used, all 32 lines (K1: 270 in KiCad, 180 in the order).
+- A clock oscillator drawn on a 4-pad crystal footprint (an oscillator library symbol, "oscillator" or XO in its description, or a supply, output or enable pin) is not judged as a crystal (CIR-XTAL-001); Stillpoint's 80 MHz KC2016K asked for load capacitors.
+- PCB-GNDREF-001 counts nets, not findings, in its summary ("19 signal nets short over 16 routed" on Stillpoint was 11).
+
 - Part data for any board (`kicadverify/partdata.py`): KiCad's own symbol libraries are indexed once per KiCad version (pins, alternate pin functions, default footprint, datasheet link), and each part's datasheet is found by its Datasheet field, the library symbol's link, a PDF shipped in the project or its LCSC number, downloaded once and cached across boards (`parts.fetch: false` turns downloads off). The datasheet's pin tables and pinout drawings are read from `pdftotext -layout` text.
 - Datasheet extraction agent (`kicadverify/partfacts.py`): where the table reader cannot settle a part, `claude -p` reads the datasheet and returns each package's pins, each with a verbatim quote; a pin whose quote is not in the PDF's text, or does not hold its number and name, is dropped, so a misreading cannot reach a verdict. Facts are cached per datasheet and part (`parts.agent: off|auto|all`). Standing in for the agent on 10 datasheets shipped in bench projects: no pin kept wrong, 11 of 20 seeded pin swaps caught; five datasheets had no numbered pin table to read.
 - PART-PINOUT-001 (new requirement, fab gate): an IC whose symbol numbers its pins differently from the KiCad library symbol of the same part number or from its datasheet's pin table (a swap or rotation among pins both name), or a transistor on a SOT-223, SOT-89, DPAK or D2PAK footprint whose tab pad is not the drain or collector.

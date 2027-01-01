@@ -292,7 +292,8 @@ def gnd_return(board, label, params=None):
                       f"{label}: no signal net long enough to judge (nets under {min_len:g} mm are "
                       "left alone)",
                       coverage=coverage("signal nets", 0))
+    short = {b["text"].split(":")[0] for b in bad}  # a net can fall short on both counts
     return Result("PCB-GNDREF-001", WARN if bad else PASS,
-                  f"{label}: {count(len(bad), 'signal net')} short of ground return over "
+                  f"{label}: {count(len(short), 'signal net')} short of ground return over "
                   f"{count(checked, 'signal net')} routed",
                   violations=bad, coverage=coverage("signal nets", checked))

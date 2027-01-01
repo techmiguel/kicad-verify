@@ -323,6 +323,14 @@ def _is_crystal(c, ref=""):
     fp, val = (c.get("footprint") or "").lower(), (c.get("value") or "").lower()
     if "resonator" in fp or "osc" in fp or "osc" in val:
         return False
+    # a clock oscillator (XO, TCXO, MEMS) drawn on a 4-pad crystal footprint, as Stillpoint's 80 MHz
+    # KC2016K is: it has a supply and an output, not two crystal terminals, and needs no load capacitors
+    desc = (c.get("description") or "").lower()
+    pins = c.get("pins") if isinstance(c.get("pins"), dict) else {}
+    names = {str((p or {}).get("name") or "").upper() for p in pins.values() if isinstance(p, dict)}
+    if (c.get("lib") or "").lower().startswith("oscillator") or re.search(r"\boscillator\b|\b(?:tc|vc)?xo\b", desc) \
+            or names & {"VDD", "VCC", "OUT", "OE", "EN", "ST"}:
+        return False
     if fp.startswith("crystal:"):
         return True
     # a ferrite bead's impedance is quoted at a frequency (600R@100MHz, 120 ohm @ 100 MHz): the
