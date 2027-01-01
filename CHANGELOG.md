@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- PCB-DEC-001 reads capacitor values written without the F or in capitals ('10u', '4u7', '100NF'): '10u' was not recognised as bulk, and '100NF' was read as 100 uF and skipped. A larger capacitor behind a smaller one that sits within reach of the same pin is the next stage of a filter (Infineon's 100 nF, 1 uF, 10 uF lane per radar domain) and is left alone, as is an ESD array's VBUS pin as the pin to reach. On Stillpoint, 16 findings become 6, all on three of the radar's domains; over the public bench boards 162 become 118, and guitarpedalstm32 gains one real 100 nF capacitor 7 to 10 mm from its pin.
+
 - `ship` keeps the rotation the designer's own placement file gives a part at the same place and side, and says so: on smartRele v3.1 the package's CPL is now the one its working JLCPCB order used, all 32 lines (K1: 270 in KiCad, 180 in the order).
 - A clock oscillator drawn on a 4-pad crystal footprint (an oscillator library symbol, "oscillator" or XO in its description, or a supply, output or enable pin) is not judged as a crystal (CIR-XTAL-001); Stillpoint's 80 MHz KC2016K asked for load capacitors.
 - PCB-GNDREF-001 counts nets, not findings, in its summary ("19 signal nets short over 16 routed" on Stillpoint was 11).
