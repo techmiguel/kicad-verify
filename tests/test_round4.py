@@ -157,3 +157,19 @@ def test_ship_keeps_the_designers_cpl_rotation(tmp_path):
     f.write_text("Designator,Mid X,Mid Y,Layer,Rotation\nK1,130.9mm,-137.35mm,Top,180\n", encoding="utf-8")
     rots, src = ship.designer_rotations([f])
     assert rots["K1"] == (130.9, -137.35, "t", 180.0) and src == f
+
+
+def test_decoupling_reads_values_without_farad_and_skips_filter_stages():
+    from kicadverify.checks.spatial import decoupling
+
+    def cap(ref, value, x):
+        return {"ref": ref, "value": value, "dnp": False, "x": x, "y": 0.0,
+                "pads": [{"number": "1", "net": "/+1V8_VCO", "x": x, "y": 0.0},
+                         {"number": "2", "net": "/GND", "x": x, "y": 1.0}]}
+    ic = {"ref": "U1", "value": "RADAR", "dnp": False, "x": 0.0, "y": 0.0,
+          "pads": [{"number": "M6", "net": "/+1V8_VCO", "x": 0.0, "y": 0.0}]}
+    board = {"footprints": [ic, cap("C1", "100n", 2.0), cap("C2", "1u", 7.0), cap("C3", "10u", 9.0)]}
+    r = decoupling(board, "b", {})
+    assert r.status == "PASS" and "C2 behind C1" in r.detail
+    board = {"footprints": [ic, cap("C1", "100n", 7.0)]}
+    assert decoupling(board, "b", {}).status == "WARN"

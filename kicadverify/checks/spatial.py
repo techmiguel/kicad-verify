@@ -3,6 +3,7 @@ placement next to the pin it feeds, and ground return under the route."""
 import math
 import re
 
+from ..netlist import parse_value
 from ..report import FAIL, PASS, WARN, Result, count, coverage
 from ..waivers import vkey
 from .board import POWER_RE, SIGNAL_RE, USB_PAIR_RE, _pt_in_poly, _usb_route
@@ -141,6 +142,9 @@ def diff_skew(board, label, params):
                   violations=bad + warn, coverage=coverage("differential pairs", n_all))
 
 
+ESD_ARRAY_RE = re.compile(r"^(USBLC6|TPD\d?E|PRTR5V|ESD\d|IP4220|SRV05|RCLAMP|TPD2E|NUP\d|PESD)", re.I)
+
+
 def decoupling(board, label, params):
     """PCB-DEC-001. A bypass capacitor works only as close to the pin it feeds as its loop
     inductance allows: each ground-referenced capacitor on a supply rail sits within
@@ -153,10 +157,10 @@ def decoupling(board, label, params):
     bulk_uf = float(pcb.get("dec_bulk_uf", 10.0))
 
     def _cap_uf(value):
-        m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:[µμu])?(p|n|m)?f", (value or ""), re.I)
-        if not m:
-            return None
-        return float(m.group(1).replace(",", ".")) * {"p": 1e-6, "n": 1e-3, "m": 1e3}.get(m.group(2), 1.0)
+        # '10u', '100n', '4u7', '10uF 6.3V', '1u/16V': the unit F is often left out
+        # '100NF', '10UF': a capacitor value has no mega, so case does not matter
+        f = parse_value(re.split(r"[\s/]+", (value or "").strip())[0].lower() if value else "", "F")
+        return f * 1e6 if f is not None and 0 < f < 1 else None
 
     caps = []
     for fp in board["footprints"]:
@@ -166,8 +170,11 @@ def decoupling(board, label, params):
         if uf is not None and uf >= bulk_uf:
             continue
         caps.append(fp)
+    # an ESD array's VBUS pin (USBLC6, TPD4E, PRTR5V) is a clamp reference, not a supply a
+    # capacitor feeds: the connector's input capacitor belongs near the connector
     ics = [fp for fp in board["footprints"]
-           if (fp["ref"] or "").upper().startswith("U") and not fp["dnp"] and fp["pads"]]
+           if (fp["ref"] or "").upper().startswith("U") and not fp["dnp"] and fp["pads"]
+           and not ESD_ARRAY_RE.search(fp.get("value") or "")]
     bypass, skipped = [], []
     for c in caps:
         nets = {p["net"] for p in c["pads"] if p["net"]}
@@ -176,21 +183,36 @@ def decoupling(board, label, params):
             skipped.append(f"{c['ref']}")
             continue
         bypass.append((c, rails))
-    bad, checked = [], 0
+    bad, checked, behind = [], 0, []
+    nearest = {}
+    for c, rails in bypass:
+        for rail in rails:
+            anchors = [(fp, p) for fp in ics for p in fp["pads"] if p["net"] == rail]
+            near = [p for p in c["pads"] if p["net"] == rail]
+            if anchors and near:
+                # two supply pins at the same distance (a capacitor between two pins of one IC)
+                # must not fall back to comparing the pad dicts
+                nearest[(c["ref"], rail)] = min(((math.hypot(a["x"] - n["x"], a["y"] - n["y"]), fp, a)
+                                                 for fp, a in anchors for n in near), key=lambda t: t[0])
     for c, rails in bypass:
         for rail in rails:
             checked += 1
-            anchors = [(fp, p) for fp in ics for p in fp["pads"] if p["net"] == rail]
-            near = [p for p in c["pads"] if p["net"] == rail]
-            if not anchors or not near:
+            if (c["ref"], rail) not in nearest:
                 skipped.append(f"{c['ref']}")
                 continue
-            # two supply pins at the same distance (a capacitor between two pins of one IC) must
-            # not fall back to comparing the pad dicts
-            best = min(((math.hypot(a["x"] - n["x"], a["y"] - n["y"]), fp, a)
-                        for fp, a in anchors for n in near), key=lambda t: t[0])
-            d, fp, a = best
+            d, fp, a = nearest[(c["ref"], rail)]
             if d > tol:
+                # a larger capacitor behind a smaller one that sits within reach of the same pin is
+                # the next stage of a filter (Infineon's 100 nF -> 1 uF -> 10 uF lane per radar
+                # domain), not the pin's bypass
+                uf = _cap_uf(c.get("value"))
+                ahead = [o for o, r in bypass for rl in r if rl == rail and o is not c
+                         and (o["ref"], rl) in nearest and nearest[(o["ref"], rl)][0] <= tol
+                         and nearest[(o["ref"], rl)][2] is a and uf is not None
+                         and (_cap_uf(o.get("value")) or uf) < uf]
+                if ahead:
+                    behind.append(f"{c['ref']} behind {ahead[0]['ref']}")
+                    continue
                 bad.append({"key": vkey("dec", c["ref"], rail),
                             "text": f"{c['ref']}: {d:.1f} mm from its nearest supply pin "
                                     f"({fp['ref']}.{a['number']} on {rail}; limit {tol:g} mm, "
@@ -202,7 +224,9 @@ def decoupling(board, label, params):
                       coverage=coverage("capacitors", len(caps)))
     return Result("PCB-DEC-001", WARN if bad else PASS,
                   f"{label}: {count(len(bad), 'bypass capacitor')} beyond {tol:g} mm of every IC pin "
-                  f"it could feed, over {count(checked, 'rail-side capacitor')} checked",
+                  f"it could feed, over {count(checked, 'rail-side capacitor')} checked"
+                  + (f"; {count(len(behind), 'larger capacitor')} behind a smaller one within reach of "
+                     f"the same pin left alone ({', '.join(behind[:6])})" if behind else ""),
                   violations=bad, coverage=coverage("bypass capacitors", len(bypass)))
 
 
