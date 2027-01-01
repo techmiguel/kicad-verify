@@ -201,7 +201,7 @@ class Circuit:
             return bool(re.search(r"bridged|closed", part + " " + fp)) or parse_value(val) == 0
         if r.startswith("FB") or "ferrite" in part or "bead" in part:
             return True
-        if (r.startswith("F") and not r.startswith("FID")) or "fuse" in part or "polyfuse" in part:
+        if re.match(r"^F\d", r) or "fuse" in part or "polyfuse" in part:
             return True
         if self.kind.get(r) == "resistor" and parse_value(val) == 0:
             return True
@@ -419,6 +419,10 @@ def fet_orientation(cir):
             continue
         n += 1
         g, s, d = (cir.pin_net.get((r, names[k])) for k in ("G", "S", "D"))
+        # two MOSFETs back to back (common source or common drain, one gate signal) block both ways on
+        # purpose: one of them always sits with its drain or source "the wrong way"
+        if _back_to_back(cir, r, s, d):
+            continue
         vs, vd = cir.v.get(s), cir.v.get(d)
         if ch == "N" and vd == 0 and s and vs is None and not _ground_like(cir, s, r):
             out.append(f"{r} ({c['value']}): N-MOSFET with its drain on {d} and its source on {s}: the body "
@@ -454,6 +458,16 @@ def floating_gates(cir):
                            "source: unplugged, or while the other side's pin is still an input at power-up, the "
                            "gate floats and the MOSFET can turn on (add a pull-down, 10k to 100k)"))
     return out, n
+
+
+def _back_to_back(cir, ref, s, d):
+    for net, role in ((s, "S"), (d, "D")):
+        if not net or cir.v.get(net) is not None:
+            continue  # a rail or ground shared by many switches does not pair them
+        for nd in cir.others(net, ref):
+            if nd["ref"].upper().startswith("Q") and pd_canon(nd.get("name")) == role:
+                return True
+    return False
 
 
 def pd_canon(name):

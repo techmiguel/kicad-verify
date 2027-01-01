@@ -658,8 +658,8 @@ def control_names(nl):
         wrong = [f"{nd['ref']}.{nd['name']}" for nd, r in roles_on]
         # another chip on the net drives it: the line is real, and the name says what it carries
         mine = {nd["ref"] for nd, _ in roles_on}
-        host = any(IC_REF.match(nd["ref"]) and nd["ref"] not in mine and len((comps.get(nd["ref"]) or {}).get("pins", {})) >= 8
-                   for nd in nodes)
+        host = any(IC_REF.match(nd["ref"]) and nd["ref"] not in mine
+                   and len((comps.get(nd["ref"]) or {}).get("pins", {})) >= 8 for nd in nodes)
         item = {"key": vkey("ctl", net), "text": f"net {net} is named for {'an' if want == 'IRQ' else 'a'} "
                 f"{_CTL_SAY[want]} but reaches {', '.join(wrong)} ({_CTL_SAY[roles_on[0][1]]}), and no pin "
                 f"of that function: the {_CTL_SAY[want]} line goes nowhere on this part"}
@@ -1005,23 +1005,27 @@ def must_connect(nl):
         for num, p in c["pins"].items():
             nm = pd.canon(p.get("name"))
             if sup.match(nm) and (p.get("type") or "") != "no_connect":
-                groups.setdefault(nm, []).append(num)
-        for nm, nums in sorted(groups.items()):
+                groups.setdefault(nm, []).append((num, p.get("type") or ""))
+        for nm, typed in sorted(groups.items()):
+            nums = [n for n, _ in typed]
             if len(nums) < 2:
                 continue
+            # a power pin (power_in) is the chip's own supply; a passive GND pin (a filter's second ground,
+            # a module's extra pin) may be a duplicate the part does not need: a warning
+            power = any(t.startswith("power") for _, t in typed)
             checked += 1
             open_ = [n for n in nums if _floating(nl, ref, n)]
             tied = [n for n in nums if n not in open_]
             if open_ and tied:
                 module = bool(re.search(r"MODULE|TEENSY|DEVKIT|PICO|ARDUINO|NANO|XIAO|WROOM|WROVER|FEATHER|"
                                         r"BLUEPILL|ESP-?\d\d|_BOARD|BREAKOUT",
-                                        (c["value"] + " " + c["part"] + " " + c["footprint"] + " " + (c.get("lib") or "")).upper()))
+                                        " ".join((c["value"], c["part"], c["footprint"], c.get("lib") or "")).upper()))
                 item = {"key": vkey("pin", ref, nm), "text": f"{ref} ({c['value']}): {nm} pin"
                         f"{'s' if len(open_) > 1 else ''} {', '.join(open_)} left open while pin {tied[0]} is on "
                         f"{nl['pin_net'].get((ref, tied[0]))}" + (" (a module joins its own pins inside, check "
                                                                     "that this one is)" if module else
                                                                     ": every supply pin of a chip must be connected")}
-                if module:
+                if module or not power:
                     item["status"] = WARN
                 findings.append(item)
     from . import circuit as cmod
@@ -1343,7 +1347,8 @@ def _role_detail(rf):
     soft = len(rf) - hard
     if not rf:
         return "0 crossed signals"
-    parts = ([count(hard, "crossed signal")] if hard else []) + ([count(soft, "bus signal") + " to confirm"] if soft else [])
+    parts = ([count(hard, "crossed signal")] if hard else []) + \
+        ([count(soft, "bus signal") + " to confirm"] if soft else [])
     return ", ".join(parts)
 
 

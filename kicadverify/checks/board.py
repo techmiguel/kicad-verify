@@ -686,17 +686,17 @@ def _exposed_pads(board):
     """({side: [(name, pad outline)]}, gaps) of the exposed copper of every fitted footprint,
     side F or B. Shared by the silkscreen checks."""
     exposed = {"F": [], "B": []}
-    gaps = []
+    gaps, rings = [], set()
     for fp in board["footprints"]:
         if fp["dnp"]:
             continue
-        # a mounting hole's copper ring takes a screw, not solder: ink on it thins no joint
-        if fp["name"].split(":")[-1].lower().startswith("mountinghole"):
-            continue
+        ring = fp["name"].split(":")[-1].lower().startswith("mountinghole")
         for p in fp["pads"]:
             if p.get("type") not in ("smd", "thru_hole"):
                 continue
             name = f"{fp['ref']}.{p['number']}" if p["number"] else fp["ref"]
+            if ring:
+                rings.add(name)
             poly = _pad_poly(p)
             if poly is None:
                 gaps.append({"key": vkey("silkgap", name),
@@ -712,6 +712,7 @@ def _exposed_pads(board):
                         and (any(m in lys for m in (side + ".Mask", "*.Mask", "*"))
                              or (no_mask and p.get("type") == "smd"))):
                     exposed[side].append((name, poly))
+    exposed["rings"] = rings  # pads of MountingHole footprints: a screw's ring, not a solder joint
     return exposed, gaps
 
 
@@ -726,6 +727,7 @@ def silk_over_pads(board, params):
         return name in ok or any(fnmatch(name, p) for p in ok)
 
     exposed, gaps = _exposed_pads(board)
+    rings = exposed.pop("rings", set())
     groups, n = {}, 0
     items = [(fp["ref"], it) for fp in board["footprints"] for it in fp.get("silk", [])]
     items += [("", it) for it in board.get("silk", [])]
@@ -755,6 +757,10 @@ def silk_over_pads(board, params):
         if not on_pad:
             text += f" (ink edge only, {d:.2f} mm onto the copper edge: the fab clips it)"
         item = {"key": vkey("silk", src or "board", kind, hits[0]), "text": text}
+        if on_pad and all(h in rings for h in hits):
+            # a mounting hole's ring takes a screw, not solder: the ink thins no joint and the fab clips it
+            item["text"] += " (a mounting hole's ring: no solder joint, the fab clips the ink)"
+            item["status"] = WARN
         if not on_pad:
             item["status"] = WARN
         (bad if on_pad else edge).append(item)
@@ -1442,7 +1448,7 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
     edge_note = (f", {len(edge)} more only grazing a pad edge, which the fab clips "
                  f"({'; '.join(e['text'].split(' (ink edge')[0] for e in edge[:3])}{' ...' if len(edge) > 3 else ''})"
                  if edge else "")
-    res.append(Result("PCB-SILK-001", FAIL if bad else PASS,
+    res.append(Result("PCB-SILK-001", FAIL if any(b.get("status") != WARN for b in bad) else WARN if bad else PASS,
                       f"{label}: {count(len(bad), 'silkscreen item')} over exposed pads{edge_note} "
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
                       "params.pcb.silk_pads_ok)",

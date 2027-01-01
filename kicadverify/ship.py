@@ -391,7 +391,8 @@ def check_package(pkg, fab, assembly):
     vs = [{"key": vkey("pkg", v[:60]), "text": v} for v in viol]
     detail = (f"{len(names)} files in {pkg['gerbers_zip'].name}, {count(ncu, 'copper layer')}"
               + (f", {count(nparts, 'part')} to assemble" if assembly else ", bare board") + "; "
-              + (count(len(viol), "problem") if viol else "complete") + (f". Notes: {'; '.join(notes)}" if notes else ""))
+              + (count(len(viol), "problem") if viol else "complete")
+              + (f". Notes: {'; '.join(notes)}" if notes else ""))
     return Result(PKG_CHECK, FAIL if viol else PASS, detail, violations=vs,
                   evidence=[str(pkg["gerbers_zip"])] + [str(p) for p in (pkg.get("bom"), pkg.get("cpl")) if p])
 
@@ -462,11 +463,20 @@ SHOW = 6  # findings shown under each blocker; the rest are in the report
 def _finding_lines(b):
     out = []
     rank = {"FAIL": 0, "WARN": 1, "UNCHECKED": 2}
-    for f in sorted(b["findings"], key=lambda f: rank.get(f["status"], 1))[:SHOW]:
+    found = sorted(b["findings"], key=lambda f: rank.get(f["status"], 1))
+    if b.get("kind") == "defect" and any(f["status"] == "FAIL" for f in found):
+        # a defect is shown by its failures: the warnings of the same requirement are in the report
+        rest = [f for f in found if f["status"] != "FAIL"]
+        found = [f for f in found if f["status"] == "FAIL"]
+        if rest:
+            b = {**b, "findings": found, "_more": len(rest)}
+    for f in found[:SHOW]:
         mark = "unchecked: " if f["status"] == "UNCHECKED" else ""
         out.append(f"      - {mark}{f['text'][:220]}  [{f['key']}]")
-    if len(b["findings"]) > SHOW:
-        out.append(f"      ... and {len(b['findings']) - SHOW} more in verification_report.md")
+    more = max(0, len(found) - SHOW) + b.get("_more", 0)
+    if more:
+        out.append(f"      ... and {more} more in verification_report.md"
+                   + (" (warnings of the same check)" if b.get("_more") and len(found) <= SHOW else ""))
     return out
 
 

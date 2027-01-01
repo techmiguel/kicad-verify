@@ -70,16 +70,30 @@ def test_a_gate_only_a_connector_drives_needs_a_pull_down():
 
 
 def test_a_twin_supply_pin_left_open():
-    pins = {"1": "GND", "2": "GND", "3": "VDD", "4": "PA1"}
+    pins = {"1": "GND", "2": "GND", "3": "VDD", "4": "PA1"}  # power_in below
     nl = _n({"U3": ("STM32", pins, "STM32"), "C1": ("100n", R, "C")},
             {"GND": [("U3", "1"), ("C1", "2")], "+3V3": [("U3", "3"), ("C1", "1")],
              "unconnected-(U3-GND-Pad2)": [("U3", "2")]})
+    for n in ("1", "2"):
+        nl["components"]["U3"]["pins"][n]["type"] = "power_in"
     found, _ = parts.must_connect(nl)
     hit = [f for f in found if "GND pin 2 left open" in f["text"]]
     assert hit and hit[0].get("status") is None  # a bare chip: FAIL
     nl["components"]["U3"]["value"] = "Teensy_4.0"
     hit = [f for f in parts.must_connect(nl)[0] if "GND pin 2" in f["text"]]
     assert hit and hit[0]["status"] == "WARN"  # a module joins its own ground pins
+    nl["components"]["U3"]["value"] = "STM32"
+    for n in ("1", "2"):
+        nl["components"]["U3"]["pins"][n]["type"] = "passive"
+    hit = [f for f in parts.must_connect(nl)[0] if "GND pin 2" in f["text"]]
+    assert hit and hit[0]["status"] == "WARN"  # a passive ground pin (a filter's second GND) may be a duplicate
+
+
+def test_back_to_back_mosfets_are_not_reversed():
+    nl = _n({"Q1": ("AO3400A", FET, "Q_NMOS_GSD"), "Q3": ("AO3400A", FET, "Q_NMOS_GSD")},
+            {"/LS1": [("Q1", "1"), ("Q3", "1")], "Net-(Q1-S)": [("Q1", "2"), ("Q3", "2")],
+             "GND": [("Q3", "3")], "/LOAD": [("Q1", "3")]})
+    assert circuit.fet_orientation(circuit.Circuit(nl, {}))[0] == []
 
 
 def test_an_interrupt_net_on_a_chip_select_pin():

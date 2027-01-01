@@ -8,7 +8,7 @@ import yaml
 from kicadverify import cli, config, ship
 from kicadverify.checks import board as board_mod
 from kicadverify.checks import isolation, parity
-from kicadverify.report import FAIL, PASS, WARN
+from kicadverify.report import PASS, WARN
 
 
 def _fp(ref, name, pads, value="", layers=("F.Cu", "F.Mask")):

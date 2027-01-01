@@ -964,7 +964,8 @@ def _check_attestation(a):
 
 def _last_report(proj):
     """The newest verify report of the project: `verify`'s or one of `ship`'s."""
-    cands = [proj["dir"] / "reports" / "verify_report.json"] + sorted((proj["dir"] / "ship").glob("*/verify_report.json"))
+    cands = [proj["dir"] / "reports" / "verify_report.json"]
+    cands += sorted((proj["dir"] / "ship").glob("*/verify_report.json"))
     cands = [c for c in cands if c.exists()]
     if not cands:
         return None, None
