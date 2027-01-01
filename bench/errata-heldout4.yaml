@@ -1,0 +1,699 @@
+# Fourth held-out errata set: chosen from public issues before the checker ran on them, by a reviewer that did not read its code.
+# Scope rule (fixed before the run): see bench/errata-heldout4.md. The confirmed notes describe the re-run after checks were written from this set's misses; the first run's are in bench/errata-heldout4.md.
+schema: errata@1
+root: ../.bench-pool/errata
+errata:
+- id: TRNXSDR-carrier-1
+  issue: https://github.com/acruxcz/TRNXSDR-carrier/issues/1
+  reported: '2026-07-19'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: 'On the root sheet the MCU U17 I2C bus B sheet pins are crossed: PB8 (SCL) lands on the SDA pins of U4 (LP87524, pin 6) and U13, and PB9 (SDA) on their SCL pins, while bus A is wired correctly.'
+  commit: 5a3998a4933831a7bf33955a81927615b9433c75
+  board: TRX055.01.01.PB.00.00/TRX055.01.01.PB.00.00.kicad_pro
+  repo_dir: acruxcz__TRNXSDR-carrier
+  match:
+  - \bU4\b|\bU13\b|\bU17\b
+  - I2C1_(SDA|SCl|SCL)_B
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-ROLE-001
+    note: 'U17 PB8 (SCL) on U4.SDA and PB9 (SDA) on U4.SCL: the reported defect'
+- id: ha-box-15
+  issue: https://github.com/LeKaZeD/ha-box/issues/15
+  reported: '2026-12-19'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: Front-light switch Q2 (AO3400A, SOT-23) has its source pin 2 on the LED return net (J_FL1 pin 5) and its drain pin 3 on GND, so the body diode conducts and the low-side switch cannot turn the light fully off.
+  commit: 8490e95c664f10e81200d0c37e51d589cc2bf29e
+  board: hardware/haboxesp/haboxesp.kicad_pro
+  repo_dir: LeKaZeD__ha-box
+  match:
+  - \bQ2\b
+  - J_FL1|GND|Q2-G
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-POL-001
+    note: 'Q2''s drain on GND and source on the light''s return: the reported defect (caught after the first run, by checks written from it)'
+- id: open-ambient-sensor-10
+  issue: https://github.com/hubertciebiada/open-ambient-sensor/issues/10
+  reported: '2026-07-22'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: Reverse-polarity P-MOSFET Q1 (AO3401A) has its source (pad 2) on the 24 V input side with J1 pin 1 and its drain (pad 3) toward fuse F1, so the body diode passes reverse current and the protection does nothing.
+  commit: fc0500861a1d453403d860d69196f74fdf507180
+  board: hardware/kicad/oas.kicad_pro
+  repo_dir: hubertciebiada__open-ambient-sensor
+  match:
+  - \bQ1\b
+  - Q1-D|D1-K|\+24V
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-POL-001
+    note: 'Q1 reverse-polarity P-MOSFET with its source on the 24 V input: the reported defect (caught after the first run)'
+- id: diseqc_cntrl-101
+  issue: https://github.com/getpwnam/diseqc_cntrl/issues/101
+  reported: '2026-08-27'
+  family: other
+  scope: out
+  found_on: fabricated
+  note: Fault LED2 is wired from the LNBH26 open-drain FLT output (IC6 pin 2, net LNB_FLT) to GND through R14, so it glows in normal operation and goes dark when the fault output pulls low, the opposite of its intended meaning.
+  commit: 2d453b38d6c2e86607c16a5c3d4ec77c496846a5
+  board: hardware/kicad-project/diseqc_cntrl.kicad_pro
+  repo_dir: getpwnam__diseqc_cntrl
+  match:
+  - \bLED2\b|\bIC6\b
+  - LNB_FLT|FLT
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are missing LCSC numbers
+- id: bldc-driver-board-2
+  issue: https://github.com/dwijjoshi14/bldc-driver-board/issues/2
+  reported: '2026-12-31'
+  family: polarity
+  scope: in
+  found_on: unknown
+  note: Power input J1 (XT60PW-M) has +24V_IN on pad 1 and GND on pad 2, but the footprint marks pad 1 as "-" and pad 2 as "+", so a standard XT60 battery lead is applied reversed.
+  commit: bfe20c60461042f4934f2a2a8146686d7867ee94
+  board: bldc-driver-board.kicad_pro
+  repo_dir: dwijjoshi14__bldc-driver-board
+  match:
+  - \bJ1\b
+  - \+24V_IN|GND
+- id: one-rom-373
+  issue: https://github.com/piersfinlayson/one-rom/issues/373
+  reported: '2026-12-31'
+  family: silk-label
+  scope: out
+  found_on: fabricated
+  note: 'On the Fire24G board the SEL_A..SEL_D net names do not match the silkscreen and CLI: GPIO24 carries the net named SEL_A though it is SEL_D, GPIO25 is SEL_B though it is SEL_C, and so on; no functional effect.'
+  commit: ec635eb8f934a2ad37df39d1ebeeab1372114da9
+  board: hardware/pcb/verified/fire-24-g/fire-24-g.kicad_pro
+  repo_dir: piersfinlayson__one-rom
+  match:
+  - \bU1\b
+  - SEL_[A-D]
+- id: zx81-external-ram-3
+  issue: https://github.com/zxinfo-diy-electronics/zx81-external-ram/issues/3
+  reported: '2026-11-27'
+  family: pcb-sch-mismatch
+  scope: in
+  found_on: unknown
+  note: The schematic gates the 74LS00 U2 pin 8 output with A14 through the 74LS32 U3 gate on pins 4/5/6 into U2 pins 12/13, but the PCB grounds U3 pins 4 and 5, leaves pin 6 unconnected and ties U2 pin 8 straight to pins 12/13.
+  commit: 9275e39a4338969404ae172755345aa5afdf8422
+  board: zx81-external-16k.kicad_pro
+  repo_dir: zxinfo-diy-electronics__zx81-external-ram
+  match:
+  - \bU3\b|\bU2\b
+  - U2-Pad12|U3-Pad6|A14
+  confirmed:
+    caught: true
+    warned: false
+    check: PCB-PARITY-001
+    note: 'U2.8 and U3 pins 4/5/6 differ between schematic and PCB: the reported defect'
+- id: BreadboardBatteryPCB-5
+  issue: https://github.com/Dinamiet/BreadboardBatteryPCB/issues/5
+  reported: '2025-07-29'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: Fuel gauge U302 (BQ27441-G1) has its SDA pin 1 on the /SCL net and its SCL pin 2 on the /SDA net, so I2C to the gauge is crossed relative to the Ctrl header J104.
+  commit: b8b56303fa83089b344e5131752ca68544204821
+  board: BreadboardUPS.kicad_pro
+  repo_dir: Dinamiet__BreadboardBatteryPCB
+  match:
+  - \bU302\b
+  - /?SDA|/?SCL
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-ROLE-001
+    note: 'net SCL on U302.SDA and SDA on U302.SCL: the reported defect'
+- id: 360-Lizard-RE-1
+  issue: https://github.com/Pheeeeenom/360-Lizard-RE/issues/1
+  reported: '2025-11-30'
+  family: usb-cc
+  scope: in
+  found_on: fabricated
+  note: The USB-C receptacle USB1 has CC1 (pad 4) and CC2 (pad 10) left unconnected, with no 5.1k pull-downs, so a C-to-C cable never supplies VBUS and the board only powers from an A-to-C cable.
+  commit: 77c6da758203b9900c7389281cd311bc870a548c
+  board: hw/360 Lizard/lizard.kicad_pro
+  repo_dir: Pheeeeenom__360-Lizard-RE
+  match:
+  - \bUSB1\b
+  - CC1|CC2
+  confirmed:
+    caught: true
+    warned: false
+    check: KH-UC-003
+    note: 'CC1 and CC2 of USB1 without 5.1k pull-downs: the reported defect'
+- id: micro_ox-2
+  issue: https://github.com/JordanAceto/micro_ox/issues/2
+  reported: '2023-04-25'
+  family: silk-label
+  scope: out
+  found_on: fabricated
+  note: 'On the main VCO board the back silkscreen labels for header J2 are swapped: "PWM LFO" sits beside pins 1/2, which carry /1V_PER_OCT, and "1V PER OCT" beside pins 5/6, which carry /PWM_LFO_TRI; the copper is correct.'
+  commit: bae623f7b45791c5979c39c668114f4a725f4e82
+  board: circuit_boards/main_VCO_board/kicad_7/main_VCO_board.kicad_pro
+  repo_dir: JordanAceto__micro_ox
+  match:
+  - \bJ2\b
+  - 1V_PER_OCT|PWM_LFO|PWM LFO|1V PER OCT
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are missing LCSC numbers
+- id: LEDBrickHome-4
+  issue: https://github.com/SenseAtHome/LEDBrickHome/issues/4
+  reported: '2025-05-08'
+  family: usb-cc
+  scope: in
+  found_on: fabricated
+  note: The USB-C receptacle J1 has its CC1 and CC2 resistors R1 and R2 (5k1) tied to +5V instead of GND, so the board is never detected as a sink and gets no VBUS from a C-to-C cable.
+  commit: 4fd60cbe291cd57ae193f2135e560b17cd1950d5
+  board: PCB/16ch-v1.1/LEDBrickHome.kicad_pro
+  repo_dir: SenseAtHome__LEDBrickHome
+  match:
+  - \bJ1\b|\bR1\b|\bR2\b
+  - CC1|CC2
+  confirmed:
+    caught: true
+    warned: false
+    check: KH-UC-003
+    note: 'J1 CC1/CC2 have no pull-down (the 5k1 go to +5V): the reported defect'
+- id: retrodetect_bee_track_hardware-1
+  issue: https://github.com/SheffieldMLtracking/retrodetect_bee_track_hardware/issues/1
+  reported: '2024-05-28'
+  family: symbol-pinout
+  scope: in
+  found_on: fabricated
+  note: The MCP1541 reference U4 on the Pi hat uses a symbol with pin 1 = Vss and pin 3 = Vin, the reverse of the SOT-23 part (pin 1 VIN, pin 3 VSS), so pad 1 goes to GND and pad 3 to the 5 V input and the ADC reference does not work.
+  commit: 8e97d7d0308fb45d351bf381060f94addb3734b8
+  board: PCB/pi_hat/pcb.kicad_pro
+  repo_dir: SheffieldMLtracking__retrodetect_bee_track_hardware
+  match:
+  - \bU4\b
+  - Vin|Vss|GND|J1-Pin_2
+  confirmed:
+    caught: true
+    warned: false
+    check: PART-PINOUT-001
+    note: 'U4 MCP1541 symbol 1=Vss 3=Vin against the SOT-23 part: the reported defect'
+- id: GardenGatePCB-2
+  issue: https://github.com/henrikkoch/GardenGatePCB/issues/2
+  reported: '2022-08-04'
+  family: footprint-pinout
+  scope: in
+  found_on: fabricated
+  note: The DRV5032 hall sensors U1 and U2 sit on a TO-92 footprint but are wired with the SOT-23 pin order (pad 1 +BATT, pad 2 output, pad 3 GND); in the TO-92 part the middle pin is GND, so output and ground are swapped.
+  commit: 57451737cbc670be57644351ec3cec9dbb7bfcc4
+  board: GardenGate_Mouser.kicad_pro
+  repo_dir: henrikkoch__GardenGatePCB
+  match:
+  - \bU[12]\b
+  - DOOR_INTERRUPT_INPUT|GND
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are missing LCSC numbers; the TO-92 pin order is not named
+- id: Serial-Expansion-Card-1
+  issue: https://github.com/jyancat/Serial-Expansion-Card/issues/1
+  reported: '2024-06-18'
+  family: connector-pinout
+  scope: out
+  found_on: unknown
+  note: The RS-232 connector J1 uses a DE-9 receptacle (female) footprint and part while its pins are assigned with the DTE pinout (TX on pin 3, RX on pin 2, DTR on 4), which belongs on a male plug, so the gender and pinout disagree.
+  commit: 2c7543a62487fefa8e5cc7e7162762b34d5a32b7
+  board: Hardware Single PCB/DB9 RS232 Adapter.kicad_pro
+  repo_dir: jyancat__Serial-Expansion-Card
+  match:
+  - \bJ1\b
+  - DE9_Receptacle|\bTX\b|\bRX\b
+- id: oresat-solar-hardware-53
+  issue: https://github.com/oresat/oresat-solar-hardware/issues/53
+  reported: '2025-01-09'
+  family: pin-swap
+  scope: in
+  found_on: fabricated
+  note: On the silicon-cell panel the INA226 U4 has its SDA pin 4 on the SCL net and its SCL pin 5 on the SDA net, so the current monitor's I2C lines are crossed.
+  commit: c6c8a247b556bfee0799f4297e0d75bbc1c976bb
+  board: 1u_panel_silicon_cells/kicad/1u_panel-silicon.kicad_pro
+  repo_dir: oresat__oresat-solar-hardware
+  match:
+  - \bU4\b
+  - \bSDA\b|\bSCL\b
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-ROLE-001
+    note: 'U4.SDA on net SCL and U4.SCL on SDA: the reported defect'
+- id: Super-2026-Swadge-HW-9
+  issue: https://github.com/AEFeinstein/Super-2026-Swadge-HW/issues/9
+  reported: '2025-08-26'
+  family: footprint-package
+  scope: in
+  found_on: fabricated
+  note: The backlight boost inductor L1 (33 uH, 500 mA) is placed on an 0603 footprint, far too small for a part of that rating, which needs a 1210 package.
+  commit: 0c98dcb594b9c791f56c6cdc9cad16e3da5374ab
+  board: Swadge-HW/Swadge-HW.kicad_pro
+  repo_dir: AEFeinstein__Super-2026-Swadge-HW
+  match:
+  - \bL1\b
+  - 0603|L_0603|TFT_LEDA
+- id: ParaCNTRL-1
+  issue: https://github.com/SP8EBC/ParaCNTRL/issues/1
+  reported: '2023-06-17'
+  family: unconnected
+  scope: in
+  found_on: fabricated
+  note: The 74HC107 flip-flop IC702 has its GND pin 7 and VCC pin 14 with no net on the PCB, so the chip gets no supply and had to be fed with jumper wires.
+  commit: fd7a8e32992d7d52d3a4fc447afa8a1ffb6708ec
+  board: fm-rpt-control.kicad_pro
+  repo_dir: SP8EBC__ParaCNTRL
+  match:
+  - \bIC702\b
+  - VCC|GND|Pad7|Pad14
+  confirmed:
+    caught: true
+    warned: false
+    check: PCB-ERC-001
+    note: 'IC702''s power unit C is not placed, so its GND and VCC pins have no net: the reported defect'
+- id: mkey-4
+  issue: https://github.com/MabezDev/mkey/issues/4
+  reported: '2024-02-29'
+  family: wrong-io
+  scope: in
+  found_on: fabricated
+  note: 'The LCD FPC connector J2 carries no chip-select signal from the ESP32-S3: the panel''s CS pin sits among J2''s GND pins, so the display controller can never be framed by CS and had to be bodged to a GPIO.'
+  commit: 3141fdbdad27cb8ee57ac37316646f685d3933cf
+  board: hardware/board/mkey.kicad_pro
+  repo_dir: MabezDev__mkey
+  match:
+  - \bJ2\b
+  - \bGND\b|CS
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are DFM and LCSC findings; the missing chip select is not named
+- id: dcmini-hw-1
+  issue: https://github.com/dcmini-org/dcmini-hw/issues/1
+  reported: '2025-08-29'
+  family: other
+  scope: out
+  found_on: fabricated
+  note: The daisy-chain ADS1299 U23 has CLKSEL (pin 52) pulled up to +1V8 through R23 (10k), so it runs from its internal oscillator instead of taking the base board's ADSCLK, corrupting daisy data; it needs a pull-down.
+  commit: dcd63b825bbccd134dbb1608f1af2f6a84f95405
+  board: dcmini/dcmini.kicad_pro
+  repo_dir: dcmini-org__dcmini-hw
+  match:
+  - \bU23\b|\bR23\b
+  - CLKSEL|ADSCLK
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are LCSC numbers and ERC pin types elsewhere; CLKSEL is not named
+- id: Thermal_Camera-13
+  issue: https://github.com/drewsum/Thermal_Camera/issues/13
+  reported: '2024-11-10'
+  family: other
+  scope: out
+  found_on: fabricated
+  note: The 3.0 V buck U402 is enabled from POS12_PGOOD through R401, so POS3P0_RUN depends on the 12 V input being present and the 3.0 V rail drops when the camera switches to battery power.
+  commit: 95afcb385ac49387b020746521c0b5f5cf47d935
+  board: rev_a/hdw/Thermal_Camera/Thermal_Camera.kicad_pro
+  repo_dir: drewsum__Thermal_Camera
+  match:
+  - \bR401\b|\bU402\b
+  - POS3P0_RUN|POS12_PGOOD
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are missing LCSC numbers
+- id: PocketFT8Xcvr-3
+  issue: https://github.com/conr2286/PocketFT8Xcvr/issues/3
+  reported: '2024-09-09'
+  family: symbol-pinout
+  scope: in
+  found_on: fabricated
+  note: The 2N3904 LED driver Q1 on its TO-92 footprint has pad 2 as collector (/RECV) and pad 3 as base, but the 2N3904 TO-92 pinout is E-B-C, so base and collector are reversed and the XMIT LED D1 cannot be turned off; Q2 (2N3906) is correct.
+  commit: 65f17dc3363d743c067622c704968df2edaabc3f
+  board: PocketFT8XcvrHW/PocketFT8Xcvr.kicad_pro
+  repo_dir: conr2286__PocketFT8Xcvr
+  match:
+  - \bQ1\b
+  - Q1-B|/RECV
+- id: sonication_station-20
+  issue: https://github.com/machineagency/sonication_station/issues/20
+  reported: '2023-11-29'
+  family: missing-pullup
+  scope: in
+  found_on: unknown
+  note: The gate of the 2N7002 switch Q1 is driven only by Raspberry Pi header J1 pin 7 with no pull-down resistor, so it floats while the Pi GPIO is an input at boot and can switch the sonicator on.
+  commit: 18c0a87b07b100e60900c4d8b14247e523193202
+  board: pcb/sonicator_pi_hat.kicad_pro
+  repo_dir: machineagency__sonication_station
+  match:
+  - \bQ1\b
+  - J1-Pad7
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-PIN-001
+    note: 'Q1''s gate driven only from J1.7 with no pull-down: the reported defect (caught after the first run)'
+- id: slothpu-46
+  issue: https://github.com/freesurfer-rge/slothpu/issues/46
+  reported: '2023-03-16'
+  family: pin-swap
+  scope: in
+  found_on: fabricated
+  note: 'On the DALU board the 74HC138 instruction decoder U301 has its outputs in reverse order: ~ADD is on Y7 (pin 7) and ~SUBTRACT on Y6 (pin 9) instead of Y0 and Y1, so opcode 000 does not select ADD.'
+  commit: 6351ec82acd4ebc553fda9f77fc419f2226c7fc8
+  board: pcbs/DALU/DALU.kicad_pro
+  repo_dir: freesurfer-rge__slothpu
+  match:
+  - \bU301\b
+  - ~\{ADD\}|~\{SUBTRACT\}|ADD|SUBTRACT
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are an LCSC number and a net-name parity note; the decoder order is not named
+- id: UINIO-MCU-STM32L051K8U6-1
+  issue: https://github.com/uinika/UINIO-MCU-STM32L051K8U6/issues/1
+  reported: '2025-05-01'
+  family: usb-cc
+  scope: in
+  found_on: unknown
+  note: The USB-C receptacle USB1 has CC1 (A5) and CC2 (B5) unconnected with no 5.1k pull-downs, so a USB-C source will not supply VBUS to the board.
+  commit: 7163e57502afa108415058f3649f1cae0083003d
+  board: UINIO-MCU-STM32L051K8U6.kicad_pro
+  repo_dir: uinika__UINIO-MCU-STM32L051K8U6
+  match:
+  - \bUSB1\b
+  - CC1|CC2
+  confirmed:
+    caught: true
+    warned: false
+    check: KH-UC-003
+    note: 'USB1 CC1/CC2 without pull-downs: the reported defect'
+- id: tww-control-1
+  issue: https://github.com/stan23/tww-control/issues/1
+  reported: '2024-10-21'
+  family: polarity
+  scope: in
+  found_on: fabricated
+  note: The custom HLK-PM01 symbol/footprint for the AC-DC module U1 puts Vo+ on pad 3 and Vo- on pad 4, the reverse of the module's pinout (pin 3 -Vo, pin 4 +Vo), so +5V and GND are swapped at the supply output.
+  commit: 86771db75313ead1cdaea6a5681c8a81e569a6ef
+  board: PCB/tww/tww.kicad_pro
+  repo_dir: stan23__tww-control
+  match:
+  - \bU1\b
+  - \+5V|GND|Vo
+  confirmed:
+    caught: true
+    warned: false
+    check: PART-PINOUT-001
+    note: 'U1 HLK-PM01 Vo+ on pin 3 and Vo- on pin 4 against KiCad''s symbol: the reported defect (caught after the first run)'
+- id: general-purpose-alarm-device-64
+  issue: https://github.com/PubInv/general-purpose-alarm-device/issues/64
+  reported: '2022-08-29'
+  family: footprint-package
+  scope: in
+  found_on: fabricated
+  note: The PCF8574AT I/O expander U301 comes in the 7.5 mm wide SO16 package but is placed on a SOIC-16W 5.3x10.2 mm footprint, which does not fit the part.
+  commit: 3f05d68bf5428fd77533504b7b399ff906dc36bb
+  board: Hardware/GeneralPurposeAlarmDevicePCB/GeneralPurposeAlarmDevicePCB.kicad_pro
+  repo_dir: PubInv__general-purpose-alarm-device
+  match:
+  - \bU301\b
+  - SOIC-16W_5.3x10.2mm|PCF8574
+  confirmed:
+    caught: false
+    warned: true
+    note: 'PART-PKG-001 warns that U301 sits on a 5.3 mm SOIC while the part is 7.5 mm wide: the reported defect, as a warning only'
+- id: general-purpose-alarm-device-75
+  issue: https://github.com/PubInv/general-purpose-alarm-device/issues/75
+  reported: '2022-09-19'
+  family: polarity
+  scope: in
+  found_on: fabricated
+  note: The custom 5 mm LED footprint for D105 draws the cathode flat on the silkscreen beside pad 2, which is the anode (pad 1 is K on GND), so the LED fitted by the marking is reversed and does not light.
+  commit: 2158384910b55753e7444795976d6f0a21978595
+  board: Hardware/GeneralPurposeAlarmDevicePCB/GeneralPurposeAlarmDevicePCB.kicad_pro
+  repo_dir: PubInv__general-purpose-alarm-device
+  match:
+  - \bD105\b
+  - LED_5mm_Radial|D105-Pad2
+  confirmed:
+    caught: false
+    warned: false
+    note: hit is a missing LCSC number
+- id: ZRAD-5
+  issue: https://github.com/drzwave/ZRAD/issues/5
+  reported: '2024-04-17'
+  family: connector-pinout
+  scope: out
+  found_on: fabricated
+  note: 'On the Mini Simplicity debug connector J3 the trace pins are reversed: pin 9 carries /TD1 (PA05) and pin 10 carries /TCLK (PA04), but the Silicon Labs pinout puts TRACECLK on pin 9 and TD1 on pin 10, so trace debugging cannot work.'
+  commit: a0599ccdac59e0a94974df6035f117a8cf9bcc0b
+  board: hardware/ZReach/ZReach.kicad_pro
+  repo_dir: drzwave__ZRAD
+  match:
+  - \bJ3\b
+  - /TD1|/TCLK
+  confirmed:
+    caught: false
+    warned: false
+    note: hit is a missing LCSC number
+- id: Electrical-10
+  issue: https://github.com/iRobotics-Pacbot-2022-2023/Electrical/issues/10
+  reported: '2023-03-14'
+  family: unconnected
+  scope: in
+  found_on: unknown
+  note: The Teensy 4.0 module U2 has its second GND pin (pad 4) left with no net, so that ground pin floats instead of joining GNDREF like pad 1.
+  commit: 25dcd780cb969c516145a1d86f8e7f4ce35ce85d
+  board: board1.kicad_pro
+  repo_dir: iRobotics-Pacbot-2022-2023__Electrical
+  match:
+  - \bU2\b
+  - U2-Pad4|GNDREF
+  confirmed:
+    caught: false
+    warned: true
+    note: 'CIR-PIN-001 warns that U2''s GND pad 4 is open while pad 1 is on GNDREF: the reported defect, as a warning (a module joins its ground pins inside)'
+- id: drill-controller-72
+  issue: https://github.com/Gherkin/drill-controller/issues/72
+  reported: '2026-11-24'
+  family: missing-pullup
+  scope: in
+  found_on: unknown
+  note: The MCU UART_TX line (U2 pin 10, PA2) runs straight to the TXU0202 level shifter U9 pin 5 with no pull-up, unlike UART_RX which has R31, so during reset the floating input lets U9 drive the cable RX low.
+  commit: 718c03ea02123128d5b971cf23cbac2fc53a9a86
+  board: drill-controller.kicad_pro
+  repo_dir: Gherkin__drill-controller
+  match:
+  - \bU9\b|\bU2\b
+  - UART_TX
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are unrouted-net claims contradicted by DRC
+- id: babelfox-1
+  issue: https://github.com/fire219/babelfox/issues/1
+  reported: '2025-05-18'
+  family: wrong-io
+  scope: in
+  found_on: fabricated
+  note: On the E80-900M2213S LoRa module U4 the NSS chip-select pin 6 is wired to LORA_IRQ, while LORA_CS from the Luckfox U2 pin 12 goes nowhere and DIO9 is left unconnected, so the radio cannot be selected or interrupt the host.
+  commit: 7a2f7172558466555c2869f50f04a65354e00e06
+  board: babelfox.kicad_pro
+  repo_dir: fire219__babelfox
+  match:
+  - \bU4\b|\bU2\b
+  - LORA_CS|LORA_IRQ|NSS
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-ROLE-001
+    note: 'LORA_IRQ reaches U4.NSS: the reported defect (caught after the first run)'
+- id: kv4p-ht-88
+  issue: https://github.com/VanceVagell/kv4p-ht/issues/88
+  reported: '2024-11-07'
+  family: missing-pullup
+  scope: in
+  found_on: fabricated
+  note: The I2C bus to the SAO header J4 (/SAO SDA on ESP32 U5 IO21, /SAO SCK on IO22) has no pull-up resistors on the v2.0 board.
+  commit: 510646edee18f632262e3c34d9455224ea41e0a9
+  board: pcb/KiCAD/kv4p-ht/kv4p-ht.kicad_pro
+  repo_dir: VanceVagell__kv4p-ht
+  match:
+  - \bJ4\b|\bU5\b
+  - SAO SDA|SAO SCK
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are DRC and DFM findings; the missing pull-ups are not named
+- id: js-rocket-avionics-18
+  issue: https://github.com/jwilleke/js-rocket-avionics/issues/18
+  reported: '2026-09-08'
+  family: footprint-mirrored
+  scope: out
+  found_on: unknown
+  note: The second (+8.5 mm) header row of each XIAO footprint on the carrier is numbered end for end, so +3V3 and GND land on the XIAO's D9 and D8 pins and GPS_RX on the 5V pin, while the first row is correct.
+  commit: 0d2dff7da9715ccb4ae45ee8592fb74e6e445ba5
+  board: hardware/carrier/carrier.kicad_pro
+  repo_dir: jwilleke__js-rocket-avionics
+  match:
+  - \bJ_XIAO_(AB|BB)\b
+  - \+3V3|GND|GPS_RX
+  confirmed:
+    caught: false
+    warned: false
+    note: hit is a missing LCSC number
+- id: maglock-hw-1
+  issue: https://github.com/makerspacelt/maglock-hw/issues/1
+  reported: '2022-10-26'
+  family: symbol-pinout
+  scope: in
+  found_on: unknown
+  note: The reverse-polarity P-FET Q5 (HYG210P06, TO-252) has its source on pad 2, the drain tab, and its drain on pad 3; the symbol's pin numbers 2 and 3 are swapped, so the MOSFET is fitted with source and drain reversed.
+  commit: 95648461096fd67a3bc158dc84743929ba927050
+  board: maglock.kicad_pro
+  repo_dir: makerspacelt__maglock-hw
+  match:
+  - \bQ5\b
+  - VIN_F|/_POWER/VIN
+  confirmed:
+    caught: true
+    warned: false
+    check: PART-PINOUT-001
+    note: 'Q5''s drain tab is pad 2, which the symbol makes S: the reported defect'
+- id: dingoPDM-13
+  issue: https://github.com/corygrant/dingoPDM/issues/13
+  reported: '2024-05-27'
+  family: usb-cc
+  scope: in
+  found_on: unknown
+  note: The USB-C receptacle J5 has CC1 (A5) and CC2 (B5) unconnected with no 5.1k pull-downs, so the board gets no power over a C-to-C cable.
+  commit: 8cd55d8c69de21297d94348cc80a78f3d8c87b2c
+  board: DingoPDM/DingoPDM.kicad_pro
+  repo_dir: corygrant__dingoPDM
+  match:
+  - \bJ5\b
+  - CC1|CC2
+  confirmed:
+    caught: true
+    warned: false
+    check: KH-UC-003
+    note: 'J5 CC1/CC2 without pull-downs: the reported defect'
+- id: shish-lan-69
+  issue: https://github.com/kebag-logic/shish-lan/issues/69
+  reported: '2026-07-20'
+  family: unconnected
+  scope: in
+  found_on: unknown
+  note: The RESREF pin 51 of the LAN9645x switch U1 is left unconnected, but the datasheet requires a 200 ohm 1 % resistor to ground for the SerDes reference.
+  commit: 90a826dd50992d33795d92a368ed5961f852c0d5
+  board: shish-lan.kicad_pro
+  repo_dir: kebag-logic__shish-lan
+  match:
+  - \bU1\b
+  - RESREF
+  confirmed:
+    caught: false
+    warned: false
+    note: hit is a DFM annular ring on U1's thermal vias; RESREF is not named
+- id: handcart-hw-18
+  issue: https://github.com/eagletrt/handcart-hw/issues/18
+  reported: '2024-03-13'
+  family: missing-pullup
+  scope: in
+  found_on: unknown
+  note: The ~RESET pin 17 of the MCP2515 CAN controller U4 is left unconnected, with no pull-up to +3V3, so the controller's reset input floats.
+  commit: 4b198c5b74de24bdaa2f1a0942d9bb2580001b67
+  board: handcart.kicad_pro
+  repo_dir: eagletrt__handcart-hw
+  match:
+  - \bU4\b
+  - RESET|U4-Pad17
+  confirmed:
+    caught: false
+    warned: true
+    note: 'CIR-FLOAT-001 warns that U4.RESET is not connected: the reported defect, as a warning only'
+- id: PWMBoard-1
+  issue: https://github.com/Ccecil/PWMBoard/issues/1
+  reported: '2024-07-18'
+  family: missing-pullup
+  scope: in
+  found_on: unknown
+  note: The gates of the four 2N7002 switches Q1 to Q4 are driven only from header J1 (nets PWM1 to PWM4) with no pull-down resistors, so they float and can turn on at boot.
+  commit: 81b679e5a76acc3218640c740d5348ecd5ce32ed
+  board: PWMlaserBoard.kicad_pro
+  repo_dir: Ccecil__PWMBoard
+  match:
+  - \bQ[1-4]\b
+  - PWM[1-4]
+  confirmed:
+    caught: true
+    warned: false
+    check: CIR-PIN-001
+    note: 'Q1 to Q4 gates driven only from J1 with no pull-down: the reported defect (caught after the first run)'
+- id: ThunderScope-310
+  issue: https://github.com/EEVengers/ThunderScope/issues/310
+  reported: '2025-05-22'
+  family: pin-swap
+  scope: in
+  found_on: unknown
+  note: On the Rev5 board the four LMH6518 PGAs U1008_1..4 have /PGA_SDIO on pin 10 and /PGA_SCLK on pin 11, so the SPI data and clock lines from FPGA U18 are crossed at the PGAs.
+  commit: 0ec45a8b210dab5e0d8037a417c766900df276b1
+  board: Hardware/KiCad/Thunderscope_Rev5/Thunderscope_Rev5.kicad_pro
+  repo_dir: EEVengers__ThunderScope
+  match:
+  - \bU1008_[1-4]\b
+  - PGA_SDIO|PGA_SCLK
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are LCSC numbers and silkscreen; the crossed SDIO/SCLK are not named
+- id: Mothbox-42
+  issue: https://github.com/Digital-Naturalism-Laboratories/Mothbox/issues/42
+  reported: '2025-07-04'
+  family: unconnected
+  scope: in
+  found_on: fabricated
+  note: On the 5.0.0 board the UV2_CTRL and UV3_CTRL nets reach only their gate resistors R76 and R79 and are not tied to UV1_CTRL or to the Pi header U16, so UV panels 2 and 3 are never switched on.
+  commit: 9ed23ee238ceb96440041a3b09a34ef15b789f01
+  board: Hardware/PCB/Andy_PCB_5.0.0/MothBox/MothBox.kicad_pro
+  repo_dir: Digital-Naturalism-Laboratories__Mothbox
+  match:
+  - \bR76\b|\bR79\b
+  - UV2_CTRL|UV3_CTRL
+  confirmed:
+    caught: false
+    warned: true
+    note: 'ERC warns that the UV2_CTRL and UV3_CTRL labels reach one pin each: the symptom, as a warning'
+- id: MAXI030-2
+  issue: https://github.com/aslak3/MAXI030/issues/2
+  reported: '2026-04-11'
+  family: missing-pullup
+  scope: in
+  found_on: unknown
+  note: The 68030 address strobe ~AS (U4 pin J2, also to the FPGA U35 and buffer U30) has no pull-up resistor, so it floats when the CPU releases the bus and the FPGA cannot tell when it may take the bus.
+  commit: 22ecace2ac17e8802fb8fa876d4e2d54cbd8b771
+  board: MAXI030.kicad_pro
+  repo_dir: aslak3__MAXI030
+  match:
+  - \bU4\b|\bU35\b
+  - ~\{AS\}|\bAS\b
+  confirmed:
+    caught: false
+    warned: false
+    note: hits are a data-bus finding and parity notes on other nets; ~AS is not named

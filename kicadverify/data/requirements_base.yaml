@@ -134,6 +134,7 @@ requirements:
   - id: PCB-DEC-001
     text: "Every bypass capacitor on a supply rail sits within params.pcb.dec_max_mm of the nearest IC pin on that rail"
     acceptance: no_findings
+    gate: release                   # layout quality, not a fab rejection: 8 of 12 boards their owners report working put a capacitor beyond 5 mm
     source: {kind: datasheet, ref: "The bypass loop inductance is dominated by the trace between capacitor and pin: datasheet layout notes put the capacitor at the pin"}
   - id: PCB-GNDREF-001
     text: "Each signal net has ground copper on an adjacent layer along its route: return current follows the signal, and a plane gap sends it looking for another way"

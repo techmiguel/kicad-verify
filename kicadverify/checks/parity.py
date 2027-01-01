@@ -3,6 +3,7 @@
 Own implementation because `kicad-cli pcb drc --schematic-parity` hangs (>10 min, growing memory)
 with KiCad 10.0.5 on at least one real project, while the netlist export takes ~1 s.
 """
+import fnmatch
 import re
 
 from ..netlist import norm_net, same_net_name, same_value
@@ -108,7 +109,33 @@ def polarity_pads(comps, pcb):
     return found, n
 
 
-def run(board, nl, label):
+NC_PIN = re.compile(r"^(N\.?C\.?|DNC|NC\d*|RESERVED|RSVD|SBU\d?)$", re.I)
+
+
+def _library_pairing(c, fp, lib):
+    """True when the part is a KiCad library symbol drawn as the library draws it (same pin numbers)
+    on a footprint that the library symbol names or whose filters match: the pads the symbol leaves
+    out (a sensor's do-not-connect pads, a USB 2.0 receptacle's SBU pads) are the library's choice"""
+    if lib is None or not c.get("lib") or not c.get("part"):
+        return False
+    e = lib.get(f"{c['lib']}:{c['part']}")
+    if not e or set(e.get("pins") or {}) != set(c["pins"]):
+        return False
+    name = fp["name"].split(":")[-1]
+    if e.get("footprint") and e["footprint"].split(":")[-1] == name:
+        return True
+    return any(fnmatch.fnmatch(name, f) for f in e.get("fp_filters") or [])
+
+
+def _library(params):
+    try:
+        from .. import partdata
+        return partdata.Library.load(params)
+    except Exception:
+        return None
+
+
+def run(board, nl, label, params=None):
     if nl is None or not nl.get("components"):
         return [not_verifiable("PCB-PARITY-001", f"{label}: no schematic netlist"),
                 not_verifiable("PCB-PINMAP-001", f"{label}: no schematic netlist"),
@@ -121,6 +148,7 @@ def run(board, nl, label):
     sch_members, pcb_members = _members(pin_net, pcb)
     diffs, pinmap, n_comp, n_pins = [], [], 0, 0
     pin_warn = set()
+    lib = None  # KiCad's symbol library, loaded on the first footprint with pads the symbol leaves out
     value_warn = []
     renamed = set()
     for ref, c in comps.items():
@@ -167,6 +195,12 @@ def run(board, nl, label):
                         and norm_net(padnet[q]) == norm_net(want) and pad_count[q] > 1 for q in sym_pins):
                     continue
                 text = f"{ref}: symbol pin {pin} ({c['pins'][pin]['name'] or '-'}) has no pad in {fp['name']}"
+                if (not want or want.startswith("unconnected-")) and (
+                        NC_PIN.match((c["pins"][pin]["name"] or "").strip())
+                        or c["pins"][pin].get("type") == "no_connect"):
+                    # a pin the part does not use (NC, a USB-C receptacle's SBU on a USB 2.0 board), left
+                    # open in the schematic, needs no pad: nothing is lost and nothing has to fit
+                    continue
                 if not want or want.startswith("unconnected-"):
                     # nothing is lost electrically; whether the part still fits (a module row
                     # without holes) is for a person to confirm
@@ -206,6 +240,11 @@ def run(board, nl, label):
                 diffs.append(f"{ref}.{pin}: net {got} on PCB vs {want} in schematic")
         extra = sorted({p["number"] for p in fp["pads"] if p["type"] != "np_thru_hole"} - sym_pins - NON_ELECTRICAL_PAD)
         unused = [n for n in extra if not padnet.get(n)]
+        if unused and sym_pins and lib is not False:
+            if lib is None:
+                lib = _library(params) or False
+            if lib and _library_pairing(c, fp, lib):
+                unused = []
         if unused and sym_pins:
             # pads with no symbol pin and no net on the PCB (a tactile switch's second pair, a
             # connector's shell tabs) lose no connection: a warning to confirm the footprint

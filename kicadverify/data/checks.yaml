@@ -67,7 +67,7 @@ checks:
     modes: [fast, full]
     inputs: [.kicad_pcb]
     covers: "Every copper zone carries a net, is filled on each copper layer it claims, and every fill reaches a pad, track or via of its net on its layer (tracks with their width, vias with their ring), directly or through other fills of its net it meets (an unconnected island in the file is copper the next DRC refill deletes from the Gerbers)"
-    limits: "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped"
+    limits: "Thermal-relief pad connection is judged by the pad sitting inside the fill outline; connectivity to the rest of the net is DRC (PCB-CONN-001); keepout zones are skipped; under ship, a zone saved without its fill that KiCad's refill fills is a note: the package is plotted after the refill"
   BRD-LINK-001:
     title: Board-to-board connections (params.interconnects)
     layer: circuit
@@ -94,7 +94,7 @@ checks:
     layer: kicad
     modes: [fast, full]
     inputs: [.kicad_sch, .kicad_pcb]
-    covers: Symbol pins without a pad (unless another pin of the same symbol on the same net has a pad carrying it, as when one contact is drawn as two pins); electrical pads without a symbol pin (wrong package or numbering)
+    covers: Symbol pins without a pad (unless another pin of the same symbol on the same net has a pad carrying it, as when one contact is drawn as two pins); electrical pads without a symbol pin (wrong package or numbering); a pin the part does not use (NC, a USB-C receptacle's SBU on a USB 2.0 board) left open needs no pad, and pads a KiCad library symbol leaves out, on the footprint that symbol names, are the library's choice
     limits: A pin number that exists in both but means something else (MOD-PINOUT-001)
   PCB-POLPAD-001:
     title: Polarity of the symbol's pins on the footprint's pads
@@ -122,21 +122,21 @@ checks:
     layer: kicad
     modes: [fast, full]
     inputs: [.kicad_sch]
-    covers: Pins named for a bus role (SDA, SCL, D+, D-, MOSI, MISO, SCK, TX, RX, with alternates like PB7/I2C1_SDA) wired to a role that cannot work with them, also through one small series resistor; RP2040 and Pico GPIOs by their fixed I2C and UART functions; nets named for one signal that only reach pins of its partner (a warning when every pin agrees and only the name is wrong); loads on the ESP32's (and ESP32-S2's GPIO46) input-only pins; ESP8266 and ESP32 module flash pins wired to other parts and boot straps held the wrong way (ESP8266 GPIO15 without a pull-down, GPIO0/GPIO2 held low, ESP32 GPIO12 pulled high, EN without a pull-up); an SPI peripheral's SDI or SDO on the controller's other line; QSPI, memory data and address lines whose net number is not the pin's (a warning for a data swap inside one SDRAM byte lane; one offset on every line, as word-addressed memories have, is not judged); a 6-pin FTDI serial header with TX and RX crossed; the two poles of a relay that switch the halves of a pair wired to different contacts; I2C lines without a pull-up (a warning when the line leaves the board); a battery or thermistor divider on an MCU pin without an ADC input, and on the ESP32-C3's ADC2; MCU pins checked against the I2C, SPI, UART, CAN, I2S and USB functions KiCad's library symbol gives them (also when the board draws its own symbol of the chip); LEDs on a MAX7219/MAX7221 matrix with the anode on a DIG pin or the cathode on a SEG pin
+    covers: Pins named for a bus role (SDA, SCL, D+, D-, MOSI, MISO, SCK, TX, RX, with alternates like PB7/I2C1_SDA) wired to a role that cannot work with them, also through one small series resistor; RP2040 and Pico GPIOs by their fixed I2C and UART functions; nets named for one signal that only reach pins of its partner (a warning when every pin agrees and only the name is wrong); loads on the ESP32's (and ESP32-S2's GPIO46) input-only pins; ESP8266 and ESP32 module flash pins wired to other parts and boot straps held the wrong way (ESP8266 GPIO15 without a pull-down, GPIO0/GPIO2 held low, ESP32 GPIO12 pulled high, EN without a pull-up); an SPI peripheral's SDI or SDO on the controller's other line; QSPI, memory data and address lines whose net number is not the pin's (a warning for a data swap inside one SDRAM byte lane; one offset on every line, as word-addressed memories have, is not judged); a 6-pin FTDI serial header with TX and RX crossed; the two poles of a relay that switch the halves of a pair wired to different contacts; I2C lines without a pull-up (a warning when the line leaves the board); a battery or thermistor divider on an MCU pin without an ADC input, and on the ESP32-C3's ADC2; MCU pins checked against the I2C, SPI, UART, CAN, I2S and USB functions KiCad's library symbol gives them (also when the board draws its own symbol of the chip); LEDs on a MAX7219/MAX7221 matrix with the anode on a DIG pin or the cathode on a SEG pin; a net named for a chip select, an interrupt or a reset that reaches a peripheral's pin of another of those functions and none of its own (LORA_IRQ on a radio's NSS), a FAIL when another chip drives the net
     limits: Pins named only by port (PB4, IO21) state no role unless the chip's function table is known; UART names on connectors are not judged, since a header may be named from the cable's side
   CIR-PIN-001:
     title: Pins that must be connected or set
     layer: kicad
     modes: [fast, full]
     inputs: [.kicad_sch]
-    covers: A regulator's enable pin (EN, CE, SHDN, ON/OFF) left unconnected; the crystal pins (XI/XO, XTAL1/XTAL2, OSCIN/OSCOUT) of a chip that is not a microcontroller and has no internal oscillator variant, both left open; a USB-C receptacle's CC pin pulled to ground through a resistor other than 5.1 kohm
-    limits: Regulators are recognised by name and by their IN and OUT pins; an enable pin with an internal pull-up the datasheet allows to float is still reported; a USB-C source's pull-ups are not judged
+    covers: A regulator's enable pin (EN, CE, SHDN, ON/OFF) left unconnected; the crystal pins (XI/XO, XTAL1/XTAL2, OSCIN/OSCOUT) of a chip that is not a microcontroller and has no internal oscillator variant, both left open; a USB-C receptacle's CC pin pulled to ground through a resistor other than 5.1 kohm; one of a chip's twin supply pins (GND, VSS, VDD, VCC) left open while another is connected (a warning on a module, which joins them inside); a low-side N-MOSFET whose gate only a connector drives, with no pull-down
+    limits: Regulators are recognised by name and by their IN and OUT pins; an enable pin with an internal pull-up the datasheet allows to float is still reported; a USB-C source's pull-ups are not judged; supply pins are matched by name, so a part that names its twin pins differently (GND_1, EP) is not judged; a gate driven through a connector from a driver that holds it low is still reported
   PCB-FOOT-001:
     title: Approved footprints
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb, verification/pcb/approved_footprints.txt]
-    covers: Footprints not in the approved list
+    covers: Footprints not in the approved list; every footprint library shipped with KiCad 10 is approved by default, and a footprint with no copper pad (a logo, a mark) needs no approval
     limits: Whether the approved list itself is right; approve each entry against the datasheet
   PCB-MODEL-001:
     title: 3D models present
@@ -158,13 +158,13 @@ checks:
     modes: [fast, full]
     inputs: [.kicad_pcb]
     covers: Silkscreen ink over exposed copper pads, from footprint art and board-level art on F.SilkS and B.SilkS, the stroke sampled along its length so a line crossing a pad between its corners counts; each finding names the item and every pad it touches, identical strokes of one footprint grouped. A stroke whose centre line enters the copper fails; one that only reaches the pad edge with half its width warns (the fab clips it at the mask opening)
-    limits: Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver)
+    limits: Text on the silkscreen is not measured (font metrics vary by font); pad shapes the parse does not cover (custom) are counted as unchecked; whether an overlap is deliberate is the designer's call (params.pcb.silk_pads_ok or a waiver); under ship and the full mode, custom pads are covered by kicad-cli DRC's silk_over_copper when the project's DRC reports it; ink that only grazes a pad edge is a note, not a finding; ink on a MountingHole's ring is a warning (no solder joint there)
   PCB-USB-001:
     title: USB data pair match (direct .kicad_pcb parse)
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb]
-    covers: "The two lines of a USB data pair matched: routed length within the skew budget (params.pcb.usb_skew_mm, or params.pcb.usb_fs_skew_mm on a full-speed-only pair), the same layer changes and the same layers; pairs matched by name (D+/D-, DP/DM, USB_D_P...) or declared in params.pcb.usb_pairs"
+    covers: "The two lines of a USB data pair matched: routed length within the skew budget (params.pcb.usb_skew_mm, or params.pcb.usb_fs_skew_mm on a full-speed-only pair), the same layer changes and the same layers; pairs matched by name (D+/D-, DP/DM, USB_D_P...) or declared in params.pcb.usb_pairs; on a full-speed-only pair, an unmatched layer change is not reported (a stub of a millimetre or two at 12 Mb/s)"
     limits: "Impedance and coupling geometry (track width, gap) is not measured from the stackup; a pair whose nets are neither D+/D- shaped nor declared is not checked (nets KiCad auto-named, Net-(J1-D+), are not matched); the speed comes from the chip on the pair (a list of full-speed-only and high-speed parts): a chip in neither list gets the 1.5 mm budget, and a full-speed pair only warns past 15 mm"
   PCB-WIDTH-001:
     title: Power track width
@@ -192,21 +192,21 @@ checks:
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb]
-    covers: Outer-layer tracks, vias and pads of other nets inside the washer radius
+    covers: Outer-layer tracks, vias and pads of other nets inside the washer radius; a board with no MountingHole footprint and no footprint made only of holes of 2.5 mm or more has nothing to keep clear and passes
     limits: Copper zones; screw heads larger than the configured radius
   CIR-POL-001:
     title: Polarity (LEDs, diodes, clamps, polarized capacitors)
     layer: circuit
     modes: [fast, full]
     inputs: [.kicad_sch]
-    covers: LEDs whose anode resolves to GND, reverse-biased LEDs, diodes forward-shorting a rail, reversed flyback diodes across relays/inductors, forward-biased clamps, reversed polarized capacitors
+    covers: LEDs whose anode resolves to GND, reverse-biased LEDs, diodes forward-shorting a rail, reversed flyback diodes across relays/inductors, forward-biased clamps, reversed polarized capacitors; a low-side N-MOSFET with its drain on ground and its source on the load, and a reverse-polarity P-MOSFET (gate to ground) with its source on the input connector, both defeated by their body diode
     limits: Parts on nets of unknown voltage (listed as unchecked in the coverage); footprint pin 1 vs symbol (MOD-FOOT-001, HUM-POL-001)
   CIR-REG-001:
     title: Fixed regulators vs rail
     layer: circuit
     modes: [fast, full]
     inputs: [.kicad_sch]
-    covers: Fixed regulators whose output voltage (from the part value) differs from the rail; input below output + dropout
+    covers: Fixed regulators whose output voltage (from the part value) differs from the rail; input below output + dropout; the rail is compared across 0 ohm links, closed jumpers, ferrites and fuses (a regulator behind its output jumper on a rail named for another voltage fails); a rail no name gives a voltage to takes the regulator's own in the other checks and is a note
     limits: Adjustable regulators and part values the patterns do not recognise; thermal dissipation
   CIR-LED-001:
     title: LED current
@@ -262,8 +262,8 @@ checks:
     layer: board
     modes: [fast, full]
     inputs: [.kicad_pcb, .kicad_pro (net classes), params.isolation.barriers]
-    covers: "Smallest copper-to-copper distance between the two sides of each declared barrier, per copper layer (tracks, vias, pads, zone fills). A straight-line distance at or above the requirement implies the PCB creepage and clearance meet it"
-    limits: "Component bodies and leads above the board, relay/transformer internals, distance through the insulation between layers, creepage around slots (a shortfall on a board with cutouts is an unchecked item, not a FAIL), pollution degree and material group (they are in the required value the project declares). kicad-verify ships no normative distances"
+    covers: "Smallest copper-to-copper distance between the two sides of each declared barrier, per copper layer (tracks, vias, pads, zone fills). A straight-line distance at or above the requirement implies the PCB creepage and clearance meet it. With no barrier declared, the board passes only when no net is named for mains or a voltage above 60 V and no part sits on mains (relay, triac, AC-DC module, varistor, X/Y capacitor, transformer, offline converter, mains-pitch terminal block); otherwise it asks for the barriers and names what it saw"
+    limits: "Component bodies and leads above the board, relay/transformer internals, distance through the insulation between layers, creepage around slots (a shortfall on a board with cutouts is an unchecked item, not a FAIL), pollution degree and material group (they are in the required value the project declares). kicad-verify ships no normative distances. The no-barrier pass reads names: a mains board whose nets and parts are named in no way it knows still has to declare its barriers"
   FAB-GERBER-001:
     title: Mandatory Gerber layers
     layer: fab
@@ -304,7 +304,7 @@ checks:
     layer: fab
     modes: [full]
     inputs: [the zip, BOM and CPL that `kicadverify ship` builds, .kicad_pcb]
-    covers: Read back from the zip itself - one copper Gerber per copper layer, both solder masks, the outline and a drill file; every Gerber ends with M02 and states its format, every Excellon file runs from M48 to M30; the outline's drawn extent matches the board's Edge.Cuts within 0.3 mm; with assembly, a fab part number on every BOM line and as many CPL lines as parts ordered
+    covers: Read back from the zip itself - one copper Gerber per copper layer, both solder masks, the outline and a drill file; every Gerber ends with M02 and states its format, every Excellon file runs from M48 to M30; the outline's drawn extent matches the board's Edge.Cuts within 0.3 mm; with assembly, a fab part number on every BOM line and as many CPL lines as parts ordered; a board where no part carries a part number is one finding (add them, or order bare boards), not one per part
     limits: Run only by `kicadverify ship`; CPL rotations against the fab's library are not checked (the fab's placement preview shows them); stock and price at the fab are not checked
   ASSERT:
     title: Declarative project assertion

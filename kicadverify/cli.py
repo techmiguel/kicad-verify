@@ -13,7 +13,7 @@ from . import (__version__, attest, config, interface, manifest, netlist, output
                review, signoff, waivers)
 from .checks import assertions, board as board_mod
 from .checks import circuit, dfm, ercset, fab, happy, interconnect, isolation, kicad_cli, parity, parts, verify
-from .report import FAIL, PASS, SKIP, WARN, Result
+from .report import FAIL, PASS, SKIP, WARN, Result, count
 
 EXIT_OK, EXIT_BLOCKED, EXIT_CONFIG, EXIT_NO_PROJECT = 0, 1, 2, 3
 PROJECT_COMMANDS = (
@@ -108,7 +108,7 @@ def checks(root, proj, mode):
             # own crash and the rest still run (open-ambient-sensor lost parity, DFM and fab
             # checks to a crash in the decoupling check)
             steps = (("board checks", board_mod.run, (b, label, proj, k["pcb"], nl), {"refill": mode == "full"}),
-                     ("parity", parity.run, (b, nl, label), {}),
+                     ("parity", parity.run, (b, nl, label), {"params": params}),
                      ("DFM", dfm.run, (b, k["pro"], label, params, k["pcb"]), {}),
                      ("isolation", isolation.run, (b, k["pro"], label, params, k["pcb"]), {}),
                      ("fab outputs", fab.run, (root, k["pcb"], b, label, params, mode), {}),
@@ -146,9 +146,9 @@ def checks(root, proj, mode):
         with ThreadPoolExecutor(max_workers=4) as ex:
             for r in ex.map(lambda j: j(), jobs):
                 results += r
-    for lab, _k in labelled:  # second-source pass: tag what the engine also reports
+    for lab, kk in labelled:  # second-source pass: tag what the engine also reports
         try:
-            results = verify.gate(results, lab, params, ev_dir if mode == "full" else None)
+            results = verify.gate(results, lab, params, ev_dir if mode == "full" else None, pro=kk.get("pro"))
         except Exception as e:
             results.append(Result("VERIFY-GATE", WARN, f"{lab}: second-source gate failed: {e}",
                                   outcome=report.NOT_VERIFIABLE))
@@ -429,6 +429,17 @@ def build_parser():
     p.add_argument("--reason", required=True, help="why it does not apply, e.g. 'No hazardous voltage: 5 V USB only'")
     p.add_argument("--by", required=True, help="who decided it")
     p.add_argument("--path", default=".", help="project path (default: current directory)")
+    p = sub.add_parser("accept", help="accept findings you reviewed, by the key printed next to each, with the "
+                                      "reason (written to verification/pcb/waivers.yaml, shown in every report)")
+    p.add_argument("keys", nargs="*", help="finding keys from ship or verify, e.g. 5a5454ee6a")
+    p.add_argument("--check", action="append", default=[], metavar="ID",
+                   help="every current finding and unchecked item of this requirement (repeatable)")
+    p.add_argument("--warnings", action="store_true",
+                   help="every warning that blocks the fab gate in the last run (never a FAIL)")
+    p.add_argument("--reason", required=True, help="why it is fine, e.g. 'I2C pull-ups are on the mainboard'")
+    p.add_argument("--by", required=True, help="who reviewed it")
+    p.add_argument("--expires", help="date after which the acceptance lapses (YYYY-MM-DD)")
+    p.add_argument("--path", default=".", help="project path (default: current directory)")
     p = sub.add_parser("check-attestation", help="re-check an attestation against the files on disk")
     p.add_argument("attestation", help="the .intoto.json file")
     p.add_argument("--path", default=".")
@@ -654,6 +665,8 @@ def main(argv=None):
         return 0
     if a.cmd == "exclude":
         return _exclude(proj, a)
+    if a.cmd == "accept":
+        return _accept(proj, a)
     if a.cmd == "signoff":
         ids = {r["id"] for r in proj["requirements"] if r.get("method") == "human"}
         if a.id not in ids:
@@ -778,6 +791,7 @@ def _ship(root, proj, a):
         print(f"NOT READY: the package could not be built: {e}", file=sys.stderr)
         return EXIT_BLOCKED
     run = copy.deepcopy(proj)
+    run["shipping"] = True  # the package is plotted after KiCad's refill: saved-unfilled zones are filled in it
     fabp = {**(run["params"].get("fab") or {}), "dir": str(out), "assembly": assembly}
     if prof:
         fabp["profile"] = proj["params"].get("fab", {}).get("profile") or prof["name"]
@@ -946,6 +960,123 @@ def _check_attestation(a):
     print("The attestation " + ("HOLDS for the files on disk." if res["holds"] else
                                 "does NOT hold for the files on disk (see above)."))
     return 0 if res["holds"] else EXIT_BLOCKED
+
+
+def _last_report(proj):
+    """The newest verify report of the project: `verify`'s or one of `ship`'s."""
+    cands = [proj["dir"] / "reports" / "verify_report.json"]
+    cands += sorted((proj["dir"] / "ship").glob("*/verify_report.json"))
+    cands = [c for c in cands if c.exists()]
+    if not cands:
+        return None, None
+    path = max(cands, key=lambda c: c.stat().st_mtime)
+    return path, json.loads(path.read_text(encoding="utf-8"))
+
+
+def acceptable(rep):
+    """Every finding and unchecked item of the report as {check, key, text, status, req, warning}:
+    `warning` marks a finding below FAIL in a requirement that blocks the fab gate through it."""
+    cov_check = {}
+    for r in rep.get("results") or []:
+        for u in ((r.get("coverage") or {}).get("unchecked") or []):
+            cov_check.setdefault(u.get("key"), r["check"])
+    blocking = {b["id"] for b in rep["verification"]["gates"]["fab"]["blockers"]}
+    out = []
+    for v in rep["verification"]["requirements"]:
+        soft = v["id"] in blocking and v["status"] == "FAILED" and v.get("severity") == "warning"
+        seen = set()
+        for f in v.get("findings") or []:
+            if not f.get("key"):
+                continue
+            seen.add(f["key"])
+            st = f.get("status") or "FAIL"
+            out.append({"check": f.get("check") or v["id"], "key": f["key"], "text": f.get("text", ""),
+                        "status": st, "req": v["id"], "warning": soft and st == "WARN"})
+        for u in ((v.get("coverage") or {}).get("unchecked") or []):
+            if u.get("key") and u["key"] not in seen:
+                out.append({"check": cov_check.get(u["key"], v["id"]), "key": u["key"], "text": u.get("text", ""),
+                            "status": "UNCHECKED", "req": v["id"], "warning": False})
+    return out
+
+
+def _accept(proj, a):
+    """Append one waiver per accepted finding to waivers.yaml, keeping the file's comments."""
+    import datetime
+    if not a.reason.strip() or not a.by.strip():
+        print("--reason and --by must say something", file=sys.stderr)
+        return EXIT_CONFIG
+    if not (a.keys or a.check or a.warnings):
+        print("name the findings: their keys, --check ID, or --warnings", file=sys.stderr)
+        return EXIT_CONFIG
+    path, rep = _last_report(proj)
+    if not rep or not rep.get("verification"):
+        print("no verification report yet: run `kicadverify ship` or `kicadverify verify` first", file=sys.stderr)
+        return EXIT_CONFIG
+    if rep.get("design_hash") != config.design_hash(proj["root"]):
+        print(f"the last report ({path}) is for an earlier version of the design: run ship or verify again, "
+              "so the keys you accept are the board's current findings", file=sys.stderr)
+        return EXIT_CONFIG
+    items = acceptable(rep)
+    by_key = {}
+    for it in items:
+        by_key.setdefault(it["key"], it)
+    chosen, missing = [], []
+    for k in a.keys:
+        (chosen.append(by_key[k]) if k in by_key else missing.append(k))
+    for rid in a.check:
+        sel = [it for it in items if it["req"] == rid or it["check"] == rid]
+        if not sel:
+            missing.append(rid)
+        chosen += sel
+    if a.warnings:
+        chosen += [it for it in items if it["warning"]]
+    if missing:
+        print(f"not in the last report ({path.name}): {', '.join(missing)}", file=sys.stderr)
+        return EXIT_CONFIG
+    have = {(w.get("check"), w.get("key")) for w in proj["waivers"]}
+    uniq, seen = [], set()
+    for it in chosen:
+        if (it["check"], it["key"]) in have or (it["check"], it["key"]) in seen:
+            continue
+        seen.add((it["check"], it["key"]))
+        uniq.append(it)
+    if not uniq:
+        print("nothing new to accept: every finding named is already in waivers.yaml")
+        return 0
+    f = Path(proj["dir"]) / "waivers.yaml"
+    text = f.read_text(encoding="utf-8") if f.exists() else "waivers: []\n"
+    today = datetime.date.today().isoformat()
+    entries = []
+    for it in uniq:
+        w = {"check": it["check"], "key": it["key"], "reason": a.reason.strip(), "date": today, "by": a.by.strip()}
+        if a.expires:
+            w["expires"] = a.expires
+        w["finding"] = it["text"][:200]
+        entries.append("  - " + json.dumps(w, ensure_ascii=False))
+    lines = text.splitlines()
+    i = next((k for k, ln in enumerate(lines) if re.match(r"^waivers:", ln)), None)
+    if i is None:
+        lines += ["waivers:"] + entries
+    elif lines[i].strip() == "waivers: []":
+        lines[i:i + 1] = ["waivers:"] + entries
+    else:
+        j, last = i + 1, i
+        while j < len(lines) and (lines[j].startswith(" ") or not lines[j].strip()):
+            if lines[j].lstrip().startswith("- "):
+                last = j
+            j += 1
+        lines[last + 1:last + 1] = entries
+    new = "\n".join(lines) + "\n"
+    got = (yaml.safe_load(new) or {}).get("waivers") or []
+    if len(got) < len(proj["waivers"]) + len(uniq):
+        print(f"could not add the waivers to {f}: edit its waivers: list by hand", file=sys.stderr)
+        return EXIT_CONFIG
+    f.write_text(new, encoding="utf-8")
+    fails = [it for it in uniq if it["status"] == "FAIL"]
+    print(f"Accepted {count(len(uniq), 'finding')} ({a.reason.strip()}, {a.by.strip()}) in {f}"
+          + ("; 1 of them is a FAIL" if len(fails) == 1 else f"; {len(fails)} of them are FAILs" if fails else "")
+          + ". Run ship or verify again to see the verdict.")
+    return 0
 
 
 def _exclude(proj, a):

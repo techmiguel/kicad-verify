@@ -361,7 +361,10 @@ _SYN = [{"VIN", "IN", "VI", "INPUT"}, {"VOUT", "OUT", "VO", "OUTPUT"}, {"GND", "
         {"VCC", "VDD", "V+", "+V", "VS+", "VCC+", "VS"}, {"V-", "-V", "VS-", "VEE", "GND", "VSS"},
         {"-IN", "IN-", "INN", "-INA", "-"}, {"+IN", "IN+", "INP", "+INA", "+"},
         {"EN", "ENABLE", "CE", "SHDN", "ON/OFF", "ONOFF", "EN/UVLO"}, {"ADJ", "FB", "ADJ/FB"},
-        {"SDA", "SDI/SDA", "SDA/SDI"}, {"SCL", "SCK/SCL", "SCL/SCK", "SCLK/SCL"}]
+        {"SDA", "SDI/SDA", "SDA/SDI"}, {"SCL", "SCK/SCL", "SCL/SCK", "SCLK/SCL"},
+        # an isolated converter's outputs and an AC-DC module's inputs (HLK-PM01: Vo+ / +Vout)
+        {"VOUT+", "+VOUT", "VO+", "+VO", "OUT+", "+OUT", "V+OUT"}, {"VOUT-", "-VOUT", "VO-", "-VO", "OUT-", "-OUT"},
+        {"AC/L", "ACL", "AC1", "L", "AC(L)", "LINE"}, {"AC/N", "ACN", "AC2", "N", "AC(N)", "NEUTRAL"}]
 
 
 def canon(name):

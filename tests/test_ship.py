@@ -161,5 +161,5 @@ def test_text_separates_defects_from_decisions():
            "blocking": ["CIR-POL-001 FAILED: D2 reversed -> fix", "ISO-SEP-001 NOT_VERIFIABLE: no barriers -> decide"],
            "files": {}, "not_covered": ["that the circuit works"], "upload": ""}
     t = ship.text(man)
-    assert "1 defect found" in t and "1 check that could not decide" in t
-    assert t.index("CIR-POL-001") < t.index("could not decide") < t.index("ISO-SEP-001")
+    assert "1 failed requirement to fix" in t and "1 check waiting on an input" in t
+    assert t.index("CIR-POL-001") < t.index("waiting on an input") < t.index("ISO-SEP-001")

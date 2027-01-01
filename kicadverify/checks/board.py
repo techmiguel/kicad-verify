@@ -178,10 +178,10 @@ def power_width(board, label, params):
     if gaps:
         detail += f"; {count(len(gaps), 'net')} with thin tracks and no declared current"
     if pour_only:
-        detail += f"; {count(len(pour_only), 'net')} routed by copper pour only"
-    gaps = gaps + [{"key": vkey("widthpour", net),
-                    "text": f"{net}: routed only by copper pour on {', '.join(sorted(pour_nets[net]))}; "
-                            "a pour has no trace width to judge"} for net in pour_only]
+        # a net carried by copper pour has no trace to be too narrow: the pour is wider than any
+        # track would be. A neck inside a pour is not measured (the limits say so)
+        detail += (f"; {count(len(pour_only), 'net')} routed by copper pour only ({', '.join(pour_only[:4])}"
+                   f"{' ...' if len(pour_only) > 4 else ''}): no track to judge, necks in a pour are not measured")
     return Result("PCB-WIDTH-001", FAIL if viol else PASS, detail, violations=viol,
                   coverage=coverage("routed power nets", n, gaps))
 
@@ -686,14 +686,17 @@ def _exposed_pads(board):
     """({side: [(name, pad outline)]}, gaps) of the exposed copper of every fitted footprint,
     side F or B. Shared by the silkscreen checks."""
     exposed = {"F": [], "B": []}
-    gaps = []
+    gaps, rings = [], set()
     for fp in board["footprints"]:
         if fp["dnp"]:
             continue
+        ring = fp["name"].split(":")[-1].lower().startswith("mountinghole")
         for p in fp["pads"]:
             if p.get("type") not in ("smd", "thru_hole"):
                 continue
             name = f"{fp['ref']}.{p['number']}" if p["number"] else fp["ref"]
+            if ring:
+                rings.add(name)
             poly = _pad_poly(p)
             if poly is None:
                 gaps.append({"key": vkey("silkgap", name),
@@ -709,6 +712,7 @@ def _exposed_pads(board):
                         and (any(m in lys for m in (side + ".Mask", "*.Mask", "*"))
                              or (no_mask and p.get("type") == "smd"))):
                     exposed[side].append((name, poly))
+    exposed["rings"] = rings  # pads of MountingHole footprints: a screw's ring, not a solder joint
     return exposed, gaps
 
 
@@ -723,6 +727,7 @@ def silk_over_pads(board, params):
         return name in ok or any(fnmatch(name, p) for p in ok)
 
     exposed, gaps = _exposed_pads(board)
+    rings = exposed.pop("rings", set())
     groups, n = {}, 0
     items = [(fp["ref"], it) for fp in board["footprints"] for it in fp.get("silk", [])]
     items += [("", it) for it in board.get("silk", [])]
@@ -752,6 +757,10 @@ def silk_over_pads(board, params):
         if not on_pad:
             text += f" (ink edge only, {d:.2f} mm onto the copper edge: the fab clips it)"
         item = {"key": vkey("silk", src or "board", kind, hits[0]), "text": text}
+        if on_pad and all(h in rings for h in hits):
+            # a mounting hole's ring takes a screw, not solder: the ink thins no joint and the fab clips it
+            item["text"] += " (a mounting hole's ring: no solder joint, the fab clips the ink)"
+            item["status"] = WARN
         if not on_pad:
             item["status"] = WARN
         (bad if on_pad else edge).append(item)
@@ -929,6 +938,10 @@ def usb_skew(board, label, params):
                                 "params.pcb.usb_skew_mm)"
                                 + ("" if speed == "high" else "; the chip on the pair is not known as "
                                    "full-speed only")})
+        if speed == "full":
+            # a layer change on one line only adds a few picoseconds and a stub of a millimetre or
+            # two: nothing a 12 Mb/s receiver sees (edges of several nanoseconds)
+            continue
         if vp != vm:
             warn.append({"key": vkey("usb", plus, minus, "via"),
                          "text": f"{plus} and {minus}: {count(vp, 'via')} against {count(vm, 'via')} "
@@ -950,8 +963,10 @@ def usb_skew(board, label, params):
                       f"{label}: no USB data pair found (declare one in params.pcb.usb_pairs to check it)",
                       coverage=coverage("nets on the board",
                                         len({t["net"] for t in board["tracks"]})))
+    soft = len({w["text"].split(":")[0] for w in warn})
     return Result("PCB-USB-001", FAIL if bad else WARN if warn else PASS,
-                  f"{label}: {count(len(bad), 'USB data pair')} out of match over {count(checked, 'USB data pair')} "
+                  f"{label}: {count(len(bad), 'USB data pair')} out of match"
+                  + (f", {soft} to confirm" if soft else "") + f" over {count(checked, 'USB data pair')} "
                   f"({count(len(lone), 'line')} without its partner; declare unusual names in params.pcb.usb_pairs)",
                   violations=bad + warn, coverage=coverage("USB data pairs", n_all))
 
@@ -1150,7 +1165,7 @@ def _kept_island(island, theirs, tol=5.0):
     return False
 
 
-def zone_planes(board, label, refilled=None):
+def zone_planes(board, label, refilled=None, shipping=False):
     """PCB-ZONE-001: the plane story as drawn: every copper zone carries a net and copper on each
     layer it claims, and no fill floats: a fill whose net touches no pad, track or via is a copper
     island. A thermal-relief pad connects through its spokes, so pads are judged on their copper
@@ -1160,7 +1175,7 @@ def zone_planes(board, label, refilled=None):
     committed fill. Without a refill the findings stand as drawn."""
     zones, fills = board.get("zones") or [], board.get("zone_fills") or []
     issues, keys, total, gaps, islands = [], [], 0, [], []
-    unfilled, ukeys = [], []
+    unfilled, ukeys, refill_only = [], [], []
     for z in zones:
         if z.get("keepout"):
             continue
@@ -1180,6 +1195,10 @@ def zone_planes(board, label, refilled=None):
                 # zone that still fills nothing is a FAIL
                 if refilled is not None:
                     if any(f["net"] == net and f["layer"] == lay for f in refilled.get("zone_fills") or []):
+                        if shipping:
+                            # `ship` plots its Gerbers after KiCad's refill: the package has the fill
+                            refill_only.append(f"{net} on {lay}")
+                            continue
                         unfilled.append(f"zone for {net} on {lay} is saved without its fill; KiCad's "
                                         "refill fills it (refill and save before exporting)")
                         ukeys.append(f"unfilled@{(net or '?')[:14]}@{lay}")
@@ -1223,6 +1242,8 @@ def zone_planes(board, label, refilled=None):
         if stale:
             parts.append(f"{count(stale, 'stale fill finding')} a refill clears")
         detail += "; " + ", ".join(parts)
+    if refill_only:
+        detail += f"; {count(len(refill_only), 'zone layer')} saved unfilled, filled in the package by KiCad's refill"
     violations = [{"key": vkey("zone", k), "text": x} for x, k in zip(issues, keys, strict=False)]
     violations += [{"key": vkey("zone", k), "text": x, "status": WARN}
                    for x, k in zip(unfilled, ukeys, strict=False)]
@@ -1270,7 +1291,10 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
     def is_approved(name):
         return name in approved or any(fnmatch(name, p) for p in patterns)
 
-    used = sorted({fp["name"] for fp in board["footprints"]})
+    # a footprint with no copper pad (a logo, a certification mark, a board name) connects nothing
+    # and has no datasheet to be checked against
+    used = sorted({fp["name"] for fp in board["footprints"]
+                   if any(p["type"] != "np_thru_hole" for p in fp["pads"])})
     unapproved = [n for n in used if not is_approved(n)]
     if not user_list.exists():
         res.append(Result("PCB-FOOT-001", WARN if unapproved else PASS,
@@ -1362,7 +1386,15 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
 
     mhs = mounting_holes(board, params)
     extra_r = float(params.get("hole_keepout_extra_mm", 1.4))
-    if not mhs:
+    # footprints made only of holes of a screw's size: mounting holes drawn under another name
+    lookalike = [fp["ref"] for fp in board["footprints"]
+                 if fp["pads"] and all(p["drill"] and p["drill"] >= 2.5 for p in fp["pads"])]
+    if not mhs and not lookalike:
+        res.append(Result("PCB-KEEPOUT-001", PASS,
+                          f"{label}: the board has no mounting hole (no MountingHole footprint and no footprint "
+                          "made only of holes of 2.5 mm or more): nothing to keep clear",
+                          coverage=coverage("mounting holes", 0)))
+    elif not mhs:
         res.append(not_verifiable("PCB-KEEPOUT-001", f"{label}: no mounting holes identified",
                                   "use MountingHole* footprints or list them in params.mounting_refs; "
                                   "exclude the requirement with a reason if the board has none"))
@@ -1411,12 +1443,16 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
                                        **({"status": WARN} if b in soft else {})} for b in bad],
                           coverage=coverage("mounting holes", len(mhs))))
     bad, edge, n_silk, silk_gaps = silk_over_pads(board, params)
-    edge_note = f", {len(edge)} more only grazing a pad edge" if edge else ""
-    res.append(Result("PCB-SILK-001", FAIL if bad else WARN if edge else PASS,
+    # ink that only grazes a pad's edge is clipped by the fab from the mask opening: a note in the
+    # detail, not a finding to accept one by one
+    edge_note = (f", {len(edge)} more only grazing a pad edge, which the fab clips "
+                 f"({'; '.join(e['text'].split(' (ink edge')[0] for e in edge[:3])}{' ...' if len(edge) > 3 else ''})"
+                 if edge else "")
+    res.append(Result("PCB-SILK-001", FAIL if any(b.get("status") != WARN for b in bad) else WARN if bad else PASS,
                       f"{label}: {count(len(bad), 'silkscreen item')} over exposed pads{edge_note} "
                       f"({count(n_silk, 'silkscreen item')} checked; accept deliberate overlaps with "
                       "params.pcb.silk_pads_ok)",
-                      violations=bad + edge, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
+                      violations=bad, coverage=coverage("silkscreen items", n_silk, silk_gaps)))
     bad_text, n_text = silk_text_over_pads(board, params)
     res.append(Result("PCB-SILK-002", WARN if bad_text else PASS,
                       f"{label}: {count(len(bad_text), 'silkscreen text')} over exposed pads, printed "
@@ -1436,7 +1472,7 @@ def run(board, label, proj, pcb=None, nl=None, refill=False):
     res.extend(visual_review(board, label, proj, pcb))
     res.append(drill_vs_pads(board, label))
     rf = refill_src.load_refilled(Path(pcb)) if refill and pcb else None
-    res.append(zone_planes(board, label, rf))
+    res.append(zone_planes(board, label, rf, shipping=bool(proj.get("shipping"))))
     for r in res:
         r.evidence = [pcb or label] + list(r.evidence)
     return res

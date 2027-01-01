@@ -100,7 +100,43 @@ def _engine_unconnected_nets(drc):
     return out
 
 
-def gate(results, label, params, evidence_dir=None):
+def _drc_rule_on(pro, rule):
+    """Whether the project's DRC reports `rule` (not set to ignore in its .kicad_pro)."""
+    try:
+        sev = json.loads(Path(pro).read_text(encoding="utf-8"))["board"]["design_settings"]["rule_severities"]
+    except Exception:
+        return pro is not None and Path(pro).exists()  # KiCad's defaults report it
+    return sev.get(rule, "error") != "ignore"
+
+
+def _silk_gaps_by_drc(results, label, drc, pro):
+    """Pads whose shape the silkscreen check cannot read (custom pads drawn from primitives) are
+    still covered by KiCad's own DRC, which tests silk over every pad: where the project's DRC
+    reports silk_over_copper and names nothing of that footprint, the pad is checked by it."""
+    if not drc or not _drc_rule_on(pro, "silk_over_copper"):
+        return
+    named = " ".join(i.get("description", "") for v in drc.get("violations", [])
+                     if v.get("type") == "silk_over_copper" for i in v.get("items", []))
+    for r in results:
+        cov = r.coverage
+        if r.check_id != "PCB-SILK-001" or not r.detail.startswith(f"{label}:") or not cov:
+            continue
+        keep, done = [], 0
+        for u in cov.get("unchecked") or []:
+            m = re.match(r"([^.:\s]+)[.:]", u["text"])
+            if "pad shape not parsed" in u["text"] and m and not re.search(rf"\b{re.escape(m.group(1))}\b", named):
+                done += 1
+                continue
+            keep.append(u)
+        if done:
+            cov["unchecked"] = keep
+            cov["checked"] = cov.get("checked", 0) + done
+            r.detail += f"; {done} pads of a shape this check does not read checked by kicad-cli DRC instead"
+            if not keep and not r.violations and r.status != FAIL:
+                r.status, r.outcome = "PASS", None
+
+
+def gate(results, label, params, evidence_dir=None, pro=None):
     """Second-source pass over finished results: findings the engine also reports are tagged, so the
     report shows where the two independent readers agree. Evidence is the engine's own JSON kept
     next to the verification report by the full run; `verify.second_source: off` disables it."""
@@ -108,6 +144,7 @@ def gate(results, label, params, evidence_dir=None):
     if mode == "off":
         return results
     src = {kind: _evidence(evidence_dir, label, kind) for kind in ("drc", "erc")}
+    _silk_gaps_by_drc(results, label, src.get("drc"), pro)
     for r in results:
         spec = GATE.get(r.check_id)
         if not spec or not src.get(spec["kind"]) or not r.detail.startswith(f"{label}:"):

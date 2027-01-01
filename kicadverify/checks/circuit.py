@@ -121,8 +121,17 @@ def fixed_regulator_vout(value):
     return None
 
 
+# an addressable LED is a chip with supply and data pins (VDD, GND, DIN, DOUT), not a two-terminal
+# diode: its pins are checked against its library symbol, never as an anode and a cathode
+ADDRESSABLE_LED = re.compile(r"WS28\d\d|SK68\d\d|SK98\d\d|APA10\d|APA102|WS2813|NEOPIXEL|SK6805|XL-?\d{4}RGBC|IN-PI55",
+                             re.I)
+
+
 def _kind(c):
     lib, part, val, ref = c["lib"].lower(), c["part"].lower(), c["value"].lower(), c["ref"]
+    names = {(p.get("name") or "").upper() for p in c.get("pins", {}).values()}
+    if ADDRESSABLE_LED.search(f"{c['part']} {c['value']}") or ({"DIN", "DOUT"} <= names or {"DI", "DO"} <= names):
+        return "other"
     if "led" in part or ref.startswith("LED") or (ref.startswith("D") and "led" in val):
         return "led"
     if any(k in part for k in ("zener", "tvs", "d_tvs", "esd")) or \
@@ -162,6 +171,7 @@ class Circuit:
         for n in self.nets:
             o = overrides.get(n, overrides.get(n.lstrip("/")))
             self.v[n] = float(o) if o is not None else net_voltage_from_name(n)
+        self.named = {n: v for n, v in self.v.items() if v is not None}
         self.reg_out = {}
         for r, c in self.c.items():
             vout = fixed_regulator_vout(c["value"])
@@ -174,6 +184,64 @@ class Circuit:
                         self.reg_out[r] = (n, vout, num)
                         if self.v.get(n) is None:
                             self.v[n] = vout
+        self._carry()
+
+    def _link(self, r):
+        """A two-pin part that carries a rail's DC voltage unchanged: a 0 Ω resistor, a jumper or
+        solder jumper, a ferrite bead or a fuse. Diodes are never links: a reversed diode would then
+        look as right as a correct one."""
+        c = self.c[r]
+        if len(c["pins"]) != 2:
+            return False
+        val, part = (c["value"] or "").upper(), (c["part"] or "").lower()
+        fp = (c.get("footprint") or "").lower()
+        if r.startswith(("JP", "SJ")) or "jumper" in part:
+            # a jumper joins its nets only when it is drawn closed (SolderJumper_2_Bridged): an open one
+            # (WP_ON to ground) is the designer's option, not a connection
+            return bool(re.search(r"bridged|closed", part + " " + fp)) or parse_value(val) == 0
+        if r.startswith("FB") or "ferrite" in part or "bead" in part:
+            return True
+        if re.match(r"^F\d", r) or "fuse" in part or "polyfuse" in part:
+            return True
+        if self.kind.get(r) == "resistor" and parse_value(val) == 0:
+            return True
+        return r.startswith("L") and ("FERRITE" in val or "BEAD" in val or re.search(r"\d+R\d*@|@\s*100\s*MHZ", val))
+
+    def _carry(self):
+        """A rail keeps its voltage through series links: Net-(JP3-A) behind a regulator's output
+        jumper, or the VBUS side of a polyfuse, is the rail. Only nets with no voltage of their own
+        take one, and a net reached at two different voltages is left unknown."""
+        links = [r for r in self.c if self._link(r)]
+        for _ in range(4):
+            changed = False
+            for r in links:
+                a, b = self.two_pins(r)
+                if not a or not b:
+                    continue
+                va, vb = self.v.get(a), self.v.get(b)
+                if va is not None and vb is None:
+                    self.v[b], changed = va, True
+                elif vb is not None and va is None:
+                    self.v[a], changed = vb, True
+            if not changed:
+                break
+
+    def rail_name_voltage(self, net):
+        """The voltage a NAME declares for `net` or for a net joined to it through links (0 Ω,
+        jumpers, ferrites, fuses): what a regulator's output is compared with."""
+        seen, todo = {net}, [net]
+        while todo:
+            n = todo.pop()
+            if self.named.get(n) is not None:
+                return self.named[n], n
+            for node in self.others(n, None):
+                if self._link(node["ref"]):
+                    a, b = self.two_pins(node["ref"])
+                    far = b if a == n else a
+                    if far and far not in seen:
+                        seen.add(far)
+                        todo.append(far)
+        return None, None
 
     def pins(self, ref):
         return {num: (p["name"] or "", self.pin_net.get((ref, num))) for num, p in self.c[ref]["pins"].items()}
@@ -306,6 +374,158 @@ def _load_caps(cir, net, crystal_ref):
 
 
 
+FET_N = re.compile(r"N-?CH|NMOS|Q_NMOS|_NMOS|NFET|N_FET|\bNCH", re.I)
+FET_P = re.compile(r"P-?CH|PMOS|Q_PMOS|_PMOS|PFET|P_FET|\bPCH", re.I)
+_CONNECTOR = re.compile(r"^(J|P|CN|X|BT|CON)\d", re.I)
+
+
+def _fet_channel(c):
+    """'N', 'P' or None: from the symbol (Q_NMOS, Q_PMOS_GSD) or, for a part number, from the KiCad
+    library's description of it (AO3400A: N-Channel MOSFET)."""
+    txt = f"{c['lib']} {c['part']}"
+    if FET_N.search(txt):
+        return "N"
+    if FET_P.search(txt):
+        return "P"
+    try:
+        from .. import partdata as pd
+        lib = pd.Library.load(None)
+    except Exception:
+        lib = None
+    for lid in (lib.find(c["value"]) if lib else [])[:3]:
+        d = (lib.get(lid) or {}).get("description") or ""
+        if re.search(r"N-Channel", d, re.I):
+            return "N"
+        if re.search(r"P-Channel", d, re.I):
+            return "P"
+    return None
+
+
+def fet_orientation(cir):
+    """MOSFETs fitted so their body diode defeats them. A low-side N-MOSFET switch with its drain on
+    ground and its source on the load: the body diode conducts from ground into the load, so the
+    switch never turns it off. A reverse-polarity P-MOSFET (gate to ground, one side on the input
+    connector) with its source on the connector: the body diode passes a reversed supply straight
+    through. Both are a pin order the part's symbol allows and the circuit does not."""
+    out, n = [], 0
+    for r, c in cir.c.items():
+        if not r.upper().startswith("Q") or c.get("dnp"):
+            continue
+        names = {pd_canon(p["name"]): num for num, p in c["pins"].items()}
+        if not {"G", "S", "D"} <= set(names):
+            continue
+        ch = _fet_channel(c)
+        if ch is None:
+            continue
+        n += 1
+        g, s, d = (cir.pin_net.get((r, names[k])) for k in ("G", "S", "D"))
+        # two MOSFETs back to back (common source or common drain, one gate signal) block both ways on
+        # purpose: one of them always sits with its drain or source "the wrong way"
+        if _back_to_back(cir, r, s, d):
+            continue
+        vs, vd = cir.v.get(s), cir.v.get(d)
+        if ch == "N" and vd == 0 and s and vs is None and not _ground_like(cir, s, r):
+            out.append(f"{r} ({c['value']}): N-MOSFET with its drain on {d} and its source on {s}: the body "
+                       "diode conducts from ground into the load, so the switch cannot turn it off (source and "
+                       "drain swapped)")
+        if ch == "P" and g and _gate_to_ground(cir, g, r):
+            s_in, d_in = _on_connector(cir, s, r), _on_connector(cir, d, r)
+            if s_in and not d_in:
+                out.append(f"{r} ({c['value']}): reverse-polarity P-MOSFET (gate to ground) with its source on the "
+                           f"input {s} ({s_in}) and its drain on {d}: the body diode passes a reversed supply "
+                           "through, so it protects nothing (source and drain swapped)")
+    return out, n
+
+
+def floating_gates(cir):
+    """Low-side N-MOSFETs (source on ground) whose gate only a connector drives, with no pull-down: a
+    header unplugged, or a host GPIO still an input at power-up, leaves the gate floating and the load
+    can switch on. [(ref, text)], checked."""
+    out, n = [], 0
+    for r, c in cir.c.items():
+        if not r.upper().startswith("Q") or c.get("dnp"):
+            continue
+        names = {pd_canon(p["name"]): num for num, p in c["pins"].items()}
+        if not {"G", "S", "D"} <= set(names) or _fet_channel(c) != "N":
+            continue
+        g, s = cir.pin_net.get((r, names["G"])), cir.pin_net.get((r, names["S"]))
+        if cir.v.get(s) != 0 or not g:
+            continue
+        n += 1
+        fl = _floating_gate(cir, g, r)
+        if fl:
+            out.append((r, f"{r} ({c['value']}): its gate is driven only from {fl}, with no pull-down to its "
+                           "source: unplugged, or while the other side's pin is still an input at power-up, the "
+                           "gate floats and the MOSFET can turn on (add a pull-down, 10k to 100k)"))
+    return out, n
+
+
+def _back_to_back(cir, ref, s, d):
+    for net, role in ((s, "S"), (d, "D")):
+        if not net or cir.v.get(net) is not None:
+            continue  # a rail or ground shared by many switches does not pair them
+        for nd in cir.others(net, ref):
+            if nd["ref"].upper().startswith("Q") and pd_canon(nd.get("name")) == role:
+                return True
+    return False
+
+
+def pd_canon(name):
+    return re.sub(r"[\s_~{}]", "", (name or "").upper())
+
+
+def _ground_like(cir, net, exclude):
+    """A net that is the board's ground under another name: three or more IC ground pins on it."""
+    gnd = sum(1 for nd in cir.others(net, exclude) if re.fullmatch(r"(A|D|P)?GND\d?|VSS|VEE|GROUND|0V",
+                                                                     pd_canon(nd.get("name"))))
+    return gnd >= 3
+
+
+def _gate_to_ground(cir, net, exclude):
+    """The gate is tied to ground directly, through a resistor, or through a zener, and no chip drives it."""
+    nodes = cir.others(net, exclude)
+    if any(cir.kind.get(nd["ref"]) == "other" and len(cir.c[nd["ref"]]["pins"]) > 3 for nd in nodes):
+        return False
+    if cir.v.get(net) == 0:
+        return True
+    hop = [far for _, _, far in cir.through_resistor(net, exclude)]  # a gate resistor, then the pull-down
+    hop += [f2 for far in hop for rr, _, f2 in cir.through_resistor(far, None) if f2 != net]
+    return any(cir.v.get(far) == 0 for far in hop)
+
+
+def _floating_gate(cir, net, fet):
+    """The connector pins a low-side MOSFET's gate reaches (directly or through its gate resistor) when
+    nothing else drives it and no resistor pulls it to ground; None otherwise."""
+    nets = [net] + [far for _, _, far in cir.through_resistor(net, fet)]
+    conn, pulled = [], False
+    for n in nets:
+        if cir.v.get(n) == 0:
+            return None
+        for nd in cir.others(n, fet):
+            k = cir.kind.get(nd["ref"])
+            if k == "resistor":
+                a, b = cir.two_pins(nd["ref"])
+                far = b if a == n else a
+                if cir.v.get(far) == 0:
+                    pulled = True
+                continue
+            if _CONNECTOR.match(nd["ref"]):
+                conn.append(f"{nd['ref']}.{nd['pin']}")
+            elif nd["ref"].startswith(("TP", "C", "D")):
+                continue
+            else:
+                return None  # a chip, a transistor or a gate driver drives it
+    return ", ".join(conn) if conn and not pulled else None
+
+
+def _on_connector(cir, net, exclude):
+    """The connector pin a net reaches directly: the board's power input side."""
+    for nd in cir.others(net, exclude):
+        if _CONNECTOR.match(nd["ref"]):
+            return f"{nd['ref']}.{nd['pin']}"
+    return None
+
+
 def run(nl, label, params):
     if nl is None:
         return [not_verifiable(c, f"{label}: no schematic netlist") for c in
@@ -411,21 +631,27 @@ def run(nl, label, params):
             if vp is not None and vm is not None and vp < vm:
                 pol.append(f"{r} ({c['value']}): polarized capacitor reversed "
                            f"(+ on {plus}={vp} V, - on {minus}={vm} V)")
+    fets, n_fets = fet_orientation(cir)
+    pol += fets
+    pol_total += n_fets
     res.append(Result("CIR-POL-001", FAIL if pol else PASS, f"{label}: {count(len(pol), 'polarity error')}",
                       violations=[{"key": vkey("pol", p.split(':')[0]), "text": p} for p in pol],
                       coverage=coverage("polarized parts", pol_total, pol_gap)))
 
     # ------------------------------------------------------------ fixed regulators vs rail
     reg, reg_gap = [], []
+    unnamed = []
     for r, (net, vout, _) in cir.reg_out.items():
-        named = net_voltage_from_name(net)
+        named, via = cir.rail_name_voltage(net)
         over = (params.get("net_voltages") or {}).get(net)
         expected = float(over) if over is not None else named
         if expected is None:
-            reg_gap.append({"key": vkey("reggap", r), "text": f"{r} ({cir.c[r]['value']}): rail {net} has no "
-                                                              "voltage in its name or net_voltages"})
+            # nothing names the rail a voltage: no declaration to contradict, and the rail takes the
+            # regulator's own voltage in every other check (capacitor ratings, LED currents)
+            unnamed.append(f"{r} on {net}")
+        rail = net if via in (None, net) else f"{net} (joined to {via})"
         if expected is not None and abs(expected - vout) > max(0.05 * expected, 0.1):
-            reg.append(f"{r} ({cir.c[r]['value']}) outputs {vout} V on rail {net} ({expected} V)")
+            reg.append(f"{r} ({cir.c[r]['value']}) outputs {vout} V on rail {rail} ({expected} V)")
         vin_net = next((cir.pin_net.get((r, num)) for num, p in cir.c[r]["pins"].items()
                         if VIN_PIN.match(p["name"] or "")), None)
         vin = cir.v.get(vin_net) if vin_net else None
@@ -433,7 +659,9 @@ def run(nl, label, params):
             reg.append(f"{r} ({cir.c[r]['value']}): input {vin_net}={vin} V cannot regulate {vout} V (dropout)")
     res.append(Result("CIR-REG-001", FAIL if reg else PASS,
                       f"{label}: {count(len(reg), 'fixed-regulator output/input mismatch')} "
-                      f"({count(len(cir.reg_out), 'regulator')} recognised)",
+                      f"({count(len(cir.reg_out), 'regulator')} recognised"
+                      + (f"; {len(unnamed)} on a rail no name gives a voltage to: {', '.join(unnamed[:3])}"
+                         if unnamed else "") + ")",
                       violations=[{"key": vkey("reg", x.split(' ')[0], x[-20:]), "text": x} for x in reg],
                       coverage=coverage("fixed regulators recognised", len(cir.reg_out), reg_gap)))
 

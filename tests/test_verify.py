@@ -76,7 +76,8 @@ def test_power_width_reports_pour_only_net_as_examined(tmp_path):
     r = board_mod.power_width(b, "brd", {"min_power_width_mm": 0.25, "net_currents": {"GND": 1.0}})
     assert r.status == "PASS"
     assert r.coverage["total"] == 1
-    assert any("copper pour" in u["text"] and "GND" in u["text"] for u in r.coverage["unchecked"])
+    # a pour has no trace to be too narrow: counted as examined and named in the detail, not a gap
+    assert not r.coverage["unchecked"] and "copper pour only (GND)" in r.detail
 
 
 def test_embedded_symbols_count_pins_from_the_schematic_copy(tmp_path):
